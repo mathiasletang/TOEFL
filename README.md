@@ -177,6 +177,8 @@ Everything is configured in `config/toefl-2026.json` → `internal.plan`: phases
 - **Practice:** a "Hard only" switch keeps only these exercises.
 - **Simulation:** the upper Module 2 draws hard exercises first (unseen ones before seen ones); Module 1 and the lower Module 2 take them last.
 
+**Grammar traps in Build a Sentence:** 80 more items are tagged `hard` (C1-C2 or C2, 39 at C2): each has two distractor chunks built on errors typical of French speakers (missing inversion after a negative adverb, indirect questions, since/for, mandative subjunctive, clefts, uncountable nouns… 18 types, an internal selection, not an ETS list), each with its trap and why, and a one-sentence rule. Placing such a chunk counts as a fall in the same trap profile and error profile, the correction shows "Trap: <type>", and Focus can pick a Build a Sentence item for a grammar trap. "Hard only" applies to Build a Sentence too. The writing simulation still takes the regular items first.
+
 ### Today and progress
 
 The Today page (`/u/:user`) shows, from top to bottom:

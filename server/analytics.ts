@@ -8,7 +8,7 @@ import { json, nowIso } from "./db";
 import { CONFIG, thetaToBand, proportionToBand } from "../shared/config";
 import { estimateTheta } from "../shared/irt";
 import { roundHalf, minimumSumFor, cefrForBand, overallBand, type SectionBands } from "../shared/bands";
-import { SECTIONS, TASK_TYPES, TASK_SECTION, TASK_LABEL, TRAP_HINTS, TRAP_LABELS, TRAP_TYPES, MCQ_TASKS, isHard, trapsOf, type Section, type TaskType, type TrapType } from "../shared/schema";
+import { SECTIONS, TASK_TYPES, TASK_SECTION, TASK_LABEL, TRAP_HINTS, TRAP_LABELS, TRAP_TYPES, TRAP_TASKS, isHard, trapsOf, type Section, type TaskType, type TrapType } from "../shared/schema";
 import { ERROR_TAG_LABELS } from "../shared/errors";
 import { listExercises } from "./content";
 
@@ -364,7 +364,7 @@ export function weaknesses(db: DB, userId: string, days = 30): Weakness[] {
     if (v.last > w.last_seen) w.last_seen = v.last;
     agg.set(tag, w);
   }
-  // Multiple-choice traps: falls into each trap against the times it was offered.
+  // Traps (multiple choice and Build a Sentence): falls into each trap against the times it was offered.
   for (const t of trapProfile(db, userId, days)) {
     if (!t.falls) continue;
     agg.set(`trap:${t.trap}`, { tag: `trap:${t.trap}`, label: `Trap: ${t.label}`, errors: t.falls, opportunities: t.opportunities, rate: 0, last_seen: t.last_seen!, task_types: t.task_types, sources: ["traps"] });
@@ -393,7 +393,7 @@ export interface TrapStat {
   last_seen: string | null;
 }
 
-/** Fall rate per trap over the last `days` days, from annotated multiple-choice questions; most costly first. */
+/** Fall rate per trap over the last `days` days, from annotated multiple-choice questions and Build a Sentence items; most costly first. */
 export function trapProfile(db: DB, userId: string, days = 30): TrapStat[] {
   const since = new Date(Date.now() - days * 86400000).toISOString();
   const rows = db
@@ -543,10 +543,10 @@ export function focusNext(db: DB, userId: string) {
   const attempted = new Set((db.prepare("SELECT DISTINCT exercise_id FROM attempts WHERE user_id = ?").all(userId) as Array<{ exercise_id: string }>).map((r) => r.exercise_id));
   for (const w of weak.slice(0, 5)) {
     if (w.tag.startsWith("trap:")) {
-      // A trap is not tied to one task: look in every multiple-choice task (those where it was fallen into first)
+      // A trap is not tied to one task: look in every task with annotated distractors (those where it was fallen into first)
       // for an exercise that contains it, preferring one never attempted.
       const trap = w.tag.slice(5) as TrapType;
-      const order = [...w.task_types, ...MCQ_TASKS.filter((t) => !w.task_types.includes(t))];
+      const order = [...w.task_types, ...TRAP_TASKS.filter((t) => !w.task_types.includes(t))];
       const found = order.map((t) => pickExercise(db, userId, t, w.tag, [], { requireTrap: trap, trapBias })).filter((e): e is NonNullable<typeof e> => !!e);
       const ex = found.find((e) => !attempted.has(e.id)) ?? found[0];
       if (ex)

@@ -1,7 +1,7 @@
 import { deriveCtw, countWords } from "./ctw";
 import { countSyllables } from "./syllables";
 import { sentenceFromOrder } from "./scoring";
-import { ExerciseSchema, HARD_TAG, LISTENING_ONLY_TRAPS, MCQ_TASKS, TASK_SECTION, isHard, mcqQuestionsOf, type Exercise, type McqQuestion } from "./schema";
+import { ExerciseSchema, HARD_TAG, LISTENING_ONLY_TRAPS, TRAP_TASKS, TASK_SECTION, basDistractor, isHard, mcqQuestionsOf, type Exercise, type McqQuestion } from "./schema";
 
 export interface Issue {
   id: string;
@@ -81,7 +81,7 @@ function normText(s: string): string {
 function checkTraps(ex: Exercise, source: string, err: (m: string) => void) {
   const qs = mcqQuestionsOf(ex);
   const hard = isHard(ex);
-  if (hard && !(MCQ_TASKS as readonly string[]).includes(ex.task_type)) err(`only multiple-choice Reading and Listening exercises can be tagged "${HARD_TAG}"`);
+  if (hard && !(TRAP_TASKS as readonly string[]).includes(ex.task_type)) err(`only multiple-choice Reading and Listening exercises and Build a Sentence can be tagged "${HARD_TAG}"`);
   const src = normText(source);
   for (const q of qs) {
     const label = ex.task_type === "listen_choose_response" ? "question" : q.id;
@@ -224,7 +224,18 @@ function checkExercise(ex: Exercise, err: (m: string) => void, warn: (m: string)
         if (key(alt) !== key(ex.answer)) err(`alternative [${alt.join(" | ")}] is not a permutation of the answer chunks`);
         if (alt.every((c, i) => c === ex.answer[i])) err("alternative duplicates the main answer");
       }
-      for (const d of ex.distractors) if (ex.answer.includes(d)) err(`distractor "${d}" is also an answer chunk`);
+      const ds = ex.distractors.map(basDistractor);
+      for (const d of ds) if (ex.answer.includes(d.text)) err(`distractor "${d.text}" is also an answer chunk`);
+      if (new Set(ds.map((d) => d.text)).size !== ds.length) err("two distractors have the same text");
+      // Grammar traps: on a "hard" item every distractor names its trap and why; no trap twice; the explanation is the rule in one sentence.
+      const seen = new Set<string>();
+      for (const d of ds) {
+        if (isHard(ex) && (!d.trap || !d.why)) err(`distractor "${d.text}": a "${HARD_TAG}" item needs a trap and a why for every distractor`);
+        if (d.trap && seen.has(d.trap)) err(`two distractors use the same trap "${d.trap}"`);
+        if (d.trap) seen.add(d.trap);
+      }
+      if (isHard(ex) && ds.length === 0) err(`a "${HARD_TAG}" item needs at least one distractor`);
+      if (isHard(ex) && (ex.explanation.trim().match(/[.!?](\s|$)/g) ?? []).length > 1) err(`a "${HARD_TAG}" item's explanation gives the rule in one sentence`);
       const rebuilt = sentenceFromOrder(ex.frame, ex.answer);
       if (rebuilt !== ex.full_response.trim())
         err(`frame + answer gives "${rebuilt}" but full_response is "${ex.full_response}"`);

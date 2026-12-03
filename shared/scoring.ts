@@ -1,7 +1,7 @@
 import { deriveCtw, isCtwGapCorrect } from "./ctw";
 import { classifyCtwError } from "./errors";
 import { repeatMetrics, repeatRubricProxy, type RepeatProxyConfig, type RepeatMetrics } from "./align";
-import { exerciseB, type Exercise, type QuestionSkill, type TrapNote, type TrapType } from "./schema";
+import { basDistractor, exerciseB, type Exercise, type QuestionSkill, type TrapNote, type TrapType } from "./schema";
 
 export interface ItemResult {
   key: string;
@@ -15,9 +15,9 @@ export interface ItemResult {
   errorTag: string | null;
   elapsedMs?: number | null;
   detail?: unknown;
-  /** Multiple choice: the trap of the distractor chosen (null if right, unanswered or not annotated). */
+  /** Multiple choice: the trap of the distractor chosen; Build a Sentence: of the first distractor placed (null if none or not annotated). */
   trap?: TrapType | null;
-  /** Multiple choice: the traps present among the question's distractors (the exposure). */
+  /** The traps present among the item's distractors (the exposure). */
   traps?: TrapType[];
 }
 
@@ -27,6 +27,14 @@ function trapFieldsFor(q: { answer_index: number; traps?: Array<TrapNote | null>
   const traps = q.traps.filter((t): t is TrapNote => !!t).map((t) => t.trap);
   const trap = chosen != null && chosen !== q.answer_index ? (q.traps[chosen]?.trap ?? null) : null;
   return { trap, traps };
+}
+
+/** Trap fields of a Build a Sentence item: the trap of the first annotated distractor placed in a slot. */
+function buildTrapFields(ds: Array<{ text: string; trap?: TrapType }>, order: (string | null)[]): Pick<ItemResult, "trap" | "traps"> {
+  const traps = ds.flatMap((d) => (d.trap ? [d.trap] : []));
+  if (!traps.length) return {};
+  const used = order.map((c) => ds.find((d) => d.text === c && d.trap)).find(Boolean);
+  return { trap: used?.trap ?? null, traps };
 }
 
 export interface ScoreResult {
@@ -178,6 +186,7 @@ export function scoreExercise(
             skill: ex.pattern,
             b,
             errorTag: correct ? null : ex.pattern,
+            ...buildTrapFields(ex.distractors.map(basDistractor), order),
           },
         ],
         [],

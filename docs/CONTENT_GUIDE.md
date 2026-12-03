@@ -87,7 +87,7 @@ Multiple-choice questions (all reading and listening sets) use this shape:
 - `frame` mixes fixed text with `null` slots. The number of slots must equal the number of answer chunks.
 - `full_response` must equal frame + answer exactly. The validator rebuilds it, removing the space before punctuation.
 - List every other genuinely correct order in `alternatives`; each must use the same chunks.
-- At most 2 distractors; a distractor must not also be an answer chunk.
+- At most 2 distractors; a distractor must not also be an answer chunk. A distractor is a string, or an object `{ "text": "had I found", "trap": "embedded_inversion", "why": "one line saying why it is wrong" }`.
 - `pattern` is one of: `embedded_questions noun_complement_clauses relative_clauses verb_complement_patterns modals_and_tense conditionals passives comparatives coordination_and_subordination`.
 
 **write_an_email**
@@ -98,7 +98,7 @@ Multiple-choice questions (all reading and listening sets) use this shape:
 
 ## Traps and reasoning (multiple-choice Reading and Listening)
 
-Optional on any multiple-choice question; **required on every question of an exercise tagged `"hard"`** (only multiple-choice Reading and Listening tasks can carry this tag). For Listen and Choose a Response the two fields sit at the top level, next to `options`.
+Optional on any multiple-choice question; **required on every question of an exercise tagged `"hard"`** (only multiple-choice Reading and Listening tasks, and Build a Sentence — see below — can carry this tag). For Listen and Choose a Response the two fields sit at the top level, next to `options`.
 
 | Field | Content |
 |---|---|
@@ -108,6 +108,21 @@ Optional on any multiple-choice question; **required on every question of an exe
 Trap types (internal taxonomy, not an ETS classification): `word_echo` (reuses the text's words with another meaning), `true_but_irrelevant`, `too_extreme` (always, only, entirely where the text is nuanced), `reversal` (cause and effect swapped, negation turned around), `partial_scope` (only part of the text — main-idea questions), `outside_knowledge` (true in the world, not said in the text), `wrong_referent` (it, this, they), `distorted_detail` (number, date or actor swapped), `wrong_attribution` (a view given to the wrong person), `time_shift` (was true, no longer is), and for Listening only `literal_not_intent` and `superseded_info` (information the speaker corrected later).
 
 The validator checks that the answer carries no trap, every distractor has one with a `why`, two distractors of a question never share a trap, Listening-only traps stay in Listening, and every reasoning quote appears in the passage, stimulus or audio script. When options are shuffled at load time, each trap moves with its option.
+
+## Grammar traps (hard Build a Sentence)
+
+Build a Sentence items can also carry the `"hard"` tag (bank: `content/exercises/writing-build-hard.json`, 80 items, C1-C2 or C2). On a hard item:
+
+- every distractor is an object with `trap` and `why`, at least one distractor is required (the bank uses two), and two distractors never share a trap;
+- `explanation` states the rule in one sentence;
+- each distractor must be wrong in every slot, with any combination of the other chunks;
+- the context sentence must not give the structure away.
+
+Grammar trap types (internal taxonomy of errors typical of French speakers, not an ETS classification): `embedded_inversion`, `negative_inversion_missing`, `verb_complement_calque`, `preposition_calque`, `tense_since_for`, `perfect_with_past_marker`, `future_in_time_clause`, `mixed_conditional_error`, `article_generic`, `uncountable_plural`, `relative_pronoun`, `comparative_form`, `word_order`, `quantifier`, `gerund_infinitive_meaning`, `subjunctive_mandative`, `reported_speech`, `cleft_emphasis`. They are refused on multiple-choice questions, and the multiple-choice traps are refused here.
+
+Before adding hard items, run three checks by hand: list every grammatical order of the same chunks (add it to `alternatives`, or rewrite the item if there are too many); place each distractor in every slot and make sure no sentence comes out correct; solve each item from the context and the shuffled chunks alone and rewrite it if you do not reach the key.
+
+When a learner places an annotated distractor, the attempt records its trap: it counts in the trap profile and the error profile exactly like a multiple-choice trap, and the correction shows "Trap: <type>" with the why.
 
 ## Recorded audio (optional)
 

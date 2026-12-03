@@ -99,7 +99,7 @@ const id = z.string().regex(/^[a-z][a-z0-9_]*$/, "ids must be lowercase snake_ca
 const nonEmpty = z.string().trim().min(1);
 
 /** Distractor traps of multiple-choice questions (internal taxonomy, not an ETS classification). */
-export const TRAP_TYPES = [
+export const MCQ_TRAP_TYPES = [
   "word_echo",
   "true_but_irrelevant",
   "too_extreme",
@@ -113,6 +113,33 @@ export const TRAP_TYPES = [
   "literal_not_intent",
   "superseded_info",
 ] as const;
+/**
+ * Grammar traps of Build a Sentence distractors: errors typical of French speakers writing English
+ * (internal taxonomy, not an ETS classification).
+ */
+export const GRAMMAR_TRAP_TYPES = [
+  "embedded_inversion",
+  "negative_inversion_missing",
+  "verb_complement_calque",
+  "preposition_calque",
+  "tense_since_for",
+  "perfect_with_past_marker",
+  "future_in_time_clause",
+  "mixed_conditional_error",
+  "article_generic",
+  "uncountable_plural",
+  "relative_pronoun",
+  "comparative_form",
+  "word_order",
+  "quantifier",
+  "gerund_infinitive_meaning",
+  "subjunctive_mandative",
+  "reported_speech",
+  "cleft_emphasis",
+] as const;
+export type GrammarTrapType = (typeof GRAMMAR_TRAP_TYPES)[number];
+/** Every trap, multiple-choice and grammar: they share one error profile. */
+export const TRAP_TYPES = [...MCQ_TRAP_TYPES, ...GRAMMAR_TRAP_TYPES] as const;
 export type TrapType = (typeof TRAP_TYPES)[number];
 /** Traps that only make sense for spoken input. */
 export const LISTENING_ONLY_TRAPS: TrapType[] = ["literal_not_intent", "superseded_info"];
@@ -129,6 +156,24 @@ export const TRAP_LABELS: Record<TrapType, string> = {
   time_shift: "Time shift",
   literal_not_intent: "Literal, not intent",
   superseded_info: "Superseded information",
+  embedded_inversion: "Inversion in an indirect question",
+  negative_inversion_missing: "Missing inversion after a negative",
+  verb_complement_calque: "Verb pattern calque",
+  preposition_calque: "Preposition calque",
+  tense_since_for: "Tense with since / for",
+  perfect_with_past_marker: "Present perfect with a past marker",
+  future_in_time_clause: "Future in a time clause",
+  mixed_conditional_error: "Conditional form",
+  article_generic: "Article with a general noun",
+  uncountable_plural: "Uncountable noun made plural",
+  relative_pronoun: "Relative pronoun",
+  comparative_form: "Comparative form",
+  word_order: "Word order",
+  quantifier: "Quantifier",
+  gerund_infinitive_meaning: "Gerund or infinitive",
+  subjunctive_mandative: "Mandative subjunctive",
+  reported_speech: "Reported speech",
+  cleft_emphasis: "Cleft sentence",
 };
 export const TRAP_HINTS: Record<TrapType, string> = {
   word_echo: "reuses words from the text with another meaning",
@@ -143,14 +188,34 @@ export const TRAP_HINTS: Record<TrapType, string> = {
   time_shift: "was true before, no longer is",
   literal_not_intent: "answers the words, not the intention",
   superseded_info: "information the speaker corrected later",
+  embedded_inversion: "question word order inside an indirect question (she asked what did I find)",
+  negative_inversion_missing: "no auxiliary before the subject after Rarely, Not only, Hardly, Only then, Little",
+  verb_complement_calque: "verb pattern copied from French (suggest him to, make him to, avoid to do)",
+  preposition_calque: "preposition copied from French (depend of, discuss about, explain me)",
+  tense_since_for: "present instead of present perfect with since or for",
+  perfect_with_past_marker: "present perfect with yesterday, ago or a past date",
+  future_in_time_clause: "will after when, as soon as, until or before",
+  mixed_conditional_error: "would or will in the if-clause",
+  article_generic: "the before a noun used in a general sense (the society, the nature)",
+  uncountable_plural: "plural or a/an with an uncountable noun (informations, an advice)",
+  relative_pronoun: "which for a person, what as a relative, misplaced whose or preposition",
+  comparative_form: "more easy, as … than, a broken the more … the more",
+  word_order: "adverb between the verb and its object, enough before the adjective",
+  quantifier: "most of + noun without the, each or every with a plural",
+  gerund_infinitive_meaning: "stop to vs stop doing, remember to vs remembering, used to vs be used to doing",
+  subjunctive_mandative: "suggest, insist, essential that + he goes instead of he go",
+  reported_speech: "say and tell confused, or the tense not shifted back",
+  cleft_emphasis: "What I need is… or It was X that… built wrongly",
 };
 /** Exercises tagged with this are "hard": every option must carry its trap or its reasoning. */
 export const HARD_TAG = "hard";
-/** Task types with multiple-choice questions, the only ones that can carry traps or be "hard". */
+/** Task types with multiple-choice questions. */
 export const MCQ_TASKS = ["read_in_daily_life", "read_academic_passage", "listen_choose_response", "conversation", "announcement", "academic_talk"] as const;
+/** Task types whose distractors carry traps, the only ones that can be "hard". */
+export const TRAP_TASKS = [...MCQ_TASKS, "build_a_sentence"] as const;
 
 /** Why a distractor is wrong. `null` at the answer's position. */
-const TrapNoteSchema = z.object({ trap: z.enum(TRAP_TYPES), why: z.string().trim().min(1) });
+const TrapNoteSchema = z.object({ trap: z.enum(MCQ_TRAP_TYPES), why: z.string().trim().min(1) });
 /** One step of the deduction toward the answer, with the words of the text or script it uses. */
 const ReasoningStepSchema = z.object({ quote: z.string().trim().min(1), step: z.string().trim().min(1) });
 const trapFields = {
@@ -313,6 +378,17 @@ export const TakeAnInterviewSchema = z.object({
     .length(4),
 });
 
+/** A Build a Sentence distractor: a plain chunk, or the chunk with its grammar trap and why it is wrong. */
+const BasDistractorSchema = z.union([
+  nonEmpty,
+  z.object({ text: nonEmpty, trap: z.enum(GRAMMAR_TRAP_TYPES).optional(), why: z.string().trim().min(1).optional() }),
+]);
+export type BasDistractor = z.infer<typeof BasDistractorSchema>;
+/** A distractor in one shape: `{ text, trap?, why? }`. */
+export function basDistractor(d: BasDistractor): { text: string; trap?: GrammarTrapType; why?: string } {
+  return typeof d === "string" ? { text: d } : d;
+}
+
 export const BuildASentenceSchema = z.object({
   ...base,
   section: z.literal("writing"),
@@ -325,7 +401,8 @@ export const BuildASentenceSchema = z.object({
   answer: z.array(nonEmpty).min(3),
   /** Other fully acceptable orders (each must be a permutation of `answer`). */
   alternatives: z.array(z.array(nonEmpty)).default([]),
-  distractors: z.array(nonEmpty).max(2).default([]),
+  /** A plain chunk, or `{ text, trap, why }` (trap and why required on a "hard" item). */
+  distractors: z.array(BasDistractorSchema).max(2).default([]),
   /** Full reconstructed response; must equal frame + answer. */
   full_response: nonEmpty,
   pattern: z.enum(BAS_PATTERNS),
@@ -435,7 +512,7 @@ export function exerciseB(ex: Exercise): number {
   return ex.b ?? DEFAULT_B[ex.difficulty];
 }
 
-/** Exercise tagged "hard" (only multiple-choice Reading and Listening tasks can be). */
+/** Exercise tagged "hard" (only multiple-choice tasks and Build a Sentence can be). */
 export function isHard(ex: { tags?: string[] }): boolean {
   return (ex.tags ?? []).includes(HARD_TAG);
 }
@@ -457,5 +534,6 @@ export function mcqQuestionsOf(ex: Exercise): Array<{ id: string; options: strin
 export function trapsOf(ex: Exercise): Set<TrapType> {
   const out = new Set<TrapType>();
   for (const q of mcqQuestionsOf(ex)) for (const t of q.traps ?? []) if (t) out.add(t.trap);
+  if (ex.task_type === "build_a_sentence") for (const d of ex.distractors) { const t = basDistractor(d).trap; if (t) out.add(t); }
   return out;
 }
