@@ -24,19 +24,120 @@
       ]
     },
     {
-      "id": "l_conversation_002", "section": "listening", "task_type": "conversation", "difficulty": "C1", "source_type": "ets_format_synthetic",
+      "id": "l_conversation_002",
+      "section": "listening",
+      "task_type": "conversation",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
       "context": "Listen to a conversation between a student and her academic advisor.",
       "audio": [
-        { "speaker": "Advisor", "voice": "male", "text": "So, you wanted to talk about adding a second major?" },
-        { "speaker": "Student", "voice": "female", "text": "Yes, in statistics. I've taken three courses already and really enjoyed them." },
-        { "speaker": "Advisor", "voice": "male", "text": "That's a good start. The catch is that two of the required courses are only offered in the spring, and they clash with your biology lab." },
-        { "speaker": "Student", "voice": "female", "text": "Could I take the lab in the summer instead?" },
-        { "speaker": "Advisor", "voice": "male", "text": "Possibly. The summer section fills fast, though, so you'd want to register the day enrollment opens." },
-        { "speaker": "Student", "voice": "female", "text": "Okay, I'll set a reminder. And I'll fill out the major declaration form today." }
+        {
+          "speaker": "Advisor",
+          "voice": "male",
+          "text": "So, you wanted to talk about adding a second major?"
+        },
+        {
+          "speaker": "Student",
+          "voice": "female",
+          "text": "Yes, in statistics. I've taken three courses already and really enjoyed them."
+        },
+        {
+          "speaker": "Advisor",
+          "voice": "male",
+          "text": "That's a good start. The catch is that two of the required courses are only offered in the spring, and they clash with your biology lab."
+        },
+        {
+          "speaker": "Student",
+          "voice": "female",
+          "text": "Could I take the lab in the summer instead?"
+        },
+        {
+          "speaker": "Advisor",
+          "voice": "male",
+          "text": "Possibly. The summer section fills fast, though, so you'd want to register the day enrollment opens."
+        },
+        {
+          "speaker": "Student",
+          "voice": "female",
+          "text": "Okay, I'll set a reminder. And I'll fill out the major declaration form today."
+        }
       ],
       "questions": [
-        { "id": "q1", "stem": "What problem does the advisor point out?", "options": ["The student has not taken enough statistics courses", "Two required courses conflict with the student's lab schedule", "Statistics is not offered as a second major", "The summer biology lab has been cancelled"], "answer_index": 1, "skill": "detail", "explanation": "Two spring-only courses \"clash with your biology lab\"." },
-        { "id": "q2", "stem": "What does the advisor imply about the summer lab?", "options": ["It is easier than the spring lab", "Getting a place may be difficult", "It does not count toward the degree", "It is only open to statistics majors"], "answer_index": 1, "skill": "inference", "explanation": "\"Fills fast… register the day enrollment opens\" implies limited places." }
+        {
+          "id": "q1",
+          "stem": "What problem does the advisor point out?",
+          "options": [
+            "The student has not taken enough statistics courses",
+            "Two required courses conflict with the student's lab schedule",
+            "Statistics is not offered as a second major",
+            "The summer biology lab has been cancelled"
+          ],
+          "answer_index": 1,
+          "skill": "detail",
+          "explanation": "Two spring-only courses \"clash with your biology lab\".",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "Her three statistics courses are called \"a good start\", not a shortfall."
+            },
+            null,
+            {
+              "trap": "outside_knowledge",
+              "why": "Some schools restrict second majors, but nothing suggests statistics is not offered."
+            },
+            {
+              "trap": "time_shift",
+              "why": "The summer lab is still open; it \"fills fast\", which is a future risk, not a cancellation."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "two of the required courses are only offered in the spring, and they clash with your biology lab",
+              "step": "The advisor's \"catch\" is a timetable clash with the lab."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "What does the advisor imply about the summer lab?",
+          "options": [
+            "It is easier than the spring lab",
+            "Getting a place may be difficult",
+            "It does not count toward the degree",
+            "It is only open to statistics majors"
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "\"Fills fast… register the day enrollment opens\" implies limited places.",
+          "traps": [
+            {
+              "trap": "outside_knowledge",
+              "why": "Summer courses are sometimes lighter, but the advisor says nothing about difficulty."
+            },
+            null,
+            {
+              "trap": "reversal",
+              "why": "The summer lab is proposed as a substitute, so it does count."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "Nothing limits the lab to statistics majors; the lab belongs to her biology studies."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "The summer section fills fast",
+              "step": "Places in the summer lab run out quickly."
+            },
+            {
+              "quote": "you'd want to register the day enrollment opens",
+              "step": "So getting a place may be difficult unless she registers at once."
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "hard"
       ]
     },
     {
@@ -55,19 +156,124 @@
       ]
     },
     {
-      "id": "l_conversation_004", "section": "listening", "task_type": "conversation", "difficulty": "C1-C2", "source_type": "ets_format_synthetic",
+      "id": "l_conversation_004",
+      "section": "listening",
+      "task_type": "conversation",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
       "context": "Listen to a conversation between a student and a professor during office hours.",
       "audio": [
-        { "speaker": "Student", "voice": "male", "text": "Professor Alvarez, I wanted to ask about the feedback on my essay. You wrote that my argument was 'descriptive rather than analytical.'" },
-        { "speaker": "Professor", "voice": "female", "text": "Right. You summarized the three theories very accurately, but you never told me which one you found most convincing, or why." },
-        { "speaker": "Student", "voice": "male", "text": "I thought we were supposed to stay neutral." },
-        { "speaker": "Professor", "voice": "female", "text": "Neutral in tone, yes. But analysis means weighing the evidence. Even saying that one theory explains the early data better while another fits the later period would be a position." },
-        { "speaker": "Student", "voice": "male", "text": "So I could revise the conclusion along those lines?" },
-        { "speaker": "Professor", "voice": "female", "text": "Revise the body too. The comparison has to run through the whole essay, not just appear at the end." }
+        {
+          "speaker": "Student",
+          "voice": "male",
+          "text": "Professor Alvarez, I wanted to ask about the feedback on my essay. You wrote that my argument was 'descriptive rather than analytical.'"
+        },
+        {
+          "speaker": "Professor",
+          "voice": "female",
+          "text": "Right. You summarized the three theories very accurately, but you never told me which one you found most convincing, or why."
+        },
+        {
+          "speaker": "Student",
+          "voice": "male",
+          "text": "I thought we were supposed to stay neutral."
+        },
+        {
+          "speaker": "Professor",
+          "voice": "female",
+          "text": "Neutral in tone, yes. But analysis means weighing the evidence. Even saying that one theory explains the early data better while another fits the later period would be a position."
+        },
+        {
+          "speaker": "Student",
+          "voice": "male",
+          "text": "So I could revise the conclusion along those lines?"
+        },
+        {
+          "speaker": "Professor",
+          "voice": "female",
+          "text": "Revise the body too. The comparison has to run through the whole essay, not just appear at the end."
+        }
       ],
       "questions": [
-        { "id": "q1", "stem": "What is the main weakness of the student's essay, according to the professor?", "options": ["It contains factual errors about the theories", "It fails to evaluate the theories it describes", "It is written in an informal tone", "It discusses too many theories"], "answer_index": 1, "skill": "main_idea", "explanation": "He summarized accurately but never said which theory was most convincing — no evaluation." },
-        { "id": "q2", "stem": "What does the professor imply about the student's plan to revise only the conclusion?", "options": ["It would be sufficient", "It would not fully solve the problem", "It would make the essay too long", "It is not allowed after grading"], "answer_index": 1, "skill": "inference", "explanation": "She says the comparison must run through the whole essay, not just appear at the end." }
+        {
+          "id": "q1",
+          "stem": "What is the main weakness of the student's essay, according to the professor?",
+          "options": [
+            "It contains factual errors about the theories",
+            "It fails to evaluate the theories it describes",
+            "It is written in an informal tone",
+            "It discusses too many theories"
+          ],
+          "answer_index": 1,
+          "skill": "main_idea",
+          "explanation": "He summarized accurately but never said which theory was most convincing — no evaluation.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "The professor says the summary was \"very accurate\"."
+            },
+            null,
+            {
+              "trap": "superseded_info",
+              "why": "The student first thinks it is about neutrality; the professor corrects that: \"Neutral in tone, yes\"."
+            },
+            {
+              "trap": "word_echo",
+              "why": "\"Three theories\" is in the conversation, but their number is never criticized."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "You summarized the three theories very accurately",
+              "step": "The description is accurate."
+            },
+            {
+              "quote": "you never told me which one you found most convincing, or why",
+              "step": "But the essay never evaluates the theories."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "What does the professor imply about the student's plan to revise only the conclusion?",
+          "options": [
+            "It would be sufficient",
+            "It would not fully solve the problem",
+            "It would make the essay too long",
+            "It is not allowed after grading"
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "She says the comparison must run through the whole essay, not just appear at the end.",
+          "traps": [
+            {
+              "trap": "partial_scope",
+              "why": "Changing the conclusion covers only the end; the professor asks for the body too."
+            },
+            null,
+            {
+              "trap": "outside_knowledge",
+              "why": "Revisions can lengthen essays, but length is never mentioned."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "The professor invites a revision, so it is plainly allowed."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Revise the body too",
+              "step": "Revising the conclusion alone is not enough."
+            },
+            {
+              "quote": "The comparison has to run through the whole essay, not just appear at the end",
+              "step": "The problem runs through the whole essay."
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "hard"
       ]
     },
     {
@@ -116,18 +322,119 @@
       ]
     },
     {
-      "id": "l_conversation_008", "section": "listening", "task_type": "conversation", "difficulty": "C1-C2", "source_type": "ets_format_synthetic",
+      "id": "l_conversation_008",
+      "section": "listening",
+      "task_type": "conversation",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
       "context": "Listen to a conversation between a graduate student and a lab manager.",
       "audio": [
-        { "speaker": "Lab manager", "voice": "male", "text": "I noticed you booked the microscope for twelve hours on Saturday." },
-        { "speaker": "Student", "voice": "female", "text": "Yes, my samples degrade quickly, so I need to image all of them on the same day." },
-        { "speaker": "Lab manager", "voice": "male", "text": "I understand, but the policy caps weekend bookings at six hours so that other people get a turn. Could you prepare half the samples on Saturday and half on Sunday?" },
-        { "speaker": "Student", "voice": "female", "text": "That would mean two separate batches, and then I can't compare them directly." },
-        { "speaker": "Lab manager", "voice": "male", "text": "Fair enough. Send me a short note explaining that, and I'll ask the committee for an exception." }
+        {
+          "speaker": "Lab manager",
+          "voice": "male",
+          "text": "I noticed you booked the microscope for twelve hours on Saturday."
+        },
+        {
+          "speaker": "Student",
+          "voice": "female",
+          "text": "Yes, my samples degrade quickly, so I need to image all of them on the same day."
+        },
+        {
+          "speaker": "Lab manager",
+          "voice": "male",
+          "text": "I understand, but the policy caps weekend bookings at six hours so that other people get a turn. Could you prepare half the samples on Saturday and half on Sunday?"
+        },
+        {
+          "speaker": "Student",
+          "voice": "female",
+          "text": "That would mean two separate batches, and then I can't compare them directly."
+        },
+        {
+          "speaker": "Lab manager",
+          "voice": "male",
+          "text": "Fair enough. Send me a short note explaining that, and I'll ask the committee for an exception."
+        }
       ],
       "questions": [
-        { "id": "q1", "stem": "Why does the student object to splitting the work over two days?", "options": ["She is not available on Sunday", "Separate batches would make the comparison unreliable", "The microscope is broken on Sundays", "She has already prepared all the samples"], "answer_index": 1, "skill": "detail", "explanation": "Two batches would prevent direct comparison of the samples." },
-        { "id": "q2", "stem": "What is the lab manager's final position?", "options": ["He refuses the booking", "He is willing to seek approval for the longer booking", "He grants the booking without conditions", "He suggests using a different microscope"], "answer_index": 1, "skill": "attitude", "explanation": "\"I'll ask the committee for an exception\" — he will request approval but cannot grant it himself." }
+        {
+          "id": "q1",
+          "stem": "Why does the student object to splitting the work over two days?",
+          "options": [
+            "She is not available on Sunday",
+            "Separate batches would make the comparison unreliable",
+            "The microscope is broken on Sundays",
+            "She has already prepared all the samples"
+          ],
+          "answer_index": 1,
+          "skill": "detail",
+          "explanation": "Two batches would prevent direct comparison of the samples.",
+          "traps": [
+            {
+              "trap": "outside_knowledge",
+              "why": "Being busy on Sunday is a common reason, but she never says it."
+            },
+            null,
+            {
+              "trap": "distorted_detail",
+              "why": "Nothing is broken; the issue is the six-hour cap and the comparison."
+            },
+            {
+              "trap": "time_shift",
+              "why": "She plans to image the samples on Saturday; nothing says they are already prepared."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "That would mean two separate batches",
+              "step": "Splitting means two batches."
+            },
+            {
+              "quote": "then I can't compare them directly",
+              "step": "Two batches would make the comparison unreliable."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "What is the lab manager's final position?",
+          "options": [
+            "He refuses the booking",
+            "He is willing to seek approval for the longer booking",
+            "He grants the booking without conditions",
+            "He suggests using a different microscope"
+          ],
+          "answer_index": 1,
+          "skill": "attitude",
+          "explanation": "\"I'll ask the committee for an exception\" — he will request approval but cannot grant it himself.",
+          "traps": [
+            {
+              "trap": "superseded_info",
+              "why": "He first cites the six-hour cap, then changes position: \"Fair enough\"."
+            },
+            null,
+            {
+              "trap": "too_extreme",
+              "why": "He cannot grant it himself; he will ask the committee for an exception."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "Another microscope would be a plausible fix, but he never suggests it."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Send me a short note explaining that",
+              "step": "He asks for a written reason."
+            },
+            {
+              "quote": "I'll ask the committee for an exception",
+              "step": "He will request approval, which he cannot grant himself."
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "hard"
       ]
     },
     {
@@ -175,18 +482,119 @@
       ]
     },
     {
-      "id": "l_conversation_012", "section": "listening", "task_type": "conversation", "difficulty": "C2", "source_type": "ets_format_synthetic",
+      "id": "l_conversation_012",
+      "section": "listening",
+      "task_type": "conversation",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
       "context": "Listen to a conversation between a student and a professor about a research assistant position.",
       "audio": [
-        { "speaker": "Professor", "voice": "male", "text": "Thanks for applying. I'll be honest: you have less coding experience than the other candidates." },
-        { "speaker": "Student", "voice": "female", "text": "That's true. But I've transcribed and coded about forty hours of interviews for my thesis, which I understand is most of this project." },
-        { "speaker": "Professor", "voice": "male", "text": "It is, actually. The programming part is relatively small, and frankly it's easier to teach than careful qualitative coding." },
-        { "speaker": "Student", "voice": "female", "text": "I'd be happy to take an online course this summer to catch up." },
-        { "speaker": "Professor", "voice": "male", "text": "That would certainly help. Let me talk to my co-investigator, and I'll get back to you by Friday." }
+        {
+          "speaker": "Professor",
+          "voice": "male",
+          "text": "Thanks for applying. I'll be honest: you have less coding experience than the other candidates."
+        },
+        {
+          "speaker": "Student",
+          "voice": "female",
+          "text": "That's true. But I've transcribed and coded about forty hours of interviews for my thesis, which I understand is most of this project."
+        },
+        {
+          "speaker": "Professor",
+          "voice": "male",
+          "text": "It is, actually. The programming part is relatively small, and frankly it's easier to teach than careful qualitative coding."
+        },
+        {
+          "speaker": "Student",
+          "voice": "female",
+          "text": "I'd be happy to take an online course this summer to catch up."
+        },
+        {
+          "speaker": "Professor",
+          "voice": "male",
+          "text": "That would certainly help. Let me talk to my co-investigator, and I'll get back to you by Friday."
+        }
       ],
       "questions": [
-        { "id": "q1", "stem": "How does the student respond to the professor's concern?", "options": ["She denies that she lacks coding experience", "She highlights relevant experience that matches the main task", "She withdraws her application", "She asks for a different position"], "answer_index": 1, "skill": "speaker_intent", "explanation": "She concedes the point but stresses her interview-coding experience, which is most of the project." },
-        { "id": "q2", "stem": "What can be inferred about the professor's view of the student?", "options": ["He has rejected her application", "He now sees her as a stronger candidate than he first suggested", "He thinks programming is the most important skill", "He has already hired another candidate"], "answer_index": 1, "skill": "inference", "explanation": "He agrees qualitative coding is harder to teach and welcomes her plan, suggesting improved prospects." }
+        {
+          "id": "q1",
+          "stem": "How does the student respond to the professor's concern?",
+          "options": [
+            "She denies that she lacks coding experience",
+            "She highlights relevant experience that matches the main task",
+            "She withdraws her application",
+            "She asks for a different position"
+          ],
+          "answer_index": 1,
+          "skill": "speaker_intent",
+          "explanation": "She concedes the point but stresses her interview-coding experience, which is most of the project.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "She agrees with the concern: \"That's true\"."
+            },
+            null,
+            {
+              "trap": "too_extreme",
+              "why": "She offers to take a course to catch up, the opposite of withdrawing."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "Asking for another role is a possible move, but she wants this position."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "That's true",
+              "step": "She concedes the point about coding."
+            },
+            {
+              "quote": "I've transcribed and coded about forty hours of interviews for my thesis, which I understand is most of this project",
+              "step": "Then she stresses experience that matches the main task."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "What can be inferred about the professor's view of the student?",
+          "options": [
+            "He has rejected her application",
+            "He now sees her as a stronger candidate than he first suggested",
+            "He thinks programming is the most important skill",
+            "He has already hired another candidate"
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "He agrees qualitative coding is harder to teach and welcomes her plan, suggesting improved prospects.",
+          "traps": [
+            {
+              "trap": "superseded_info",
+              "why": "His first remark sounds negative, but he revises it after her answer."
+            },
+            null,
+            {
+              "trap": "reversal",
+              "why": "He says the programming part is \"relatively small\"."
+            },
+            {
+              "trap": "time_shift",
+              "why": "He has not decided yet: he will get back to her by Friday."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "it's easier to teach than careful qualitative coding",
+              "step": "The skill she has is the harder one to teach."
+            },
+            {
+              "quote": "That would certainly help",
+              "step": "He welcomes her plan and will get back to her: she now looks stronger."
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "hard"
       ]
     },
     {

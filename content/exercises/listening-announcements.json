@@ -43,12 +43,95 @@
       ]
     },
     {
-      "id": "l_announcement_005", "section": "listening", "task_type": "announcement", "difficulty": "C1-C2", "source_type": "ets_format_synthetic",
+      "id": "l_announcement_005",
+      "section": "listening",
+      "task_type": "announcement",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
       "context": "Listen to an announcement made by a department administrator.",
-      "audio": [{ "speaker": "Administrator", "voice": "female", "text": "A reminder to all graduate students: travel grant applications for spring conferences are due on March first. This year, priority will go to students presenting their own research rather than attending only. Because the budget is smaller than last year's, awards are capped at five hundred dollars, so please also apply to the Graduate School's fund if your costs are higher." }],
+      "audio": [
+        {
+          "speaker": "Administrator",
+          "voice": "female",
+          "text": "A reminder to all graduate students: travel grant applications for spring conferences are due on March first. This year, priority will go to students presenting their own research rather than attending only. Because the budget is smaller than last year's, awards are capped at five hundred dollars, so please also apply to the Graduate School's fund if your costs are higher."
+        }
+      ],
       "questions": [
-        { "id": "q1", "stem": "Which applicants are most likely to receive funding?", "options": ["Students attending their first conference", "Students who will present their own research", "Students with the highest travel costs", "Students who applied last year"], "answer_index": 1, "skill": "detail", "explanation": "Priority goes to students presenting their own research." },
-        { "id": "q2", "stem": "Why does the administrator mention the Graduate School's fund?", "options": ["Because the department fund may not cover all expenses", "Because the department fund has been closed", "Because its deadline is earlier", "Because only first-year students can apply to it"], "answer_index": 0, "skill": "inference", "explanation": "Awards are capped at five hundred dollars, so students with higher costs need another source." }
+        {
+          "id": "q1",
+          "stem": "Which applicants are most likely to receive funding?",
+          "options": [
+            "Students attending their first conference",
+            "Students who will present their own research",
+            "Students with the highest travel costs",
+            "Students who applied last year"
+          ],
+          "answer_index": 1,
+          "skill": "detail",
+          "explanation": "Priority goes to students presenting their own research.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "Students who only attend come after presenters."
+            },
+            null,
+            {
+              "trap": "distorted_detail",
+              "why": "High costs are the reason to apply to another fund as well, not a priority criterion."
+            },
+            {
+              "trap": "time_shift",
+              "why": "Last year is mentioned only to compare budgets; past applicants get no priority."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "priority will go to students presenting their own research rather than attending only",
+              "step": "Presenters get priority over students who only attend."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "Why does the administrator mention the Graduate School's fund?",
+          "options": [
+            "Because the department fund may not cover all expenses",
+            "Because the department fund has been closed",
+            "Because its deadline is earlier",
+            "Because only first-year students can apply to it"
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "Awards are capped at five hundred dollars, so students with higher costs need another source.",
+          "traps": [
+            null,
+            {
+              "trap": "too_extreme",
+              "why": "The department fund still exists; it is only smaller and capped."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "The only deadline given, March first, is for the department grants."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "Some funds target first-year students, but nothing like that is said here."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "awards are capped at five hundred dollars",
+              "step": "Department awards have a ceiling."
+            },
+            {
+              "quote": "so please also apply to the Graduate School's fund if your costs are higher",
+              "step": "So students with higher costs need another source as well."
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "hard"
       ]
     },
     {
@@ -79,12 +162,95 @@
       ]
     },
     {
-      "id": "l_announcement_009", "section": "listening", "task_type": "announcement", "difficulty": "C2", "source_type": "ets_format_synthetic",
+      "id": "l_announcement_009",
+      "section": "listening",
+      "task_type": "announcement",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
       "context": "Listen to an announcement made by a course instructor.",
-      "audio": [{ "speaker": "Instructor", "voice": "female", "text": "I've had a number of questions about the use of AI tools in the final paper. To be clear: you may use them to check grammar or to brainstorm, but any text they generate must not appear in your paper, and you must describe how you used them in a short appendix. Papers without that appendix will be returned ungraded." }],
+      "audio": [
+        {
+          "speaker": "Instructor",
+          "voice": "female",
+          "text": "I've had a number of questions about the use of AI tools in the final paper. To be clear: you may use them to check grammar or to brainstorm, but any text they generate must not appear in your paper, and you must describe how you used them in a short appendix. Papers without that appendix will be returned ungraded."
+        }
+      ],
       "questions": [
-        { "id": "q1", "stem": "According to the instructor, which use of AI tools is allowed?", "options": ["Generating paragraphs for the paper", "Checking grammar", "Writing the appendix", "Summarizing the readings in the final text"], "answer_index": 1, "skill": "detail", "explanation": "Checking grammar and brainstorming are allowed; generated text must not appear." },
-        { "id": "q2", "stem": "What will happen to a paper submitted without the appendix?", "options": ["It will lose a few points", "It will be returned without a grade", "It will be checked by software", "It will be accepted if no AI was used"], "answer_index": 1, "skill": "detail", "explanation": "\"Papers without that appendix will be returned ungraded.\"" }
+        {
+          "id": "q1",
+          "stem": "According to the instructor, which use of AI tools is allowed?",
+          "options": [
+            "Generating paragraphs for the paper",
+            "Checking grammar",
+            "Writing the appendix",
+            "Summarizing the readings in the final text"
+          ],
+          "answer_index": 1,
+          "skill": "detail",
+          "explanation": "Checking grammar and brainstorming are allowed; generated text must not appear.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "Generated text \"must not appear in your paper\"."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "The appendix is mentioned, but students must describe their use of AI in it, not have AI write it."
+            },
+            {
+              "trap": "partial_scope",
+              "why": "Using AI on readings could count as brainstorming, but a summary in the final text is generated text."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "you may use them to check grammar or to brainstorm",
+              "step": "Grammar checks are explicitly allowed."
+            },
+            {
+              "quote": "any text they generate must not appear in your paper",
+              "step": "Generated text is not."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "What will happen to a paper submitted without the appendix?",
+          "options": [
+            "It will lose a few points",
+            "It will be returned without a grade",
+            "It will be checked by software",
+            "It will be accepted if no AI was used"
+          ],
+          "answer_index": 1,
+          "skill": "detail",
+          "explanation": "\"Papers without that appendix will be returned ungraded.\"",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "A minor penalty understates it: the paper is not graded at all."
+            },
+            null,
+            {
+              "trap": "outside_knowledge",
+              "why": "Detection software is common elsewhere, but the instructor never mentions it."
+            },
+            {
+              "trap": "literal_not_intent",
+              "why": "The appendix is required for every paper; there is no exception for students who did not use AI."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Papers without that appendix will be returned ungraded",
+              "step": "No appendix means the paper comes back without a grade."
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "hard"
       ]
     }
   ]

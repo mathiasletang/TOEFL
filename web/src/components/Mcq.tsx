@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import type { PublicMcq } from "../../../shared/publicView";
+import { TRAP_HINTS, TRAP_LABELS, type ReasoningStep, type TrapNote } from "../../../shared/schema";
 import { IconCheck, IconX } from "./icons";
 
 /** One multiple-choice question; keys 1–4 / A–D select an option. */
@@ -18,7 +19,7 @@ export function McqQuestion({
   disabled?: boolean;
   number?: number;
   total?: number;
-  review?: { answer: number; explanation?: string; skill?: string };
+  review?: { answer: number; explanation?: string; skill?: string; traps?: Array<TrapNote | null>; reasoning?: ReasoningStep[] };
 }) {
   useEffect(() => {
     if (disabled || review) return;
@@ -82,6 +83,7 @@ export function McqQuestion({
           );
         })}
       </div>
+      {review && <TrapOrReasoning review={review} chosen={value ?? null} />}
       {review?.explanation && (
         <p className="rounded-tile bg-pill px-4 py-3 text-[13px] leading-relaxed text-muted">
           {review.skill && <span className="chip mr-2">{review.skill.replace(/_/g, " ")}</span>}
@@ -90,4 +92,42 @@ export function McqQuestion({
       )}
     </fieldset>
   );
+}
+
+/**
+ * After a wrong answer on an annotated question: the trap of the option chosen and why it is wrong.
+ * After a right answer: the chain of reasoning from the text to the answer.
+ */
+function TrapOrReasoning({ review, chosen }: { review: { answer: number; traps?: Array<TrapNote | null>; reasoning?: ReasoningStep[] }; chosen: number | null }) {
+  const wrong = chosen != null && chosen !== review.answer;
+  const trap = wrong ? review.traps?.[chosen] : null;
+  if (trap)
+    return (
+      <div className="rounded-tile border border-bad/40 bg-bad-soft px-4 py-3 text-[13px] leading-relaxed text-text" role="note">
+        <div className="flex flex-wrap items-baseline gap-x-2 font-extrabold text-bad">
+          <IconX size={15} className="self-center" /> Trap: {TRAP_LABELS[trap.trap]}
+          <span className="text-[12px] font-semibold text-muted">— {TRAP_HINTS[trap.trap]}</span>
+        </div>
+        <p className="mt-1">{trap.why}</p>
+      </div>
+    );
+  if (!wrong && chosen != null && review.reasoning?.length)
+    return (
+      <div className="rounded-tile border border-ok/40 bg-ok-soft px-4 py-3 text-[13px] leading-relaxed text-text" role="note">
+        <div className="flex items-center gap-1.5 font-extrabold text-ok">
+          <IconCheck size={15} /> Reasoning
+        </div>
+        <ol className="mt-1.5 space-y-1.5">
+          {review.reasoning.map((r, i) => (
+            <li key={i} className="flex gap-2">
+              <span className="font-extrabold text-ok">{i + 1}.</span>
+              <span>
+                <q className="italic text-muted">{r.quote}</q> → {r.step}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    );
+  return null;
 }

@@ -264,7 +264,32 @@
           ],
           "answer_index": 0,
           "skill": "main_idea",
-          "explanation": "The passage presents three explanations and how reforms relate to them."
+          "explanation": "The passage presents three explanations and how reforms relate to them.",
+          "traps": [
+            null,
+            {
+              "trap": "too_extreme",
+              "why": "The passage mentions questionable practices as one explanation; it never says most research is fraudulent."
+            },
+            {
+              "trap": "partial_scope",
+              "why": "Collaborative projects are only the starting point of the first sentence, not the subject of the passage."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "Larger designs are a reasonable idea in the real world, but the passage proposes registration, data sharing and better theories."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "researchers disagree about what they reveal",
+              "step": "The first paragraph frames the topic as a disagreement about what the failed replications mean."
+            },
+            {
+              "quote": "A third view holds that",
+              "step": "The passage then sets out three competing explanations and how reforms relate to them."
+            }
+          ]
         },
         {
           "id": "q2",
@@ -277,7 +302,32 @@
           ],
           "answer_index": 1,
           "skill": "detail",
-          "explanation": "Small, noisy studies that happened to overestimate effects were more likely to be published, so honest replications find smaller effects."
+          "explanation": "Small, noisy studies that happened to overestimate effects were more likely to be published, so honest replications find smaller effects.",
+          "traps": [
+            {
+              "trap": "outside_knowledge",
+              "why": "Weaker replication methods could explain smaller effects in general, but the passage never says so."
+            },
+            null,
+            {
+              "trap": "time_shift",
+              "why": "The passage does not say participants changed over time; the gap comes from how originals were published."
+            },
+            {
+              "trap": "wrong_attribution",
+              "why": "Deliberate manipulation belongs to the first explanation; the second is explicitly \"less accusatory\"."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "small studies produce estimates that vary widely by chance",
+              "step": "Small studies give estimates that swing too high or too low."
+            },
+            {
+              "quote": "the studies that happened to overestimate an effect are the ones most likely to be published",
+              "step": "Journals publish the overestimates, so the published effects are inflated and later replications find smaller ones."
+            }
+          ]
         },
         {
           "id": "q3",
@@ -291,7 +341,28 @@
           "answer_index": 0,
           "skill": "vocabulary",
           "highlight": "accusatory",
-          "explanation": "The first explanation blames researchers' practices; the second is \"less accusatory\", i.e. assigns less blame."
+          "explanation": "The first explanation blames researchers' practices; the second is \"less accusatory\", i.e. assigns less blame.",
+          "traps": [
+            null,
+            {
+              "trap": "true_but_irrelevant",
+              "why": "The second explanation is indeed technical (sample size), but that describes its content, not the word."
+            },
+            {
+              "trap": "reversal",
+              "why": "An accusation is negative; \"optimistic\" turns the tone of the word around."
+            },
+            {
+              "trap": "word_echo",
+              "why": "\"Detailed\" echoes the long, careful explanation that follows, not the meaning of the word."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "A second explanation is less accusatory",
+              "step": "\"Less accusatory\" contrasts with the first explanation, which blames researchers' practices; so accusatory means blaming."
+            }
+          ]
         },
         {
           "id": "q4",
@@ -304,7 +375,28 @@
           ],
           "answer_index": 1,
           "skill": "attitude",
-          "explanation": "\"Although this argument is sometimes used defensively, it identifies a real limitation\" — a concession followed by acceptance."
+          "explanation": "\"Although this argument is sometimes used defensively, it identifies a real limitation\" — a concession followed by acceptance.",
+          "traps": [
+            {
+              "trap": "partial_scope",
+              "why": "Keeps only the concession (\"used defensively\") and drops the acceptance that follows."
+            },
+            null,
+            {
+              "trap": "too_extreme",
+              "why": "The author accepts a limitation; nothing says the view fully resolves the crisis."
+            },
+            {
+              "trap": "reversal",
+              "why": "The author does evaluate the view: \"it identifies a real limitation\"."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Although this argument is sometimes used defensively, it identifies a real limitation",
+              "step": "The author concedes a weakness (\"used defensively\") and then accepts the point (\"a real limitation\")."
+            }
+          ]
         },
         {
           "id": "q5",
@@ -317,8 +409,36 @@
           ],
           "answer_index": 1,
           "skill": "inference",
-          "explanation": "Such reforms address the first two explanations, \"but the third demands more careful theories\"."
+          "explanation": "Such reforms address the first two explanations, \"but the third demands more careful theories\".",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "The passage limits the reforms to the first two explanations, not all three."
+            },
+            null,
+            {
+              "trap": "distorted_detail",
+              "why": "Small studies belong to the second explanation; the passage never says registration makes them unnecessary."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "Researchers' opinions about pre-registration are not mentioned."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Reforms such as registering hypotheses in advance and sharing data address the first two explanations",
+              "step": "Pre-registration is one of the reforms that deal with the first two explanations."
+            },
+            {
+              "quote": "but the third demands more careful theories",
+              "step": "The third explanation, differences between populations or settings, needs something else."
+            }
+          ]
         }
+      ],
+      "tags": [
+        "hard"
       ]
     },
     {
@@ -420,7 +540,32 @@
           ],
           "answer_index": 1,
           "skill": "detail",
-          "explanation": "Second-nature advantages arise from concentration itself, such as a deep pool of workers."
+          "explanation": "Second-nature advantages arise from concentration itself, such as a deep pool of workers.",
+          "traps": [
+            {
+              "trap": "wrong_attribution",
+              "why": "A navigable river is listed under first-nature (physical) advantages."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "\"Natural harbor\" is in the passage, but as a first-nature example."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "Fertile land is a physical, first-nature advantage; the category is swapped."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Second-nature advantages arise from the concentration of people and firms itself",
+              "step": "Second-nature advantages come from the concentration, not from geography."
+            },
+            {
+              "quote": "it offers a deep pool of workers",
+              "step": "A large pool of workers is given as one of them."
+            }
+          ]
         },
         {
           "id": "q2",
@@ -433,7 +578,32 @@
           ],
           "answer_index": 1,
           "skill": "rhetorical_function",
-          "explanation": "Portage towns lost their transport advantage yet stayed larger — a test of persistence."
+          "explanation": "Portage towns lost their transport advantage yet stayed larger — a test of persistence.",
+          "traps": [
+            {
+              "trap": "true_but_irrelevant",
+              "why": "Railroads are mentioned, but only as the reason the advantage vanished, not as the topic."
+            },
+            null,
+            {
+              "trap": "too_extreme",
+              "why": "The passage never ranks rivers as the most important advantage."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Waterfalls appear in the passage, but as obstacles to boats, not as tourist sites."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "A revealing test comes from portage sites in North America",
+              "step": "Portage sites are introduced as a test of the question."
+            },
+            {
+              "quote": "Many portage towns nevertheless remain larger today than comparable places nearby",
+              "step": "Their physical advantage vanished, yet the towns stayed larger."
+            }
+          ]
         },
         {
           "id": "q3",
@@ -447,7 +617,28 @@
           "answer_index": 0,
           "skill": "vocabulary",
           "highlight": "lock in",
-          "explanation": "An early advantage fixes the city's position durably."
+          "explanation": "An early advantage fixes the city's position durably.",
+          "traps": [
+            null,
+            {
+              "trap": "word_echo",
+              "why": "\"Lock\" suggests hiding something away, a meaning the context does not support."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "Locking things up can suggest prohibition, but nothing in the passage is about law."
+            },
+            {
+              "trap": "reversal",
+              "why": "Locking in keeps something fixed; it does not reveal or expose it."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "an initial advantage, even one that later becomes irrelevant, can lock in a city's position",
+              "step": "The advantage keeps the city's position even after it disappears, so it makes it permanent."
+            }
+          ]
         },
         {
           "id": "q4",
@@ -460,7 +651,32 @@
           ],
           "answer_index": 1,
           "skill": "inference",
-          "explanation": "The same logic that creates lasting centers implies that shrinking scale can lead to further decline."
+          "explanation": "The same logic that creates lasting centers implies that shrinking scale can lead to further decline.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "The paragraph says temporary investments \"might create lasting centers\", the opposite."
+            },
+            null,
+            {
+              "trap": "time_shift",
+              "why": "The passage says declining cities \"may struggle to recover\", not that they recover quickly."
+            },
+            {
+              "trap": "wrong_attribution",
+              "why": "The portage evidence supports concentration; it is the opposite claim that physical advantages matter more."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "temporary investments might create lasting centers",
+              "step": "Concentration can build itself up."
+            },
+            {
+              "quote": "the same logic implies that a declining city may struggle to recover",
+              "step": "The same mechanism can also push a shrinking city further down."
+            }
+          ]
         },
         {
           "id": "q5",
@@ -473,8 +689,36 @@
           ],
           "answer_index": 0,
           "skill": "organization",
-          "explanation": "After defining the two advantages, the passage asks which explains persistence and offers the portage test."
+          "explanation": "After defining the two advantages, the passage asks which explains persistence and offers the portage test.",
+          "traps": [
+            null,
+            {
+              "trap": "reversal",
+              "why": "The second paragraph builds on the distinction; it does not reject it."
+            },
+            {
+              "trap": "partial_scope",
+              "why": "Portage sites are not presented as an extra advantage; the paragraph uses them as a test."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "The policy implications come in the third paragraph, not the second."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "The interaction between these forces raises a historical question",
+              "step": "The second paragraph starts from the two forces defined in the first and asks a question."
+            },
+            {
+              "quote": "A revealing test comes from portage sites",
+              "step": "It then gives a way to test the question."
+            }
+          ]
         }
+      ],
+      "tags": [
+        "hard"
       ]
     },
     {
@@ -1588,7 +1832,32 @@
           ],
           "answer_index": 3,
           "skill": "main_idea",
-          "explanation": "The passage asks why evolution has \"not eliminated\" aging and presents \"the leading explanations\"."
+          "explanation": "The passage asks why evolution has \"not eliminated\" aging and presents \"the leading explanations\".",
+          "traps": [
+            {
+              "trap": "partial_scope",
+              "why": "Bodily decline is mentioned only to state the puzzle in the first paragraph."
+            },
+            {
+              "trap": "true_but_irrelevant",
+              "why": "Escaping predators appears as evidence for a prediction, not as the subject."
+            },
+            {
+              "trap": "word_echo",
+              "why": "\"Fertility\" and \"genes\" come from the second argument, but the passage is not about why genes raise fertility."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "the persistence of aging presents a puzzle",
+              "step": "The first paragraph sets up the puzzle of why aging persists."
+            },
+            {
+              "quote": "The leading explanations start from a simple observation",
+              "step": "The rest of the passage gives the evolutionary explanations and a test of them."
+            }
+          ]
         },
         {
           "id": "q2",
@@ -1601,7 +1870,32 @@
           ],
           "answer_index": 3,
           "skill": "detail",
-          "explanation": "Selection acts weakly on late effects \"because few individuals live long enough to express them\". Increased early fertility belongs to the second argument."
+          "explanation": "Selection acts weakly on late effects \"because few individuals live long enough to express them\". Increased early fertility belongs to the second argument.",
+          "traps": [
+            {
+              "trap": "wrong_attribution",
+              "why": "Early fertility belongs to the second argument, not to the first explanation."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "Masking by other mutations is a real genetic idea, but the passage does not mention it."
+            },
+            {
+              "trap": "reversal",
+              "why": "These mutations harm their carriers; nothing says they help them escape predators."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "Selection therefore acts weakly on traits whose effects appear late in life",
+              "step": "Selection hardly acts on late effects."
+            },
+            {
+              "quote": "because few individuals live long enough to express them",
+              "step": "Few animals survive to old age, so harmful late mutations are rarely selected against."
+            }
+          ]
         },
         {
           "id": "q3",
@@ -1614,7 +1908,32 @@
           ],
           "answer_index": 1,
           "skill": "inference",
-          "explanation": "Aging \"is not merely something selection failed to prevent; it is partly the price of advantages it promoted\"."
+          "explanation": "Aging \"is not merely something selection failed to prevent; it is partly the price of advantages it promoted\".",
+          "traps": [
+            {
+              "trap": "distorted_detail",
+              "why": "Both arguments rely on the same wild-animal observation; the scope is not what changes."
+            },
+            null,
+            {
+              "trap": "reversal",
+              "why": "The second argument relies on selection; it does not do without it."
+            },
+            {
+              "trap": "time_shift",
+              "why": "The passage never says harmful mutations act earlier than was once believed."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Some genes may be actively favored precisely because they boost reproduction early",
+              "step": "The second argument says selection can favor such genes."
+            },
+            {
+              "quote": "aging is not merely something selection failed to prevent",
+              "step": "So aging is promoted, not just tolerated, which is how it goes further."
+            }
+          ]
         },
         {
           "id": "q4",
@@ -1628,7 +1947,28 @@
           "answer_index": 3,
           "skill": "vocabulary",
           "explanation": "The prediction would lose support if safe animals aged as fast as endangered ones.",
-          "highlight": "undermined"
+          "highlight": "undermined",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "Contrary evidence weakens a prediction; it does not confirm it."
+            },
+            {
+              "trap": "word_echo",
+              "why": "\"Explained\" echoes the passage's theme of explanations, not the meaning of the word."
+            },
+            {
+              "trap": "true_but_irrelevant",
+              "why": "The prediction is repeated by both explanations, but that is not what the word means."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "The prediction would be undermined if animals living in safe environments aged as quickly",
+              "step": "Evidence against the prediction would make it weaker."
+            }
+          ]
         },
         {
           "id": "q5",
@@ -1641,8 +1981,36 @@
           ],
           "answer_index": 1,
           "skill": "rhetorical_function",
-          "explanation": "\"Both explanations predict\" slower aging where dangers are fewer, \"and comparisons broadly agree\": flying species \"typically outlive\" similar ground-dwelling mammals."
+          "explanation": "\"Both explanations predict\" slower aging where dangers are fewer, \"and comparisons broadly agree\": flying species \"typically outlive\" similar ground-dwelling mammals.",
+          "traps": [
+            {
+              "trap": "outside_knowledge",
+              "why": "The passage says nothing about mutations in flying animals."
+            },
+            null,
+            {
+              "trap": "reversal",
+              "why": "The comparisons \"broadly agree\" with the prediction; they are not an exception."
+            },
+            {
+              "trap": "partial_scope",
+              "why": "Predators matter, but the point of birds and bats is to support the shared prediction."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Both explanations predict that species facing fewer external dangers should evolve slower aging",
+              "step": "Both explanations make the same prediction."
+            },
+            {
+              "quote": "birds and bats, which can escape predators by flying, typically outlive ground-dwelling mammals",
+              "step": "Flying species live longer, which agrees with that prediction."
+            }
+          ]
         }
+      ],
+      "tags": [
+        "hard"
       ]
     },
     {
@@ -1666,20 +2034,70 @@
           ],
           "answer_index": 3,
           "skill": "attitude",
-          "explanation": "Research \"has complicated it\", yet \"none of this shows that wolves are unimportant\"."
+          "explanation": "Research \"has complicated it\", yet \"none of this shows that wolves are unimportant\".",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "The author says research complicated the account, not that it is entirely false."
+            },
+            {
+              "trap": "reversal",
+              "why": "The author says research has complicated the account, so it is not complete."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "Nothing suggests ecologists lost interest; the passage discusses their research."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "Subsequent research has complicated it",
+              "step": "Later research shows the account is too simple."
+            },
+            {
+              "quote": "None of this shows that wolves are unimportant",
+              "step": "But the author keeps the core of the account: wolves matter."
+            }
+          ]
         },
         {
           "id": "q2",
-          "stem": "Which of the following is NOT mentioned as a reason for the decline in elk numbers?",
+          "stem": "According to the passage, why did elk numbers fall after the wolves returned?",
           "options": [
-            "Hunting of elk by people",
-            "A shortage of willows and aspens",
-            "A series of severe winters",
-            "A growing number of bears"
+            "Wolves were the only cause of the decline",
+            "Wolves contributed, together with human hunting, severe winters and more bears",
+            "Willows and aspens along the rivers became scarce",
+            "Elk moved away from the rivers to avoid the wolves"
           ],
           "answer_index": 1,
           "skill": "detail",
-          "explanation": "The passage lists \"human hunting, severe winters and a growing population of bears\"; willows and aspens are presented as what elk ate, not as a cause of their decline."
+          "explanation": "Elk \"were hunted again\" by wolves, and their numbers \"also fell because of human hunting, severe winters and a growing population of bears\".",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "Wolves were one cause; the passage adds human hunting, winters and bears."
+            },
+            null,
+            {
+              "trap": "reversal",
+              "why": "Willows and aspens recovered; they were what elk ate, not a cause of their decline."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "Prey often move away from predators, but the passage does not say elk left the rivers."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Elk, which had multiplied without their main predator, were hunted again",
+              "step": "Wolves hunted elk again."
+            },
+            {
+              "quote": "Elk numbers also fell because of human hunting, severe winters and a growing population of bears",
+              "step": "\"Also\": other causes added to the wolves."
+            }
+          ]
         },
         {
           "id": "q3",
@@ -1692,7 +2110,28 @@
           ],
           "answer_index": 2,
           "skill": "inference",
-          "explanation": "Measuring only the tallest trees \"exaggerated the average change\", so the rest of the stand had grown less."
+          "explanation": "Measuring only the tallest trees \"exaggerated the average change\", so the rest of the stand had grown less.",
+          "traps": [
+            {
+              "trap": "outside_knowledge",
+              "why": "Elk preferences for tall trees are not mentioned."
+            },
+            {
+              "trap": "time_shift",
+              "why": "The issue is which trees were measured, not when they were measured."
+            },
+            null,
+            {
+              "trap": "wrong_attribution",
+              "why": "Beavers appear in the stream argument, not in the measurement problem."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "measured only the tallest young trees in each stand, which exaggerated the average change",
+              "step": "Measuring only the tallest trees made the average change look bigger than it was."
+            }
+          ]
         },
         {
           "id": "q4",
@@ -1705,7 +2144,32 @@
           ],
           "answer_index": 0,
           "skill": "rhetorical_function",
-          "explanation": "Lower water tables mean \"willows struggle even when elk are absent\"."
+          "explanation": "Lower water tables mean \"willows struggle even when elk are absent\".",
+          "traps": [
+            null,
+            {
+              "trap": "reversal",
+              "why": "The passage says the popular account overstated wolves' effect on rivers; the channels are a lasting change from browsing."
+            },
+            {
+              "trap": "wrong_referent",
+              "why": "It was the loss of beavers that hurt willows; beavers did not damage them."
+            },
+            {
+              "trap": "true_but_irrelevant",
+              "why": "Elk did browse along rivers, but that is not why the channels are mentioned."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "streams had cut deeper channels, lowering the water table",
+              "step": "Long browsing changed the streams."
+            },
+            {
+              "quote": "willows struggle even when elk are absent",
+              "step": "So the willows cannot recover even after the cause (elk) is removed."
+            }
+          ]
         },
         {
           "id": "q5",
@@ -1718,8 +2182,36 @@
           ],
           "answer_index": 3,
           "skill": "main_idea",
-          "explanation": "Ecosystems \"do not necessarily return to their earlier state when a missing species does\"; restoring a predator \"does not guarantee that the cascade runs in reverse\"."
+          "explanation": "Ecosystems \"do not necessarily return to their earlier state when a missing species does\"; restoring a predator \"does not guarantee that the cascade runs in reverse\".",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "The passage says \"None of this shows that wolves are unimportant\"."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "The passage says restoring a predator does not guarantee a cascade, not that cascades occur only when one disappears."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "Elk are one actor; the river changes are tied to the loss of beavers and long browsing."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "ecosystems altered over a long period do not necessarily return to their earlier state when a missing species does",
+              "step": "Bringing a species back does not reset the ecosystem."
+            },
+            {
+              "quote": "restoring it does not guarantee that the cascade runs in reverse",
+              "step": "So restoring the predator alone does not undo the damage."
+            }
+          ]
         }
+      ],
+      "tags": [
+        "hard"
       ]
     },
     {

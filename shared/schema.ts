@@ -98,6 +98,70 @@ export type BasPattern = (typeof BAS_PATTERNS)[number];
 const id = z.string().regex(/^[a-z][a-z0-9_]*$/, "ids must be lowercase snake_case");
 const nonEmpty = z.string().trim().min(1);
 
+/** Distractor traps of multiple-choice questions (internal taxonomy, not an ETS classification). */
+export const TRAP_TYPES = [
+  "word_echo",
+  "true_but_irrelevant",
+  "too_extreme",
+  "reversal",
+  "partial_scope",
+  "outside_knowledge",
+  "wrong_referent",
+  "distorted_detail",
+  "wrong_attribution",
+  "time_shift",
+  "literal_not_intent",
+  "superseded_info",
+] as const;
+export type TrapType = (typeof TRAP_TYPES)[number];
+/** Traps that only make sense for spoken input. */
+export const LISTENING_ONLY_TRAPS: TrapType[] = ["literal_not_intent", "superseded_info"];
+export const TRAP_LABELS: Record<TrapType, string> = {
+  word_echo: "Word echo",
+  true_but_irrelevant: "True but irrelevant",
+  too_extreme: "Too extreme",
+  reversal: "Reversal",
+  partial_scope: "Partial scope",
+  outside_knowledge: "Outside knowledge",
+  wrong_referent: "Wrong referent",
+  distorted_detail: "Distorted detail",
+  wrong_attribution: "Wrong attribution",
+  time_shift: "Time shift",
+  literal_not_intent: "Literal, not intent",
+  superseded_info: "Superseded information",
+};
+export const TRAP_HINTS: Record<TrapType, string> = {
+  word_echo: "reuses words from the text with another meaning",
+  true_but_irrelevant: "true according to the text, but does not answer the question",
+  too_extreme: "always, only, entirely — where the text is nuanced",
+  reversal: "cause and effect swapped, or a negation turned around",
+  partial_scope: "covers only part of the text",
+  outside_knowledge: "true in the real world, but not said in the text",
+  wrong_referent: "wrong antecedent for it, this or they",
+  distorted_detail: "a number, date or actor swapped",
+  wrong_attribution: "a view given to the wrong person",
+  time_shift: "was true before, no longer is",
+  literal_not_intent: "answers the words, not the intention",
+  superseded_info: "information the speaker corrected later",
+};
+/** Exercises tagged with this are "hard": every option must carry its trap or its reasoning. */
+export const HARD_TAG = "hard";
+/** Task types with multiple-choice questions, the only ones that can carry traps or be "hard". */
+export const MCQ_TASKS = ["read_in_daily_life", "read_academic_passage", "listen_choose_response", "conversation", "announcement", "academic_talk"] as const;
+
+/** Why a distractor is wrong. `null` at the answer's position. */
+const TrapNoteSchema = z.object({ trap: z.enum(TRAP_TYPES), why: z.string().trim().min(1) });
+/** One step of the deduction toward the answer, with the words of the text or script it uses. */
+const ReasoningStepSchema = z.object({ quote: z.string().trim().min(1), step: z.string().trim().min(1) });
+const trapFields = {
+  /** One entry per option, aligned with `options`; the answer's entry is null. Required for "hard" exercises. */
+  traps: z.array(TrapNoteSchema.nullable()).length(4).optional(),
+  /** 1–3 steps from the text to the answer. Required for "hard" exercises. */
+  reasoning: z.array(ReasoningStepSchema).min(1).max(3).optional(),
+};
+export type TrapNote = z.infer<typeof TrapNoteSchema>;
+export type ReasoningStep = z.infer<typeof ReasoningStepSchema>;
+
 export const McqQuestionSchema = z.object({
   id: id,
   stem: nonEmpty,
@@ -109,6 +173,7 @@ export const McqQuestionSchema = z.object({
   b: z.number().min(-3).max(3).optional(),
   /** Word or phrase to highlight in the passage (vocabulary questions). */
   highlight: z.string().optional(),
+  ...trapFields,
 });
 export type McqQuestion = z.infer<typeof McqQuestionSchema>;
 
@@ -191,6 +256,7 @@ export const ListenChooseResponseSchema = z.object({
   answer_index: z.number().int(),
   skill: z.enum(QUESTION_SKILLS),
   explanation: nonEmpty,
+  ...trapFields,
 });
 
 const listeningSetBase = {
@@ -367,4 +433,29 @@ export function itemCount(ex: Exercise): number {
 
 export function exerciseB(ex: Exercise): number {
   return ex.b ?? DEFAULT_B[ex.difficulty];
+}
+
+/** Exercise tagged "hard" (only multiple-choice Reading and Listening tasks can be). */
+export function isHard(ex: { tags?: string[] }): boolean {
+  return (ex.tags ?? []).includes(HARD_TAG);
+}
+/** The multiple-choice questions of an exercise, in one shape (Listen and Choose a Response has one, at top level). */
+export function mcqQuestionsOf(ex: Exercise): Array<{ id: string; options: string[]; answer_index: number; traps?: Array<TrapNote | null>; reasoning?: ReasoningStep[] }> {
+  if (ex.task_type === "listen_choose_response") return [{ id: "q1", options: ex.options, answer_index: ex.answer_index, traps: ex.traps, reasoning: ex.reasoning }];
+  switch (ex.task_type) {
+    case "read_in_daily_life":
+    case "read_academic_passage":
+    case "conversation":
+    case "announcement":
+    case "academic_talk":
+      return ex.questions;
+    default:
+      return [];
+  }
+}
+/** Traps present among the distractors of an exercise. */
+export function trapsOf(ex: Exercise): Set<TrapType> {
+  const out = new Set<TrapType>();
+  for (const q of mcqQuestionsOf(ex)) for (const t of q.traps ?? []) if (t) out.add(t.trap);
+  return out;
 }

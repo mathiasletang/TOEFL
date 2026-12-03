@@ -40,11 +40,57 @@
       "options": ["I'm wondering too.", "Not yet, but I'll get to it by Friday.", "The draft was very cold.", "I had a chance to travel."],
       "answer_index": 1, "skill": "pragmatic_response",
       "explanation": "\"I was wondering whether…\" is a polite indirect request for information; the reply gives status and a commitment." },
-    { "id": "l_response_008", "section": "listening", "task_type": "listen_choose_response", "difficulty": "C1-C2", "source_type": "ets_format_synthetic",
-      "audio": [{ "speaker": "Speaker", "voice": "male", "text": "If I were you, I'd talk to the advisor before dropping the course." }],
-      "options": ["You're right — I'll make an appointment this week.", "I'm not you.", "The course was dropped last year.", "The advisor is very tall."],
-      "answer_index": 0, "skill": "pragmatic_response",
-      "explanation": "\"If I were you, I'd…\" is advice; accepting it is the coherent response." },
+    {
+      "id": "l_response_008",
+      "section": "listening",
+      "task_type": "listen_choose_response",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "audio": [
+        {
+          "speaker": "Speaker",
+          "voice": "male",
+          "text": "If I were you, I'd talk to the advisor before dropping the course."
+        }
+      ],
+      "options": [
+        "You're right — I'll make an appointment this week.",
+        "I'm not you.",
+        "The course was dropped last year.",
+        "The advisor is very tall."
+      ],
+      "answer_index": 0,
+      "skill": "pragmatic_response",
+      "explanation": "\"If I were you, I'd…\" is advice; accepting it is the coherent response.",
+      "traps": [
+        null,
+        {
+          "trap": "literal_not_intent",
+          "why": "Answers the hypothetical \"if I were you\" literally and ignores the advice."
+        },
+        {
+          "trap": "word_echo",
+          "why": "Reuses \"dropped\" and \"course\" in a past event that answers nothing."
+        },
+        {
+          "trap": "true_but_irrelevant",
+          "why": "Even if it were true, the advisor's height has nothing to do with the advice."
+        }
+      ],
+      "reasoning": [
+        {
+          "quote": "If I were you, I'd talk to the advisor",
+          "step": "\"If I were you, I'd…\" gives advice."
+        },
+        {
+          "quote": "before dropping the course",
+          "step": "The natural reply takes up the advice: see the advisor first."
+        }
+      ],
+      "tags": [
+        "hard"
+      ]
+    },
     { "id": "l_response_009", "section": "listening", "task_type": "listen_choose_response", "difficulty": "B2-C1", "source_type": "ets_format_synthetic",
       "audio": [{ "speaker": "Speaker", "voice": "female", "text": "How long does it usually take to get a reply from the housing office?" }],
       "options": ["About a week, in my experience.", "It's a very long building.", "They replied to everyone.", "Usually by email."],
@@ -65,11 +111,57 @@
       "options": ["Don't be afraid.", "Is there a waiting list I could join?", "I'm full too, thanks.", "The seminar was afraid."],
       "answer_index": 1, "skill": "pragmatic_response",
       "explanation": "\"I'm afraid…\" softens bad news; it does not express fear. Asking about a waiting list is the logical follow-up." },
-    { "id": "l_response_013", "section": "listening", "task_type": "listen_choose_response", "difficulty": "C1-C2", "source_type": "ets_format_synthetic",
-      "audio": [{ "speaker": "Speaker", "voice": "female", "text": "That presentation could hardly have gone better, could it?" }],
-      "options": ["It could have been much better.", "No — everyone seemed really impressed.", "Yes, it was hard to hear.", "I'll present it later."],
-      "answer_index": 1, "skill": "pragmatic_response",
-      "explanation": "\"Could hardly have gone better\" means it went extremely well; agreeing with the negative tag uses \"No\" + praise." },
+    {
+      "id": "l_response_013",
+      "section": "listening",
+      "task_type": "listen_choose_response",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "audio": [
+        {
+          "speaker": "Speaker",
+          "voice": "female",
+          "text": "That presentation could hardly have gone better, could it?"
+        }
+      ],
+      "options": [
+        "It could have been much better.",
+        "No — everyone seemed really impressed.",
+        "Yes, it was hard to hear.",
+        "I'll present it later."
+      ],
+      "answer_index": 1,
+      "skill": "pragmatic_response",
+      "explanation": "\"Could hardly have gone better\" means it went extremely well; agreeing with the negative tag uses \"No\" + praise.",
+      "traps": [
+        {
+          "trap": "reversal",
+          "why": "Turns the meaning around: \"could hardly have gone better\" means it went very well."
+        },
+        null,
+        {
+          "trap": "word_echo",
+          "why": "\"Hard\" echoes \"hardly\", which here means \"almost not\", not difficult."
+        },
+        {
+          "trap": "time_shift",
+          "why": "The presentation has already happened; the speaker is commenting on it."
+        }
+      ],
+      "reasoning": [
+        {
+          "quote": "could hardly have gone better",
+          "step": "\"Could hardly have gone better\" means it went extremely well."
+        },
+        {
+          "quote": "could it?",
+          "step": "The negative tag invites agreement; \"No\" plus praise agrees."
+        }
+      ],
+      "tags": [
+        "hard"
+      ]
+    },
     { "id": "l_response_014", "section": "listening", "task_type": "listen_choose_response", "difficulty": "B2-C1", "source_type": "ets_format_synthetic",
       "audio": [{ "speaker": "Speaker", "voice": "male", "text": "Which of these two textbooks would you recommend for a beginner?" }],
       "options": ["Both books are on the shelf.", "The thinner one — it explains the basics more clearly.", "I began last semester.", "I recommend the library."],
@@ -80,11 +172,57 @@
       "options": ["Actually, I found someone last week.", "I mean what I said.", "I'm looking at the room now.", "Ask me anything."],
       "answer_index": 0, "skill": "pragmatic_response",
       "explanation": "The question asks whether the search continues; \"I found someone\" answers no, politely." },
-    { "id": "l_response_016", "section": "listening", "task_type": "listen_choose_response", "difficulty": "C2", "source_type": "ets_format_synthetic",
-      "audio": [{ "speaker": "Speaker", "voice": "male", "text": "Not that I'm complaining, but the heating in the lab has been off all week." }],
-      "options": ["I'm glad you're not complaining.", "I'll report it to facilities this afternoon.", "The lab has been busy all week.", "It's been hot all week."],
-      "answer_index": 1, "skill": "speaker_intent",
-      "explanation": "\"Not that I'm complaining, but…\" introduces a complaint. The appropriate reply addresses the problem." },
+    {
+      "id": "l_response_016",
+      "section": "listening",
+      "task_type": "listen_choose_response",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "audio": [
+        {
+          "speaker": "Speaker",
+          "voice": "male",
+          "text": "Not that I'm complaining, but the heating in the lab has been off all week."
+        }
+      ],
+      "options": [
+        "I'm glad you're not complaining.",
+        "I'll report it to facilities this afternoon.",
+        "The lab has been busy all week.",
+        "It's been hot all week."
+      ],
+      "answer_index": 1,
+      "skill": "speaker_intent",
+      "explanation": "\"Not that I'm complaining, but…\" introduces a complaint. The appropriate reply addresses the problem.",
+      "traps": [
+        {
+          "trap": "literal_not_intent",
+          "why": "Takes \"not complaining\" at face value, though the sentence is a complaint."
+        },
+        null,
+        {
+          "trap": "word_echo",
+          "why": "Reuses \"lab\" and \"all week\" without addressing the heating."
+        },
+        {
+          "trap": "reversal",
+          "why": "With the heating off, the lab has been cold, not hot."
+        }
+      ],
+      "reasoning": [
+        {
+          "quote": "Not that I'm complaining, but",
+          "step": "\"Not that I'm complaining, but…\" introduces a complaint."
+        },
+        {
+          "quote": "the heating in the lab has been off all week",
+          "step": "The problem is the heating, so the useful reply deals with it."
+        }
+      ],
+      "tags": [
+        "hard"
+      ]
+    },
     { "id": "l_response_017", "section": "listening", "task_type": "listen_choose_response", "difficulty": "B2", "source_type": "ets_format_synthetic",
       "audio": [{ "speaker": "Speaker", "voice": "female", "text": "When are office hours this week?" }],
       "options": ["In Professor Lee's office.", "Thursday from two to four.", "For about an hour.", "Every week."],
@@ -95,11 +233,57 @@
       "options": ["Good point — I'll go through them again.", "I want two reports.", "I already sent you a figure.", "Checking is double the price."],
       "answer_index": 0, "skill": "speaker_intent",
       "explanation": "\"You might want to…\" is a polite suggestion that something may be wrong; accepting it is appropriate." },
-    { "id": "l_response_019", "section": "listening", "task_type": "listen_choose_response", "difficulty": "C1-C2", "source_type": "ets_format_synthetic",
-      "audio": [{ "speaker": "Speaker", "voice": "female", "text": "Had I known the bus was cancelled, I would have left earlier." }],
-      "options": ["Didn't you get the text alert this morning?", "I know the bus well.", "You left very early.", "The bus will be cancelled."],
-      "answer_index": 0, "skill": "pragmatic_response",
-      "explanation": "The inverted conditional means \"I didn't know\". The reply asks why she wasn't informed. \"You left very early\" contradicts her statement." },
+    {
+      "id": "l_response_019",
+      "section": "listening",
+      "task_type": "listen_choose_response",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "audio": [
+        {
+          "speaker": "Speaker",
+          "voice": "female",
+          "text": "Had I known the bus was cancelled, I would have left earlier."
+        }
+      ],
+      "options": [
+        "Didn't you get the text alert this morning?",
+        "I know the bus well.",
+        "You left very early.",
+        "The bus will be cancelled."
+      ],
+      "answer_index": 0,
+      "skill": "pragmatic_response",
+      "explanation": "The inverted conditional means \"I didn't know\". The reply asks why she wasn't informed. \"You left very early\" contradicts her statement.",
+      "traps": [
+        null,
+        {
+          "trap": "word_echo",
+          "why": "Reuses \"know\" and \"bus\" but answers a different question."
+        },
+        {
+          "trap": "reversal",
+          "why": "She says she would have left earlier, so she did not leave early."
+        },
+        {
+          "trap": "time_shift",
+          "why": "The cancellation has already happened; it is not in the future."
+        }
+      ],
+      "reasoning": [
+        {
+          "quote": "Had I known the bus was cancelled",
+          "step": "\"Had I known\" means she did not know about the cancellation."
+        },
+        {
+          "quote": "I would have left earlier",
+          "step": "So she was late; the reply asks why she was not informed."
+        }
+      ],
+      "tags": [
+        "hard"
+      ]
+    },
     { "id": "l_response_020", "section": "listening", "task_type": "listen_choose_response", "difficulty": "B2-C1", "source_type": "ets_format_synthetic",
       "audio": [{ "speaker": "Speaker", "voice": "male", "text": "Is it okay to bring food into the reading room?" }],
       "options": ["Only covered drinks are allowed, I think.", "The food was okay.", "I'm reading a book about food.", "Bring it to the front desk."],
@@ -110,11 +294,57 @@
       "options": ["No problem — we'll send you a summary.", "Tonight is after the study group.", "I can't make dinner either.", "All the groups are made."],
       "answer_index": 0, "skill": "pragmatic_response",
       "explanation": "\"After all\" signals a change of plan; a supportive response accepts the cancellation." },
-    { "id": "l_response_022", "section": "listening", "task_type": "listen_choose_response", "difficulty": "C2", "source_type": "ets_format_synthetic",
-      "audio": [{ "speaker": "Speaker", "voice": "male", "text": "I wouldn't be surprised if the deadline got pushed back again." }],
-      "options": ["Neither would I — it's happened twice already.", "I was very surprised.", "Push it back to the shelf.", "The deadline is surprising."],
-      "answer_index": 0, "skill": "pragmatic_response",
-      "explanation": "Agreeing with a negative statement uses \"Neither would I\"." },
+    {
+      "id": "l_response_022",
+      "section": "listening",
+      "task_type": "listen_choose_response",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "audio": [
+        {
+          "speaker": "Speaker",
+          "voice": "male",
+          "text": "I wouldn't be surprised if the deadline got pushed back again."
+        }
+      ],
+      "options": [
+        "Neither would I — it's happened twice already.",
+        "I was very surprised.",
+        "Push it back to the shelf.",
+        "The deadline is surprising."
+      ],
+      "answer_index": 0,
+      "skill": "pragmatic_response",
+      "explanation": "Agreeing with a negative statement uses \"Neither would I\".",
+      "traps": [
+        null,
+        {
+          "trap": "reversal",
+          "why": "The speaker says they would not be surprised; the reply turns that into surprise."
+        },
+        {
+          "trap": "word_echo",
+          "why": "\"Push back\" here means postpone a deadline, not put an object back."
+        },
+        {
+          "trap": "literal_not_intent",
+          "why": "Picks up \"deadline\" and \"surprised\" but misses the prediction being shared."
+        }
+      ],
+      "reasoning": [
+        {
+          "quote": "I wouldn't be surprised if the deadline got pushed back again",
+          "step": "The speaker predicts another postponement, in a negative form."
+        },
+        {
+          "quote": "again",
+          "step": "\"Again\" means it has happened before; \"Neither would I\" agrees with a negative statement."
+        }
+      ],
+      "tags": [
+        "hard"
+      ]
+    },
     { "id": "l_response_023", "section": "listening", "task_type": "listen_choose_response", "difficulty": "B2", "source_type": "ets_format_synthetic",
       "audio": [{ "speaker": "Speaker", "voice": "female", "text": "Who's in charge of booking the speakers for the conference?" }],
       "options": ["The speakers are very loud.", "That would be Marcus, from the events committee.", "The conference is in charge.", "It was booked last month."],
@@ -125,11 +355,57 @@
       "options": ["Yes, but apparently there's been a delay.", "The scholarship is out of the department.", "Today is a scholarship.", "I said that yesterday."],
       "answer_index": 0, "skill": "pragmatic_response",
       "explanation": "Negative question seeking confirmation; the reply confirms and adds new information." },
-    { "id": "l_response_025", "section": "listening", "task_type": "listen_choose_response", "difficulty": "C1-C2", "source_type": "ets_format_synthetic",
-      "audio": [{ "speaker": "Speaker", "voice": "female", "text": "Given how long the line is, it might be quicker to renew the permit online." }],
-      "options": ["Good idea — I'll do that from my phone.", "The line is very quick.", "I've given my permit to someone.", "I renewed the line."],
-      "answer_index": 0, "skill": "speaker_intent",
-      "explanation": "The speaker suggests an alternative; accepting it fits. \"The line is very quick\" contradicts the situation." },
+    {
+      "id": "l_response_025",
+      "section": "listening",
+      "task_type": "listen_choose_response",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "audio": [
+        {
+          "speaker": "Speaker",
+          "voice": "female",
+          "text": "Given how long the line is, it might be quicker to renew the permit online."
+        }
+      ],
+      "options": [
+        "Good idea — I'll do that from my phone.",
+        "The line is very quick.",
+        "I've given my permit to someone.",
+        "I renewed the line."
+      ],
+      "answer_index": 0,
+      "skill": "speaker_intent",
+      "explanation": "The speaker suggests an alternative; accepting it fits. \"The line is very quick\" contradicts the situation.",
+      "traps": [
+        null,
+        {
+          "trap": "reversal",
+          "why": "The speaker says the line is long, so it is not quick."
+        },
+        {
+          "trap": "word_echo",
+          "why": "\"Given\" here means \"considering\", not handing something to someone."
+        },
+        {
+          "trap": "distorted_detail",
+          "why": "It is the permit that gets renewed, not the line."
+        }
+      ],
+      "reasoning": [
+        {
+          "quote": "Given how long the line is",
+          "step": "The line is long."
+        },
+        {
+          "quote": "it might be quicker to renew the permit online",
+          "step": "The speaker suggests renewing online; accepting the idea fits."
+        }
+      ],
+      "tags": [
+        "hard"
+      ]
+    },
     { "id": "l_response_026", "section": "listening", "task_type": "listen_choose_response", "difficulty": "B2-C1", "source_type": "ets_format_synthetic",
       "audio": [{ "speaker": "Speaker", "voice": "male", "text": "Do you happen to have a charger I could use for a few minutes?" }],
       "options": ["Sorry, mine doesn't fit that model.", "It happened a few minutes ago.", "I charge every night.", "You could use the minutes."],
@@ -140,11 +416,57 @@
       "options": ["What made you decide that?", "The environment is changing.", "I'm switching off the lights.", "Science is my major too, years ago."],
       "answer_index": 0, "skill": "pragmatic_response",
       "explanation": "Sharing a plan invites interest; asking about the reason continues the conversation naturally." },
-    { "id": "l_response_028", "section": "listening", "task_type": "listen_choose_response", "difficulty": "C2", "source_type": "ets_format_synthetic",
-      "audio": [{ "speaker": "Speaker", "voice": "male", "text": "I'd have thought the results would be more conclusive, considering the sample size." }],
-      "options": ["Me too — maybe there's too much variation in the data.", "The sample was very conclusive.", "I'll consider the size later.", "I thought you were conclusive."],
-      "answer_index": 0, "skill": "speaker_intent",
-      "explanation": "The speaker expresses surprise that a large sample gave weak results; the reply agrees and offers a possible explanation." },
+    {
+      "id": "l_response_028",
+      "section": "listening",
+      "task_type": "listen_choose_response",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "audio": [
+        {
+          "speaker": "Speaker",
+          "voice": "male",
+          "text": "I'd have thought the results would be more conclusive, considering the sample size."
+        }
+      ],
+      "options": [
+        "Me too — maybe there's too much variation in the data.",
+        "The sample was very conclusive.",
+        "I'll consider the size later.",
+        "I thought you were conclusive."
+      ],
+      "answer_index": 0,
+      "skill": "speaker_intent",
+      "explanation": "The speaker expresses surprise that a large sample gave weak results; the reply agrees and offers a possible explanation.",
+      "traps": [
+        null,
+        {
+          "trap": "distorted_detail",
+          "why": "\"Conclusive\" describes the results, not the sample, and the speaker says they were not conclusive."
+        },
+        {
+          "trap": "word_echo",
+          "why": "\"Considering\" here means \"given\", not thinking about something later."
+        },
+        {
+          "trap": "literal_not_intent",
+          "why": "Repeats \"thought\" and \"conclusive\" without the shared surprise about the results."
+        }
+      ],
+      "reasoning": [
+        {
+          "quote": "I'd have thought the results would be more conclusive",
+          "step": "The speaker is surprised the results are weak."
+        },
+        {
+          "quote": "considering the sample size",
+          "step": "Given a large sample, the reply agrees and suggests a reason."
+        }
+      ],
+      "tags": [
+        "hard"
+      ]
+    },
     { "id": "l_response_029", "section": "listening", "task_type": "listen_choose_response", "difficulty": "B2", "source_type": "ets_format_synthetic",
       "audio": [{ "speaker": "Speaker", "voice": "female", "text": "How much does it cost to join the hiking club?" }],
       "options": ["Twenty dollars for the whole year.", "We hike every Saturday.", "About fifty members.", "It's not far."],
@@ -170,11 +492,57 @@
       "options": ["I was finishing my lab report until two.", "I look forward to it.", "I was up the hill.", "Again and again."],
       "answer_index": 0, "skill": "pragmatic_response",
       "explanation": "The question asks whether the person stayed up late; the reply confirms with a reason." },
-    { "id": "l_response_034", "section": "listening", "task_type": "listen_choose_response", "difficulty": "C2", "source_type": "ets_format_synthetic",
-      "audio": [{ "speaker": "Speaker", "voice": "male", "text": "It's not as though the instructions were unclear." }],
-      "options": ["True — I just didn't read them carefully enough.", "Yes, they were very unclear.", "It's not a clear day.", "I'll instruct them later."],
-      "answer_index": 0, "skill": "speaker_intent",
-      "explanation": "\"It's not as though X\" means X is false: the instructions were clear. The reply concedes the point." },
+    {
+      "id": "l_response_034",
+      "section": "listening",
+      "task_type": "listen_choose_response",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "audio": [
+        {
+          "speaker": "Speaker",
+          "voice": "male",
+          "text": "It's not as though the instructions were unclear."
+        }
+      ],
+      "options": [
+        "True — I just didn't read them carefully enough.",
+        "Yes, they were very unclear.",
+        "It's not a clear day.",
+        "I'll instruct them later."
+      ],
+      "answer_index": 0,
+      "skill": "speaker_intent",
+      "explanation": "\"It's not as though X\" means X is false: the instructions were clear. The reply concedes the point.",
+      "traps": [
+        null,
+        {
+          "trap": "reversal",
+          "why": "\"It's not as though they were unclear\" means they were clear."
+        },
+        {
+          "trap": "word_echo",
+          "why": "Reuses \"not\" and \"clear\" about the weather."
+        },
+        {
+          "trap": "literal_not_intent",
+          "why": "Turns \"instructions\" into a task and misses the reproach."
+        }
+      ],
+      "reasoning": [
+        {
+          "quote": "It's not as though the instructions were unclear",
+          "step": "\"It's not as though X\" means X is false: the instructions were clear."
+        },
+        {
+          "quote": "instructions",
+          "step": "The reply concedes that the mistake came from not reading them."
+        }
+      ],
+      "tags": [
+        "hard"
+      ]
+    },
     { "id": "l_response_035", "section": "listening", "task_type": "listen_choose_response", "difficulty": "B2", "source_type": "ets_format_synthetic",
       "audio": [{ "speaker": "Speaker", "voice": "female", "text": "Where should I leave the signed forms?" }],
       "options": ["In the tray outside Room 210.", "Leave before five.", "Sign them twice.", "They're new forms."],
@@ -195,11 +563,57 @@
       "options": ["I emailed them the schedule yesterday.", "The new students are safe.", "Training is good for anyone.", "Nobody told me a story."],
       "answer_index": 0, "skill": "pragmatic_response",
       "explanation": "The reply confirms the students were informed." },
-    { "id": "l_response_039", "section": "listening", "task_type": "listen_choose_response", "difficulty": "C2", "source_type": "ets_format_synthetic",
-      "audio": [{ "speaker": "Speaker", "voice": "female", "text": "I could have sworn the meeting was in the east building." }],
-      "options": ["It was, until they changed it this morning.", "Please don't swear.", "I could meet you in the east.", "The east building was sworn in."],
-      "answer_index": 0, "skill": "pragmatic_response",
-      "explanation": "\"I could have sworn\" = I was sure (but I may be wrong). The reply explains the change." },
+    {
+      "id": "l_response_039",
+      "section": "listening",
+      "task_type": "listen_choose_response",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "audio": [
+        {
+          "speaker": "Speaker",
+          "voice": "female",
+          "text": "I could have sworn the meeting was in the east building."
+        }
+      ],
+      "options": [
+        "It was, until they changed it this morning.",
+        "Please don't swear.",
+        "I could meet you in the east.",
+        "The east building was sworn in."
+      ],
+      "answer_index": 0,
+      "skill": "pragmatic_response",
+      "explanation": "\"I could have sworn\" = I was sure (but I may be wrong). The reply explains the change.",
+      "traps": [
+        null,
+        {
+          "trap": "literal_not_intent",
+          "why": "Takes \"sworn\" literally, as bad language, and misses \"I was sure\"."
+        },
+        {
+          "trap": "word_echo",
+          "why": "Reuses \"east\" and \"meet\" but answers nothing about the meeting's location."
+        },
+        {
+          "trap": "distorted_detail",
+          "why": "Swaps the actor: officials are sworn in, buildings are not; the meeting place is the issue."
+        }
+      ],
+      "reasoning": [
+        {
+          "quote": "I could have sworn the meeting was in the east building",
+          "step": "\"I could have sworn\" means \"I was sure\", with a hint that it is wrong."
+        },
+        {
+          "quote": "in the east building",
+          "step": "The reply confirms it was there and explains the change."
+        }
+      ],
+      "tags": [
+        "hard"
+      ]
+    },
     { "id": "l_response_040", "section": "listening", "task_type": "listen_choose_response", "difficulty": "C1", "source_type": "ets_format_synthetic",
       "audio": [{ "speaker": "Speaker", "voice": "male", "text": "We're running short of chairs for the workshop." }],
       "options": ["I'll grab a few from the room next door.", "The workshop is very short.", "We ran for a while.", "The chairs are running."],

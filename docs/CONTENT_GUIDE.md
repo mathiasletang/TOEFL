@@ -96,6 +96,19 @@ Multiple-choice questions (all reading and listening sets) use this shape:
 **academic_discussion**
 - Fields: `time_limit_seconds: 600`, `course`, `professor {name, prompt}`, exactly 2 `students {name, text}`, `exemplar` (at least 100 words), `exemplar_label`.
 
+## Traps and reasoning (multiple-choice Reading and Listening)
+
+Optional on any multiple-choice question; **required on every question of an exercise tagged `"hard"`** (only multiple-choice Reading and Listening tasks can carry this tag). For Listen and Choose a Response the two fields sit at the top level, next to `options`.
+
+| Field | Content |
+|---|---|
+| `traps` | 4 entries aligned with `options`. The answer's entry is `null`; each distractor has `{ "trap": <type>, "why": "one line saying why it is wrong" }`. |
+| `reasoning` | 1–3 steps `{ "quote": "words copied from the text or script", "step": "what they show" }` leading to the answer. |
+
+Trap types (internal taxonomy, not an ETS classification): `word_echo` (reuses the text's words with another meaning), `true_but_irrelevant`, `too_extreme` (always, only, entirely where the text is nuanced), `reversal` (cause and effect swapped, negation turned around), `partial_scope` (only part of the text — main-idea questions), `outside_knowledge` (true in the world, not said in the text), `wrong_referent` (it, this, they), `distorted_detail` (number, date or actor swapped), `wrong_attribution` (a view given to the wrong person), `time_shift` (was true, no longer is), and for Listening only `literal_not_intent` and `superseded_info` (information the speaker corrected later).
+
+The validator checks that the answer carries no trap, every distractor has one with a `why`, two distractors of a question never share a trap, Listening-only traps stay in Listening, and every reasoning quote appears in the passage, stimulus or audio script. When options are shuffled at load time, each trap moves with its option.
+
 ## Recorded audio (optional)
 
 Put audio files at `content/audio/<exercise id>/<key>.mp3`. `.wav`, `.ogg` and `.webm` also work. The keys are:

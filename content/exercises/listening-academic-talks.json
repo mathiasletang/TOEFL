@@ -18,14 +18,172 @@
       ]
     },
     {
-      "id": "l_talk_002", "section": "listening", "task_type": "academic_talk", "difficulty": "C1-C2", "source_type": "ets_format_synthetic",
-      "title": "Keystone Species", "context": "Listen to part of a talk in an ecology class.",
-      "audio": [{ "speaker": "Professor", "voice": "female", "text": "Today I want to introduce the idea of a keystone species. The term comes from architecture: the keystone is the wedge-shaped stone at the top of an arch, and if you remove it, the arch collapses. In ecology, a keystone species has an effect on its community that is far larger than you would expect from its abundance. The classic example is a sea star on the Pacific coast. When researchers removed it from an area of rocky shore, the mussels it normally ate spread rapidly and crowded out many other species. Within a few years, the number of species in that area had dropped by more than half. Now, notice what this does not mean. A keystone species isn't necessarily large, and it isn't necessarily a predator. Some plants and even some fungi play keystone roles. The point is the disproportion between how common the species is and how much the community depends on it. That's also why keystone species matter for conservation: protecting one well-chosen species can protect many others." }],
+      "id": "l_talk_002",
+      "section": "listening",
+      "task_type": "academic_talk",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "title": "Keystone Species",
+      "context": "Listen to part of a talk in an ecology class.",
+      "audio": [
+        {
+          "speaker": "Professor",
+          "voice": "female",
+          "text": "Today I want to introduce the idea of a keystone species. The term comes from architecture: the keystone is the wedge-shaped stone at the top of an arch, and if you remove it, the arch collapses. In ecology, a keystone species has an effect on its community that is far larger than you would expect from its abundance. The classic example is a sea star on the Pacific coast. When researchers removed it from an area of rocky shore, the mussels it normally ate spread rapidly and crowded out many other species. Within a few years, the number of species in that area had dropped by more than half. Now, notice what this does not mean. A keystone species isn't necessarily large, and it isn't necessarily a predator. Some plants and even some fungi play keystone roles. The point is the disproportion between how common the species is and how much the community depends on it. That's also why keystone species matter for conservation: protecting one well-chosen species can protect many others."
+        }
+      ],
       "questions": [
-        { "id": "q1", "stem": "Why does the professor mention an arch?", "options": ["To explain the origin of the term", "To describe where sea stars live", "To compare ecosystems to buildings in general", "To show how mussels attach to rocks"], "answer_index": 0, "skill": "rhetorical_function", "explanation": "The term comes from architecture: remove the keystone and the arch collapses." },
-        { "id": "q2", "stem": "What happened when the sea star was removed?", "options": ["The number of mussels decreased", "Species diversity in the area fell sharply", "Other predators replaced the sea star", "The rocky shore was eroded"], "answer_index": 1, "skill": "detail", "explanation": "Mussels crowded out other species; diversity dropped by more than half." },
-        { "id": "q3", "stem": "According to the professor, what defines a keystone species?", "options": ["Its size compared with other species", "Its role as a top predator", "An impact much larger than its abundance would suggest", "Its presence in coastal ecosystems"], "answer_index": 2, "skill": "main_idea", "explanation": "\"The point is the disproportion between how common the species is and how much the community depends on it.\"" },
-        { "id": "q4", "stem": "What does the professor imply about conservation strategies?", "options": ["They should focus only on predators", "Targeting certain species can have wide benefits", "They are ineffective on rocky shores", "They should avoid protecting fungi"], "answer_index": 1, "skill": "inference", "explanation": "\"Protecting one well-chosen species can protect many others.\"" }
+        {
+          "id": "q1",
+          "stem": "Why does the professor mention an arch?",
+          "options": [
+            "To explain the origin of the term",
+            "To describe where sea stars live",
+            "To compare ecosystems to buildings in general",
+            "To show how mussels attach to rocks"
+          ],
+          "answer_index": 0,
+          "skill": "rhetorical_function",
+          "explanation": "The term comes from architecture: remove the keystone and the arch collapses.",
+          "traps": [
+            null,
+            {
+              "trap": "word_echo",
+              "why": "The sea star appears later; the arch has nothing to do with its habitat."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "The comparison is limited to the keystone image, not ecosystems and buildings in general."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "Mussels and rocks come from the sea star example, not from the arch."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "The term comes from architecture",
+              "step": "The arch explains where the word \"keystone\" comes from."
+            },
+            {
+              "quote": "if you remove it, the arch collapses",
+              "step": "The image of the collapsing arch gives the meaning of the term."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "What happened when the sea star was removed?",
+          "options": [
+            "The number of mussels decreased",
+            "Species diversity in the area fell sharply",
+            "Other predators replaced the sea star",
+            "The rocky shore was eroded"
+          ],
+          "answer_index": 1,
+          "skill": "detail",
+          "explanation": "Mussels crowded out other species; diversity dropped by more than half.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "The mussels spread rapidly; they did not decrease."
+            },
+            null,
+            {
+              "trap": "outside_knowledge",
+              "why": "Replacement by other predators happens in some ecosystems, but not here."
+            },
+            {
+              "trap": "word_echo",
+              "why": "\"Rocky shore\" is the setting, not something that changed."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "the mussels it normally ate spread rapidly and crowded out many other species",
+              "step": "Without the sea star, mussels took over."
+            },
+            {
+              "quote": "the number of species in that area had dropped by more than half",
+              "step": "So diversity fell sharply."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "According to the professor, what defines a keystone species?",
+          "options": [
+            "Its size compared with other species",
+            "Its role as a top predator",
+            "An impact much larger than its abundance would suggest",
+            "Its presence in coastal ecosystems"
+          ],
+          "answer_index": 2,
+          "skill": "main_idea",
+          "explanation": "\"The point is the disproportion between how common the species is and how much the community depends on it.\"",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "\"A keystone species isn't necessarily large\"."
+            },
+            {
+              "trap": "partial_scope",
+              "why": "The sea star is a predator, but \"it isn't necessarily a predator\"; plants and fungi qualify too."
+            },
+            null,
+            {
+              "trap": "distorted_detail",
+              "why": "The coast is where the classic example took place, not part of the definition."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "a keystone species has an effect on its community that is far larger than you would expect from its abundance",
+              "step": "The effect is out of proportion to how common the species is."
+            },
+            {
+              "quote": "The point is the disproportion",
+              "step": "The professor repeats that the disproportion is what matters."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "What does the professor imply about conservation strategies?",
+          "options": [
+            "They should focus only on predators",
+            "Targeting certain species can have wide benefits",
+            "They are ineffective on rocky shores",
+            "They should avoid protecting fungi"
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "\"Protecting one well-chosen species can protect many others.\"",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "Keystone species are not only predators; plants and fungi can play the role."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "Rocky shores come from the example; the professor does not judge conservation there."
+            },
+            {
+              "trap": "reversal",
+              "why": "Fungi are cited as possible keystone species, so worth protecting."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "protecting one well-chosen species can protect many others",
+              "step": "Protecting one keystone species benefits many others."
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "hard"
       ]
     },
     {
@@ -40,14 +198,172 @@
       ]
     },
     {
-      "id": "l_talk_004", "section": "listening", "task_type": "academic_talk", "difficulty": "C2", "source_type": "ets_format_synthetic",
-      "title": "The Hawthorne Studies Revisited", "context": "Listen to part of a talk in a management class.",
-      "audio": [{ "speaker": "Professor", "voice": "female", "text": "You've probably heard of the Hawthorne effect: the idea that people change their behavior simply because they know they're being observed. The name comes from a series of studies at a factory in the 1920s, where researchers varied the lighting and found that productivity rose almost regardless of what they changed. The standard interpretation was that the attention itself motivated workers. However, when economists later reexamined the original data, the story became much less tidy. Some of the improvements coincided with changes in the day of the week, and others with the replacement of two workers who were, shall we say, less enthusiastic. So the effect that gave the phenomenon its name is weaker than textbooks suggest. That doesn't mean observation has no influence. It clearly can. But it's a useful reminder that famous findings can rest on surprisingly thin evidence, and that you should always ask what the alternative explanations are." }],
+      "id": "l_talk_004",
+      "section": "listening",
+      "task_type": "academic_talk",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "title": "The Hawthorne Studies Revisited",
+      "context": "Listen to part of a talk in a management class.",
+      "audio": [
+        {
+          "speaker": "Professor",
+          "voice": "female",
+          "text": "You've probably heard of the Hawthorne effect: the idea that people change their behavior simply because they know they're being observed. The name comes from a series of studies at a factory in the 1920s, where researchers varied the lighting and found that productivity rose almost regardless of what they changed. The standard interpretation was that the attention itself motivated workers. However, when economists later reexamined the original data, the story became much less tidy. Some of the improvements coincided with changes in the day of the week, and others with the replacement of two workers who were, shall we say, less enthusiastic. So the effect that gave the phenomenon its name is weaker than textbooks suggest. That doesn't mean observation has no influence. It clearly can. But it's a useful reminder that famous findings can rest on surprisingly thin evidence, and that you should always ask what the alternative explanations are."
+        }
+      ],
       "questions": [
-        { "id": "q1", "stem": "What is the main point of the talk?", "options": ["Lighting has a strong effect on productivity", "A well-known finding is less solid than commonly believed", "Factory workers in the 1920s were poorly managed", "Observation never influences behavior"], "answer_index": 1, "skill": "main_idea", "explanation": "Reanalysis shows the original Hawthorne evidence is weaker than textbooks claim." },
-        { "id": "q2", "stem": "Why does the professor mention the replacement of two workers?", "options": ["To show that the factory treated workers unfairly", "To present an alternative explanation for the productivity changes", "To explain how the lighting was changed", "To argue that attention motivates workers"], "answer_index": 1, "skill": "rhetorical_function", "explanation": "Productivity changes coincided with replacing unenthusiastic workers — a confound." },
-        { "id": "q3", "stem": "What does the professor imply by saying \"shall we say, less enthusiastic\"?", "options": ["The workers were ill", "The workers had not been productive", "The workers were researchers", "The workers had been promoted"], "answer_index": 1, "skill": "speaker_intent", "explanation": "A polite understatement for workers who did not work hard." },
-        { "id": "q4", "stem": "What attitude does the professor encourage in students?", "options": ["Acceptance of textbook conclusions", "Skepticism and attention to alternative explanations", "Distrust of all economic research", "Focus on historical rather than modern studies"], "answer_index": 1, "skill": "attitude", "explanation": "\"Always ask what the alternative explanations are.\"" }
+        {
+          "id": "q1",
+          "stem": "What is the main point of the talk?",
+          "options": [
+            "Lighting has a strong effect on productivity",
+            "A well-known finding is less solid than commonly believed",
+            "Factory workers in the 1920s were poorly managed",
+            "Observation never influences behavior"
+          ],
+          "answer_index": 1,
+          "skill": "main_idea",
+          "explanation": "Reanalysis shows the original Hawthorne evidence is weaker than textbooks claim.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "Productivity rose almost regardless of the lighting, so lighting was not the cause."
+            },
+            null,
+            {
+              "trap": "outside_knowledge",
+              "why": "Management practices of the 1920s are not discussed."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "The professor says observation \"clearly can\" influence behavior."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "the effect that gave the phenomenon its name is weaker than textbooks suggest",
+              "step": "The original Hawthorne effect is weaker than claimed."
+            },
+            {
+              "quote": "famous findings can rest on surprisingly thin evidence",
+              "step": "That is the professor's general point."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "Why does the professor mention the replacement of two workers?",
+          "options": [
+            "To show that the factory treated workers unfairly",
+            "To present an alternative explanation for the productivity changes",
+            "To explain how the lighting was changed",
+            "To argue that attention motivates workers"
+          ],
+          "answer_index": 1,
+          "skill": "rhetorical_function",
+          "explanation": "Productivity changes coincided with replacing unenthusiastic workers — a confound.",
+          "traps": [
+            {
+              "trap": "outside_knowledge",
+              "why": "Fair treatment of workers is not discussed."
+            },
+            null,
+            {
+              "trap": "distorted_detail",
+              "why": "The lighting changes are a different part of the study."
+            },
+            {
+              "trap": "reversal",
+              "why": "The replacement weakens the attention explanation instead of supporting it."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "others with the replacement of two workers",
+              "step": "Some improvements coincided with replacing two workers."
+            },
+            {
+              "quote": "you should always ask what the alternative explanations are",
+              "step": "So the replacement is an alternative explanation for the productivity gains."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "What does the professor imply by saying \"shall we say, less enthusiastic\"?",
+          "options": [
+            "The workers were ill",
+            "The workers had not been productive",
+            "The workers were researchers",
+            "The workers had been promoted"
+          ],
+          "answer_index": 1,
+          "skill": "speaker_intent",
+          "explanation": "A polite understatement for workers who did not work hard.",
+          "traps": [
+            {
+              "trap": "outside_knowledge",
+              "why": "Illness is a possible reason for low output, but the euphemism is about effort."
+            },
+            null,
+            {
+              "trap": "wrong_referent",
+              "why": "The researchers are a different group; \"workers\" refers to factory staff."
+            },
+            {
+              "trap": "reversal",
+              "why": "The workers were replaced, not promoted."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "two workers who were, shall we say, less enthusiastic",
+              "step": "\"Shall we say\" signals a polite understatement for workers who did not work hard."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "What attitude does the professor encourage in students?",
+          "options": [
+            "Acceptance of textbook conclusions",
+            "Skepticism and attention to alternative explanations",
+            "Distrust of all economic research",
+            "Focus on historical rather than modern studies"
+          ],
+          "answer_index": 1,
+          "skill": "attitude",
+          "explanation": "\"Always ask what the alternative explanations are.\"",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "The professor shows textbooks overstated the effect, so not acceptance."
+            },
+            null,
+            {
+              "trap": "too_extreme",
+              "why": "The economists' reanalysis is used as good practice; the professor does not distrust all research."
+            },
+            {
+              "trap": "word_echo",
+              "why": "The case is historical, but the lesson is about evidence, not periods."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "famous findings can rest on surprisingly thin evidence",
+              "step": "Famous findings deserve scrutiny."
+            },
+            {
+              "quote": "you should always ask what the alternative explanations are",
+              "step": "The professor asks for skepticism and attention to other explanations."
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "hard"
       ]
     },
     {
@@ -62,14 +378,168 @@
       ]
     },
     {
-      "id": "l_talk_006", "section": "listening", "task_type": "academic_talk", "difficulty": "C1-C2", "source_type": "ets_format_synthetic",
-      "title": "The Bystander Effect", "context": "Listen to part of a talk in a social psychology class.",
-      "audio": [{ "speaker": "Professor", "voice": "female", "text": "In classic laboratory studies, participants who believed they were alone when someone seemed to need help responded quickly, whereas those who believed others were present often hesitated or did nothing. Researchers called this the bystander effect and proposed two mechanisms. One is diffusion of responsibility: when many people could act, each person feels less personally obliged to. The other is social influence. In an ambiguous situation, we look at how others react, and if everyone appears calm, we conclude that nothing is wrong. Now, here's a twist. A more recent analysis of real public conflicts, captured on security cameras in several countries, found that in about nine out of ten incidents, at least one bystander intervened. And the more bystanders there were, the more likely it was that someone helped. So the laboratory findings may describe what each individual tends to do, but in real groups, the presence of many people can still make help more likely overall." }],
+      "id": "l_talk_006",
+      "section": "listening",
+      "task_type": "academic_talk",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "title": "The Bystander Effect",
+      "context": "Listen to part of a talk in a social psychology class.",
+      "audio": [
+        {
+          "speaker": "Professor",
+          "voice": "female",
+          "text": "In classic laboratory studies, participants who believed they were alone when someone seemed to need help responded quickly, whereas those who believed others were present often hesitated or did nothing. Researchers called this the bystander effect and proposed two mechanisms. One is diffusion of responsibility: when many people could act, each person feels less personally obliged to. The other is social influence. In an ambiguous situation, we look at how others react, and if everyone appears calm, we conclude that nothing is wrong. Now, here's a twist. A more recent analysis of real public conflicts, captured on security cameras in several countries, found that in about nine out of ten incidents, at least one bystander intervened. And the more bystanders there were, the more likely it was that someone helped. So the laboratory findings may describe what each individual tends to do, but in real groups, the presence of many people can still make help more likely overall."
+        }
+      ],
       "questions": [
-        { "id": "q1", "stem": "What does \"diffusion of responsibility\" refer to?", "options": ["Spreading information about an emergency", "Each person feeling less obliged to act when others are present", "Assigning tasks to group members", "The tendency to look at others' reactions"], "answer_index": 1, "skill": "detail", "explanation": "When many people could act, each feels less personally obliged." },
-        { "id": "q2", "stem": "How does social influence contribute to the bystander effect?", "options": ["People copy others' calm reactions and decide nothing is wrong", "People compete to be the first to help", "People avoid situations involving strangers", "People prefer to help friends"], "answer_index": 0, "skill": "detail", "explanation": "In ambiguous situations, if everyone appears calm, we conclude nothing is wrong." },
-        { "id": "q3", "stem": "Why does the professor describe the analysis of security-camera footage?", "options": ["To confirm the laboratory results exactly", "To introduce evidence that complicates the original conclusion", "To criticize the use of cameras in public", "To show that people rarely help strangers"], "answer_index": 1, "skill": "rhetorical_function", "explanation": "Real-world data show frequent intervention, which complicates the lab findings." },
-        { "id": "q4", "stem": "What can be inferred about the relationship between the two kinds of evidence?", "options": ["One of them must be completely wrong", "They may describe different levels: individual tendencies versus group outcomes", "They both show that larger groups help less", "They concern different types of emergencies only"], "answer_index": 1, "skill": "inference", "explanation": "Lab findings describe individual tendencies; in real groups, more people still raises the chance that someone helps." }
+        {
+          "id": "q1",
+          "stem": "What does \"diffusion of responsibility\" refer to?",
+          "options": [
+            "Spreading information about an emergency",
+            "Each person feeling less obliged to act when others are present",
+            "Assigning tasks to group members",
+            "The tendency to look at others' reactions"
+          ],
+          "answer_index": 1,
+          "skill": "detail",
+          "explanation": "When many people could act, each feels less personally obliged.",
+          "traps": [
+            {
+              "trap": "word_echo",
+              "why": "\"Diffusion\" can mean spreading information, but here responsibility is spread thin."
+            },
+            null,
+            {
+              "trap": "outside_knowledge",
+              "why": "Dividing tasks is real group behavior, but it is not what the term means here."
+            },
+            {
+              "trap": "wrong_attribution",
+              "why": "Looking at others' reactions is the second mechanism, social influence."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "diffusion of responsibility: when many people could act, each person feels less personally obliged to",
+              "step": "The professor defines the term directly."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "How does social influence contribute to the bystander effect?",
+          "options": [
+            "People copy others' calm reactions and decide nothing is wrong",
+            "People compete to be the first to help",
+            "People avoid situations involving strangers",
+            "People prefer to help friends"
+          ],
+          "answer_index": 0,
+          "skill": "detail",
+          "explanation": "In ambiguous situations, if everyone appears calm, we conclude nothing is wrong.",
+          "traps": [
+            null,
+            {
+              "trap": "reversal",
+              "why": "Social influence slows helping; it does not make people race to help."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "Avoiding strangers is plausible, but the professor does not mention it."
+            },
+            {
+              "trap": "true_but_irrelevant",
+              "why": "Helping friends may be common, but it is not how social influence works here."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "we look at how others react, and if everyone appears calm, we conclude that nothing is wrong",
+              "step": "People read others' calm as a sign that there is no emergency."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "Why does the professor describe the analysis of security-camera footage?",
+          "options": [
+            "To confirm the laboratory results exactly",
+            "To introduce evidence that complicates the original conclusion",
+            "To criticize the use of cameras in public",
+            "To show that people rarely help strangers"
+          ],
+          "answer_index": 1,
+          "skill": "rhetorical_function",
+          "explanation": "Real-world data show frequent intervention, which complicates the lab findings.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "The footage shows the opposite pattern in real groups, so it does not confirm the lab."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "Cameras are mentioned only as the source of the data."
+            },
+            {
+              "trap": "superseded_info",
+              "why": "That was the classic reading of the lab studies; the footage corrects it: someone helped in nine out of ten incidents."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Now, here's a twist",
+              "step": "The professor signals that new evidence goes against the classic result."
+            },
+            {
+              "quote": "in about nine out of ten incidents, at least one bystander intervened",
+              "step": "Real footage shows frequent help, which complicates the lab findings."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "What can be inferred about the relationship between the two kinds of evidence?",
+          "options": [
+            "One of them must be completely wrong",
+            "They may describe different levels: individual tendencies versus group outcomes",
+            "They both show that larger groups help less",
+            "They concern different types of emergencies only"
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "Lab findings describe individual tendencies; in real groups, more people still raises the chance that someone helps.",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "The professor reconciles the two kinds of evidence instead of rejecting one."
+            },
+            null,
+            {
+              "trap": "superseded_info",
+              "why": "That was the classic lab conclusion; the footage shows larger groups help more."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "The type of emergency is never used to explain the difference."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "the laboratory findings may describe what each individual tends to do",
+              "step": "The lab describes individual tendencies."
+            },
+            {
+              "quote": "in real groups, the presence of many people can still make help more likely overall",
+              "step": "The footage describes group outcomes, so both can be true."
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "hard"
       ]
     },
     {

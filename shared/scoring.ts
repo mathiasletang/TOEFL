@@ -1,7 +1,7 @@
 import { deriveCtw, isCtwGapCorrect } from "./ctw";
 import { classifyCtwError } from "./errors";
 import { repeatMetrics, repeatRubricProxy, type RepeatProxyConfig, type RepeatMetrics } from "./align";
-import { exerciseB, type Exercise, type QuestionSkill } from "./schema";
+import { exerciseB, type Exercise, type QuestionSkill, type TrapNote, type TrapType } from "./schema";
 
 export interface ItemResult {
   key: string;
@@ -15,6 +15,18 @@ export interface ItemResult {
   errorTag: string | null;
   elapsedMs?: number | null;
   detail?: unknown;
+  /** Multiple choice: the trap of the distractor chosen (null if right, unanswered or not annotated). */
+  trap?: TrapType | null;
+  /** Multiple choice: the traps present among the question's distractors (the exposure). */
+  traps?: TrapType[];
+}
+
+/** Trap fields of a multiple-choice item, from the option chosen. */
+function trapFieldsFor(q: { answer_index: number; traps?: Array<TrapNote | null> }, chosen: number | null): Pick<ItemResult, "trap" | "traps"> {
+  if (!q.traps) return {};
+  const traps = q.traps.filter((t): t is TrapNote => !!t).map((t) => t.trap);
+  const trap = chosen != null && chosen !== q.answer_index ? (q.traps[chosen]?.trap ?? null) : null;
+  return { trap, traps };
 }
 
 export interface ScoreResult {
@@ -123,6 +135,7 @@ export function scoreExercise(
           b: q.b ?? b,
           errorTag: correct ? null : skillTag(q.skill),
           elapsedMs: r.questionMs?.[i] ?? null,
+          ...trapFieldsFor(q, a),
         };
       });
       return finalize(items, []);
@@ -142,6 +155,7 @@ export function scoreExercise(
             skill: ex.skill,
             b,
             errorTag: correct ? null : ex.skill,
+            ...trapFieldsFor(ex, r.answer ?? null),
           },
         ],
         [],

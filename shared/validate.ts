@@ -1,7 +1,7 @@
 import { deriveCtw, countWords } from "./ctw";
 import { countSyllables } from "./syllables";
 import { sentenceFromOrder } from "./scoring";
-import { ExerciseSchema, TASK_SECTION, type Exercise, type McqQuestion } from "./schema";
+import { ExerciseSchema, HARD_TAG, LISTENING_ONLY_TRAPS, MCQ_TASKS, TASK_SECTION, isHard, mcqQuestionsOf, type Exercise, type McqQuestion } from "./schema";
 
 export interface Issue {
   id: string;
@@ -62,14 +62,77 @@ function checkQuestions(qs: McqQuestion[], err: (m: string) => void, passage?: s
   }
 }
 
+/** Lower-case, unify quotes and dashes, collapse spaces — so a quoted phrase matches the source text. */
+function normText(s: string): string {
+  return s
+    .toLowerCase()
+    .replace(/[’‘]/g, "'")
+    .replace(/[“”]/g, '"')
+    .replace(/[–—]/g, "-")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * Traps and reasoning: each distractor's trap with a one-line why, the answer's slot empty, no trap twice
+ * in a question, Listening-only traps only in Listening, and reasoning quotes taken from the text or script.
+ * A "hard" exercise must annotate every question.
+ */
+function checkTraps(ex: Exercise, source: string, err: (m: string) => void) {
+  const qs = mcqQuestionsOf(ex);
+  const hard = isHard(ex);
+  if (hard && !(MCQ_TASKS as readonly string[]).includes(ex.task_type)) err(`only multiple-choice Reading and Listening exercises can be tagged "${HARD_TAG}"`);
+  const src = normText(source);
+  for (const q of qs) {
+    const label = ex.task_type === "listen_choose_response" ? "question" : q.id;
+    if (hard && !q.traps) err(`${label}: a "${HARD_TAG}" exercise needs a trap and a why for every distractor`);
+    if (hard && !q.reasoning) err(`${label}: a "${HARD_TAG}" exercise needs the reasoning of the answer`);
+    if (q.traps) {
+      const seen = new Set<string>();
+      q.traps.forEach((t, i) => {
+        if (i === q.answer_index) {
+          if (t) err(`${label}: the answer (option ${i + 1}) cannot carry a trap; put null`);
+          return;
+        }
+        if (!t) return err(`${label}: distractor ${i + 1} has no trap`);
+        if (seen.has(t.trap)) err(`${label}: two distractors use the same trap "${t.trap}"`);
+        seen.add(t.trap);
+        if (ex.section !== "listening" && LISTENING_ONLY_TRAPS.includes(t.trap)) err(`${label}: trap "${t.trap}" is for Listening only`);
+      });
+    }
+    for (const r of q.reasoning ?? []) if (!src.includes(normText(r.quote).replace(/^["']|["']$/g, ""))) err(`${label}: reasoning quote not found in the text or script: "${r.quote}"`);
+  }
+}
+
 function audioText(ex: { audio: Array<{ text: string }> }): string {
   return ex.audio.map((s) => s.text).join(" ");
+}
+
+/** The text the reasoning may quote: passage, stimulus or audio script. */
+function sourceText(ex: Exercise): string {
+  switch (ex.task_type) {
+    case "read_academic_passage":
+      return ex.passage;
+    case "read_in_daily_life": {
+      const s = ex.stimulus;
+      return [s.title, s.body, ...(s.messages ?? []).map((m) => m.text), ...(s.table?.rows.flat() ?? []), ...(s.table?.columns ?? []), s.footer, ...s.meta.map((m) => `${m.label} ${m.value}`)].filter(Boolean).join(" ");
+    }
+    case "listen_choose_response":
+    case "conversation":
+    case "announcement":
+    case "academic_talk":
+      return audioText(ex);
+    default:
+      return "";
+  }
 }
 
 function checkExercise(ex: Exercise, err: (m: string) => void, warn: (m: string) => void) {
   if (TASK_SECTION[ex.task_type] !== ex.section) err(`section "${ex.section}" does not match task type ${ex.task_type}`);
   if (ex.drill_seconds != null && (ex.drill_seconds < 20 || ex.drill_seconds > 1800))
     err(`drill_seconds ${ex.drill_seconds} outside 20–1800`);
+
+  checkTraps(ex, sourceText(ex), err);
 
   switch (ex.task_type) {
     case "complete_the_words": {

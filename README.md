@@ -61,7 +61,7 @@ npm install
 | Mode | Where | Behaviour |
 |---|---|---|
 | **Quick Drill** | Practice | Choose any of the 12 task types and start immediately. You get a correction screen after every item. |
-| **Focus Weaknesses** | Focus weaknesses | Picks exercises that target your most costly recurring error patterns, plus spaced retries of failed items. |
+| **Focus Weaknesses** | Focus weaknesses | Picks exercises that target your most costly recurring error patterns, plus spaced retries of failed items. Exercises containing the traps you fall into most come first. |
 | **TOEFL Simulation** | Simulation | Strict, timed sections or a full test. Reading and Listening use Module 1 → Module 2 routing. |
 | **Vocabulary** | Vocabulary | Spaced-repetition practice on the 1,250-entry bank: triage, daily session, bank browser, statistics (see below). |
 
@@ -167,6 +167,15 @@ The Today page shows a plan built backwards from your exam date (set it in Setti
 - **Bonus round** (the optional block, unlocked once the base is done), **checkpoints** (a full test at J-55, J-34, J-13 and J-5), and the number of consecutive days with the whole daily base done.
 
 Everything is configured in `config/toefl-2026.json` → `internal.plan`: phases, the 30–40 minute bounds, the targets and their tolerance, the correction steps, the diagnostic, shadowing, `rotations.default`, an optional rotation per profile (`rotations.Mathias`, `rotations.Virgile`), and checkpoints. A main block is `{ task, items, mode, correction_minutes }`, where `task` is a task type, `focus`, or `simulation:<scope>[:short]`. The schedule is an internal training plan, not an ETS recommendation.
+
+### Traps in multiple-choice questions
+
+26 Reading and Listening exercises are tagged `hard`: every distractor names its trap (word echo, too extreme, reversal, partial scope, wrong attribution… 12 types, an internal taxonomy) with one line saying why it is wrong, and every answer has a 1–3 step reasoning quoting the text or script.
+
+- **Correction:** a wrong answer shows "Trap: <type>" and why that option is wrong; a right answer shows the reasoning chain.
+- **Trap profile:** Focus weaknesses shows the fall rate per trap over 30 days (falls out of the questions that offered that trap), and the traps join the error profile. Focus picks exercises that contain the traps you fall into most.
+- **Practice:** a "Hard only" switch keeps only these exercises.
+- **Simulation:** the upper Module 2 draws hard exercises first (unseen ones before seen ones); Module 1 and the lower Module 2 take them last.
 
 ### Today and progress
 
