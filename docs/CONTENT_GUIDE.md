@@ -109,6 +109,15 @@ Trap types (internal taxonomy, not an ETS classification): `word_echo` (reuses t
 
 The validator checks that the answer carries no trap, every distractor has one with a `why`, two distractors of a question never share a trap, Listening-only traps stay in Listening, and every reasoning quote appears in the passage, stimulus or audio script. When options are shuffled at load time, each trap moves with its option.
 
+### Writing hard Listening sets
+
+Scripts are read once by TTS, so write them as speech: hesitations (um, well), restarts and reformulations, and no punctuation or capitals that point at the answer.
+
+- **Listen and Choose a Response:** the answer is never a plain yes or no. Vary the mechanism (implicit polite refusal, answer by a question, irony made clear by context, nuanced agreement or disagreement). The three distractors are `literal_not_intent`, `word_echo` (the same words, or words close to the ear: contract/contact, later/latter) and `true_but_irrelevant`. Read without the prompt, the distractors must sound like natural replies too: no absurd sentences, and give one of them the same indirect shape as the answer when it would otherwise stand out.
+- **Conversations and announcements:** at least one turn in each script — a speaker corrects himself, a plan changes at the end, the decisive point comes after "but" or "actually", a number or a room is changed. Ask about the final version (with a `superseded_info` distractor), the speaker's intention or the next action.
+- **Academic talks:** a theory, its nuance, then a reported objection, with a digression that carries tempting details. At least two of the four questions are about attribution (who thinks what), the professor's attitude or the function of an example.
+- **Before committing:** answer every question from the script alone, then from the options alone (rewrite any option that can be guessed), and check that the key is not systematically the longest or the only hedged option. `tests/hardListening.test.ts` checks the volumes, the trap mix and the length and hedge limits.
+
 ## Recorded audio (optional)
 
 Put audio files at `content/audio/<exercise id>/<key>.mp3`. `.wav`, `.ogg` and `.webm` also work. The keys are:
