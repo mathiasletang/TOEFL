@@ -98,7 +98,7 @@ Multiple-choice questions (all reading and listening sets) use this shape:
 
 ## Traps and reasoning (multiple-choice Reading and Listening)
 
-Optional on any multiple-choice question; **required on every question of an exercise tagged `"hard"`** (only multiple-choice Reading and Listening tasks can carry this tag). For Listen and Choose a Response the two fields sit at the top level, next to `options`.
+Optional on any multiple-choice question; **required on every question of an exercise tagged `"hard"`** (only multiple-choice Reading and Listening tasks and Complete the Words can carry this tag; Complete the Words has no traps). For Listen and Choose a Response the two fields sit at the top level, next to `options`.
 
 | Field | Content |
 |---|---|

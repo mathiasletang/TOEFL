@@ -1,0 +1,3904 @@
+{
+  "pack": {
+    "id": "reading_hard_v1",
+    "description": "Hard Reading bank — C1-C2/C2 academic passages, rule-based daily-life documents and dense Complete the Words paragraphs. Every multiple-choice distractor names its trap; every key has a reasoning chain.",
+    "copyright_policy": "Original synthetic content. No operational ETS item copied."
+  },
+  "exercises": [
+    {
+      "id": "r_hard_academic_001",
+      "section": "reading",
+      "task_type": "read_academic_passage",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "title": "The Missing Winters",
+      "discipline": "Ecology",
+      "passage": "For much of the twentieth century, ornithologists attributed the decline of the region's songbirds to pesticides applied on the farms where the birds bred. The explanation seemed compelling: eggshell thinning was well documented, and the steepest losses occurred in intensively farmed valleys. Yet populations kept falling after the 1990 ban, even where residues had dropped to trace levels, which led researchers to look beyond the breeding grounds.\n\nTracking studies have since shown that most of these birds spend the winter in coastal forests some 4,000 kilometres to the south. Between 1990 and 2010, those forests shrank by 41 percent, while the birds' numbers fell by 44 percent. Ito, who led the tracking work, argues that the parallel is too close to be accidental. Marsh, a demographer, is more cautious: she notes that it says nothing about survival during migration itself, which no one has yet measured directly.\n\nBoth agree that conservation on the breeding grounds alone is unlikely to be sufficient. Their disagreement concerns how much of the decline the loss of wintering forest can explain, a share that, Marsh insists, cannot be settled until mortality on the journey is known.",
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "What can be inferred about the early explanation of the decline?",
+          "options": [
+            "It was confirmed when numbers kept falling after the ban.",
+            "It was proposed after the wintering forests had been located.",
+            "It traced eggshell thinning to residues in the coastal forests.",
+            "It looked for the cause only in the region where the birds nest."
+          ],
+          "answer_index": 3,
+          "skill": "inference",
+          "explanation": "Early work blamed farms where the birds bred; only after the ban failed did researchers look beyond the breeding grounds.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "The continued fall after the ban is what undermined it."
+            },
+            {
+              "trap": "time_shift",
+              "why": "The tracking studies came later (\"have since shown\")."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Eggshell thinning and residues are in the text, but linked to the farms, not to the forests."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "attributed the decline of the region's songbirds to pesticides applied on the farms where the birds bred",
+              "step": "The early studies blamed a local cause on the breeding grounds."
+            },
+            {
+              "quote": "which led researchers to look beyond the breeding grounds",
+              "step": "Only later did anyone look elsewhere, so the early work had not."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "According to the passage, which statement about the years 1990 to 2010 is accurate?",
+          "options": [
+            "The forests shrank by 44 percent and the birds fell by 41 percent.",
+            "The birds declined by a slightly larger share than their winter forests.",
+            "The birds and their winter forests declined by exactly the same share.",
+            "Pesticide residues on the farms fell by 41 percent."
+          ],
+          "answer_index": 1,
+          "skill": "detail",
+          "explanation": "Forests shrank by 41 percent, birds by 44 percent.",
+          "traps": [
+            {
+              "trap": "distorted_detail",
+              "why": "The two figures are swapped: forests 41, birds 44."
+            },
+            null,
+            {
+              "trap": "too_extreme",
+              "why": "41 and 44 percent are close, not identical."
+            },
+            {
+              "trap": "word_echo",
+              "why": "41 percent is the forest loss; residues fell to trace levels."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "those forests shrank by 41 percent, while the birds' numbers fell by 44 percent",
+              "step": "44 is slightly more than 41."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "In paragraph 2, what does \"it\" refer to in \"it says nothing about survival during migration\"?",
+          "options": [
+            "The tracking work that Ito led",
+            "The period of migration itself",
+            "The demographic data that Marsh collected",
+            "The close match between the two percentages"
+          ],
+          "answer_index": 3,
+          "skill": "reference",
+          "explanation": "\"It\" takes up the parallel Ito relies on.",
+          "traps": [
+            {
+              "trap": "wrong_referent",
+              "why": "Tracking showed where the birds winter; Marsh's point is about what the parallel proves."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Migration is the thing the parallel says nothing about, not the subject of \"it\"."
+            },
+            {
+              "trap": "wrong_attribution",
+              "why": "Marsh is the one making the remark; it is about Ito's parallel."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "Ito, who led the tracking work, argues that the parallel is too close to be accidental",
+              "step": "The last thing mentioned is the parallel between 41 and 44 percent."
+            },
+            {
+              "quote": "she notes that it says nothing about survival during migration itself",
+              "step": "Marsh's caution is that this parallel cannot show what happens on the journey."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "Which statement would Marsh most likely accept?",
+          "options": [
+            "Protecting the breeding grounds will probably not be enough on its own.",
+            "The parallel between forest loss and bird loss cannot be a coincidence.",
+            "Deaths during migration probably explain most of the decline.",
+            "Survival during migration has already been measured with some precision."
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "Both researchers agree that breeding-ground conservation alone is unlikely to be enough.",
+          "traps": [
+            null,
+            {
+              "trap": "wrong_attribution",
+              "why": "That is Ito's argument; Marsh is more cautious."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "She says that mortality on the journey is unknown, not that it dominates."
+            },
+            {
+              "trap": "reversal",
+              "why": "She stresses that no one has measured it directly."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Both agree that conservation on the breeding grounds alone is unlikely to be sufficient",
+              "step": "Marsh shares this point with Ito."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "stem": "Which finding would most weaken Ito's interpretation?",
+          "options": [
+            "Pesticide residues on the farms stayed at trace levels after 2010.",
+            "Birds from the most heavily cleared forests declined the fastest.",
+            "Birds wintering in forests that stayed intact declined just as steeply.",
+            "The wintering forests lie roughly 4,000 kilometres from the farms."
+          ],
+          "answer_index": 2,
+          "skill": "inference",
+          "explanation": "Ito links the decline to forest loss; an equal decline where forests stayed intact would undercut that link.",
+          "traps": [
+            {
+              "trap": "true_but_irrelevant",
+              "why": "This is consistent with the passage and says nothing about the forests."
+            },
+            {
+              "trap": "reversal",
+              "why": "That would strengthen the link Ito draws."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "It repeats a known fact and changes nothing."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Ito, who led the tracking work, argues that the parallel is too close to be accidental",
+              "step": "Ito links the decline to the loss of wintering forest."
+            },
+            {
+              "quote": "Between 1990 and 2010, those forests shrank by 41 percent",
+              "step": "If birds whose forests did not shrink fell just as much, forest loss could not be the cause."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_hard_academic_002",
+      "section": "reading",
+      "task_type": "read_academic_passage",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "title": "Granaries Before Kings",
+      "discipline": "Archaeology",
+      "passage": "Early archaeologists assumed that large-scale grain storage appeared only after kings and bureaucracies had emerged to organize it. Storage, in this view, was a product of the state: rulers collected harvests as tax and stored them to feed soldiers and officials.\n\nExcavations over the past three decades have complicated that sequence. At several sites in the Jordan Valley, purpose-built granaries predate the earliest evidence of monumental architecture by roughly a thousand years, and they were placed between houses rather than inside a single enclosure. Kuijt, who directed some of these digs, concludes that communities stored food collectively long before anyone could compel them to. Others accept the dates but not the conclusion. Rosen points out that granaries between houses could have belonged to individual families, and that this arrangement would leave the same archaeological traces as shared storage.\n\nEven so, the new evidence reverses the direction of the older argument. If storage came first, then surpluses may have created the conditions for inequality and centralized authority, rather than the reverse. It is a striking possibility, although it rests, for now, on a handful of sites whose interpretation remains open.",
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "What can be inferred about the early archaeologists' view?",
+          "options": [
+            "It held that stored surpluses gave rise to kings and bureaucracies.",
+            "It treated storage as a consequence of political centralization, not a cause.",
+            "It placed the first granaries between houses rather than in enclosures.",
+            "It was based on excavations carried out over the past three decades."
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "The early view made storage \"a product of the state\"; the new evidence reverses that direction.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "That is the possibility raised by the new evidence, the reverse of the early view."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "The location between houses comes from the recent excavations."
+            },
+            {
+              "trap": "time_shift",
+              "why": "Those recent excavations are what complicated the early view."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Storage, in this view, was a product of the state",
+              "step": "The early view made storage a result of the state."
+            },
+            {
+              "quote": "the new evidence reverses the direction of the older argument",
+              "step": "The newer reading makes storage the cause, so the old view made it the effect."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "According to the passage, what distinguishes the Jordan Valley granaries?",
+          "options": [
+            "They were built about a thousand years after the first monumental buildings.",
+            "They were all placed inside a single enclosure.",
+            "They show signs of having been guarded by soldiers.",
+            "They are older than the first monumental buildings in the area."
+          ],
+          "answer_index": 3,
+          "skill": "detail",
+          "explanation": "The granaries predate monumental architecture by about a thousand years.",
+          "traps": [
+            {
+              "trap": "distorted_detail",
+              "why": "The order is reversed: they predate monumental architecture by about a thousand years."
+            },
+            {
+              "trap": "word_echo",
+              "why": "The text says they were placed between houses, not inside an enclosure."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "Soldiers appear only in the early view; nothing about guards is reported."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "purpose-built granaries predate the earliest evidence of monumental architecture by roughly a thousand years",
+              "step": "The granaries came first."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "Why does the author mention Rosen's point about individual families?",
+          "options": [
+            "To support Kuijt's claim that storage was organized by the community.",
+            "To show that the same remains are compatible with another reading.",
+            "To prove that the granaries could not have been shared.",
+            "To explain why the granaries were built between the houses."
+          ],
+          "answer_index": 1,
+          "skill": "rhetorical_function",
+          "explanation": "Rosen shows that family storage would leave the same traces as shared storage.",
+          "traps": [
+            {
+              "trap": "wrong_attribution",
+              "why": "Rosen's point questions Kuijt's conclusion; it does not support it."
+            },
+            null,
+            {
+              "trap": "too_extreme",
+              "why": "Rosen says the traces would look the same either way, which proves nothing."
+            },
+            {
+              "trap": "word_echo",
+              "why": "\"Between houses\" is in the text, but Rosen does not explain the location."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Others accept the dates but not the conclusion",
+              "step": "Rosen accepts the dates but disputes Kuijt's reading."
+            },
+            {
+              "quote": "this arrangement would leave the same archaeological traces as shared storage",
+              "step": "Family storage and shared storage would look identical, so the evidence fits both."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "What is the author's attitude toward the idea that storage came before centralized authority?",
+          "options": [
+            "Fully convinced that it settles the question for the whole region.",
+            "Dismissive, since Rosen has shown the dates to be wrong.",
+            "Interested, but careful to note how limited the evidence still is.",
+            "Cautiously favorable, though doubtful that the dates are right"
+          ],
+          "answer_index": 2,
+          "skill": "attitude",
+          "explanation": "\"A striking possibility\", but it \"rests, for now, on a handful of sites\".",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "The author stresses that it rests on a handful of sites."
+            },
+            {
+              "trap": "reversal",
+              "why": "Rosen accepts the dates; the author calls the idea striking."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "Everyone accepts the dates; the author's caution is about how few sites there are."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "It is a striking possibility",
+              "step": "The author finds the idea interesting."
+            },
+            {
+              "quote": "it rests, for now, on a handful of sites whose interpretation remains open",
+              "step": "But the author limits it: few sites, open interpretation."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "stem": "Which discovery would most strengthen Kuijt's conclusion against Rosen's objection?",
+          "options": [
+            "Granaries whose access was clearly shared by several neighboring houses.",
+            "Granaries dated several centuries earlier than the current finds.",
+            "Granaries each connected to a single house by a private doorway.",
+            "Monumental buildings found close to some of the granaries."
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "Rosen questions shared ownership; shared access would answer that objection.",
+          "traps": [
+            null,
+            {
+              "trap": "true_but_irrelevant",
+              "why": "Rosen accepts the dates; an older date does not show who owned the granaries."
+            },
+            {
+              "trap": "reversal",
+              "why": "That would support Rosen's family-storage reading."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Monumental architecture concerns the dating debate, not shared versus family use."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Kuijt, who directed some of these digs, concludes that communities stored food collectively",
+              "step": "Kuijt needs evidence of collective storage."
+            },
+            {
+              "quote": "granaries between houses could have belonged to individual families",
+              "step": "Rosen's objection is about ownership, so evidence of shared access answers it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_hard_academic_003",
+      "section": "reading",
+      "task_type": "read_academic_passage",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "title": "What the Sleeping Brain Rehearses",
+      "discipline": "Psychology",
+      "passage": "Early sleep researchers regarded the sleeping brain as largely idle, a system recovering from the day's effort. Memories, they assumed, were either retained or lost according to how firmly they had been learned while awake.\n\nThat picture changed when recordings from rats revealed that hippocampal cells which fired in a particular sequence while an animal ran a maze fired again, in the same order, during the following sleep. The replay was faster than the original experience, and it was most frequent after the tasks that the animals had found hardest. Studies in people later reported a related effect: participants who slept after learning a list of word pairs recalled about 12 percent more of them than participants who stayed awake for the same period.\n\nThe size of that benefit is now debated. A large replication found an advantage of only 7 percent, and some researchers argue that much of the original effect reflected tiredness in the waking group rather than any gain from sleep. Defenders of the replay account reply that a smaller effect is still an effect. They point out that the critics do not dispute the rat recordings, which remain difficult to explain without some active process during sleep.",
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "What can be inferred about the rat recordings and the early view of sleep?",
+          "options": [
+            "The recordings showed activity that an idle brain should not display.",
+            "The recordings confirmed that the sleeping brain mostly recovers from effort.",
+            "The recordings showed rats running mazes faster after a night of sleep.",
+            "The recordings showed that rats need more sleep after a hard task."
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "Replay of waking sequences contradicts the idea of an idle sleeping brain.",
+          "traps": [
+            null,
+            {
+              "trap": "reversal",
+              "why": "They showed active replay, which changed that picture."
+            },
+            {
+              "trap": "word_echo",
+              "why": "\"Faster\" describes the replay itself, not the rats' later performance."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "Hard tasks led to more frequent replay, not to longer sleep."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Early sleep researchers regarded the sleeping brain as largely idle",
+              "step": "The early view: nothing much happens in sleep."
+            },
+            {
+              "quote": "fired again, in the same order, during the following sleep",
+              "step": "The rat cells replayed waking sequences, which is not idleness."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "According to the passage, what did the large replication find?",
+          "options": [
+            "Sleepers recalled about 12 percent more than people who stayed awake.",
+            "People who stayed awake recalled about 7 percent more than sleepers.",
+            "Sleepers recalled about 7 percent more word pairs than people who stayed awake.",
+            "Tired participants recalled 7 percent fewer word pairs than rested ones."
+          ],
+          "answer_index": 2,
+          "skill": "detail",
+          "explanation": "The replication found an advantage of only 7 percent.",
+          "traps": [
+            {
+              "trap": "distorted_detail",
+              "why": "12 percent is the original result; the replication found 7."
+            },
+            {
+              "trap": "reversal",
+              "why": "The advantage still went to the sleepers."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "Tiredness is the critics' explanation, not what the replication measured."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "A large replication found an advantage of only 7 percent",
+              "step": "The replication found a 7 percent advantage for sleep."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "In paragraph 2, \"it\" in \"it was most frequent after the tasks\" refers to",
+          "options": [
+            "the faster replay of the waking sequence",
+            "the original experience in the maze",
+            "the hardest task the animals performed",
+            "the recall of word pairs by participants"
+          ],
+          "answer_index": 0,
+          "skill": "reference",
+          "explanation": "Both clauses are about the replay.",
+          "traps": [
+            null,
+            {
+              "trap": "wrong_referent",
+              "why": "The maze run happened once; it is the replay whose frequency varied."
+            },
+            {
+              "trap": "word_echo",
+              "why": "The hard tasks are what the replay followed, not the referent."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "Word pairs concern the human studies in the next sentence."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "The replay was faster than the original experience, and it was most frequent after the tasks",
+              "step": "The subject of both clauses is the replay."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "Which statement would the defenders of the replay account most likely accept?",
+          "options": [
+            "The rat recordings alone prove that sleep improves human memory.",
+            "Most of the original effect probably reflected tiredness, not sleep.",
+            "The replication failed because it used a smaller sample than the original.",
+            "Part of the 12 percent effect may have come from tiredness."
+          ],
+          "answer_index": 3,
+          "skill": "inference",
+          "explanation": "The defenders concede that the effect is smaller, so part of the original may be an artifact.",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "They say the recordings are hard to explain without an active process, not that they prove a human benefit."
+            },
+            {
+              "trap": "wrong_attribution",
+              "why": "That is the critics' claim; defenders only accept a smaller effect."
+            },
+            {
+              "trap": "word_echo",
+              "why": "The replication is described as large; the defenders do not attack it."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "Defenders of the replay account reply that a smaller effect is still an effect",
+              "step": "They concede the effect is smaller than first reported."
+            },
+            {
+              "quote": "some researchers argue that much of the original effect reflected tiredness in the waking group",
+              "step": "Accepting a smaller effect leaves room for part of it to be tiredness."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "stem": "Why does the passage end by mentioning that the critics do not dispute the rat recordings?",
+          "options": [
+            "To show that the word-pair effect is as large as first reported.",
+            "To show that the active-sleep case does not rest on word pairs alone",
+            "To show that the critics now accept the original 12 percent figure.",
+            "To show that rats sleep longer after the tasks they find hardest"
+          ],
+          "answer_index": 1,
+          "skill": "rhetorical_function",
+          "explanation": "The uncontested rat evidence supports active sleep independently of the human effect size.",
+          "traps": [
+            {
+              "trap": "partial_scope",
+              "why": "The recordings are independent of the size of the word-pair effect, which is still debated."
+            },
+            null,
+            {
+              "trap": "wrong_attribution",
+              "why": "The critics question that figure; they only leave the rat data unchallenged."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Hard tasks are mentioned for the frequency of replay, not for sleep itself."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "the critics do not dispute the rat recordings",
+              "step": "The animal evidence is not in question."
+            },
+            {
+              "quote": "which remain difficult to explain without some active process during sleep",
+              "step": "So the active-sleep idea survives even if the human effect shrinks."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_hard_academic_004",
+      "section": "reading",
+      "task_type": "read_academic_passage",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "title": "Where Creoles Come From",
+      "discipline": "Linguistics",
+      "passage": "Creoles are languages that arise when speakers of several languages are brought together and develop a shared means of communication, which children then acquire as a first language. Early scholars regarded them as simplified or broken versions of European languages, a judgment that said more about colonial attitudes than about the languages themselves.\n\nTwo modern accounts compete to explain their structure. Bickerton proposed that children exposed only to an unstable contact variety rebuild it according to an innate blueprint, which would explain why creoles from different continents share features such as marking tense with separate particles. Mufwene rejects the idea of a special creole grammar. In his view, creoles take most of their features from the languages present at their formation, selected through ordinary competition among speakers, and the shared features reflect the similar mixtures of languages that colonial economies assembled.\n\nThe evidence is difficult to weigh, because the earliest stages are rarely documented. A recently studied case partly favors Mufwene: a creole whose formation was recorded in letters shows features traceable to the languages of its first speakers. It does not settle the matter, however, since its children were never cut off from those languages, as Bickerton's account requires.",
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "How does the author regard the early scholars' judgment of creoles?",
+          "options": [
+            "As an accurate account that later research has refined",
+            "As a reflection of prejudice rather than of linguistic evidence",
+            "As a useful description of how simplified contact varieties develop",
+            "As an early version of Bickerton's innate blueprint"
+          ],
+          "answer_index": 1,
+          "skill": "attitude",
+          "explanation": "The judgment \"said more about colonial attitudes than about the languages themselves\".",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "The author says it reflected colonial attitudes, not the languages."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "\"Simplified\" is the early judgment the author rejects."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "Nothing links the early judgment to Bickerton's theory."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "a judgment that said more about colonial attitudes than about the languages themselves",
+              "step": "The author attributes the judgment to attitudes, not evidence."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "According to Mufwene, why do creoles on different continents share features?",
+          "options": [
+            "Children rebuild contact varieties according to an innate blueprint.",
+            "Speakers compete to adopt the features of a special creole grammar.",
+            "Separate tense particles spread from one colony to the others.",
+            "Similar combinations of languages were brought together in each place."
+          ],
+          "answer_index": 3,
+          "skill": "detail",
+          "explanation": "For Mufwene, shared features reflect similar mixtures of languages.",
+          "traps": [
+            {
+              "trap": "wrong_attribution",
+              "why": "That is Bickerton's explanation."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Mufwene rejects a special creole grammar; competition selects features from existing languages."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "Tense particles illustrate shared features; nothing says they spread between colonies."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "the shared features reflect the similar mixtures of languages that colonial economies assembled",
+              "step": "Mufwene's reason is similar language mixtures."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "Why does the recently studied case only partly favor Mufwene?",
+          "options": [
+            "Its features cannot be traced to the languages of its first speakers.",
+            "Its children were never isolated from the source languages.",
+            "Its letters record only a late stage of the creole's formation.",
+            "It shows that no creole has ever developed from an innate blueprint."
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "The case fits Mufwene but does not test Bickerton, whose account requires children cut off from the source languages.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "They can be traced, which is why it favors Mufwene at all."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "The letters recorded the formation itself."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "One case cannot show that, and the author says it does not settle the matter."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "a creole whose formation was recorded in letters shows features traceable to the languages of its first speakers",
+              "step": "The case fits Mufwene's view."
+            },
+            {
+              "quote": "since its children were never cut off from those languages, as Bickerton's account requires",
+              "step": "But it is not a test of Bickerton's account, whose condition is isolation."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "In the final paragraph, \"its\" in \"its children were never cut off\" refers to",
+          "options": [
+            "Bickerton's account of creole formation",
+            "the earliest stage of a creole",
+            "the creole recorded in letters",
+            "Mufwene's view of competition among speakers"
+          ],
+          "answer_index": 2,
+          "skill": "reference",
+          "explanation": "\"Its\" continues the creole recorded in letters.",
+          "traps": [
+            {
+              "trap": "wrong_referent",
+              "why": "An account has no children; the sentence continues the recorded case."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Earliest stages are mentioned in general, not the specific case."
+            },
+            null,
+            {
+              "trap": "wrong_attribution",
+              "why": "The sentence is still about the studied creole, not a theory."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "A recently studied case partly favors Mufwene: a creole whose formation was recorded in letters",
+              "step": "The subject of the last sentences is this creole."
+            },
+            {
+              "quote": "It does not settle the matter, however, since its children were never cut off from those languages",
+              "step": "\"Its children\" are the children of that creole's community."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "stem": "Which finding would most strengthen Bickerton's account?",
+          "options": [
+            "Isolated children producing the shared features on their own",
+            "Creoles on different continents marking tense with separate particles",
+            "Features of every creole traced to the languages of its first speakers",
+            "Letters showing that early speakers competed over which words to use"
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "Bickerton's account predicts that isolated children produce the shared features themselves.",
+          "traps": [
+            null,
+            {
+              "trap": "partial_scope",
+              "why": "That shared feature is what both accounts try to explain; it does not choose between them."
+            },
+            {
+              "trap": "reversal",
+              "why": "That would favor Mufwene."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Competition among speakers is part of Mufwene's account."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "children exposed only to an unstable contact variety rebuild it according to an innate blueprint",
+              "step": "Bickerton's claim concerns children without full input."
+            },
+            {
+              "quote": "as Bickerton's account requires",
+              "step": "Isolated children developing the shared features would test it directly."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_hard_academic_005",
+      "section": "reading",
+      "task_type": "read_academic_passage",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "title": "Whose Water?",
+      "discipline": "Astronomy",
+      "passage": "Earth formed too close to the Sun for water ice to survive in the material from which it was built, so its oceans must have arrived later or been retained in some other way. For decades, the leading candidates were comets, which contain large amounts of ice. Astronomers test such ideas by comparing the ratio of deuterium, a heavy form of hydrogen, to ordinary hydrogen.\n\nEarth's oceans have a ratio of about 156 deuterium atoms per million hydrogen atoms. Most comets measured so far show ratios near 300, roughly double, which seemed to rule them out. In 2011, however, a comet from the Jupiter family showed a ratio of 161, close to Earth's value, and the comet hypothesis was revived. Three years later, a spacecraft measured another comet of the same family at 530, far higher than any before.\n\nMost researchers now favor asteroids, whose water-bearing minerals have ratios near Earth's. Some, however, argue that Earth may have kept part of its own water locked in minerals from the start, which would make the question of delivery less pressing. Neither view excludes the other, since the oceans could have more than one source.",
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "What can be inferred from the measurement made three years after 2011?",
+          "options": [
+            "Comets from the same family do not share a single typical ratio.",
+            "It confirmed that Jupiter-family comets match the ratio of Earth's oceans.",
+            "It found a ratio of 161 per million, close to Earth's value.",
+            "It showed that the spacecraft's earlier measurements had been wrong."
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "Two comets of the same family gave 161 and 530.",
+          "traps": [
+            null,
+            {
+              "trap": "reversal",
+              "why": "530 is far from Earth's 156; it undercut that idea."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "161 was the 2011 comet; the later one was 530."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Nothing says earlier measurements were wrong; the spacecraft measured a new comet."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "a comet from the Jupiter family showed a ratio of 161",
+              "step": "One Jupiter-family comet was close to Earth."
+            },
+            {
+              "quote": "another comet of the same family at 530",
+              "step": "Another one of the same family was far higher, so the family varies."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "Which ratio does the passage give for most comets measured so far?",
+          "options": [
+            "About 156 deuterium atoms per million hydrogen atoms",
+            "About 161 deuterium atoms per million, as in 2011",
+            "About twice the ratio found in Earth's oceans",
+            "More than three times the ratio of any asteroid"
+          ],
+          "answer_index": 2,
+          "skill": "detail",
+          "explanation": "Most comets are near 300, roughly double Earth's 156.",
+          "traps": [
+            {
+              "trap": "distorted_detail",
+              "why": "156 is Earth's ratio."
+            },
+            {
+              "trap": "word_echo",
+              "why": "161 is the single 2011 comet, not most comets."
+            },
+            null,
+            {
+              "trap": "too_extreme",
+              "why": "The passage gives no such comparison for asteroids."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Most comets measured so far show ratios near 300, roughly double",
+              "step": "Near 300 is roughly double Earth's 156."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "Why does the author mention the comet measured in 2011?",
+          "options": [
+            "To explain why the comet idea was taken seriously again for a time",
+            "To prove that Earth's oceans came from comets after all",
+            "To show that Jupiter-family comets contain the most ice",
+            "To show the view that most researchers hold today"
+          ],
+          "answer_index": 0,
+          "skill": "rhetorical_function",
+          "explanation": "The 2011 ratio revived the comet hypothesis, which later lost ground to asteroids.",
+          "traps": [
+            null,
+            {
+              "trap": "too_extreme",
+              "why": "The later measurement at 530 weakened the idea again."
+            },
+            {
+              "trap": "word_echo",
+              "why": "The amount of ice in that family is not discussed."
+            },
+            {
+              "trap": "time_shift",
+              "why": "Most researchers now favor asteroids."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "the comet hypothesis was revived",
+              "step": "The 2011 result brought the idea back."
+            },
+            {
+              "quote": "Most researchers now favor asteroids",
+              "step": "Only for a time, since the current favorite is asteroids."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "What is the author's attitude toward the competing explanations in the last paragraph?",
+          "options": [
+            "The minority view should be rejected because most researchers favor asteroids.",
+            "Only one of them can be correct, and the evidence will soon decide.",
+            "Delivery has become a less pressing question than it once was.",
+            "They need not be rivals, since several sources are possible."
+          ],
+          "answer_index": 3,
+          "skill": "attitude",
+          "explanation": "\"Neither view excludes the other.\"",
+          "traps": [
+            {
+              "trap": "wrong_attribution",
+              "why": "The author reports the majority view but does not reject the other."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "The author says neither view excludes the other."
+            },
+            {
+              "trap": "word_echo",
+              "why": "That is the consequence some researchers draw, not the author's own position."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "Neither view excludes the other, since the oceans could have more than one source",
+              "step": "The author treats the views as compatible."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "stem": "Which finding would most weaken the case for asteroids?",
+          "options": [
+            "More asteroid minerals measured with ratios near 156",
+            "Asteroid minerals turning out to have ratios close to 300",
+            "A new comet from another family measured at about 300",
+            "Water found locked in minerals inside the young Earth"
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "The asteroid case rests on Earth-like ratios; comet-like ratios would undercut it.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "That would strengthen the asteroid case."
+            },
+            null,
+            {
+              "trap": "true_but_irrelevant",
+              "why": "That fits what is known of most comets and leaves the asteroid case untouched."
+            },
+            {
+              "trap": "word_echo",
+              "why": "That supports the other view without contradicting the asteroid ratios."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Most researchers now favor asteroids, whose water-bearing minerals have ratios near Earth's",
+              "step": "The asteroid case rests on ratios close to Earth's 156."
+            },
+            {
+              "quote": "Most comets measured so far show ratios near 300, roughly double, which seemed to rule them out",
+              "step": "A ratio near 300 is what ruled comets out."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_hard_academic_006",
+      "section": "reading",
+      "task_type": "read_academic_passage",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "title": "Print and the Reformation",
+      "discipline": "History",
+      "passage": "Historians long assumed that the printing press made the religious upheavals of the sixteenth century possible. Without cheap pamphlets, the argument ran, reformers could never have reached the thousands who embraced their ideas. The claim draws strength from numbers: in the 1520s, writings by Luther alone accounted for roughly a fifth of all titles printed in German.\n\nMore recent work qualifies the picture. Most people in the German lands could not read, and literacy in towns, where it was highest, probably did not exceed 30 percent. Scribner argued that pamphlets reached the majority mainly through sermons, songs and images, so that print worked through oral channels rather than replacing them. Others go further and claim that the movement would have spread anyway through preaching. Few historians accept this stronger view, because the speed with which identical arguments appeared in distant cities is difficult to explain without printed texts.\n\nWhat emerges is a less heroic role for the press. It multiplied the reformers' voices, but it did so largely by supplying material to preachers and singers, who carried it to audiences that could not have read it themselves.",
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "What can be inferred about how most people learned of the reformers' arguments?",
+          "options": [
+            "They usually read the pamphlets themselves in their own homes.",
+            "They learned mainly through the titles printed in German.",
+            "They usually heard printed material repeated by someone who could read it.",
+            "They learned only through preaching that owed nothing to print."
+          ],
+          "answer_index": 2,
+          "skill": "inference",
+          "explanation": "Most were illiterate, and print reached them through sermons, songs and images.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "Most people could not read."
+            },
+            {
+              "trap": "word_echo",
+              "why": "The share of titles shows how much Luther printed, not how people learned."
+            },
+            null,
+            {
+              "trap": "too_extreme",
+              "why": "That is the stronger view most historians reject."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Most people in the German lands could not read",
+              "step": "Most could not read the pamphlets."
+            },
+            {
+              "quote": "print worked through oral channels rather than replacing them",
+              "step": "So printed arguments reached them by being preached, sung or shown."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "Which figure does the passage give for literacy?",
+          "options": [
+            "In towns, probably at most about three in ten people could read.",
+            "About one person in five could read in the German lands.",
+            "Literacy was highest in the countryside, at about 30 percent.",
+            "Exactly 30 percent of all Germans could read in the 1520s."
+          ],
+          "answer_index": 0,
+          "skill": "detail",
+          "explanation": "Town literacy \"probably did not exceed 30 percent\".",
+          "traps": [
+            null,
+            {
+              "trap": "distorted_detail",
+              "why": "One fifth is Luther's share of printed titles."
+            },
+            {
+              "trap": "word_echo",
+              "why": "It was highest in towns."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "Thirty percent is an upper estimate for towns only."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "literacy in towns, where it was highest, probably did not exceed 30 percent",
+              "step": "Thirty percent is a probable maximum for towns."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "Why does the author mention the speed with which identical arguments appeared in distant cities?",
+          "options": [
+            "To support the claim that preaching alone would have spread the movement",
+            "To show that singers and preachers travelled quickly between cities",
+            "To give the main reason why the stronger view is rarely accepted",
+            "To show that literacy rose quickly in the larger cities"
+          ],
+          "answer_index": 2,
+          "skill": "rhetorical_function",
+          "explanation": "Speed and identical wording are hard to explain without print, so the stronger view is rejected.",
+          "traps": [
+            {
+              "trap": "wrong_attribution",
+              "why": "This evidence is used against that claim."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Speed concerns identical texts, which point to print, not travelling performers."
+            },
+            null,
+            {
+              "trap": "partial_scope",
+              "why": "Literacy rates are not linked to the speed of diffusion."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Few historians accept this stronger view",
+              "step": "The stronger view is the preaching-alone claim."
+            },
+            {
+              "quote": "because the speed with which identical arguments appeared in distant cities is difficult to explain without printed texts",
+              "step": "Speed and identical wording point to print."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "Which statement would Scribner most likely accept?",
+          "options": [
+            "The movement would have spread just as fast without any printed texts.",
+            "Print mattered, but mostly through people who read it aloud.",
+            "Pamphlets probably replaced sermons as the main way to reach people.",
+            "Songs and images were less important than the printed titles of Luther."
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "For Scribner, print reached the majority through oral channels.",
+          "traps": [
+            {
+              "trap": "wrong_attribution",
+              "why": "That is the stronger view of others, not Scribner's."
+            },
+            null,
+            {
+              "trap": "reversal",
+              "why": "He argued that print worked through oral channels rather than replacing them."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Songs and images are, for him, how print reached the majority."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Scribner argued that pamphlets reached the majority mainly through sermons, songs and images",
+              "step": "For Scribner, print reached people orally."
+            },
+            {
+              "quote": "print worked through oral channels rather than replacing them",
+              "step": "So print mattered, but through speakers and singers."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "stem": "How does the author characterize the role of the printing press?",
+          "options": [
+            "Negligible, since the movement spread through preaching alone",
+            "Decisive, because it allowed reformers to address readers directly",
+            "Important, but mainly because it let people read for themselves",
+            "Real but more modest than earlier historians claimed"
+          ],
+          "answer_index": 3,
+          "skill": "attitude",
+          "explanation": "\"A less heroic role\", yet it \"multiplied the reformers' voices\".",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "The author says the press multiplied the reformers' voices."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "Most could not read; the press worked through preachers and singers."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Most people could not read; the press worked through oral channels."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "What emerges is a less heroic role for the press",
+              "step": "Less than earlier historians thought."
+            },
+            {
+              "quote": "It multiplied the reformers' voices",
+              "step": "But still a real role."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_hard_academic_007",
+      "section": "reading",
+      "task_type": "read_academic_passage",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "title": "The Minimum Wage Puzzle",
+      "discipline": "Economics",
+      "passage": "Introductory textbooks long taught that a minimum wage set above the market rate must reduce employment: if labor becomes more expensive, employers buy less of it. Early studies seemed to agree, finding modest job losses among teenagers after increases.\n\nIn the 1990s, Card and Krueger compared fast-food restaurants in two neighboring states, one of which had just raised its minimum wage. Employment in the state that raised it did not fall; if anything, it rose slightly relative to its neighbor. Their explanation was that many employers have some power to set wages, because workers cannot easily change jobs. Under those conditions, a higher wage can attract applicants who would otherwise stay out of the labor market.\n\nCritics, notably Neumark and Wascher, reanalyzed the question with payroll records and reported small losses instead. The disagreement has narrowed since. Most economists now accept that moderate increases have little effect on employment, while maintaining that large ones, relative to local wages, are likely to cost jobs. Where exactly the threshold lies is still disputed, and it probably differs between a city with high wages and a rural region where the same minimum would bind far more firmly.",
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "What can be inferred about the textbook view from the Card and Krueger study?",
+          "options": [
+            "It was confirmed by the fall in employment in the state that raised its wage.",
+            "It was based on records from fast-food restaurants in two states.",
+            "It has been abandoned by economists for wage increases of every size.",
+            "It overlooked employers' power to set wages."
+          ],
+          "answer_index": 3,
+          "skill": "inference",
+          "explanation": "Their explanation relies on employer power to set wages, absent from the textbook reasoning.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "Employment there did not fall."
+            },
+            {
+              "trap": "word_echo",
+              "why": "The restaurants belong to Card and Krueger's study, not to the textbook view."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "Most still expect large increases to cost jobs."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "if labor becomes more expensive, employers buy less of it",
+              "step": "The textbook view assumes a competitive market."
+            },
+            {
+              "quote": "many employers have some power to set wages, because workers cannot easily change jobs",
+              "step": "Card and Krueger's explanation rests on employer power, which the textbook view left out."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "In paragraph 2, the word \"it\" in \"it rose slightly relative to its neighbor\" refers to",
+          "options": [
+            "the minimum wage in the neighboring state",
+            "employment in the state that raised its minimum wage",
+            "the number of fast-food restaurants in the study",
+            "employment among teenagers after earlier increases"
+          ],
+          "answer_index": 1,
+          "skill": "reference",
+          "explanation": "\"It\" continues the subject of the sentence: employment in that state.",
+          "traps": [
+            {
+              "trap": "wrong_referent",
+              "why": "The neighbor's wage did not change; the sentence is about employment."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "Restaurants were the sample, not what rose."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "Teenagers belong to the early studies."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Employment in the state that raised it did not fall; if anything, it rose slightly",
+              "step": "\"It\" continues \"employment in the state that raised it\"."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "According to the passage, what did Neumark and Wascher report?",
+          "options": [
+            "Small job gains, based on payroll records",
+            "No change in employment, based on restaurant surveys",
+            "Large job losses wherever wages rose above market rates",
+            "Small job losses, based on payroll records"
+          ],
+          "answer_index": 3,
+          "skill": "detail",
+          "explanation": "They \"reported small losses\" using payroll records.",
+          "traps": [
+            {
+              "trap": "distorted_detail",
+              "why": "They reported losses, not gains."
+            },
+            {
+              "trap": "wrong_attribution",
+              "why": "That was Card and Krueger's finding and method."
+            },
+            {
+              "trap": "word_echo",
+              "why": "\"Market rate\" is the textbook view; their reported losses were small."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "reanalyzed the question with payroll records and reported small losses instead",
+              "step": "Payroll records, small losses."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "Which statement would most economists today most likely accept?",
+          "options": [
+            "The same minimum could matter little in one region and cost jobs in another.",
+            "Raising the minimum wage never affects employment.",
+            "Every increase reduces employment, as the textbooks taught.",
+            "The threshold is likely the same in high-wage cities and rural regions."
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "Effects depend on the increase relative to local wages, so one minimum can have different effects.",
+          "traps": [
+            null,
+            {
+              "trap": "too_extreme",
+              "why": "They expect large increases to cost jobs."
+            },
+            {
+              "trap": "wrong_attribution",
+              "why": "They accept that moderate increases have little effect."
+            },
+            {
+              "trap": "word_echo",
+              "why": "The author says it probably differs."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "large ones, relative to local wages, are likely to cost jobs",
+              "step": "What counts as large depends on local wages."
+            },
+            {
+              "quote": "a rural region where the same minimum would bind far more firmly",
+              "step": "So one minimum can be moderate in a city and large in a rural region."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "stem": "Which finding would most support Card and Krueger's explanation?",
+          "options": [
+            "Workers moving easily between many competing employers in the area",
+            "Teenagers in a large city losing jobs after a minimum-wage increase",
+            "New applicants appearing after a raise where employers are few",
+            "Restaurants in both states paying exactly the same wages"
+          ],
+          "answer_index": 2,
+          "skill": "inference",
+          "explanation": "Their mechanism predicts new applicants where employers have power over wages.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "Their explanation needs workers who cannot easily change jobs."
+            },
+            {
+              "trap": "true_but_irrelevant",
+              "why": "That supports the critics, and concerns a different setting."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "Identical wages would remove the comparison the study relied on."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "many employers have some power to set wages, because workers cannot easily change jobs",
+              "step": "The mechanism: employer power where workers have few options."
+            },
+            {
+              "quote": "a higher wage can attract applicants who would otherwise stay out of the labor market",
+              "step": "Its prediction: more applicants after an increase."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_hard_academic_008",
+      "section": "reading",
+      "task_type": "read_academic_passage",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "title": "Feathers Before Flight",
+      "discipline": "Paleontology",
+      "passage": "Feathers were once considered the defining feature of birds, and it was natural to assume that they had evolved for flight. Archaeopteryx, discovered in 1861, seemed to confirm the idea: it combined a reptilian skeleton with fully formed flight feathers.\n\nSince the 1990s, however, quarries in northeastern China have yielded dinosaurs covered in simple filaments and branched plumes. Most of these animals were small ground-dwelling predators, and some, such as the giant Yutyrannus, weighed over a ton, far too heavy to leave the ground. The feathers could not have evolved for flight in animals that never flew, so other functions must have come first. Insulation is the most frequently proposed; display is another, supported by pigment structures that suggest striking color patterns.\n\nThese finds do not mean that flight played no part in feather evolution. The asymmetric vanes that make a feather an efficient airfoil appear only in later species that were close to the origin of birds. In other words, feathers seem to have been adapted for flight rather than invented for it, much as a structure built for one purpose can later be recruited for another.",
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "What can be inferred about Archaeopteryx from the passage as a whole?",
+          "options": [
+            "It shows that feathers first evolved in animals that could fly.",
+            "It is a later stage in feather evolution than it once appeared to be.",
+            "It was a ground-dwelling predator covered in simple filaments.",
+            "It was discovered in the Chinese quarries in the 1990s."
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "Flight feathers appear only in later species; simpler feathers came first.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "Earlier feathered dinosaurs could not fly."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "Filaments describe the Chinese dinosaurs; it had fully formed flight feathers."
+            },
+            {
+              "trap": "time_shift",
+              "why": "It was discovered in 1861; the Chinese finds came later."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "it combined a reptilian skeleton with fully formed flight feathers",
+              "step": "Archaeopteryx already had flight feathers."
+            },
+            {
+              "quote": "The asymmetric vanes that make a feather an efficient airfoil appear only in later species",
+              "step": "Flight feathers come late, after simpler ones, so Archaeopteryx is a late stage."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "Why does the author mention Yutyrannus?",
+          "options": [
+            "To show that all feathered dinosaurs were very large",
+            "To show that feathers helped heavy predators leave the ground",
+            "To show that display was the first function of feathers",
+            "To give an example of a feathered animal unable to fly"
+          ],
+          "answer_index": 3,
+          "skill": "rhetorical_function",
+          "explanation": "Its weight shows that feathers existed in animals that could not fly.",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "Most were small ground-dwelling predators."
+            },
+            {
+              "trap": "word_echo",
+              "why": "It was \"far too heavy to leave the ground\"."
+            },
+            {
+              "trap": "partial_scope",
+              "why": "Display is one proposal; Yutyrannus shows only that feathers came before flight."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "weighed over a ton, far too heavy to leave the ground",
+              "step": "A feathered animal that could not fly."
+            },
+            {
+              "quote": "The feathers could not have evolved for flight in animals that never flew",
+              "step": "This supports the claim that other functions came first."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "Which evidence does the passage give for display as a function of feathers?",
+          "options": [
+            "The thickness of feathers on the largest species",
+            "Structures that preserve traces of colorful patterns",
+            "Asymmetric vanes found on small ground-dwelling predators",
+            "The behavior of modern birds during courtship"
+          ],
+          "answer_index": 1,
+          "skill": "detail",
+          "explanation": "Display is \"supported by pigment structures that suggest striking color patterns\".",
+          "traps": [
+            {
+              "trap": "wrong_attribution",
+              "why": "Thickness would point to insulation, and is not reported."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "Asymmetric vanes appear only in later species and concern flight."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "Modern birds are not used as evidence here."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "display is another, supported by pigment structures that suggest striking color patterns",
+              "step": "Pigment structures suggest color patterns."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "Which statement would the author most likely accept?",
+          "options": [
+            "Flight played no part at all in the history of feathers.",
+            "Feathers were invented for flight and later used for warmth.",
+            "Flight shaped feathers once they existed, even if it did not create them.",
+            "Feathers were recruited for insulation by the earliest birds."
+          ],
+          "answer_index": 2,
+          "skill": "inference",
+          "explanation": "Feathers were \"adapted for flight rather than invented for it\".",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "The author says the finds do not mean that."
+            },
+            {
+              "trap": "reversal",
+              "why": "The order is reversed: other functions came first."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "Insulation probably came first, in non-flying dinosaurs."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "These finds do not mean that flight played no part in feather evolution",
+              "step": "The author concedes a role for flight."
+            },
+            {
+              "quote": "feathers seem to have been adapted for flight rather than invented for it",
+              "step": "Flight modified existing feathers."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "stem": "Which discovery would most weaken the author's conclusion?",
+          "options": [
+            "Asymmetric flight feathers on a dinosaur older than any with simple filaments",
+            "More large non-flying dinosaurs covered in simple filaments",
+            "Pigment structures showing that a small predator was brightly colored",
+            "A new specimen of Archaeopteryx found in Europe"
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "The conclusion depends on flight feathers appearing after simpler ones.",
+          "traps": [
+            null,
+            {
+              "trap": "reversal",
+              "why": "That would strengthen the conclusion."
+            },
+            {
+              "trap": "word_echo",
+              "why": "That supports display, consistent with the author."
+            },
+            {
+              "trap": "true_but_irrelevant",
+              "why": "Another specimen of a known animal changes nothing about the order of features."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "The asymmetric vanes that make a feather an efficient airfoil appear only in later species",
+              "step": "The conclusion depends on flight feathers coming late."
+            },
+            {
+              "quote": "feathers seem to have been adapted for flight rather than invented for it",
+              "step": "Very early flight feathers would suggest they were invented for flight."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_hard_academic_009",
+      "section": "reading",
+      "task_type": "read_academic_passage",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "title": "More Lanes, Same Traffic",
+      "discipline": "Urban Studies",
+      "passage": "When a congested highway is widened, drivers at first enjoy shorter journeys. Within a few years, however, traffic usually returns to its former level. Planners in the mid-twentieth century treated congestion as a shortage of road space that construction could cure, and many cities built accordingly.\n\nEconomists later described the pattern as induced demand. New capacity lowers the time cost of driving, so people make trips they previously avoided, choose more distant homes and jobs, and switch from buses or trains. Duranton and Turner, comparing American metropolitan areas, found that a 10 percent increase in highway lanes was followed by roughly a 10 percent increase in vehicle travel, leaving congestion largely unchanged.\n\nSome transport engineers object that this does not make widening useless. More people are now able to travel, they argue, and those trips have value even if each one is no faster. Duranton and Turner do not deny this; their point is that widening fails at the goal for which it is usually justified. Pricing, by contrast, charges drivers for the delay they impose on others, and cities that have adopted it have reduced congestion without adding lanes.",
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "What can be inferred about the mid-twentieth-century planners?",
+          "options": [
+            "They did not expect new road space to change how much people drive.",
+            "They expected widening to increase the number of trips people make.",
+            "They charged drivers for the delay they imposed on others.",
+            "They knew that traffic would return but built roads anyway."
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "Treating congestion as a shortage to cure assumes demand would not respond to new capacity.",
+          "traps": [
+            null,
+            {
+              "trap": "reversal",
+              "why": "That is the later idea of induced demand."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Pricing is the later alternative described at the end."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "They treated congestion as a shortage that construction could cure."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Planners in the mid-twentieth century treated congestion as a shortage of road space that construction could cure",
+              "step": "They saw road space as the fix."
+            },
+            {
+              "quote": "New capacity lowers the time cost of driving, so people make trips they previously avoided",
+              "step": "That cure only works if demand stays fixed, which they assumed."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "What did Duranton and Turner find?",
+          "options": [
+            "A 10 percent increase in travel followed a 1 percent increase in lanes.",
+            "Congestion fell sharply after lanes were added.",
+            "Vehicle travel grew in about the same proportion as lane capacity.",
+            "Cities that added 10 percent more lanes reduced bus travel by 10 percent."
+          ],
+          "answer_index": 2,
+          "skill": "detail",
+          "explanation": "About 10 percent more lanes, about 10 percent more travel.",
+          "traps": [
+            {
+              "trap": "distorted_detail",
+              "why": "Both figures were about 10 percent."
+            },
+            {
+              "trap": "reversal",
+              "why": "Congestion was left largely unchanged."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "Switching from buses is one mechanism, not their measured result."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "a 10 percent increase in highway lanes was followed by roughly a 10 percent increase in vehicle travel",
+              "step": "Lanes and travel rose by about the same share."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "In paragraph 3, \"this\" in \"Duranton and Turner do not deny this\" refers to",
+          "options": [
+            "the value of the additional trips that wider roads allow",
+            "the claim that widening makes journeys faster",
+            "the delay that drivers impose on others",
+            "their own finding that congestion was unchanged"
+          ],
+          "answer_index": 0,
+          "skill": "reference",
+          "explanation": "\"This\" takes up the engineers' point that the extra trips have value.",
+          "traps": [
+            null,
+            {
+              "trap": "wrong_referent",
+              "why": "The engineers concede that trips are no faster."
+            },
+            {
+              "trap": "word_echo",
+              "why": "That phrase belongs to the later sentence on pricing."
+            },
+            {
+              "trap": "wrong_attribution",
+              "why": "\"This\" takes up the engineers' objection, not their finding."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "More people are now able to travel, they argue, and those trips have value even if each one is no faster",
+              "step": "The engineers' point is the value of the extra trips."
+            },
+            {
+              "quote": "Duranton and Turner do not deny this",
+              "step": "\"This\" concedes that point."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "What is the author's attitude toward highway widening as a cure for congestion?",
+          "options": [
+            "Hostile, since the additional trips it allows have no value",
+            "Supportive, since more people are able to travel",
+            "Skeptical, since the extra trips it allows have little value",
+            "Skeptical, since the evidence shows it fails at its stated aim"
+          ],
+          "answer_index": 3,
+          "skill": "attitude",
+          "explanation": "Widening \"fails at the goal for which it is usually justified\".",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "The author reports that Duranton and Turner do not deny their value."
+            },
+            {
+              "trap": "reversal",
+              "why": "That is the engineers' objection, and it is about a different goal."
+            },
+            {
+              "trap": "word_echo",
+              "why": "The value of the extra trips is not denied; the doubt concerns congestion."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "leaving congestion largely unchanged",
+              "step": "Evidence: congestion did not improve."
+            },
+            {
+              "quote": "widening fails at the goal for which it is usually justified",
+              "step": "The author endorses that widening fails as a cure."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "stem": "Which finding would most weaken the induced-demand explanation?",
+          "options": [
+            "Cities where drivers moved farther from work after roads were widened",
+            "Cities that widened highways and saw travel stay flat while delays fell",
+            "Cities where pricing reduced congestion without new lanes",
+            "Cities where bus ridership was already low before widening"
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "Induced demand predicts rising travel and unchanged congestion.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "That is one of the mechanisms the explanation predicts."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "That supports pricing, not a counterexample to induced demand."
+            },
+            {
+              "trap": "true_but_irrelevant",
+              "why": "Low prior ridership does not test whether demand rises with capacity."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "New capacity lowers the time cost of driving, so people make trips they previously avoided",
+              "step": "Induced demand predicts more travel after widening."
+            },
+            {
+              "quote": "leaving congestion largely unchanged",
+              "step": "Flat travel and lower delays would contradict both predictions."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_hard_academic_010",
+      "section": "reading",
+      "task_type": "read_academic_passage",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "title": "The Cleaned Ceiling",
+      "discipline": "Art History",
+      "passage": "When restorers removed centuries of candle soot and old varnish from a Renaissance fresco cycle in a northern Italian chapel, the colors that emerged were startlingly bright: acid greens, pinks and oranges where viewers had long admired somber browns. For generations, critics had praised the painter's dark, sculptural palette as the expression of a brooding temperament.\n\nThe cleaning divided specialists. Its critics argued that the restorers had also removed a final layer of glaze that the painter himself applied to soften the colors, and that the bright surface was therefore a modern invention. The restorers replied that chemical analysis found no such glaze beneath the grime, only glue applied during an earlier restoration in the eighteenth century.\n\nThe analysis has largely persuaded scholars, though not all, and the episode has had a lasting effect on how the painter is studied. Books that interpreted his supposed gloom as a key to his character now read as accounts of the soot rather than of the man. The more general lesson, many historians suggest, is that a description of an artwork is only as reliable as the condition of the object it describes.",
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "What can be inferred about the critics who praised the painter's dark palette?",
+          "options": [
+            "They probably identified the colors the painter had chosen.",
+            "They knew that a layer of glaze softened the colors.",
+            "They were partly describing grime rather than paint.",
+            "They wrote after the restorers had removed the soot."
+          ],
+          "answer_index": 2,
+          "skill": "inference",
+          "explanation": "The \"supposed gloom\" turned out to be largely soot.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "The cleaning revealed bright colors, not dark ones."
+            },
+            {
+              "trap": "word_echo",
+              "why": "The glaze is the claim of the cleaning's critics, and analysis found none."
+            },
+            null,
+            {
+              "trap": "time_shift",
+              "why": "They praised the dark palette for generations before the cleaning."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "viewers had long admired somber browns",
+              "step": "The dark palette was what viewers saw before cleaning."
+            },
+            {
+              "quote": "Books that interpreted his supposed gloom as a key to his character now read as accounts of the soot",
+              "step": "So the darkness they described came largely from soot."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "According to the restorers, what lay beneath the grime?",
+          "options": [
+            "Glue left by an eighteenth-century restoration",
+            "A final glaze applied by the painter himself",
+            "A layer of old varnish over acid greens and pinks",
+            "Glue applied by the painter to protect the colors"
+          ],
+          "answer_index": 0,
+          "skill": "detail",
+          "explanation": "Analysis found \"only glue applied during an earlier restoration in the eighteenth century\".",
+          "traps": [
+            null,
+            {
+              "trap": "wrong_attribution",
+              "why": "That was the critics' claim, which analysis did not confirm."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Varnish was removed with the soot; the restorers' finding was glue."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "The glue came from an eighteenth-century restoration, not from the painter."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "chemical analysis found no such glaze beneath the grime, only glue applied during an earlier restoration in the eighteenth century",
+              "step": "The restorers found glue from an eighteenth-century restoration."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "In paragraph 3, \"the man\" in \"rather than of the man\" refers to",
+          "options": [
+            "the restorer who removed the soot",
+            "the critic who defended the dark palette",
+            "the painter of the fresco cycle",
+            "the author of the books about his gloom"
+          ],
+          "answer_index": 2,
+          "skill": "reference",
+          "explanation": "The books interpreted the painter's character; \"the man\" is the painter.",
+          "traps": [
+            {
+              "trap": "wrong_referent",
+              "why": "The books interpreted the painter's character."
+            },
+            {
+              "trap": "wrong_attribution",
+              "why": "The critics praised the palette; the books were about the painter."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "The books were accounts \"of the man\" they studied, the painter."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Books that interpreted his supposed gloom as a key to his character",
+              "step": "\"His character\" is the painter's."
+            },
+            {
+              "quote": "now read as accounts of the soot rather than of the man",
+              "step": "\"The man\" is the same painter."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "What is the author's attitude toward the restorers' position?",
+          "options": [
+            "Entirely convinced, since every specialist now agrees with them",
+            "Largely accepting, while noting that some scholars still disagree",
+            "Doubtful, since the bright surface may be a modern invention",
+            "Largely accepting, although the glue may date from the painter's time"
+          ],
+          "answer_index": 1,
+          "skill": "attitude",
+          "explanation": "\"Largely persuaded scholars, though not all\"; the gloom is \"supposed\".",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "The analysis persuaded scholars \"though not all\"."
+            },
+            null,
+            {
+              "trap": "wrong_attribution",
+              "why": "That is the cleaning critics' view, not the author's."
+            },
+            {
+              "trap": "word_echo",
+              "why": "The glue came from an eighteenth-century restoration, not from the painter."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "The analysis has largely persuaded scholars, though not all",
+              "step": "Mostly accepted, with a reservation."
+            },
+            {
+              "quote": "Books that interpreted his supposed gloom",
+              "step": "\"Supposed\" shows the author doubts the old view."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "stem": "Which discovery would most strengthen the critics of the cleaning?",
+          "options": [
+            "Analysis showing that the uncleaned sections contain only glue and soot",
+            "Eighteenth-century records describing the colors as dark and somber",
+            "Other painters of the period using bright acid greens",
+            "Traces of an original glaze found on parts of the fresco left uncleaned"
+          ],
+          "answer_index": 3,
+          "skill": "inference",
+          "explanation": "The critics' case needs an original glaze, which analysis has not found.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "That would support the restorers."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Those records may describe the grime the earlier restoration left."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "Period practice is not discussed and does not prove what this painter did."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "the restorers had also removed a final layer of glaze that the painter himself applied",
+              "step": "The critics' case depends on a lost glaze."
+            },
+            {
+              "quote": "chemical analysis found no such glaze beneath the grime",
+              "step": "Finding the glaze where cleaning did not reach would answer that."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_hard_academic_011",
+      "section": "reading",
+      "task_type": "read_academic_passage",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "title": "Microbes and Weight",
+      "discipline": "Biology",
+      "passage": "In a series of experiments in the 2000s, researchers transplanted gut bacteria from obese mice into mice raised without any microbes. The recipients gained more fat than mice that received bacteria from lean donors, although both groups ate the same amount of food. The results suggested that microbes themselves could promote weight gain, perhaps by extracting more energy from food.\n\nThe idea spread quickly, and early studies in humans reported that obese people carried a different balance of the two main groups of gut bacteria. Later and larger human studies, however, found the difference inconsistent: in some populations it was absent, and in others it ran in the opposite direction. Walters, reviewing the evidence, concluded that diet probably explains much of what had been attributed to the microbes, since people who eat differently also host different bacteria.\n\nThe mouse findings themselves have held up well, but critics note that germ-free mice are an unusual model. Their immune systems and intestines develop abnormally, so a transplant may have effects in them that it would not have in an ordinary animal. The causal role of bacteria in human obesity is therefore plausible but unproven, and the most cited figures came from animals that no person resembles.",
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "What can be inferred about the early human studies?",
+          "options": [
+            "They have largely been confirmed by later studies.",
+            "They transplanted bacteria from obese people into germ-free mice.",
+            "They showed that bacteria cause obesity in every population.",
+            "Diet may explain part of the pattern they reported."
+          ],
+          "answer_index": 3,
+          "skill": "inference",
+          "explanation": "Walters attributes much of the early pattern to diet.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "Later studies found the difference inconsistent."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Transplants were done between mice."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "Later studies found the difference absent or reversed in some populations."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "early studies in humans reported that obese people carried a different balance",
+              "step": "The early studies found a bacterial difference."
+            },
+            {
+              "quote": "diet probably explains much of what had been attributed to the microbes, since people who eat differently also host different bacteria",
+              "step": "Diet could have produced that difference."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "In the transplant experiments, how did the two groups of recipient mice differ?",
+          "options": [
+            "Those with bacteria from lean donors gained more fat.",
+            "Those with bacteria from obese donors gained more fat on the same diet.",
+            "Those with bacteria from obese donors ate more food.",
+            "Those with bacteria from obese donors developed abnormal immune systems."
+          ],
+          "answer_index": 1,
+          "skill": "detail",
+          "explanation": "Recipients of obese donors' bacteria gained more fat on the same food.",
+          "traps": [
+            {
+              "trap": "distorted_detail",
+              "why": "The obese donors' bacteria produced more fat gain."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "Both groups ate the same amount."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "Abnormal immunity is a feature of all germ-free mice, not a difference between groups."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "The recipients gained more fat than mice that received bacteria from lean donors, although both groups ate the same amount",
+              "step": "Obese donors' bacteria led to more fat on the same diet."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "In paragraph 3, \"them\" in \"may have effects in them\" refers to",
+          "options": [
+            "people with obesity",
+            "the critics of the mouse model",
+            "the bacteria from lean donors",
+            "germ-free mice"
+          ],
+          "answer_index": 3,
+          "skill": "reference",
+          "explanation": "\"Them\" continues \"germ-free mice\".",
+          "traps": [
+            {
+              "trap": "wrong_referent",
+              "why": "The sentence concerns the mouse model."
+            },
+            {
+              "trap": "word_echo",
+              "why": "The critics make the point; \"them\" is the mice."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "The transplant is given to the mice; the effects occur in the mice."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "germ-free mice are an unusual model. Their immune systems and intestines develop abnormally",
+              "step": "The subject is germ-free mice."
+            },
+            {
+              "quote": "so a transplant may have effects in them",
+              "step": "\"Them\" continues the germ-free mice."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "Why does the author mention that the immune systems of germ-free mice develop abnormally?",
+          "options": [
+            "To explain why the results may not apply to ordinary animals",
+            "To suggest that the transplant results were never reproduced",
+            "To show how bacteria extract more energy from food",
+            "To explain why obese people host different bacteria"
+          ],
+          "answer_index": 0,
+          "skill": "rhetorical_function",
+          "explanation": "The abnormal development means effects may not occur in ordinary animals.",
+          "traps": [
+            null,
+            {
+              "trap": "reversal",
+              "why": "The mouse findings \"have held up well\"."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Energy extraction is the proposed mechanism, not the point here."
+            },
+            {
+              "trap": "partial_scope",
+              "why": "Human differences are discussed in paragraph 2, not here."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Their immune systems and intestines develop abnormally",
+              "step": "The model animals are unusual."
+            },
+            {
+              "quote": "a transplant may have effects in them that it would not have in an ordinary animal",
+              "step": "So the results may not generalize."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "stem": "What is the author's position on the causal role of bacteria in human obesity?",
+          "options": [
+            "It has been ruled out by the larger human studies.",
+            "It is well established by the mouse transplant results.",
+            "It remains open, though it is not implausible.",
+            "It remains open, though the human studies have largely disproved it"
+          ],
+          "answer_index": 2,
+          "skill": "attitude",
+          "explanation": "\"Plausible but unproven.\"",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "The author calls it plausible."
+            },
+            {
+              "trap": "wrong_attribution",
+              "why": "The author calls it unproven because the mice are unusual."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "The human studies found inconsistent differences; the author still calls the idea plausible."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "The causal role of bacteria in human obesity is therefore plausible but unproven",
+              "step": "Plausible, but not established."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_hard_academic_012",
+      "section": "reading",
+      "task_type": "read_academic_passage",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "title": "How Much Did Foragers Work?",
+      "discipline": "Anthropology",
+      "passage": "In the 1960s, the anthropologist Marshall Sahlins described hunter-gatherers as the original affluent society. Drawing on studies of groups in southern Africa and northern Australia, he estimated that foragers needed only fifteen to twenty hours a week to obtain food, far less than the forty hours of an industrial worker, and he concluded that they enjoyed abundant leisure.\n\nLater fieldwork challenged the comparison more than the numbers. Researchers pointed out that the early estimates counted only hunting and gathering, leaving out the time spent processing food, making tools and fetching water. Once these tasks were included, the total for some groups rose to roughly thirty-five to forty-five hours, close to the industrial figure. Hawkes and her colleagues also noted that many of the original observations had been made in short visits during favorable seasons.\n\nEven so, the debate has not simply reversed Sahlins's conclusion. Foragers' work was often spread across the day in irregular bouts, interrupted by conversation and rest, and it was rarely directed by others. Some anthropologists therefore argue that the more revealing contrast concerns the control people had over their time, rather than the number of hours they worked.",
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "What can be inferred about Sahlins's estimate of fifteen to twenty hours?",
+          "options": [
+            "It included the time spent processing food and making tools.",
+            "It probably left out part of the work foragers did.",
+            "It was based on forty hours of observation in each group.",
+            "It was probably based on fieldwork done after the 1960s."
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "Leaving out processing, tools and water understated total work.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "Those tasks were left out."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "Forty hours is the industrial worker's week."
+            },
+            {
+              "trap": "time_shift",
+              "why": "Sahlins drew on earlier studies; the later fieldwork challenged him."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "the early estimates counted only hunting and gathering, leaving out the time spent processing food",
+              "step": "Some work was not counted."
+            },
+            {
+              "quote": "the total for some groups rose to roughly thirty-five to forty-five hours",
+              "step": "Counting it raises the total considerably."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "According to the passage, what total did later fieldwork find for some groups?",
+          "options": [
+            "Roughly fifteen to twenty hours a week",
+            "Exactly forty hours, the same as an industrial worker",
+            "About forty-five hours spent hunting and gathering alone",
+            "Roughly thirty-five to forty-five hours a week"
+          ],
+          "answer_index": 3,
+          "skill": "detail",
+          "explanation": "\"Roughly thirty-five to forty-five hours.\"",
+          "traps": [
+            {
+              "trap": "distorted_detail",
+              "why": "That is Sahlins's original estimate."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "The range is approximate and only \"close to\" the industrial figure."
+            },
+            {
+              "trap": "word_echo",
+              "why": "The higher totals include processing, tools and water."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "the total for some groups rose to roughly thirty-five to forty-five hours",
+              "step": "The later totals."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "Why does the author mention that observations were made in short visits during favorable seasons?",
+          "options": [
+            "To show why Sahlins's figures were likely higher than later ones",
+            "To give another reason why the early figures may be too low",
+            "To explain why foragers' work was spread across the day",
+            "To support Sahlins's view that foragers enjoyed abundant leisure"
+          ],
+          "answer_index": 1,
+          "skill": "rhetorical_function",
+          "explanation": "Favorable seasons would make work look lighter than it was over the year.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "His figures were lower."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "The pattern of work is discussed in the last paragraph, for another purpose."
+            },
+            {
+              "trap": "wrong_attribution",
+              "why": "Hawkes raises it as a criticism of the original observations."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "many of the original observations had been made in short visits during favorable seasons",
+              "step": "Good seasons mean less work than average."
+            },
+            {
+              "quote": "Later fieldwork challenged the comparison",
+              "step": "So it adds a second reason why early figures were low."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "Which statement would the anthropologists in the last paragraph most likely accept?",
+          "options": [
+            "Sahlins's original hour estimates were essentially accurate.",
+            "The number of hours worked probably tells us nothing about forager life.",
+            "Foragers may have worked long hours but controlled them more.",
+            "Foragers' work was directed by others during favorable seasons."
+          ],
+          "answer_index": 2,
+          "skill": "inference",
+          "explanation": "They shift the contrast from hours to control over time.",
+          "traps": [
+            {
+              "trap": "wrong_attribution",
+              "why": "They accept the higher totals and shift the comparison."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "They call control the more revealing contrast, not hours meaningless."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "Their work was rarely directed by others."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "the debate has not simply reversed Sahlins's conclusion",
+              "step": "Something of his conclusion survives."
+            },
+            {
+              "quote": "the more revealing contrast concerns the control people had over their time, rather than the number of hours",
+              "step": "Long hours are compatible with greater control."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "stem": "What is the author's view of the later criticism of Sahlins?",
+          "options": [
+            "It revises his figures without overturning his conclusion.",
+            "It shows that his conclusion was entirely mistaken.",
+            "It confirms his comparison with industrial workers.",
+            "It concerns his numbers far more than his comparison."
+          ],
+          "answer_index": 0,
+          "skill": "attitude",
+          "explanation": "The criticism revises the comparison, but \"has not simply reversed\" his conclusion.",
+          "traps": [
+            null,
+            {
+              "trap": "too_extreme",
+              "why": "\"The debate has not simply reversed Sahlins's conclusion.\""
+            },
+            {
+              "trap": "reversal",
+              "why": "It challenged that comparison."
+            },
+            {
+              "trap": "word_echo",
+              "why": "The passage says it challenged the comparison more than the numbers."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Later fieldwork challenged the comparison more than the numbers",
+              "step": "The criticism mainly affects his comparison."
+            },
+            {
+              "quote": "Even so, the debate has not simply reversed Sahlins's conclusion",
+              "step": "But his conclusion is not fully overturned."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_hard_daily_001",
+      "section": "reading",
+      "task_type": "read_in_daily_life",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "stimulus": {
+        "format": "schedule",
+        "title": "Campus Shuttle — Winter Timetable",
+        "table": {
+          "columns": [
+            "Route",
+            "Weekdays",
+            "Saturdays",
+            "Sundays"
+          ],
+          "rows": [
+            [
+              "North Loop",
+              "every 15 min, 7:00–22:00",
+              "every 30 min, 9:00–18:00",
+              "no service"
+            ],
+            [
+              "Station Express",
+              "every 20 min, 6:30–20:00",
+              "hourly, 8:00–20:00",
+              "hourly, 10:00–16:00"
+            ],
+            [
+              "Hospital Link",
+              "every 30 min, 6:00–23:00",
+              "every 30 min, 6:00–23:00",
+              "every 30 min, 6:00–23:00"
+            ]
+          ]
+        },
+        "footer": "During the exam period (Jan 8–19), the North Loop runs its weekday timetable on Saturdays. On public holidays, all routes follow the Sunday timetable."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "A student wants to take the North Loop at 20:30 on Saturday, January 13. What should she expect?",
+          "options": [
+            "No bus, as the table shows \"no service\" for the North Loop",
+            "A bus about every 15 minutes, as on weekdays",
+            "A bus every 30 minutes, as on every Saturday of the year",
+            "A bus every 20 minutes, but only until 20:00"
+          ],
+          "answer_index": 1,
+          "skill": "detail",
+          "explanation": "Jan 13 is in the exam period, so the North Loop runs its weekday service, every 15 minutes until 22:00.",
+          "traps": [
+            {
+              "trap": "word_echo",
+              "why": "\"No service\" is the Sunday entry, not Saturday."
+            },
+            null,
+            {
+              "trap": "too_extreme",
+              "why": "During the exam period, Saturdays follow the weekday timetable."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "Those are the Station Express weekday times."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "During the exam period (Jan 8–19), the North Loop runs its weekday timetable on Saturdays",
+              "step": "January 13 is a Saturday in the exam period."
+            },
+            {
+              "quote": "every 15 min, 7:00–22:00",
+              "step": "The weekday timetable runs every 15 minutes until 22:00, so 20:30 is covered."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "Which route can a passenger use at 17:00 on a public holiday that falls on a Monday?",
+          "options": [
+            "All three routes, since a Monday is a weekday",
+            "The North Loop, which then follows its weekday timetable",
+            "The Station Express, which runs hourly until 20:00",
+            "Only the Hospital Link"
+          ],
+          "answer_index": 3,
+          "skill": "inference",
+          "explanation": "Holidays follow the Sunday column: North Loop none, Station Express until 16:00, Hospital Link all day.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "On public holidays all routes follow the Sunday timetable."
+            },
+            {
+              "trap": "word_echo",
+              "why": "That rule applies to Saturdays in the exam period, not to holidays."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "Until 20:00 is its Saturday service; on Sundays it stops at 16:00."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "On public holidays, all routes follow the Sunday timetable",
+              "step": "A holiday Monday uses the Sunday column."
+            },
+            {
+              "quote": "hourly, 10:00–16:00",
+              "step": "On Sundays the Station Express stops at 16:00, and the North Loop has no service, so only the Hospital Link runs at 17:00."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_hard_daily_002",
+      "section": "reading",
+      "task_type": "read_in_daily_life",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "stimulus": {
+        "format": "webpage",
+        "title": "Bookstore Returns Policy",
+        "body": "Textbooks may be returned for a full refund within 14 days of purchase with the receipt. During the first week of each semester, the limit is extended to 21 days. Books must be in the condition in which they were sold: shrink-wrapped books must still be sealed. Digital access codes cannot be refunded once revealed. Without a receipt, returns are accepted for store credit only, at the lowest price charged in the last 30 days."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "A student bought a shrink-wrapped textbook on the second day of the semester and wants to return it, unopened and with the receipt, 18 days later. What will happen?",
+          "options": [
+            "She will get nothing, because the 14-day limit has passed.",
+            "She will get store credit at the lowest price in the last 30 days.",
+            "She will get a full refund only if she returns it within 7 more days.",
+            "She will get a full refund, because the 21-day limit applies."
+          ],
+          "answer_index": 3,
+          "skill": "inference",
+          "explanation": "First-week purchases have 21 days; 18 days is within the limit, and the book is still sealed.",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "Purchases in the first week of the semester have 21 days."
+            },
+            {
+              "trap": "word_echo",
+              "why": "That rule is for returns without a receipt; she has one."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "21 days from purchase; 18 days have passed, so she is within the limit now."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "During the first week of each semester, the limit is extended to 21 days",
+              "step": "She bought it on day two of the semester, so she has 21 days."
+            },
+            {
+              "quote": "shrink-wrapped books must still be sealed",
+              "step": "It is unopened, so the condition rule is met."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "A student lost his receipt. He paid $90 for a book that has sold for $72 for most of the past month. What can he expect?",
+          "options": [
+            "A cash refund of $90 if he returns the book within 14 days",
+            "Store credit of $72, not a cash refund",
+            "Store credit of $90, the price he paid when he bought it",
+            "Nothing, since stores never accept returns without a receipt"
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "No receipt means store credit at the lowest price of the last 30 days: $72.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "Without a receipt, only store credit is possible."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "Credit is given at the lowest price of the last 30 days."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "This store accepts them for store credit."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Without a receipt, returns are accepted for store credit only",
+              "step": "No cash refund without a receipt."
+            },
+            {
+              "quote": "at the lowest price charged in the last 30 days",
+              "step": "The lowest recent price was $72."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "According to the policy, which of the following can never be refunded?",
+          "options": [
+            "A shrink-wrapped book returned within 14 days",
+            "A book whose price dropped in the last 30 days",
+            "A book bought during the first week of the semester",
+            "A digital access code that has been revealed"
+          ],
+          "answer_index": 3,
+          "skill": "detail",
+          "explanation": "Revealed access codes cannot be refunded.",
+          "traps": [
+            {
+              "trap": "partial_scope",
+              "why": "A sealed book returned in time can be refunded."
+            },
+            {
+              "trap": "word_echo",
+              "why": "The 30-day price only sets store credit without a receipt; it does not ban refunds."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "Those books have a longer limit, not a ban."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "Digital access codes cannot be refunded once revealed",
+              "step": "A revealed code is the only item with no refund."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_hard_daily_003",
+      "section": "reading",
+      "task_type": "read_in_daily_life",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "stimulus": {
+        "format": "email",
+        "title": "Lab safety training",
+        "meta": [
+          {
+            "label": "From",
+            "value": "Dr. Okafor, Chemistry Department"
+          },
+          {
+            "label": "To",
+            "value": "CHEM 210 students"
+          }
+        ],
+        "body": "All students must complete safety training before their first lab session. Training takes place in Room 114 on Monday at 9:00 or Wednesday at 14:00, and you only need to attend one. Bring your student ID and closed-toe shoes; students without them will not be admitted. Your first lab session is the following Friday.\n\nCorrection: the Wednesday session has moved to Thursday at 14:00 in Room 210, because Room 114 is being refitted. The Monday session is unchanged."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "A student cannot attend on Monday. Where and when should she go?",
+          "options": [
+            "Room 114 on Wednesday at 14:00",
+            "Room 210 on Friday, before her first lab session",
+            "Room 210 on Thursday at 14:00",
+            "Room 114 on Thursday at 14:00"
+          ],
+          "answer_index": 2,
+          "skill": "inference",
+          "explanation": "The correction moves the second session to Thursday, 14:00, Room 210.",
+          "traps": [
+            {
+              "trap": "time_shift",
+              "why": "That session was moved; the correction replaces it."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Friday is the first lab session, not training."
+            },
+            null,
+            {
+              "trap": "distorted_detail",
+              "why": "The Thursday session is in Room 210, because Room 114 is being refitted."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "the Wednesday session has moved to Thursday at 14:00 in Room 210",
+              "step": "The only other session is now Thursday in Room 210."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "A student attends the Monday session without closed-toe shoes. What is the consequence?",
+          "options": [
+            "He is turned away and must attend the Thursday session.",
+            "He can attend Monday's training and bring the shoes on Friday.",
+            "He will have to wait until the next semester to take the course.",
+            "He will be sent to Room 114 to collect a pair of shoes."
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "Without closed-toe shoes he is not admitted; the Thursday session is still before the Friday lab.",
+          "traps": [
+            null,
+            {
+              "trap": "reversal",
+              "why": "Students without them \"will not be admitted\" to training."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "Another session remains, on Thursday."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Room 114 is the training room; nothing is said about providing shoes."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "students without them will not be admitted",
+              "step": "No shoes, no training on Monday."
+            },
+            {
+              "quote": "The Monday session is unchanged",
+              "step": "The other session, now Thursday, is still before Friday's lab."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_hard_daily_004",
+      "section": "reading",
+      "task_type": "read_in_daily_life",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "stimulus": {
+        "format": "invoice",
+        "title": "Riverside Residence — Room Charges, Spring Term",
+        "table": {
+          "columns": [
+            "Item",
+            "Rate",
+            "Notes"
+          ],
+          "rows": [
+            [
+              "Single room",
+              "$2,400 per term",
+              "due Jan 15"
+            ],
+            [
+              "Double room",
+              "$1,800 per term",
+              "due Jan 15"
+            ],
+            [
+              "Late payment fee",
+              "$50",
+              "added Feb 1 if unpaid"
+            ],
+            [
+              "Early move-out",
+              "50% of remaining rent",
+              "waived with a medical certificate"
+            ]
+          ]
+        },
+        "footer": "Students who switch from a single to a double room before Feb 1 are refunded the difference; after Feb 1, no refund is given."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "A student in a single room pays nothing until February 3 and then moves to a double room. What does she owe for the term?",
+          "options": [
+            "$1,850, the double rate plus the late fee",
+            "$2,400, since the late payment fee is waived",
+            "$1,800, since switching rooms cancels the earlier charge",
+            "$2,450, with no refund for the switch"
+          ],
+          "answer_index": 3,
+          "skill": "inference",
+          "explanation": "$2,400 plus the $50 late fee; switching after Feb 1 brings no refund.",
+          "traps": [
+            {
+              "trap": "distorted_detail",
+              "why": "She switched after Feb 1, so she keeps paying the single rate."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Waivers apply to early move-out with a medical certificate, not to late fees."
+            },
+            {
+              "trap": "reversal",
+              "why": "After Feb 1, no refund is given for switching."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "added Feb 1 if unpaid",
+              "step": "Unpaid on Feb 1, so the $50 fee is added to the $2,400."
+            },
+            {
+              "quote": "after Feb 1, no refund is given",
+              "step": "Switching on Feb 3 brings no refund of the difference."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "A student with half the term's rent still to run leaves early for medical reasons and provides a certificate. What does he pay for the remaining months?",
+          "options": [
+            "The full remaining rent, as for any early departure",
+            "Nothing for the remaining rent",
+            "50% of the remaining rent, as listed in the table",
+            "A cancellation fee set by the residence manager"
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "The 50% early move-out charge is waived with a medical certificate.",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "The early move-out charge is 50%, and it can be waived."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "That charge is waived with a medical certificate."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "No such fee appears in the charges."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "waived with a medical certificate",
+              "step": "The early move-out charge is waived."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_hard_daily_005",
+      "section": "reading",
+      "task_type": "read_in_daily_life",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "stimulus": {
+        "format": "notice",
+        "title": "Library Group Study Rooms",
+        "body": "Rooms may be booked for up to 2 hours per day per student. Groups of four or more may book a further 2 hours if every member's name is listed on the booking. Bookings not claimed within 15 minutes of the start time are released to the waiting list. From Monday to Thursday after 18:00, rooms are reserved for groups of at least three."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "Two students want a room on Tuesday from 18:30 to 19:30. Can they book it?",
+          "options": [
+            "Yes, because they are within the two-hour daily limit.",
+            "Yes, provided both of their names are listed on the booking.",
+            "No, evening rooms that day are for groups of three or more.",
+            "No, because rooms close at 18:00 from Monday to Thursday."
+          ],
+          "answer_index": 2,
+          "skill": "inference",
+          "explanation": "Tuesday after 18:00 is reserved for groups of at least three.",
+          "traps": [
+            {
+              "trap": "partial_scope",
+              "why": "The time limit is met, but the evening rule also applies."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Listing names earns extra time for groups of four, not evening access."
+            },
+            null,
+            {
+              "trap": "distorted_detail",
+              "why": "Rooms stay open; they are reserved for larger groups."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "From Monday to Thursday after 18:00, rooms are reserved for groups of at least three",
+              "step": "Tuesday at 18:30 falls in that period, and they are only two."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "A group of five lists all members on a booking. What is the longest time it can book in one day?",
+          "options": [
+            "Four hours",
+            "Ten hours, two for each member",
+            "Two hours, the limit per day per student",
+            "Two hours, since a group counts as a single student"
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "Two hours, plus two more for a fully listed group of four or more.",
+          "traps": [
+            null,
+            {
+              "trap": "distorted_detail",
+              "why": "The limit is per booking: two hours plus a further two."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Groups of four or more can book a further two hours."
+            },
+            {
+              "trap": "reversal",
+              "why": "Groups listing all names get extra time, not less."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Rooms may be booked for up to 2 hours per day per student",
+              "step": "The basic limit is two hours."
+            },
+            {
+              "quote": "Groups of four or more may book a further 2 hours if every member's name is listed",
+              "step": "Five listed members add two more: four hours."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "A group arrives 20 minutes after its booking was due to start. What has most likely happened?",
+          "options": [
+            "The group has been banned from booking rooms for the day.",
+            "The booking has been extended by 15 minutes.",
+            "Their room has been released to the waiting list.",
+            "The group will be charged a fee for arriving late."
+          ],
+          "answer_index": 2,
+          "skill": "detail",
+          "explanation": "Unclaimed bookings are released after 15 minutes.",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "Only the booking is released; no ban is mentioned."
+            },
+            {
+              "trap": "word_echo",
+              "why": "15 minutes is the time after which unclaimed rooms are released."
+            },
+            null,
+            {
+              "trap": "outside_knowledge",
+              "why": "No fees are mentioned."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Bookings not claimed within 15 minutes of the start time are released to the waiting list",
+              "step": "After 20 minutes the room is released."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_hard_daily_006",
+      "section": "reading",
+      "task_type": "read_in_daily_life",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "stimulus": {
+        "format": "email",
+        "title": "Conference travel reimbursement",
+        "meta": [
+          {
+            "label": "From",
+            "value": "Graduate Office"
+          },
+          {
+            "label": "To",
+            "value": "Doctoral students"
+          }
+        ],
+        "body": "The department will reimburse up to $600 per student for one conference this academic year. Economy airfare and registration are covered; meals are covered only on days when you present. Submit receipts within 30 days of returning.\n\nPlease note a change to the message above: following a budget review, the limit is now $450, and claims for conferences abroad also require a letter confirming that your paper was accepted."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "A student spent $520 on airfare and registration for a conference in another country. What will she receive if her paper was accepted and she sends the letter?",
+          "options": [
+            "$450",
+            "$520, since that is below the $600 limit",
+            "$450 plus the meals for the days she was abroad",
+            "$600, the maximum for one conference"
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "The new limit, $450, caps her $520 claim.",
+          "traps": [
+            null,
+            {
+              "trap": "time_shift",
+              "why": "The limit was lowered to $450 after the budget review."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Meals are covered only on days when you present, and the total cap is $450."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "$600 is the old limit."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "the limit is now $450",
+              "step": "The cap has been lowered."
+            },
+            {
+              "quote": "claims for conferences abroad also require a letter confirming that your paper was accepted",
+              "step": "With the letter, she can claim up to the cap."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "A student attends a three-day conference and presents on the second day. Which meals can she claim?",
+          "options": [
+            "All meals during the three days",
+            "Meals within 30 days of returning",
+            "Only the meals of the second day",
+            "No meals, since only airfare and registration are covered"
+          ],
+          "answer_index": 2,
+          "skill": "inference",
+          "explanation": "Meals are covered on presentation days only.",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "Meals are covered only on presentation days."
+            },
+            {
+              "trap": "word_echo",
+              "why": "30 days is the deadline for receipts."
+            },
+            null,
+            {
+              "trap": "reversal",
+              "why": "Meals are covered on days when you present."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "meals are covered only on days when you present",
+              "step": "She presents only on day two."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_hard_daily_007",
+      "section": "reading",
+      "task_type": "read_in_daily_life",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "stimulus": {
+        "format": "form",
+        "title": "Course Withdrawal Request",
+        "table": {
+          "columns": [
+            "Week of term",
+            "Procedure",
+            "Transcript",
+            "Fee refund"
+          ],
+          "rows": [
+            [
+              "Weeks 1–2",
+              "withdraw online",
+              "no record",
+              "full refund"
+            ],
+            [
+              "Weeks 3–8",
+              "adviser signature required",
+              "W shown",
+              "50% refund"
+            ],
+            [
+              "Weeks 9–12",
+              "dean's approval required",
+              "W shown",
+              "no refund"
+            ]
+          ]
+        },
+        "footer": "Students on a scholarship must keep at least 12 credits. Any withdrawal that takes them below 12 credits must be approved by the scholarship office, whatever the week."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "In week 5, a student without a scholarship drops a course. What does the withdrawal involve?",
+          "options": [
+            "Dean's approval, a W on her transcript and no refund",
+            "An adviser's signature, a W on her transcript and half the fee back",
+            "Withdrawing online, with nothing on her transcript",
+            "Approval from the scholarship office before anything else"
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "Week 5: adviser signature, W on transcript, 50% refund.",
+          "traps": [
+            {
+              "trap": "distorted_detail",
+              "why": "Those conditions apply in weeks 9 to 12."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "That is the rule for weeks 1 and 2 only."
+            },
+            {
+              "trap": "partial_scope",
+              "why": "That applies only to scholarship students dropping below 12 credits."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Weeks 3–8",
+              "step": "Week 5 falls in the second period."
+            },
+            {
+              "quote": "adviser signature required",
+              "step": "That period needs an adviser's signature, shows a W and refunds 50% of the fee."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "In week 1, a scholarship student taking 13 credits wants to drop a 3-credit course. What is required?",
+          "options": [
+            "Nothing more than withdrawing online",
+            "The dean's approval, as for any change to a scholarship",
+            "Nothing, since the rule only applies after week 2",
+            "Approval from the scholarship office, even though it is week 1"
+          ],
+          "answer_index": 3,
+          "skill": "inference",
+          "explanation": "Dropping to 10 credits needs scholarship-office approval in any week.",
+          "traps": [
+            {
+              "trap": "partial_scope",
+              "why": "Online withdrawal is the week-1 rule, but he would fall below 12 credits."
+            },
+            {
+              "trap": "word_echo",
+              "why": "The dean approves withdrawals in weeks 9 to 12; scholarships need their own office."
+            },
+            {
+              "trap": "reversal",
+              "why": "The rule applies \"whatever the week\"."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "Students on a scholarship must keep at least 12 credits",
+              "step": "13 minus 3 leaves 10, below the minimum."
+            },
+            {
+              "quote": "must be approved by the scholarship office, whatever the week",
+              "step": "So the scholarship office must approve, even in week 1."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_hard_daily_008",
+      "section": "reading",
+      "task_type": "read_in_daily_life",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "stimulus": {
+        "format": "text_messages",
+        "title": "Project group",
+        "messages": [
+          {
+            "sender": "Lena",
+            "time": "09:12",
+            "text": "Draft is due Thursday at noon. Tomas, can you do the methods section by Tuesday evening?"
+          },
+          {
+            "sender": "Tomas",
+            "time": "09:20",
+            "text": "Yes, but I can't get the survey data before Wednesday morning."
+          },
+          {
+            "sender": "Lena",
+            "time": "09:25",
+            "text": "Then do methods by Wednesday 6 pm and I'll merge everything Wednesday night."
+          },
+          {
+            "sender": "Ana",
+            "time": "10:02",
+            "text": "Professor just emailed: deadline moved to Friday noon. Same plan, one day later for everyone?"
+          },
+          {
+            "sender": "Lena",
+            "time": "10:05",
+            "text": "Yes, shift everything by a day."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "When is Tomas now expected to finish the methods section?",
+          "options": [
+            "Tuesday evening, as Lena first asked",
+            "Wednesday at 6 pm, when the survey data is in",
+            "Friday at noon, the new deadline",
+            "Thursday at 6 pm"
+          ],
+          "answer_index": 3,
+          "skill": "inference",
+          "explanation": "Wednesday 6 pm shifted by a day is Thursday 6 pm.",
+          "traps": [
+            {
+              "trap": "time_shift",
+              "why": "That request was replaced twice."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Wednesday 6 pm was the plan before the deadline moved."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "Friday noon is the deadline for the whole draft."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "Then do methods by Wednesday 6 pm",
+              "step": "The revised plan for Tomas."
+            },
+            {
+              "quote": "shift everything by a day",
+              "step": "So Wednesday 6 pm becomes Thursday 6 pm."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "When will Lena merge everything, according to the final plan?",
+          "options": [
+            "Wednesday night, as she said at 09:25",
+            "Thursday night",
+            "Friday at noon, when the draft is due",
+            "Whenever Ana sends the professor's email"
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "Wednesday night shifted by a day is Thursday night.",
+          "traps": [
+            {
+              "trap": "word_echo",
+              "why": "The plan was shifted by a day afterwards."
+            },
+            null,
+            {
+              "trap": "distorted_detail",
+              "why": "That is the deadline, not the merge."
+            },
+            {
+              "trap": "wrong_attribution",
+              "why": "Ana relayed the email; she does not set the merge time."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "I'll merge everything Wednesday night",
+              "step": "The merge was set for Wednesday night."
+            },
+            {
+              "quote": "Yes, shift everything by a day",
+              "step": "Shifted by a day: Thursday night."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_hard_daily_009",
+      "section": "reading",
+      "task_type": "read_in_daily_life",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "stimulus": {
+        "format": "menu",
+        "title": "Faculty Café — Lunch Offers",
+        "table": {
+          "columns": [
+            "Offer",
+            "Price",
+            "Conditions"
+          ],
+          "rows": [
+            [
+              "Soup + bread",
+              "$4.50",
+              "every day"
+            ],
+            [
+              "Main + drink",
+              "$8.00",
+              "weekdays only"
+            ],
+            [
+              "Student meal deal (main, drink, fruit)",
+              "$7.00",
+              "with valid student card, 11:30–14:00"
+            ],
+            [
+              "Refill coffee",
+              "$1.00",
+              "with café mug"
+            ]
+          ]
+        },
+        "footer": "Staff with a faculty card pay student prices on Fridays. Deals cannot be combined."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "A staff member with a faculty card wants a main, a drink and fruit at 12:30 on Friday. What is the lowest price she can pay?",
+          "options": [
+            "$8.00 plus the price of the fruit",
+            "$4.50, the price of soup and bread",
+            "$7.00",
+            "$8.00, since the student deal is for students only"
+          ],
+          "answer_index": 2,
+          "skill": "inference",
+          "explanation": "On Fridays staff pay student prices, and 12:30 is within the deal hours: $7.",
+          "traps": [
+            {
+              "trap": "distorted_detail",
+              "why": "On Fridays staff pay student prices, so the $7 deal applies."
+            },
+            {
+              "trap": "word_echo",
+              "why": "That is a different offer."
+            },
+            null,
+            {
+              "trap": "reversal",
+              "why": "Staff pay student prices on Fridays."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Staff with a faculty card pay student prices on Fridays",
+              "step": "On Friday she can use the student deal."
+            },
+            {
+              "quote": "with valid student card, 11:30–14:00",
+              "step": "12:30 is within the deal's hours."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "A student with a valid card wants a main and a drink at 15:00 on a Tuesday. What does he pay?",
+          "options": [
+            "$8.00",
+            "$7.00 with his student card",
+            "$8.00 plus a $1.00 refill charge",
+            "$4.50, the every-day price"
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "After 14:00 the student deal is over; main and drink cost $8.00.",
+          "traps": [
+            null,
+            {
+              "trap": "word_echo",
+              "why": "The student deal runs only from 11:30 to 14:00."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "The refill offer is optional and needs a café mug."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "$4.50 is soup and bread."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "with valid student card, 11:30–14:00",
+              "step": "At 15:00 the deal has ended."
+            },
+            {
+              "quote": "Main + drink",
+              "step": "So he pays the weekday price of $8.00."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_hard_daily_010",
+      "section": "reading",
+      "task_type": "read_in_daily_life",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "stimulus": {
+        "format": "memo",
+        "title": "Memo — Parking Permits",
+        "meta": [
+          {
+            "label": "From",
+            "value": "Campus Transport Office"
+          },
+          {
+            "label": "To",
+            "value": "Students and staff"
+          }
+        ],
+        "body": "Annual permits cost $240 for staff and $160 for students. Students who live more than 15 km from campus pay half the student price. Permits are valid in Lots A and B; Lot C is reserved for staff until 10:00 each weekday, after which any permit holder may use it. Vehicles parked without a valid permit will be fined $40 per day."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "A student living 22 km from campus buys an annual permit. How much does she pay?",
+          "options": [
+            "$80",
+            "$120, half the staff price",
+            "$160, the student price",
+            "$320, twice the student price for distance"
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "More than 15 km away: half the $160 student price, so $80.",
+          "traps": [
+            null,
+            {
+              "trap": "distorted_detail",
+              "why": "The reduction is half the student price."
+            },
+            {
+              "trap": "word_echo",
+              "why": "She lives more than 15 km away, so she pays half."
+            },
+            {
+              "trap": "reversal",
+              "why": "Distance halves the price; it does not double it."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Students who live more than 15 km from campus pay half the student price",
+              "step": "22 km is more than 15 km: half of $160 is $80."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "A student with a valid permit arrives on Wednesday at 9:30 and only Lot C has spaces. What should he do?",
+          "options": [
+            "Never use Lot C, which is reserved for staff",
+            "Park in Lot C and pay the $40 daily fine",
+            "Wait until 10:00 before parking in Lot C",
+            "Park in Lot C now, since the reservation ends at 9:00"
+          ],
+          "answer_index": 2,
+          "skill": "inference",
+          "explanation": "Lot C opens to any permit holder at 10:00 on weekdays.",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "It is reserved only until 10:00 on weekdays."
+            },
+            {
+              "trap": "word_echo",
+              "why": "The fine is for parking without a valid permit."
+            },
+            null,
+            {
+              "trap": "distorted_detail",
+              "why": "The reservation lasts until 10:00."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Lot C is reserved for staff until 10:00 each weekday",
+              "step": "At 9:30 on Wednesday it is still reserved."
+            },
+            {
+              "quote": "after which any permit holder may use it",
+              "step": "From 10:00 he may park there."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_hard_daily_011",
+      "section": "reading",
+      "task_type": "read_in_daily_life",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "stimulus": {
+        "format": "social_post",
+        "title": "Sports Centre",
+        "body": "Pool update: the main pool will close for repairs from March 3 to March 16. Lane swimming moves to the small pool during that time, from 7:00 to 9:00 and from 18:00 to 21:00 only. Members who swim at least twice a week may request a one-month extension of their membership instead. Update, Feb 28: the repairs will finish a week early, so the main pool reopens on March 10, and extensions now cover two weeks rather than a month."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "A member wants to swim laps at 12:00 on March 12. Where can she swim?",
+          "options": [
+            "Nowhere, since the main pool is closed until March 16",
+            "In the main pool, which will have reopened",
+            "In the small pool, where lane swimming has moved",
+            "In the small pool, if she swims at least twice a week"
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "The update brings the reopening forward to March 10.",
+          "traps": [
+            {
+              "trap": "time_shift",
+              "why": "The update moved the reopening to March 10."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "The small pool hosts laps only during the closure and only at set hours."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "Swimming twice a week concerns membership extensions."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "the main pool reopens on March 10",
+              "step": "By March 12 the main pool is open again."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "A member who swims three times a week asks for an extension after the update. What will he get?",
+          "options": [
+            "One extra month of membership",
+            "Access to the small pool from 7:00 to 9:00",
+            "Nothing, since only members swimming once a week qualify",
+            "Two extra weeks of membership"
+          ],
+          "answer_index": 3,
+          "skill": "inference",
+          "explanation": "He qualifies, and the update reduces extensions to two weeks.",
+          "traps": [
+            {
+              "trap": "time_shift",
+              "why": "Before the update, extensions were a month; now they are two weeks."
+            },
+            {
+              "trap": "word_echo",
+              "why": "That is the lane-swimming schedule, not an extension."
+            },
+            {
+              "trap": "reversal",
+              "why": "Members swimming at least twice a week qualify."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "Members who swim at least twice a week may request a one-month extension",
+              "step": "He qualifies."
+            },
+            {
+              "quote": "extensions now cover two weeks rather than a month",
+              "step": "After the update, the extension is two weeks."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_hard_daily_012",
+      "section": "reading",
+      "task_type": "read_in_daily_life",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "stimulus": {
+        "format": "advertisement",
+        "title": "Language Exchange Programme",
+        "body": "Practise a language with a native speaker and help them with yours. Sessions last one hour: 30 minutes in each language. Registration is free for students; staff pay $20 per term. Participants who miss two sessions without notice are removed from the programme. Pairs are matched by level, so beginners are paired only with partners who have taught before.",
+        "footer": "Registration closes on the second Friday of term."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "A first-time participant who has never taught and is a beginner in Spanish registers. Who will her partner be?",
+          "options": [
+            "Another beginner at the same level",
+            "A professional Spanish teacher hired by the programme",
+            "A native speaker who has never taught before",
+            "A native Spanish speaker who has taught before"
+          ],
+          "answer_index": 3,
+          "skill": "inference",
+          "explanation": "Beginners are paired with native speakers who have taught before.",
+          "traps": [
+            {
+              "trap": "word_echo",
+              "why": "Pairs are matched by level, but beginners get partners who have taught before."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "Partners are participants, not hired teachers."
+            },
+            {
+              "trap": "reversal",
+              "why": "Beginners are paired only with partners who have taught before."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "Practise a language with a native speaker",
+              "step": "Her partner is a native Spanish speaker."
+            },
+            {
+              "quote": "beginners are paired only with partners who have taught before",
+              "step": "As a beginner, she gets an experienced partner."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "A participant has missed one session after warning his partner and one without notice. What happens?",
+          "options": [
+            "He is removed, since he has missed two sessions.",
+            "He stays in the programme for now.",
+            "He must pay $20 to stay in the programme.",
+            "He is removed after the second Friday of term."
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "Removal requires two absences without notice; he has one.",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "Only absences without notice count, and he has one."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "$20 is the staff registration fee."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "That date is when registration closes."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Participants who miss two sessions without notice are removed",
+              "step": "Only one of his absences was without notice."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_hard_ctw_001",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "Urban heat islands",
+      "passage": "Cities are often several degrees warmer than the countryside around them. This difference reflects the combined effect of reduced vegetation, intensive human activity and the thermal capacity of construction materials, which absorb radiation during the day and release it gradually after sunset. Consequently, the temperature difference is usually most pronounced at night rather than in the afternoon. Mitigation strategies therefore increasingly emphasize reflective roofing, the restoration of green spaces and a more deliberate orientation of streets."
+    },
+    {
+      "id": "r_hard_ctw_002",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "Epigenetic inheritance",
+      "passage": "Genes are not the only route by which traits pass between generations. Chemical modifications produced by environmental conditions can alter gene expression without any change in sequence, and such alterations are occasionally transmitted to offspring. The durability of these effects remains controversial, since most marks are erased during early development. Nevertheless, the possibility that experience can leave a heritable trace has prompted a careful reconsideration of the boundary between nature and nurture."
+    },
+    {
+      "id": "r_hard_ctw_003",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "Central bank credibility",
+      "passage": "Central banks rarely control inflation through interest rates alone. Their effectiveness depends substantially on credibility, that is, on the expectation that announced targets will actually be defended when circumstances become difficult. If households anticipate that prices will remain stable, they moderate their demands for wages accordingly, which itself reduces inflationary pressure. For this reason, institutional independence is often regarded as a precondition for successful policy rather than a mere administrative convenience."
+    },
+    {
+      "id": "r_hard_ctw_004",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "Coral symbiosis",
+      "passage": "Reef-building corals live in close partnership with microscopic algae. This association is essentially cooperative: the algae contribute nutrition through photosynthesis, while the coral provides protection and essential compounds in return. When water temperatures rise excessively, however, this cooperation breaks down and the coral expels its partners, a process visible as bleaching. Recovery is possible if conditions normalize quickly, but repeated episodes progressively reduce the resilience of the entire reef and the species that depend on it."
+    },
+    {
+      "id": "r_hard_ctw_005",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "Linguistic relativity",
+      "passage": "Whether language shapes thought has been debated for nearly a century. Initial formulations of this hypothesis attributed fundamental cognitive differences to grammatical variation, a position that experimental evidence has largely failed to support. More moderate versions survive, however, and suggest that habitual distinctions in grammar can influence attention and memory in specific, measurable ways. The question has therefore shifted from whether language determines cognition to how, and under which conditions, it biases it."
+    },
+    {
+      "id": "r_hard_ctw_006",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "Glacial isostasy",
+      "passage": "During the last ice age, enormous glaciers covered much of northern Europe. The accumulation of ice caused considerable depression of the crust, and its gradual elevation has continued since the retreat of the glaciers, slowly lifting the land. In parts of Scandinavia, this rebound still amounts to nearly a centimeter each year. Paradoxically, therefore, some coastlines in the region are retreating from the sea even as global sea levels continue to rise."
+    },
+    {
+      "id": "r_hard_ctw_007",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "The placebo response",
+      "passage": "Patients sometimes improve after receiving treatments that contain no active ingredient. The improvement depends substantially on the expectations of patients, the attentiveness of clinicians and the perceived credibility of the treatment itself. Its existence complicates the evaluation of new drugs, which must demonstrate an effect beyond the improvement produced by expectation alone. Researchers increasingly argue, however, that the placebo response deserves study as a genuine physiological phenomenon rather than mere statistical noise."
+    },
+    {
+      "id": "r_hard_ctw_008",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "Microfinance",
+      "passage": "Small loans to poor entrepreneurs were once promoted as a powerful remedy for poverty. The initial enthusiasm relied heavily on anecdotal accounts, whereas subsequent randomized evaluations produced considerably more modest conclusions about the effectiveness of lending. Access to credit generally increased investment in existing activities but rarely transformed household income in a sustainable manner. Proponents now emphasize flexibility and financial security rather than dramatic growth, a reformulation that critics regard as a quiet retreat from the original promise."
+    },
+    {
+      "id": "r_hard_ctw_009",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "Photosynthetic efficiency",
+      "passage": "Plants convert only a small fraction of the sunlight they receive into chemical energy. The theoretical maximum for this conversion is approximately eleven percent, yet most crops in the field achieve less than two percent because of respiration, photorespiration and the saturation of the photosynthetic machinery at high light intensity. Genetic modifications that accelerate recovery from excess light have produced measurable gains in experimental plots, although their reliability across different climates remains to be established."
+    },
+    {
+      "id": "r_hard_ctw_010",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "Byzantine coinage",
+      "passage": "For several centuries the Byzantine gold coin was accepted far beyond the borders of the empire. Its reputation rested on the remarkable stability of its weight and purity, which successive emperors protected despite repeated financial pressure. When the coinage was finally debased in the eleventh century, the consequences were economic as well as symbolic, since the decline of confidence encouraged merchants to favor alternative currencies. Historians therefore treat the debasement as both a cause and a symptom of imperial weakness."
+    },
+    {
+      "id": "r_hard_ctw_011",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "Neural plasticity",
+      "passage": "The adult brain was long thought to be essentially fixed in its structure. This assumption was gradually abandoned as evidence accumulated that connections between neurons are continually strengthened or weakened by experience, and that some regions can even generate new cells. Such plasticity explains the recovery of function that frequently follows a stroke, although improvement typically depends on intensive and repetitive rehabilitation. The capacity for change, in other words, is real but neither unlimited nor automatic."
+    },
+    {
+      "id": "r_hard_ctw_012",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "Soil carbon",
+      "passage": "Soils store more carbon than the atmosphere and all vegetation combined. The quantity retained in a particular field depends on the balance between the addition of organic material and its decomposition by microorganisms, a balance that cultivation tends to disrupt. Practices such as reduced tillage and permanent cover can partially reverse this loss, but their effectiveness is difficult to verify because changes accumulate slowly and vary considerably within a single field."
+    }
+  ]
+}
