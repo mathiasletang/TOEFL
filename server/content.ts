@@ -56,26 +56,27 @@ function seededRandom(seed: string): () => number {
   };
 }
 
-export function shuffleWithAnswer(options: string[], answer: number, seed: string): { options: string[]; answer_index: number } {
+/** Shuffles the options deterministically; the per-option trap notes, when present, move with their option. */
+export function shuffleWithAnswer<T>(options: string[], answer: number, seed: string, traps?: T[]): { options: string[]; answer_index: number; traps?: T[] } {
   const rnd = seededRandom(seed);
   const idx = options.map((_, i) => i);
   for (let i = idx.length - 1; i > 0; i--) {
     const j = Math.floor(rnd() * (i + 1));
     [idx[i], idx[j]] = [idx[j]!, idx[i]!];
   }
-  return { options: idx.map((i) => options[i]!), answer_index: idx.indexOf(answer) };
+  return { options: idx.map((i) => options[i]!), answer_index: idx.indexOf(answer), ...(traps ? { traps: idx.map((i) => traps[i]!) } : {}) };
 }
 
 function shuffleQ(q: McqQuestion, seed: string): McqQuestion {
   // Keep author order when options are meant to be read in order ("None of …" etc.).
   if (q.options.some((o) => /^(none|all) of/i.test(o))) return q;
-  return { ...q, ...shuffleWithAnswer(q.options, q.answer_index, seed) };
+  return { ...q, ...shuffleWithAnswer(q.options, q.answer_index, seed, q.traps) };
 }
 
 export function canonicalize(ex: Exercise): Exercise {
   switch (ex.task_type) {
     case "listen_choose_response":
-      return { ...ex, ...shuffleWithAnswer(ex.options, ex.answer_index, ex.id) };
+      return { ...ex, ...shuffleWithAnswer(ex.options, ex.answer_index, ex.id, ex.traps) };
     case "read_in_daily_life":
     case "read_academic_passage":
     case "conversation":

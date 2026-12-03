@@ -1947,7 +1947,32 @@
           ],
           "answer_index": 0,
           "skill": "main_idea",
-          "explanation": "\"We cannot publish the piece as it stands\", but if she revises \"we would read the essay again for the spring issue\"."
+          "explanation": "\"We cannot publish the piece as it stands\", but if she revises \"we would read the essay again for the spring issue\".",
+          "traps": [
+            null,
+            {
+              "trap": "reversal",
+              "why": "The essay is not accepted; the editors \"cannot publish the piece as it stands\"."
+            },
+            {
+              "trap": "partial_scope",
+              "why": "Keeps the rejection and drops the explicit invitation to revise."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "January 20 is the deadline for a revision, not the date of a decision."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "We cannot publish the piece as it stands",
+              "step": "The current version is rejected."
+            },
+            {
+              "quote": "should you wish to revise along these lines, we would read the essay again for the spring issue",
+              "step": "A revised version is invited."
+            }
+          ]
         },
         {
           "id": "q2",
@@ -1960,7 +1985,32 @@
           ],
           "answer_index": 0,
           "skill": "inference",
-          "explanation": "The second half \"leans heavily on a single interview\", and the conclusion \"claims rather more than that evidence can carry\"."
+          "explanation": "The second half \"leans heavily on a single interview\", and the conclusion \"claims rather more than that evidence can carry\".",
+          "traps": [
+            null,
+            {
+              "trap": "reversal",
+              "why": "The opening pages were praised as \"the most arresting\"; the weakness is the second half."
+            },
+            {
+              "trap": "word_echo",
+              "why": "\"Ambition\" appears in the email, but as praise, not as a criticism."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "The problem is relying on a single interview, not using interviews instead of published sources."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "The argument of the second half leans heavily on a single interview",
+              "step": "The evidence is thin: one interview."
+            },
+            {
+              "quote": "the conclusion claims rather more than that evidence can carry",
+              "step": "The conclusion goes beyond what that evidence supports."
+            }
+          ]
         },
         {
           "id": "q3",
@@ -1973,8 +2023,36 @@
           ],
           "answer_index": 2,
           "skill": "speaker_intent",
-          "explanation": "The remark introduces the offer to read a revision and marks it as an exception, not a routine courtesy."
+          "explanation": "The remark introduces the offer to read a revision and marks it as an exception, not a routine courtesy.",
+          "traps": [
+            {
+              "trap": "true_but_irrelevant",
+              "why": "The journal is selective, but the remark introduces the offer, not a warning."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "People often soften criticism with an apology, but the editors do not apologize here."
+            },
+            null,
+            {
+              "trap": "wrong_referent",
+              "why": "\"This\" refers to the offer that follows, not to the readers' views; both readers agreed."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "We do not say this to everyone",
+              "step": "The remark marks the offer as an exception."
+            },
+            {
+              "quote": "we would read the essay again for the spring issue",
+              "step": "So the invitation to resubmit is a sign of real interest."
+            }
+          ]
         }
+      ],
+      "tags": [
+        "hard"
       ]
     },
     {
@@ -2000,7 +2078,32 @@
           ],
           "answer_index": 3,
           "skill": "purpose",
-          "explanation": "The registrar gives \"a plainer explanation\" for evening examinations and offers to move one paper for students with three in twenty-four hours."
+          "explanation": "The registrar gives \"a plainer explanation\" for evening examinations and offers to move one paper for students with three in twenty-four hours.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "Evening examinations are kept and justified, not withdrawn."
+            },
+            {
+              "trap": "word_echo",
+              "why": "\"Owe you a plainer explanation\" sounds like an apology, but the post does not admit errors in the timetable."
+            },
+            {
+              "trap": "true_but_irrelevant",
+              "why": "The post responds to the comments; it never asks students to stop."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "we owe you a plainer explanation than the one we gave",
+              "step": "The post explains the evening examinations."
+            },
+            {
+              "quote": "write to us and one will be moved",
+              "step": "It also offers to move a paper for students with three examinations in twenty-four hours."
+            }
+          ]
         },
         {
           "id": "q2",
@@ -2013,8 +2116,36 @@
           ],
           "answer_index": 3,
           "skill": "inference",
-          "explanation": "More hours were \"the only way to avoid placing some students in corridors and offices, as happened last June\", in a passage about students entitled to extra time and the few rooms suitable for them."
+          "explanation": "More hours were \"the only way to avoid placing some students in corridors and offices, as happened last June\", in a passage about students entitled to extra time and the few rooms suitable for them.",
+          "traps": [
+            {
+              "trap": "time_shift",
+              "why": "Evening examinations are the new measure; last June is when the problem happened."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "Cancellations are a plausible consequence, but the post does not mention any."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "Three examinations in twenty-four hours is today's timetable problem, not what happened in June."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "the rooms suitable for them are few",
+              "step": "Students with extra time need suitable rooms, and there are few."
+            },
+            {
+              "quote": "to avoid placing some students in corridors and offices, as happened last June",
+              "step": "Last June some of them sat examinations in corridors and offices."
+            }
+          ]
         }
+      ],
+      "tags": [
+        "hard"
       ]
     },
     {
@@ -2071,7 +2202,32 @@
           ],
           "answer_index": 2,
           "skill": "inference",
-          "explanation": "Felix blames having called the practice sheet \"representative\", and Noor wants sheets \"that don't all look alike\"."
+          "explanation": "Felix blames having called the practice sheet \"representative\", and Noor wants sheets \"that don't all look alike\".",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "Twenty-two of twenty-six made the mistake, and one cited \"as shown in class\"; absence does not explain it."
+            },
+            {
+              "trap": "reversal",
+              "why": "Question 3 was deliberately written so that the formula would not work; it was not an error."
+            },
+            null,
+            {
+              "trap": "wrong_attribution",
+              "why": "The assistants blame their word \"representative\", not the way the formula was taught."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "we did tell them the practice sheet was \"representative.\"",
+              "step": "The students expected the exam to look like the practice sheet."
+            },
+            {
+              "quote": "we write ones that don't all look alike",
+              "step": "Noor wants varied sheets, so both blame practice material that taught one type of problem."
+            }
+          ]
         },
         {
           "id": "q2",
@@ -2084,7 +2240,32 @@
           ],
           "answer_index": 1,
           "skill": "attitude",
-          "explanation": "He says \"we did tell them\" and jokes that their own word caused the damage, which is self-critical irony."
+          "explanation": "He says \"we did tell them\" and jokes that their own word caused the damage, which is self-critical irony.",
+          "traps": [
+            {
+              "trap": "wrong_attribution",
+              "why": "Felix blames the team's wording, not the students."
+            },
+            null,
+            {
+              "trap": "true_but_irrelevant",
+              "why": "The question did work as designed, but his remark is about the team's share of the blame."
+            },
+            {
+              "trap": "reversal",
+              "why": "He cares about the result and proposes a change, so he is not indifferent."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "we did tell them the practice sheet was",
+              "step": "Felix says \"we\", including the teaching team."
+            },
+            {
+              "quote": "I'm starting to think that word did more harm than the exam",
+              "step": "He jokes that their own word caused the damage, an ironic admission."
+            }
+          ]
         },
         {
           "id": "q3",
@@ -2097,8 +2278,36 @@
           ],
           "answer_index": 3,
           "skill": "next_action",
-          "explanation": "Noor offers two options; Felix replies, \"I'd back the second\", that is, writing sheets \"that don't all look alike\"."
+          "explanation": "Noor offers two options; Felix replies, \"I'd back the second\", that is, writing sheets \"that don't all look alike\".",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "That is the first option, which Felix rejects: it \"just punishes the four who were paying attention\"."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "Regrading is a common response, but nobody proposes it."
+            },
+            {
+              "trap": "word_echo",
+              "why": "\"The four\" appear in Felix's message, but only as a reason against removing the sheets."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "Either we stop handing out practice sheets or we write ones that don't all look alike",
+              "step": "Noor offers two options."
+            },
+            {
+              "quote": "I'd back the second",
+              "step": "Felix chooses the second one: varied practice sheets."
+            }
+          ]
         }
+      ],
+      "tags": [
+        "hard"
       ]
     },
     {
@@ -2134,7 +2343,32 @@
           ],
           "answer_index": 3,
           "skill": "inference",
-          "explanation": "\"Where an outline is silent, the second position is deemed to apply\", and the second position is \"permitted with acknowledgment\"."
+          "explanation": "\"Where an outline is silent, the second position is deemed to apply\", and the second position is \"permitted with acknowledgment\".",
+          "traps": [
+            {
+              "trap": "distorted_detail",
+              "why": "That is the first position, not the one that applies by default."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "\"Without restriction\" is the third position; by default students must still acknowledge their use."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "Referring to a committee sounds plausible, but the memo sets a default instead."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "Where an outline is silent, the second position is deemed to apply",
+              "step": "A silent outline means the second position."
+            },
+            {
+              "quote": "permitted with acknowledgment",
+              "step": "The second position is \"permitted with acknowledgment\": use allowed if declared."
+            }
+          ]
         },
         {
           "id": "q2",
@@ -2147,8 +2381,36 @@
           ],
           "answer_index": 0,
           "skill": "inference",
-          "explanation": "Legitimate assistance \"differs\" between a translation seminar and a writing course, and \"instructors are better placed than we are to judge\"."
+          "explanation": "Legitimate assistance \"differs\" between a translation seminar and a writing course, and \"instructors are better placed than we are to judge\".",
+          "traps": [
+            null,
+            {
+              "trap": "reversal",
+              "why": "The committee trusts instructors' judgment; nothing says they refused a rule."
+            },
+            {
+              "trap": "wrong_attribution",
+              "why": "The reason comes from the committee's view of courses, not from students' requests."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "Agreement taking too long is a plausible reason in general, but the memo does not give it."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "What counts as legitimate assistance in a translation seminar differs from what counts in a course on argumentative writing",
+              "step": "What counts as acceptable help depends on the course."
+            },
+            {
+              "quote": "instructors are better placed than we are to judge",
+              "step": "So the decision is left to each instructor."
+            }
+          ]
         }
+      ],
+      "tags": [
+        "hard"
       ]
     }
   ]

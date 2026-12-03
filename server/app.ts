@@ -23,6 +23,7 @@ import {
   recommendations,
   pickExercise,
   focusNext,
+  trapProfile,
   readyGate,
   trends,
   recentVsHistorical,
@@ -45,7 +46,7 @@ import {
 import { evaluateAttempt, type LlmCaller } from "./ai/evaluate";
 import { transcribe, sttAvailable, ttsAvailable, ttsFile, recordedAsset, audioDir, pickVoice } from "./speech";
 import { CONFIG } from "../shared/config";
-import { TASK_TYPES, TASK_LABEL, TASK_SECTION, itemCount, type TaskType } from "../shared/schema";
+import { TASK_TYPES, TASK_LABEL, TASK_SECTION, itemCount, isHard, trapsOf, type TaskType } from "../shared/schema";
 import { toPublic, drillSeconds } from "../shared/publicView";
 import type { RepeatResponse } from "../shared/scoring";
 
@@ -288,6 +289,7 @@ export async function buildApp(opts: AppOptions = {}): Promise<{ app: FastifyIns
       projection: computeProjection(db, u.id),
       metrics: taskMetrics(db, u.id),
       weaknesses: weaknesses(db, u.id),
+      traps: trapProfile(db, u.id),
       recommendations: recommendations(db, u.id),
       trends: trends(db, u.id, 120),
       recent_vs_historical: recentVsHistorical(db, u.id),
@@ -319,6 +321,8 @@ export async function buildApp(opts: AppOptions = {}): Promise<{ app: FastifyIns
       title: exerciseTitle(e),
       items: itemCount(e),
       source_type: e.source_type,
+      hard: isHard(e),
+      traps: [...trapsOf(e)],
       drill_seconds: drillSeconds(e, CONFIG.internal.drill_seconds),
       attempts: stats.get(e.id)?.n ?? 0,
       best: stats.get(e.id)?.best ?? null,
@@ -336,10 +340,10 @@ export async function buildApp(opts: AppOptions = {}): Promise<{ app: FastifyIns
     return toPublic(ex);
   });
 
-  app.get<{ Params: { id: string }; Querystring: { taskType: string; focus?: string; exclude?: string } }>("/api/users/:id/next", async (req) => {
+  app.get<{ Params: { id: string }; Querystring: { taskType: string; focus?: string; exclude?: string; hard?: string } }>("/api/users/:id/next", async (req) => {
     user(db, req.params.id);
     if (!(TASK_TYPES as readonly string[]).includes(req.query.taskType)) throw new HttpError(400, "Unknown task type");
-    const ex = pickExercise(db, req.params.id, req.query.taskType as TaskType, req.query.focus ?? null, (req.query.exclude ?? "").split(",").filter(Boolean));
+    const ex = pickExercise(db, req.params.id, req.query.taskType as TaskType, req.query.focus ?? null, (req.query.exclude ?? "").split(",").filter(Boolean), { hardOnly: req.query.hard === "1" });
     return { exercise_id: ex?.id ?? null };
   });
 

@@ -136,8 +136,8 @@ export function submitAttempt(db: DB, input: SubmitInput): AttemptRecord {
 function writeItemRows(db: DB, attemptId: string, userId: string, ex: Exercise, result: ScoreResult, at: string) {
   db.prepare("DELETE FROM item_responses WHERE attempt_id = ?").run(attemptId);
   const ins = db.prepare(
-    `INSERT INTO item_responses (attempt_id, user_id, exercise_id, task_type, section, item_key, correct, score, max_score, response, expected, skill, b, error_tag, elapsed_ms, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO item_responses (attempt_id, user_id, exercise_id, task_type, section, item_key, correct, score, max_score, response, expected, skill, b, error_tag, elapsed_ms, created_at, trap, traps_json)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   );
   for (const it of result.items)
     ins.run(
@@ -157,6 +157,8 @@ function writeItemRows(db: DB, attemptId: string, userId: string, ex: Exercise, 
       it.errorTag,
       it.elapsedMs ?? null,
       at,
+      it.trap ?? null,
+      it.traps ? JSON.stringify(it.traps) : null,
     );
 }
 

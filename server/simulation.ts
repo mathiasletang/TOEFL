@@ -8,7 +8,7 @@ import type { DB } from "./db";
 import { json, nowIso } from "./db";
 import { CONFIG, type Composition, type MstSection } from "../shared/config";
 import { routeModule1, type RouterConfig, type RouteDecision } from "../shared/router";
-import { exerciseB, itemCount, type Exercise, type Section, type TaskType } from "../shared/schema";
+import { exerciseB, isHard, itemCount, type Exercise, type Section, type TaskType } from "../shared/schema";
 import { listExercises, getExercise } from "./content";
 import { submitAttempt, DEADLINE_GRACE_MS } from "./attempts";
 import { sectionEstimates, combine, userTarget, snapshot } from "./analytics";
@@ -53,9 +53,18 @@ function prefTarget(p: Pref): number {
 
 /** Choose exercises whose scored-item counts add up exactly to `count` for one task type. */
 function pickForTask(pool: Exercise[], task: TaskType, count: number, used: Set<string>, seen: Map<string, number>, pref: Pref): string[] | null {
+  // The upper Module 2 draws "hard" exercises first (unseen ones before anything already seen);
+  // Module 1 and the lower Module 2 take them last, so they stay available for the upper module.
+  const hardFirst = (e: Exercise) => (pref === "high" ? ((seen.get(e.id) ?? 0) > 0 ? 2 : 0) + (isHard(e) ? 0 : 1) : isHard(e) ? 1 : 0);
   const cands = pool
     .filter((e) => e.task_type === task && !used.has(e.id))
-    .sort((a, b) => (seen.get(a.id) ?? 0) - (seen.get(b.id) ?? 0) || Math.abs(exerciseB(a) - prefTarget(pref)) - Math.abs(exerciseB(b) - prefTarget(pref)) || a.id.localeCompare(b.id));
+    .sort(
+      (a, b) =>
+        hardFirst(a) - hardFirst(b) ||
+        (seen.get(a.id) ?? 0) - (seen.get(b.id) ?? 0) ||
+        Math.abs(exerciseB(a) - prefTarget(pref)) - Math.abs(exerciseB(b) - prefTarget(pref)) ||
+        a.id.localeCompare(b.id),
+    );
   const out: string[] = [];
   const dfs = (start: number, remaining: number): boolean => {
     if (remaining === 0) return true;

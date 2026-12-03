@@ -6,7 +6,7 @@ import { Notice, Spinner } from "../components/ui";
 import { McqQuestion } from "../components/Mcq";
 import { Passage } from "./Reading";
 import { ERROR_TAG_LABELS } from "../../../shared/errors";
-import type { Exercise } from "../../../shared/schema";
+import type { Exercise, ReasoningStep, TrapNote } from "../../../shared/schema";
 import type { ScoreResult, ItemResult } from "../../../shared/scoring";
 import type { AlignOp } from "../../../shared/align";
 import type { CtwDerivation } from "../../../shared/ctw";
@@ -141,7 +141,7 @@ function transcriptOf(ex: Exercise): Array<{ speaker: string; text: string }> {
 function McqSetReview({ d }: { d: ReviewData }) {
   const ex = d.exercise as Extract<Exercise, { questions: Array<{ options: string[] }> }>;
   const answers = ((d.attempt.response as { answers?: (number | null)[] }) ?? {}).answers ?? [];
-  const qs = ex.questions as Array<{ id: string; stem: string; options: string[]; answer_index: number; explanation: string; skill: string; highlight?: string }>;
+  const qs = ex.questions as Array<{ id: string; stem: string; options: string[]; answer_index: number; explanation: string; skill: string; highlight?: string; traps?: Array<TrapNote | null>; reasoning?: ReasoningStep[] }>;
   const tr = transcriptOf(ex);
   return (
     <div className="grid gap-6 lg:grid-cols-2">
@@ -195,7 +195,7 @@ function McqSetReview({ d }: { d: ReviewData }) {
       </div>
       <div className="space-y-6">
         {qs.map((q, i) => (
-          <McqQuestion key={q.id} q={q} value={answers[i]} onChange={() => {}} number={i + 1} total={qs.length} review={{ answer: q.answer_index, explanation: q.explanation, skill: q.skill }} />
+          <McqQuestion key={q.id} q={q} value={answers[i]} onChange={() => {}} number={i + 1} total={qs.length} review={{ answer: q.answer_index, explanation: q.explanation, skill: q.skill, traps: q.traps, reasoning: q.reasoning }} />
         ))}
       </div>
     </div>
@@ -211,7 +211,7 @@ function ChoiceReview({ d }: { d: ReviewData }) {
         <div className="label mb-1">You heard</div>
         <p className="text-[15px]">“{ex.audio[0]!.text}”</p>
       </div>
-      <McqQuestion q={{ id: "q1", stem: "Best response", options: ex.options }} value={a} onChange={() => {}} review={{ answer: ex.answer_index, explanation: ex.explanation, skill: ex.skill }} />
+      <McqQuestion q={{ id: "q1", stem: "Best response", options: ex.options }} value={a} onChange={() => {}} review={{ answer: ex.answer_index, explanation: ex.explanation, skill: ex.skill, traps: ex.traps, reasoning: ex.reasoning }} />
     </div>
   );
 }

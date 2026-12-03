@@ -25,6 +25,33 @@ export function useMode(): [Mode, (m: Mode) => void] {
   return [mode, setMode];
 }
 
+/** "Hard only": restricts Practice to exercises tagged hard (annotated traps). Remembered in this browser. */
+export function useHardOnly(): [boolean, (v: boolean) => void] {
+  const [v, setV] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem("toefl.hardOnly") === "1";
+    } catch {
+      return false;
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem("toefl.hardOnly", v ? "1" : "0");
+    } catch {
+      /* ignore */
+    }
+  }, [v]);
+  return [v, setV];
+}
+
+function HardToggle({ on, set }: { on: boolean; set: (v: boolean) => void }) {
+  return (
+    <button type="button" aria-pressed={on} onClick={() => set(!on)} className={`tab border ${on ? "tab-active border-accent" : "border-line"}`} title="Only multiple-choice exercises tagged hard, with every trap annotated">
+      Hard only
+    </button>
+  );
+}
+
 export function ModeToggle({ mode, setMode }: { mode: Mode; setMode: (m: Mode) => void }) {
   return (
     <div className="flex items-center gap-3">
@@ -57,14 +84,26 @@ interface Metric {
 
 export function Practice({ user }: { user: string }) {
   const [mode, setMode] = useMode();
+  const [hardOnly, setHardOnly] = useHardOnly();
   const tasks = useApi<TaskRow[]>("/api/task-types");
+  const all = useApi<Array<{ task_type: string; hard: boolean }>>("/api/exercises");
+  const hardCount = (t: string) => (all.data ?? []).filter((e) => e.task_type === t && e.hard).length;
   const prog = useApi<{ metrics: Metric[] }>(`/api/users/${user}/progress`);
   if (tasks.loading) return <Spinner />;
   if (tasks.error) return <ErrorBox error={tasks.error} />;
   const metric = new Map((prog.data?.metrics ?? []).map((m) => [m.task_type, m]));
   return (
     <div>
-      <PageTitle title="Quick drill" sub="Pick a task type and start immediately." right={<ModeToggle mode={mode} setMode={setMode} />} />
+      <PageTitle
+        title="Quick drill"
+        sub={hardOnly ? "Hard only: multiple-choice exercises whose traps are all annotated. The correction names the trap you fell into." : "Pick a task type and start immediately."}
+        right={
+          <div className="flex flex-wrap items-center gap-3">
+            <HardToggle on={hardOnly} set={setHardOnly} />
+            <ModeToggle mode={mode} setMode={setMode} />
+          </div>
+        }
+      />
       <div className="grid gap-5 md:grid-cols-2">
         {SECTION_ORDER.map((s) => (
           <div key={s} className="card">
@@ -81,10 +120,10 @@ export function Practice({ user }: { user: string }) {
                       </Link>
                       <div className="text-xs text-dim">{TASK_HINT[t]}</div>
                       <div className="text-[11px] text-dim">
-                        {row?.count ?? 0} exercises · {m?.attempts ? `${m.attempts} done · recent ${pct(m.recent_accuracy)} · ${ago(m.last_practiced)}` : "not practised yet"}
+                        {hardOnly ? `${hardCount(t)} hard` : `${row?.count ?? 0} exercises`} · {m?.attempts ? `${m.attempts} done · recent ${pct(m.recent_accuracy)} · ${ago(m.last_practiced)}` : "not practised yet"}
                       </div>
                     </div>
-                    <NextButton user={user} task={t} mode={mode} />
+                    {hardOnly && !hardCount(t) ? <span className="text-xs text-dim">no hard exercise</span> : <NextButton user={user} task={t} mode={mode} hard={hardOnly} />}
                   </div>
                 );
               })}
@@ -96,7 +135,7 @@ export function Practice({ user }: { user: string }) {
   );
 }
 
-function NextButton({ user, task, mode }: { user: string; task: TaskType; mode: Mode }) {
+function NextButton({ user, task, mode, hard }: { user: string; task: TaskType; mode: Mode; hard: boolean }) {
   const [busy, setBusy] = useState(false);
   const { navigate } = useRouter();
   return (
@@ -105,7 +144,7 @@ function NextButton({ user, task, mode }: { user: string; task: TaskType; mode: 
       disabled={busy}
       onClick={async () => {
         setBusy(true);
-        const r = await fetch(`/api/users/${user}/next?taskType=${task}`).then((x) => x.json());
+        const r = await fetch(`/api/users/${user}/next?taskType=${task}${hard ? "&hard=1" : ""}`).then((x) => x.json());
         setBusy(false);
         if (r.exercise_id) navigate(`/u/${user}/drill/${r.exercise_id}?mode=${mode}`);
       }}
@@ -125,10 +164,12 @@ interface ExRow {
   best: number | null;
   last: string | null;
   source_type: string;
+  hard?: boolean;
 }
 
 export function PracticeTask({ user, task }: { user: string; task: string }) {
   const [mode, setMode] = useMode();
+  const [hardOnly, setHardOnly] = useHardOnly();
   const { data, error, loading } = useApi<ExRow[]>(`/api/exercises?taskType=${task}&userId=${user}`);
   const label = TASK_LABEL[task as TaskType] ?? task;
   if (loading) return <Spinner />;
@@ -145,15 +186,22 @@ export function PracticeTask({ user, task }: { user: string; task: string }) {
             · {TASK_HINT[task as TaskType]}
           </>
         }
-        right={<ModeToggle mode={mode} setMode={setMode} />}
+        right={
+          <div className="flex flex-wrap items-center gap-3">
+            <HardToggle on={hardOnly} set={setHardOnly} />
+            <ModeToggle mode={mode} setMode={setMode} />
+          </div>
+        }
       />
       <div className="card divide-y divide-line">
-        {data?.map((e) => (
+        {hardOnly && !data?.some((e) => e.hard) && <p className="px-4 py-3 text-sm text-dim">No exercise of this task is tagged hard.</p>}
+        {data?.filter((e) => !hardOnly || e.hard).map((e) => (
           <div key={e.id} className="flex items-center gap-3 px-4 py-3">
             <div className="min-w-0 flex-1">
               <div className="truncate text-[14px] font-medium capitalize text-text">{e.title}</div>
               <div className="text-xs text-dim">
                 <span className="chip mr-2">{e.difficulty}</span>
+                {e.hard && <span className="chip mr-2 border-accent bg-accent text-on-accent">hard</span>}
                 {e.items} item{e.items > 1 ? "s" : ""}
                 {e.drill_seconds ? ` · ${Math.floor(e.drill_seconds / 60)}:${String(e.drill_seconds % 60).padStart(2, "0")} training limit` : ""} · {e.id}
               </div>
