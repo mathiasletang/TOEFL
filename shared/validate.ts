@@ -81,7 +81,8 @@ function normText(s: string): string {
 function checkTraps(ex: Exercise, source: string, err: (m: string) => void) {
   const qs = mcqQuestionsOf(ex);
   const hard = isHard(ex);
-  if (hard && !(MCQ_TASKS as readonly string[]).includes(ex.task_type)) err(`only multiple-choice Reading and Listening exercises can be tagged "${HARD_TAG}"`);
+  if (hard && !(MCQ_TASKS as readonly string[]).includes(ex.task_type) && ex.task_type !== "complete_the_words")
+    err(`only Complete the Words and multiple-choice Reading and Listening exercises can be tagged "${HARD_TAG}"`);
   const src = normText(source);
   for (const q of qs) {
     const label = ex.task_type === "listen_choose_response" ? "question" : q.id;

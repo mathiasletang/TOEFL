@@ -170,7 +170,7 @@ Everything is configured in `config/toefl-2026.json` → `internal.plan`: phases
 
 ### Traps in multiple-choice questions
 
-26 Reading and Listening exercises are tagged `hard`: every distractor names its trap (word echo, too extreme, reversal, partial scope, wrong attribution… 12 types, an internal taxonomy) with one line saying why it is wrong, and every answer has a 1–3 step reasoning quoting the text or script.
+62 exercises are tagged `hard`: 26 Reading and Listening sets annotated in the existing packs, plus a dedicated hard Reading bank (`content/exercises/reading-hard.json`: 12 academic passages with at least three deduction questions each, 12 rule-based daily-life documents, 12 dense Complete the Words paragraphs). In every hard multiple-choice set every distractor names its trap (word echo, too extreme, reversal, partial scope, wrong attribution… 12 types, an internal taxonomy) with one line saying why it is wrong, and every answer has a 1–3 step reasoning quoting the text or script.
 
 - **Correction:** a wrong answer shows "Trap: <type>" and why that option is wrong; a right answer shows the reasoning chain.
 - **Trap profile:** Focus weaknesses shows the fall rate per trap over 30 days (falls out of the questions that offered that trap), and the traps join the error profile. Focus picks exercises that contain the traps you fall into most.
