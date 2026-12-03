@@ -176,6 +176,7 @@ Everything is configured in `config/toefl-2026.json` → `internal.plan`: phases
 - **Trap profile:** Focus weaknesses shows the fall rate per trap over 30 days (falls out of the questions that offered that trap), and the traps join the error profile. Focus picks exercises that contain the traps you fall into most.
 - **Practice:** a "Hard only" switch keeps only these exercises.
 - **Simulation:** the upper Module 2 draws hard exercises first (unseen ones before seen ones); Module 1 and the lower Module 2 take them last.
+- **Hard Listening bank:** `content/exercises/listening-hard.json` adds 78 hard sets (140 questions): 40 Listen and Choose a Response whose answer is always indirect (implicit refusal, answer by a question, irony, nuanced agreement), each with one literal-reading, one sound-alike and one true-but-irrelevant distractor; 16 conversations and 10 announcements where a speaker corrects himself, a plan or a number changes, or the decisive point comes after "but" or "actually"; 12 academic talks (theory, nuance, objection, digression) with questions on who thinks what, the professor's attitude and the function of an example.
 
 ### Today and progress
 
