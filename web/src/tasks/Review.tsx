@@ -3,10 +3,10 @@ import { api } from "../lib/api";
 import { useConfig } from "../lib/config";
 import { pct } from "../lib/format";
 import { Notice, Spinner } from "../components/ui";
-import { McqQuestion } from "../components/Mcq";
+import { McqQuestion, TrapCallout } from "../components/Mcq";
 import { Passage } from "./Reading";
 import { ERROR_TAG_LABELS } from "../../../shared/errors";
-import type { Exercise, ReasoningStep, TrapNote } from "../../../shared/schema";
+import { basDistractor, type Exercise, type ReasoningStep, type TrapNote } from "../../../shared/schema";
 import type { ScoreResult, ItemResult } from "../../../shared/scoring";
 import type { AlignOp } from "../../../shared/align";
 import type { CtwDerivation } from "../../../shared/ctw";
@@ -219,6 +219,11 @@ function ChoiceReview({ d }: { d: ReviewData }) {
 function BuildReview({ d }: { d: ReviewData }) {
   const ex = d.exercise as Extract<Exercise, { task_type: "build_a_sentence" }>;
   const it = d.attempt.result.items[0]!;
+  const ds = ex.distractors.map(basDistractor);
+  // The chunk placed that carries the trap recorded at scoring (the first annotated distractor used).
+  const fell = it.trap ? ds.find((x) => x.trap === it.trap) : undefined;
+  const order = ((d.attempt.response as { order?: (string | null)[] }) ?? {}).order ?? [];
+  const unused = ds.filter((x) => !order.includes(x.text));
   return (
     <div className="mx-auto max-w-2xl space-y-4">
       <div className="card space-y-3 p-5">
@@ -233,7 +238,8 @@ function BuildReview({ d }: { d: ReviewData }) {
             <p className="text-[16px] text-ok">{ex.full_response}</p>
           </div>
         )}
-        {ex.distractors.length > 0 && <p className="text-xs text-dim">Unused distractor: {ex.distractors.map((x) => `“${x}”`).join(", ")}</p>}
+        {fell?.trap && fell.why && <TrapCallout trap={fell.trap} why={fell.why} chunk={fell.text} />}
+        {unused.length > 0 && <p className="text-xs text-dim">Unused distractor: {unused.map((x) => `“${x.text}”`).join(", ")}</p>}
       </div>
       <Notice>
         <span className="chip mr-2">{tagLabel(ex.pattern)}</span>

@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import type { PublicMcq } from "../../../shared/publicView";
-import { TRAP_HINTS, TRAP_LABELS, type ReasoningStep, type TrapNote } from "../../../shared/schema";
+import { TRAP_HINTS, TRAP_LABELS, type ReasoningStep, type TrapNote, type TrapType } from "../../../shared/schema";
 import { IconCheck, IconX } from "./icons";
 
 /** One multiple-choice question; keys 1–4 / A–D select an option. */
@@ -94,6 +94,21 @@ export function McqQuestion({
   );
 }
 
+/** "Trap: <label>" with the trap's short definition and why the option or chunk chosen is wrong. */
+export function TrapCallout({ trap, why, chunk }: { trap: TrapType; why: string; chunk?: string }) {
+  return (
+    <div className="rounded-tile border border-bad/40 bg-bad-soft px-4 py-3 text-[13px] leading-relaxed text-text" role="note">
+      <div className="flex flex-wrap items-baseline gap-x-2 font-extrabold text-bad">
+        <IconX size={15} className="self-center" /> Trap: {TRAP_LABELS[trap]}
+        <span className="text-[12px] font-semibold text-muted">— {TRAP_HINTS[trap]}</span>
+      </div>
+      <p className="mt-1">
+        {chunk && <q className="font-bold">{chunk}</q>} {why}
+      </p>
+    </div>
+  );
+}
+
 /**
  * After a wrong answer on an annotated question: the trap of the option chosen and why it is wrong.
  * After a right answer: the chain of reasoning from the text to the answer.
@@ -101,16 +116,7 @@ export function McqQuestion({
 function TrapOrReasoning({ review, chosen }: { review: { answer: number; traps?: Array<TrapNote | null>; reasoning?: ReasoningStep[] }; chosen: number | null }) {
   const wrong = chosen != null && chosen !== review.answer;
   const trap = wrong ? review.traps?.[chosen] : null;
-  if (trap)
-    return (
-      <div className="rounded-tile border border-bad/40 bg-bad-soft px-4 py-3 text-[13px] leading-relaxed text-text" role="note">
-        <div className="flex flex-wrap items-baseline gap-x-2 font-extrabold text-bad">
-          <IconX size={15} className="self-center" /> Trap: {TRAP_LABELS[trap.trap]}
-          <span className="text-[12px] font-semibold text-muted">— {TRAP_HINTS[trap.trap]}</span>
-        </div>
-        <p className="mt-1">{trap.why}</p>
-      </div>
-    );
+  if (trap) return <TrapCallout trap={trap.trap} why={trap.why} />;
   if (!wrong && chosen != null && review.reasoning?.length)
     return (
       <div className="rounded-tile border border-ok/40 bg-ok-soft px-4 py-3 text-[13px] leading-relaxed text-text" role="note">

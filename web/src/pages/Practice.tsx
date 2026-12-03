@@ -46,7 +46,7 @@ export function useHardOnly(): [boolean, (v: boolean) => void] {
 
 function HardToggle({ on, set }: { on: boolean; set: (v: boolean) => void }) {
   return (
-    <button type="button" aria-pressed={on} onClick={() => set(!on)} className={`tab border ${on ? "tab-active border-accent" : "border-line"}`} title="Only multiple-choice exercises tagged hard, with every trap annotated">
+    <button type="button" aria-pressed={on} onClick={() => set(!on)} className={`tab border ${on ? "tab-active border-accent" : "border-line"}`} title="Only exercises tagged hard (multiple choice and Build a Sentence), with every trap annotated">
       Hard only
     </button>
   );
@@ -96,7 +96,7 @@ export function Practice({ user }: { user: string }) {
     <div>
       <PageTitle
         title="Quick drill"
-        sub={hardOnly ? "Hard only: multiple-choice exercises whose traps are all annotated. The correction names the trap you fell into." : "Pick a task type and start immediately."}
+        sub={hardOnly ? "Hard only: multiple-choice and Build a Sentence exercises whose traps are all annotated. The correction names the trap you fell into." : "Pick a task type and start immediately."}
         right={
           <div className="flex flex-wrap items-center gap-3">
             <HardToggle on={hardOnly} set={setHardOnly} />

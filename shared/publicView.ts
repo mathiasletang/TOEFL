@@ -5,7 +5,7 @@
  * during an attempt.
  */
 import { deriveCtw } from "./ctw";
-import type { AudioSegment, Exercise, TaskType } from "./schema";
+import { basDistractor, type AudioSegment, type Exercise, type TaskType } from "./schema";
 
 export interface PublicMcq {
   id: string;
@@ -104,7 +104,7 @@ export function toPublic(ex: Exercise): PublicExercise {
         audio: ex.questions.map((q) => ({ key: `q${q.index}`, speaker: "Interviewer", voice: ex.interviewer_voice, text: q.prompt })),
       };
     case "build_a_sentence":
-      return { ...base, task_type: ex.task_type, context: ex.context, frame: ex.frame, chunks: stableShuffle([...ex.answer, ...ex.distractors], ex.id) };
+      return { ...base, task_type: ex.task_type, context: ex.context, frame: ex.frame, chunks: stableShuffle([...ex.answer, ...ex.distractors.map((d) => basDistractor(d).text)], ex.id) };
     case "write_an_email":
       return {
         ...base,

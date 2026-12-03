@@ -1,0 +1,3692 @@
+{
+  "pack": {
+    "id": "writing_build_hard_v1",
+    "description": "Hard Build a Sentence bank — grammar traps typical of French speakers. Every distractor names its grammar trap (internal taxonomy) and why it is wrong; the explanation gives the rule in one sentence.",
+    "copyright_policy": "Original synthetic content. No operational ETS item copied."
+  },
+  "exercises": [
+    {
+      "id": "w_build_hard_001",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Did the interviewer ask anything unexpected?",
+      "frame": [
+        "She",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "asked",
+        "me",
+        "what",
+        "I",
+        "had found",
+        "most useful"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "had I found",
+          "trap": "embedded_inversion",
+          "why": "An indirect question keeps statement order: what I had found, not what had I found."
+        },
+        {
+          "text": "said me",
+          "trap": "reported_speech",
+          "why": "Say takes no personal object: she asked me, or she said to me."
+        }
+      ],
+      "full_response": "She asked me what I had found most useful.",
+      "pattern": "embedded_questions",
+      "explanation": "In an indirect question the subject comes before the verb, as in a statement."
+    },
+    {
+      "id": "w_build_hard_002",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Why did you email the registrar's office?",
+      "frame": [
+        "I wanted to know",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "whether",
+        "my transcript",
+        "had",
+        "been sent",
+        "to the university I applied to"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "had my transcript",
+          "trap": "embedded_inversion",
+          "why": "After whether, use statement order: whether my transcript had been sent."
+        },
+        {
+          "text": "to the university where I applied to",
+          "trap": "relative_pronoun",
+          "why": "Where already contains the preposition: the university I applied to, or where I applied."
+        }
+      ],
+      "full_response": "I wanted to know whether my transcript had been sent to the university I applied to.",
+      "pattern": "embedded_questions",
+      "explanation": "After whether or if, an indirect question uses subject + verb order."
+    },
+    {
+      "id": "w_build_hard_003",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "What did the funding committee want to find out?",
+      "frame": [
+        "They wanted to find out",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "how much",
+        "funding",
+        "the lab",
+        "would need",
+        "next year"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "would the lab need",
+          "trap": "embedded_inversion",
+          "why": "Inside an indirect question the subject comes first: how much funding the lab would need."
+        },
+        {
+          "text": "how many",
+          "trap": "quantifier",
+          "why": "Funding is uncountable: how much funding, not how many."
+        }
+      ],
+      "full_response": "They wanted to find out how much funding the lab would need next year.",
+      "pattern": "embedded_questions",
+      "explanation": "An indirect question introduced by how much keeps the subject before the verb."
+    },
+    {
+      "id": "w_build_hard_004",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Have you heard back from the scholarship office?",
+      "frame": [
+        "Not yet, and I have no idea",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "when",
+        "they",
+        "will",
+        "announce",
+        "the results",
+        "of the selection"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "will they",
+          "trap": "embedded_inversion",
+          "why": "An indirect question keeps statement order: when they will announce."
+        },
+        {
+          "text": "announce us",
+          "trap": "preposition_calque",
+          "why": "Announce cannot take the person directly: announce the results to us."
+        }
+      ],
+      "full_response": "Not yet, and I have no idea when they will announce the results of the selection.",
+      "pattern": "embedded_questions",
+      "explanation": "When an indirect question follows I have no idea, the subject comes before the auxiliary."
+    },
+    {
+      "id": "w_build_hard_005",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Is the new lab manager settling in?",
+      "frame": [
+        "I'm not sure, but I wonder",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "how long",
+        "she",
+        "has been",
+        "in charge",
+        "of the lab"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "has she been",
+          "trap": "embedded_inversion",
+          "why": "After I wonder, the question is indirect: how long she has been."
+        },
+        {
+          "text": "since",
+          "trap": "tense_since_for",
+          "why": "A duration up to now is asked with how long, never since how long."
+        }
+      ],
+      "full_response": "I'm not sure, but I wonder how long she has been in charge of the lab.",
+      "pattern": "embedded_questions",
+      "explanation": "An indirect question after I wonder uses statement order, and how long calls for the present perfect."
+    },
+    {
+      "id": "w_build_hard_006",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "The reviewers seem puzzled by your figures.",
+      "frame": [
+        "They couldn't understand",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "why",
+        "the data",
+        "from the second trial",
+        "were",
+        "so inconsistent"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "were the data",
+          "trap": "embedded_inversion",
+          "why": "Inside an indirect question the subject comes before the verb: why the data were."
+        },
+        {
+          "text": "the datas",
+          "trap": "uncountable_plural",
+          "why": "Data never takes an -s: the data."
+        }
+      ],
+      "full_response": "They couldn't understand why the data from the second trial were so inconsistent.",
+      "pattern": "embedded_questions",
+      "explanation": "An indirect question after could not understand keeps the subject before the verb."
+    },
+    {
+      "id": "w_build_hard_007",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Why is everyone talking about the new dean?",
+      "frame": [
+        "Few people know",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "how",
+        "she",
+        "managed",
+        "to double",
+        "the research budget"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "did she manage",
+          "trap": "embedded_inversion",
+          "why": "An indirect question has no auxiliary do: how she managed."
+        },
+        {
+          "text": "doubling",
+          "trap": "gerund_infinitive_meaning",
+          "why": "Manage is followed by to + verb: managed to double."
+        }
+      ],
+      "full_response": "Few people know how she managed to double the research budget.",
+      "pattern": "embedded_questions",
+      "explanation": "An indirect question drops the auxiliary do and keeps statement order."
+    },
+    {
+      "id": "w_build_hard_008",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Has the department said anything about the new building?",
+      "frame": [
+        "They still haven't explained",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "why",
+        "the move",
+        "has",
+        "been postponed",
+        "until next spring"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "has the move",
+          "trap": "embedded_inversion",
+          "why": "After explained, use statement order: why the move has been postponed."
+        },
+        {
+          "text": "us",
+          "trap": "preposition_calque",
+          "why": "Explain cannot take the person directly: explain to us why."
+        }
+      ],
+      "full_response": "They still haven't explained why the move has been postponed until next spring.",
+      "pattern": "embedded_questions",
+      "explanation": "An indirect question after explain keeps the subject before the auxiliary."
+    },
+    {
+      "id": "w_build_hard_009",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "What did the advisor say at the thesis meeting?",
+      "frame": [
+        "She",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "insisted",
+        "that",
+        "each student",
+        "submit",
+        "a full draft",
+        "of the thesis",
+        "by March"
+      ],
+      "alternatives": [
+        [
+          "insisted",
+          "that",
+          "by March",
+          "each student",
+          "submit",
+          "a full draft",
+          "of the thesis"
+        ]
+      ],
+      "distractors": [
+        {
+          "text": "submits",
+          "trap": "subjunctive_mandative",
+          "why": "After insist that, formal English uses the base form for every subject: each student submit."
+        },
+        {
+          "text": "said us",
+          "trap": "reported_speech",
+          "why": "Say takes no personal object: said to us, or told us."
+        }
+      ],
+      "full_response": "She insisted that each student submit a full draft of the thesis by March.",
+      "pattern": "noun_complement_clauses",
+      "explanation": "After insist that, formal English uses the base form of the verb, whatever the subject."
+    },
+    {
+      "id": "w_build_hard_010",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Why was the chemistry lab closed on Monday?",
+      "frame": [
+        "The safety officer required",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "that",
+        "all",
+        "equipment",
+        "be",
+        "inspected"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "equipments",
+          "trap": "uncountable_plural",
+          "why": "Equipment is uncountable: all equipment."
+        },
+        {
+          "text": "is",
+          "trap": "subjunctive_mandative",
+          "why": "After require that, use the base form: be inspected."
+        }
+      ],
+      "full_response": "The safety officer required that all equipment be inspected.",
+      "pattern": "noun_complement_clauses",
+      "explanation": "After require that, the verb stays in the base form: that all equipment be inspected."
+    },
+    {
+      "id": "w_build_hard_011",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Did Tom say whether he'd be at the review session?",
+      "frame": [
+        "He",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "told",
+        "me",
+        "that",
+        "he",
+        "would come",
+        "early"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "said me",
+          "trap": "reported_speech",
+          "why": "Say takes no personal object: told me, or said to me."
+        },
+        {
+          "text": "told to me",
+          "trap": "preposition_calque",
+          "why": "Tell takes the person directly: told me, not told to me."
+        }
+      ],
+      "full_response": "He told me that he would come early.",
+      "pattern": "noun_complement_clauses",
+      "explanation": "Tell is followed directly by the person (told me that), while say is not."
+    },
+    {
+      "id": "w_build_hard_012",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Why did the dean postpone the vote?",
+      "frame": [
+        "It was essential",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "that",
+        "every member",
+        "of the board",
+        "be",
+        "consulted first"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "is",
+          "trap": "subjunctive_mandative",
+          "why": "After it was essential that, use the base form: be consulted."
+        },
+        {
+          "text": "every members",
+          "trap": "quantifier",
+          "why": "Every is followed by a singular noun: every member."
+        }
+      ],
+      "full_response": "It was essential that every member of the board be consulted first.",
+      "pattern": "noun_complement_clauses",
+      "explanation": "After it is essential that, formal English uses the base form of the verb."
+    },
+    {
+      "id": "w_build_hard_013",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Why did you change your thesis topic?",
+      "frame": [
+        "What",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "made",
+        "me",
+        "change",
+        "it",
+        "was",
+        "a long talk with my advisor"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "to change",
+          "trap": "verb_complement_calque",
+          "why": "Make + object + base verb: made me change."
+        },
+        {
+          "text": "it was",
+          "trap": "cleft_emphasis",
+          "why": "In a what-cleft, be follows the clause directly: What made me change it was…"
+        }
+      ],
+      "full_response": "What made me change it was a long talk with my advisor.",
+      "pattern": "noun_complement_clauses",
+      "explanation": "A what-cleft is built as What + clause + be + focus, with nothing repeating the subject."
+    },
+    {
+      "id": "w_build_hard_014",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Were you expecting the job offer?",
+      "frame": [
+        "Little",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "did",
+        "I",
+        "know",
+        "that",
+        "they had already chosen me"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "I knew",
+          "trap": "negative_inversion_missing",
+          "why": "After Little in front position, the auxiliary comes before the subject: did I know."
+        },
+        {
+          "text": "they have already chosen me",
+          "trap": "reported_speech",
+          "why": "After a past main clause, an earlier action takes the past perfect: had chosen."
+        }
+      ],
+      "full_response": "Little did I know that they had already chosen me.",
+      "pattern": "noun_complement_clauses",
+      "explanation": "Little at the start of a sentence triggers inversion with an auxiliary: Little did I know."
+    },
+    {
+      "id": "w_build_hard_015",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Has Sam replied to the group email?",
+      "frame": [
+        "Yes, he",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "said",
+        "that",
+        "he",
+        "had already checked",
+        "the information",
+        "twice"
+      ],
+      "alternatives": [
+        [
+          "said",
+          "twice",
+          "that",
+          "he",
+          "had already checked",
+          "the information"
+        ]
+      ],
+      "distractors": [
+        {
+          "text": "told that",
+          "trap": "reported_speech",
+          "why": "Tell needs a person: told us that, or said that."
+        },
+        {
+          "text": "the informations",
+          "trap": "uncountable_plural",
+          "why": "Information is uncountable: the information."
+        }
+      ],
+      "full_response": "Yes, he said that he had already checked the information twice.",
+      "pattern": "noun_complement_clauses",
+      "explanation": "Say is followed directly by a that-clause, and information never takes an -s."
+    },
+    {
+      "id": "w_build_hard_016",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Is it true the library will stay open all night during finals?",
+      "frame": [
+        "Yes, despite",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "the fact",
+        "that",
+        "few",
+        "students",
+        "had",
+        "asked for it"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "of the fact",
+          "trap": "preposition_calque",
+          "why": "Despite takes no of: despite the fact that."
+        },
+        {
+          "text": "few of students",
+          "trap": "quantifier",
+          "why": "Few of needs a determiner: few of the students, or few students."
+        }
+      ],
+      "full_response": "Yes, despite the fact that few students had asked for it.",
+      "pattern": "noun_complement_clauses",
+      "explanation": "Despite is followed directly by a noun phrase, so a clause needs despite the fact that."
+    },
+    {
+      "id": "w_build_hard_017",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "What was your sociology essay about?",
+      "frame": [
+        "It argued",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "that",
+        "society",
+        "rarely rewards",
+        "those",
+        "who do unpaid work"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "the society",
+          "trap": "article_generic",
+          "why": "Society in a general sense takes no article."
+        },
+        {
+          "text": "rewards rarely",
+          "trap": "word_order",
+          "why": "A frequency adverb goes before the main verb: rarely rewards."
+        }
+      ],
+      "full_response": "It argued that society rarely rewards those who do unpaid work.",
+      "pattern": "noun_complement_clauses",
+      "explanation": "A noun used in a general sense, like society, takes no article, and a frequency adverb goes before the main verb."
+    },
+    {
+      "id": "w_build_hard_018",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "What do you still need for your project?",
+      "frame": [
+        "All",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "I",
+        "need",
+        "is",
+        "two more weeks",
+        "of data"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "what I",
+          "trap": "cleft_emphasis",
+          "why": "All I need is… takes no what (all what is a calque of tout ce que)."
+        },
+        {
+          "text": "of datas",
+          "trap": "uncountable_plural",
+          "why": "Data never takes an -s."
+        }
+      ],
+      "full_response": "All I need is two more weeks of data.",
+      "pattern": "noun_complement_clauses",
+      "explanation": "All I need is… is followed directly by the clause, without what."
+    },
+    {
+      "id": "w_build_hard_019",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Is your roommate still thinking about dropping chemistry?",
+      "frame": [
+        "Yes, but I",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "suggested",
+        "that",
+        "he",
+        "talk",
+        "to his tutor first"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "suggested him to",
+          "trap": "verb_complement_calque",
+          "why": "Suggest is never followed by object + to: suggested that he talk, or suggested talking."
+        },
+        {
+          "text": "talks",
+          "trap": "subjunctive_mandative",
+          "why": "After suggest that, formal English uses the base form: that he talk."
+        }
+      ],
+      "full_response": "Yes, but I suggested that he talk to his tutor first.",
+      "pattern": "verb_complement_patterns",
+      "explanation": "Suggest takes a that-clause with the base form, or an -ing form, never object + to."
+    },
+    {
+      "id": "w_build_hard_020",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Why did you rush back to the lab?",
+      "frame": [
+        "My supervisor",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "told",
+        "me",
+        "to come back",
+        "as soon as",
+        "the samples",
+        "arrived"
+      ],
+      "alternatives": [
+        [
+          "told",
+          "me",
+          "as soon as",
+          "the samples",
+          "arrived",
+          "to come back"
+        ]
+      ],
+      "distractors": [
+        {
+          "text": "said me",
+          "trap": "reported_speech",
+          "why": "Say takes no personal object: told me to come back."
+        },
+        {
+          "text": "would arrive",
+          "trap": "future_in_time_clause",
+          "why": "After as soon as, no would or will: as soon as the samples arrived."
+        }
+      ],
+      "full_response": "My supervisor told me to come back as soon as the samples arrived.",
+      "pattern": "verb_complement_patterns",
+      "explanation": "Tell + person + to-infinitive reports an instruction, and a time clause takes no will or would."
+    },
+    {
+      "id": "w_build_hard_021",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Are you coming to the alumni dinner?",
+      "frame": [
+        "Definitely. I",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "have been",
+        "looking forward",
+        "to seeing",
+        "my old classmates",
+        "for months"
+      ],
+      "alternatives": [
+        [
+          "have been",
+          "looking forward",
+          "for months",
+          "to seeing",
+          "my old classmates"
+        ]
+      ],
+      "distractors": [
+        {
+          "text": "to see",
+          "trap": "verb_complement_calque",
+          "why": "Look forward to is followed by the -ing form: to seeing."
+        },
+        {
+          "text": "am",
+          "trap": "tense_since_for",
+          "why": "With for + a period up to now, use the present perfect: have been looking forward."
+        }
+      ],
+      "full_response": "Definitely. I have been looking forward to seeing my old classmates for months.",
+      "pattern": "verb_complement_patterns",
+      "explanation": "In look forward to, to is a preposition, so it is followed by the -ing form."
+    },
+    {
+      "id": "w_build_hard_022",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Did your landlord agree to fix the heating?",
+      "frame": [
+        "He",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "kept",
+        "avoiding",
+        "answering",
+        "my messages",
+        "for weeks"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "to answer",
+          "trap": "verb_complement_calque",
+          "why": "Avoid is followed by the -ing form: avoiding answering."
+        },
+        {
+          "text": "since weeks",
+          "trap": "tense_since_for",
+          "why": "Since needs a starting point; a length of time takes for: for weeks."
+        }
+      ],
+      "full_response": "He kept avoiding answering my messages for weeks.",
+      "pattern": "verb_complement_patterns",
+      "explanation": "Keep and avoid are both followed by the -ing form."
+    },
+    {
+      "id": "w_build_hard_023",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "How did the professor react when you questioned her estimate?",
+      "frame": [
+        "She",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "admitted",
+        "having",
+        "underestimated",
+        "how much time",
+        "the analysis would take"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "to have underestimated",
+          "trap": "gerund_infinitive_meaning",
+          "why": "Admit is followed by the -ing form: admitted having underestimated."
+        },
+        {
+          "text": "how many time",
+          "trap": "quantifier",
+          "why": "Time in this sense is uncountable: how much time."
+        }
+      ],
+      "full_response": "She admitted having underestimated how much time the analysis would take.",
+      "pattern": "verb_complement_patterns",
+      "explanation": "Admit is followed by an -ing form, here the perfect form having underestimated."
+    },
+    {
+      "id": "w_build_hard_024",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Why is the reading list so short this term?",
+      "frame": [
+        "The department",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "wanted",
+        "us",
+        "to concentrate",
+        "on",
+        "fewer texts"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "that we",
+          "trap": "verb_complement_calque",
+          "why": "Want takes object + to: wanted us to concentrate, never wanted that we."
+        },
+        {
+          "text": "less texts",
+          "trap": "quantifier",
+          "why": "Texts are countable: fewer texts, not less."
+        }
+      ],
+      "full_response": "The department wanted us to concentrate on fewer texts.",
+      "pattern": "verb_complement_patterns",
+      "explanation": "Want is followed by object + to-infinitive, never by a that-clause."
+    },
+    {
+      "id": "w_build_hard_025",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Why did you start biking to campus?",
+      "frame": [
+        "I",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "got",
+        "tired of",
+        "waiting",
+        "for the bus",
+        "every morning"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "to wait",
+          "trap": "gerund_infinitive_meaning",
+          "why": "After a preposition such as of, use the -ing form: tired of waiting."
+        },
+        {
+          "text": "the bus",
+          "trap": "preposition_calque",
+          "why": "Wait takes for before its object: wait for the bus."
+        }
+      ],
+      "full_response": "I got tired of waiting for the bus every morning.",
+      "pattern": "verb_complement_patterns",
+      "explanation": "After a preposition the verb takes the -ing form, and wait needs for before its object."
+    },
+    {
+      "id": "w_build_hard_026",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Is your sister still working at the bank?",
+      "frame": [
+        "No, she",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "stopped",
+        "working",
+        "there",
+        "two years",
+        "ago"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "of working",
+          "trap": "verb_complement_calque",
+          "why": "Stop is followed directly by the -ing form, with no of: stopped working."
+        },
+        {
+          "text": "has stopped",
+          "trap": "perfect_with_past_marker",
+          "why": "Ago marks a finished time: stopped, not has stopped."
+        }
+      ],
+      "full_response": "No, she stopped working there two years ago.",
+      "pattern": "verb_complement_patterns",
+      "explanation": "Stop is followed directly by the -ing form, and a time marked with ago takes the simple past."
+    },
+    {
+      "id": "w_build_hard_027",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Who's going to supervise your project?",
+      "frame": [
+        "It's Dr. Okafor,",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "the researcher",
+        "whose",
+        "book",
+        "we",
+        "read",
+        "last term"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "who's",
+          "trap": "relative_pronoun",
+          "why": "Whose shows possession; who's means who is."
+        },
+        {
+          "text": "have read",
+          "trap": "perfect_with_past_marker",
+          "why": "Last term is a finished time: read, not have read."
+        }
+      ],
+      "full_response": "It's Dr. Okafor, the researcher whose book we read last term.",
+      "pattern": "relative_clauses",
+      "explanation": "Whose introduces a relative clause about something that belongs to the person."
+    },
+    {
+      "id": "w_build_hard_028",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Did you enjoy the conference?",
+      "frame": [
+        "It was",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "the informal discussions after the talks",
+        "that",
+        "I",
+        "enjoyed",
+        "most"
+      ],
+      "alternatives": [
+        [
+          "the informal discussions after the talks",
+          "that",
+          "I",
+          "most",
+          "enjoyed"
+        ]
+      ],
+      "distractors": [
+        {
+          "text": "when",
+          "trap": "cleft_emphasis",
+          "why": "An it-cleft keeps that after the focused phrase: It was … that I enjoyed most."
+        },
+        {
+          "text": "the more",
+          "trap": "comparative_form",
+          "why": "Among several things, use most: enjoyed most."
+        }
+      ],
+      "full_response": "It was the informal discussions after the talks that I enjoyed most.",
+      "pattern": "relative_clauses",
+      "explanation": "An it-cleft puts the focus between It was and that."
+    },
+    {
+      "id": "w_build_hard_029",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Who are you going to interview for your project?",
+      "frame": [
+        "The engineers",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "with whom",
+        "I",
+        "worked",
+        "during",
+        "my internship"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "with which",
+          "trap": "relative_pronoun",
+          "why": "For people, the pronoun after a preposition is whom."
+        },
+        {
+          "text": "since",
+          "trap": "tense_since_for",
+          "why": "Since needs the present perfect; a finished period takes during and the past simple."
+        }
+      ],
+      "full_response": "The engineers with whom I worked during my internship.",
+      "pattern": "relative_clauses",
+      "explanation": "After a preposition, a relative pronoun for people is whom."
+    },
+    {
+      "id": "w_build_hard_030",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Why do you trust that statistics website?",
+      "frame": [
+        "It's run by researchers",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "whose",
+        "methods",
+        "have been",
+        "checked",
+        "by independent teams",
+        "for years"
+      ],
+      "alternatives": [
+        [
+          "whose",
+          "methods",
+          "have been",
+          "checked",
+          "for years",
+          "by independent teams"
+        ]
+      ],
+      "distractors": [
+        {
+          "text": "whom",
+          "trap": "relative_pronoun",
+          "why": "Possession needs whose: researchers whose methods."
+        },
+        {
+          "text": "since years",
+          "trap": "tense_since_for",
+          "why": "A length of time takes for: for years."
+        }
+      ],
+      "full_response": "It's run by researchers whose methods have been checked by independent teams for years.",
+      "pattern": "relative_clauses",
+      "explanation": "Whose links the researchers to what belongs to them."
+    },
+    {
+      "id": "w_build_hard_031",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "What did you think of the guest lecture?",
+      "frame": [
+        "She spoke about",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "the way",
+        "social media",
+        "changes",
+        "how",
+        "people argue"
+      ],
+      "alternatives": [
+        [
+          "how",
+          "social media",
+          "changes",
+          "the way",
+          "people argue"
+        ]
+      ],
+      "distractors": [
+        {
+          "text": "the social media",
+          "trap": "article_generic",
+          "why": "Social media in a general sense takes no article."
+        },
+        {
+          "text": "the way how",
+          "trap": "relative_pronoun",
+          "why": "The way is followed by that or nothing, never how."
+        }
+      ],
+      "full_response": "She spoke about the way social media changes how people argue.",
+      "pattern": "relative_clauses",
+      "explanation": "The way is followed directly by a clause, and a noun used in a general sense takes no article."
+    },
+    {
+      "id": "w_build_hard_032",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "How was the tour of the new chemistry building?",
+      "frame": [
+        "It's impressive, but",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "not",
+        "everything",
+        "that",
+        "they",
+        "promised",
+        "is there yet"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "what",
+          "trap": "relative_pronoun",
+          "why": "After everything, the relative pronoun is that (or nothing), never what."
+        },
+        {
+          "text": "is yet there",
+          "trap": "word_order",
+          "why": "Yet goes at the end of the clause: is there yet."
+        }
+      ],
+      "full_response": "It's impressive, but not everything that they promised is there yet.",
+      "pattern": "relative_clauses",
+      "explanation": "After everything, a relative clause starts with that, never with what."
+    },
+    {
+      "id": "w_build_hard_033",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Which apartment did you finally choose?",
+      "frame": [
+        "The one",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "whose",
+        "windows",
+        "face",
+        "the park",
+        "behind the library"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "who",
+          "trap": "relative_pronoun",
+          "why": "For a possession, use whose: the one whose windows."
+        },
+        {
+          "text": "face to",
+          "trap": "preposition_calque",
+          "why": "Face takes a direct object: face the park."
+        }
+      ],
+      "full_response": "The one whose windows face the park behind the library.",
+      "pattern": "relative_clauses",
+      "explanation": "Whose introduces a relative clause about what belongs to the noun before it."
+    },
+    {
+      "id": "w_build_hard_034",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Why did you choose this university?",
+      "frame": [
+        "Mainly because of the professors,",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "most of whom",
+        "are",
+        "still",
+        "active",
+        "researchers"
+      ],
+      "alternatives": [
+        [
+          "most of whom",
+          "still",
+          "are",
+          "active",
+          "researchers"
+        ]
+      ],
+      "distractors": [
+        {
+          "text": "most of who",
+          "trap": "relative_pronoun",
+          "why": "After a preposition, use whom: most of whom."
+        },
+        {
+          "text": "the most",
+          "trap": "quantifier",
+          "why": "Most of whom refers back to the professors; the most is a superlative."
+        }
+      ],
+      "full_response": "Mainly because of the professors, most of whom are still active researchers.",
+      "pattern": "relative_clauses",
+      "explanation": "Most of whom adds a clause about part of a group of people."
+    },
+    {
+      "id": "w_build_hard_035",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Is the reading list the hardest part of the course?",
+      "frame": [
+        "No, it's",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "the weekly quizzes",
+        "that",
+        "I",
+        "find",
+        "hardest"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "what",
+          "trap": "cleft_emphasis",
+          "why": "An it-cleft uses that after the focus, never what."
+        },
+        {
+          "text": "each weekly quizzes",
+          "trap": "quantifier",
+          "why": "Each is followed by a singular noun."
+        }
+      ],
+      "full_response": "No, it's the weekly quizzes that I find hardest.",
+      "pattern": "relative_clauses",
+      "explanation": "An it-cleft puts the focus between it's and that."
+    },
+    {
+      "id": "w_build_hard_036",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "You seem to know everyone in the chess club.",
+      "frame": [
+        "Well, I",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "have",
+        "been",
+        "one of the members",
+        "since",
+        "my first semester"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "am",
+          "trap": "tense_since_for",
+          "why": "With since, a situation that continues now needs the present perfect: have been."
+        },
+        {
+          "text": "one of the member",
+          "trap": "quantifier",
+          "why": "One of is followed by a plural noun: one of the members."
+        }
+      ],
+      "full_response": "Well, I have been one of the members since my first semester.",
+      "pattern": "modals_and_tense",
+      "explanation": "With since, a situation that started in the past and continues now takes the present perfect."
+    },
+    {
+      "id": "w_build_hard_037",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Did the lab results come back?",
+      "frame": [
+        "Yes, the technician",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "sent",
+        "the results",
+        "to my supervisor",
+        "two days",
+        "ago"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "has sent",
+          "trap": "perfect_with_past_marker",
+          "why": "Ago marks a finished time: sent, not has sent."
+        },
+        {
+          "text": "since two days",
+          "trap": "tense_since_for",
+          "why": "Since needs a starting point, and ago goes with the past simple."
+        }
+      ],
+      "full_response": "Yes, the technician sent the results to my supervisor two days ago.",
+      "pattern": "modals_and_tense",
+      "explanation": "A finished time such as two days ago takes the past simple, not the present perfect."
+    },
+    {
+      "id": "w_build_hard_038",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Can you lend me your notes for the midterm?",
+      "frame": [
+        "Sure, I'll give them to you",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "as soon as",
+        "I",
+        "finish",
+        "rewriting",
+        "them"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "will finish",
+          "trap": "future_in_time_clause",
+          "why": "After as soon as, the present expresses the future: as soon as I finish."
+        },
+        {
+          "text": "to rewrite",
+          "trap": "gerund_infinitive_meaning",
+          "why": "Finish is followed by the -ing form: finish rewriting."
+        }
+      ],
+      "full_response": "Sure, I'll give them to you as soon as I finish rewriting them.",
+      "pattern": "modals_and_tense",
+      "explanation": "In a time clause after as soon as, the future is expressed with the present."
+    },
+    {
+      "id": "w_build_hard_039",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "When can I move into the new office?",
+      "frame": [
+        "Not until",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "the painters",
+        "have finished",
+        "the walls",
+        "can",
+        "you",
+        "move in"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "will have finished",
+          "trap": "future_in_time_clause",
+          "why": "Not until introduces a time clause: have finished, not will have finished."
+        },
+        {
+          "text": "you can",
+          "trap": "negative_inversion_missing",
+          "why": "After Not until + clause, the auxiliary comes before the subject: can you move in."
+        }
+      ],
+      "full_response": "Not until the painters have finished the walls can you move in.",
+      "pattern": "modals_and_tense",
+      "explanation": "A sentence that opens with Not until + clause inverts the main clause: can you move in."
+    },
+    {
+      "id": "w_build_hard_040",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Was the career fair worth going to?",
+      "frame": [
+        "I don't know. I",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "wish",
+        "I",
+        "had",
+        "gone",
+        "yesterday"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "would have gone",
+          "trap": "mixed_conditional_error",
+          "why": "After wish about the past, use the past perfect: I wish I had gone."
+        },
+        {
+          "text": "have gone",
+          "trap": "perfect_with_past_marker",
+          "why": "Yesterday is a finished time, and after wish the past needs had gone."
+        }
+      ],
+      "full_response": "I don't know. I wish I had gone yesterday.",
+      "pattern": "modals_and_tense",
+      "explanation": "A regret about the past takes wish + past perfect."
+    },
+    {
+      "id": "w_build_hard_041",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Is your hometown still a good place to live?",
+      "frame": [
+        "I think",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "there",
+        "."
+      ],
+      "answer": [
+        "life",
+        "has",
+        "become",
+        "much more",
+        "expensive"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "the life",
+          "trap": "article_generic",
+          "why": "Life in a general sense takes no article."
+        },
+        {
+          "text": "more much",
+          "trap": "word_order",
+          "why": "Much goes before more: much more expensive."
+        }
+      ],
+      "full_response": "I think life has become much more expensive there.",
+      "pattern": "modals_and_tense",
+      "explanation": "Life in a general sense takes no article, and much strengthens a comparative from the front."
+    },
+    {
+      "id": "w_build_hard_042",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Did anyone actually use the new booking app?",
+      "frame": [
+        "Hardly",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "it crashed",
+        "."
+      ],
+      "answer": [
+        "had",
+        "the new booking app",
+        "been",
+        "launched",
+        "when"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "the new booking app had",
+          "trap": "negative_inversion_missing",
+          "why": "After Hardly in front position, the auxiliary comes before the subject: had the app been."
+        },
+        {
+          "text": "than",
+          "trap": "comparative_form",
+          "why": "Hardly pairs with when; than goes with no sooner."
+        }
+      ],
+      "full_response": "Hardly had the new booking app been launched when it crashed.",
+      "pattern": "modals_and_tense",
+      "explanation": "Hardly in front position triggers inversion and pairs with when."
+    },
+    {
+      "id": "w_build_hard_043",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Does the library often close early during exams?",
+      "frame": [
+        "Rarely",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "during exams",
+        "."
+      ],
+      "answer": [
+        "has",
+        "the library",
+        "closed",
+        "its doors",
+        "before midnight"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "the library has",
+          "trap": "negative_inversion_missing",
+          "why": "After a fronted negative adverbial, the auxiliary comes before the subject."
+        },
+        {
+          "text": "is closing",
+          "trap": "tense_since_for",
+          "why": "A repeated situation up to now needs the present perfect, not the progressive."
+        }
+      ],
+      "full_response": "Rarely has the library closed its doors before midnight during exams.",
+      "pattern": "modals_and_tense",
+      "explanation": "Rarely in front position puts the auxiliary before the subject."
+    },
+    {
+      "id": "w_build_hard_044",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Did you finish the problem set before the deadline?",
+      "frame": [
+        "Only after",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "the TA",
+        "had explained",
+        "the method",
+        "did",
+        "I",
+        "understand",
+        "it"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "I understood",
+          "trap": "negative_inversion_missing",
+          "why": "After Only after + clause, the auxiliary comes before the subject: did I understand."
+        },
+        {
+          "text": "had explained me",
+          "trap": "preposition_calque",
+          "why": "Explain cannot take the person directly: explained it to me."
+        }
+      ],
+      "full_response": "Only after the TA had explained the method did I understand it.",
+      "pattern": "modals_and_tense",
+      "explanation": "Only after + clause at the start of a sentence inverts the main clause."
+    },
+    {
+      "id": "w_build_hard_045",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Are you going to apply for the summer program?",
+      "frame": [
+        "I",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "would",
+        "apply",
+        "if",
+        "the deadline",
+        "were later"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "would be later",
+          "trap": "mixed_conditional_error",
+          "why": "The if-clause takes the past (were), never would."
+        },
+        {
+          "text": "were more late",
+          "trap": "comparative_form",
+          "why": "Late becomes later, not more late."
+        }
+      ],
+      "full_response": "I would apply if the deadline were later.",
+      "pattern": "conditionals",
+      "explanation": "In an unreal present condition, the if-clause takes the past and the main clause takes would."
+    },
+    {
+      "id": "w_build_hard_046",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Why didn't you apply for the internship in Berlin?",
+      "frame": [
+        "Had",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "I",
+        "known",
+        "about it",
+        "sooner,",
+        "I would have applied"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "I will apply",
+          "trap": "mixed_conditional_error",
+          "why": "A past unreal condition takes would have + past participle in the main clause."
+        },
+        {
+          "text": "more soon,",
+          "trap": "comparative_form",
+          "why": "Soon becomes sooner, not more soon."
+        }
+      ],
+      "full_response": "Had I known about it sooner, I would have applied.",
+      "pattern": "conditionals",
+      "explanation": "Had + subject + past participle replaces if I had known, and the main clause takes would have."
+    },
+    {
+      "id": "w_build_hard_047",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Do you think Mia will join the debate team?",
+      "frame": [
+        "She",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "will join",
+        "the team",
+        "only if",
+        "her timetable",
+        "allows it"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "will allow it",
+          "trap": "mixed_conditional_error",
+          "why": "In a real condition the if-clause takes the present: allows."
+        },
+        {
+          "text": "to the team",
+          "trap": "preposition_calque",
+          "why": "Join takes a direct object: join the team."
+        }
+      ],
+      "full_response": "She will join the team only if her timetable allows it.",
+      "pattern": "conditionals",
+      "explanation": "In a real condition about the future, the if-clause stays in the present."
+    },
+    {
+      "id": "w_build_hard_048",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Was the field trip cancelled because of the storm?",
+      "frame": [
+        "Yes, but",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "if",
+        "it",
+        "hadn't rained",
+        "yesterday,",
+        "we would be",
+        "in the mountains now"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "wouldn't have rained",
+          "trap": "mixed_conditional_error",
+          "why": "The if-clause about the past takes the past perfect: hadn't rained."
+        },
+        {
+          "text": "has not rained",
+          "trap": "perfect_with_past_marker",
+          "why": "Yesterday is a finished time, and an unreal past takes hadn't rained."
+        }
+      ],
+      "full_response": "Yes, but if it hadn't rained yesterday, we would be in the mountains now.",
+      "pattern": "conditionals",
+      "explanation": "A mixed conditional links a past condition (past perfect) to a present result (would + verb)."
+    },
+    {
+      "id": "w_build_hard_049",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Should I email Professor Hale about my grade?",
+      "frame": [
+        "If I were you,",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "I",
+        "would",
+        "wait",
+        "until",
+        "she",
+        "posts the final marks"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "will post the final marks",
+          "trap": "future_in_time_clause",
+          "why": "After until, the present expresses the future: until she posts."
+        },
+        {
+          "text": "will",
+          "trap": "mixed_conditional_error",
+          "why": "If I were you calls for would in the main clause, not will."
+        }
+      ],
+      "full_response": "If I were you, I would wait until she posts the final marks.",
+      "pattern": "conditionals",
+      "explanation": "Advice with If I were you takes would, and the time clause after until stays in the present."
+    },
+    {
+      "id": "w_build_hard_050",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Is the scholarship guaranteed for next year?",
+      "frame": [
+        "Only if",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "your grades",
+        "stay",
+        "above a B",
+        "will",
+        "the scholarship",
+        "be",
+        "renewed"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "the scholarship will",
+          "trap": "negative_inversion_missing",
+          "why": "After Only if + clause, the auxiliary comes before the subject: will the scholarship be renewed."
+        },
+        {
+          "text": "will stay",
+          "trap": "mixed_conditional_error",
+          "why": "The if-clause of a real condition takes the present: stay."
+        }
+      ],
+      "full_response": "Only if your grades stay above a B will the scholarship be renewed.",
+      "pattern": "conditionals",
+      "explanation": "Only if + clause at the start of a sentence inverts the main clause."
+    },
+    {
+      "id": "w_build_hard_051",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Is the course on urban history worth taking?",
+      "frame": [
+        "Yes. If",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "people",
+        "understood",
+        "history",
+        "better,",
+        "they would",
+        "repeat",
+        "fewer mistakes"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "less mistakes",
+          "trap": "quantifier",
+          "why": "Mistakes is a countable plural: fewer mistakes, not less."
+        },
+        {
+          "text": "would understand",
+          "trap": "mixed_conditional_error",
+          "why": "The if-clause takes the past, never would: if people understood."
+        }
+      ],
+      "full_response": "Yes. If people understood history better, they would repeat fewer mistakes.",
+      "pattern": "conditionals",
+      "explanation": "An unreal present condition takes the past in the if-clause, and a countable plural takes fewer."
+    },
+    {
+      "id": "w_build_hard_052",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Why did the experiment fail?",
+      "frame": [
+        "Had",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "the samples",
+        "been stored",
+        "at a lower temperature,",
+        "the results",
+        "would have been",
+        "reliable"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "will have been",
+          "trap": "mixed_conditional_error",
+          "why": "A past unreal condition takes would have been in the main clause."
+        },
+        {
+          "text": "at a more low temperature,",
+          "trap": "comparative_form",
+          "why": "Low becomes lower, not more low."
+        }
+      ],
+      "full_response": "Had the samples been stored at a lower temperature, the results would have been reliable.",
+      "pattern": "conditionals",
+      "explanation": "Had + subject + past participle states an unreal past condition, answered by would have."
+    },
+    {
+      "id": "w_build_hard_053",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "What happens if the printer breaks again before the poster session?",
+      "frame": [
+        "Should",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "it",
+        "break down",
+        "again,",
+        "we can use",
+        "one of the library's printers"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "breaks down",
+          "trap": "mixed_conditional_error",
+          "why": "After Should in a condition, use the base form: should it break down."
+        },
+        {
+          "text": "one of the library's printer",
+          "trap": "quantifier",
+          "why": "One of is followed by a plural noun: printers."
+        }
+      ],
+      "full_response": "Should it break down again, we can use one of the library's printers.",
+      "pattern": "conditionals",
+      "explanation": "Should + subject + base form expresses an unlikely condition."
+    },
+    {
+      "id": "w_build_hard_054",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Is the conference room free tomorrow afternoon?",
+      "frame": [
+        "No, it",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "was",
+        "booked",
+        "by the history department",
+        "two weeks",
+        "ago"
+      ],
+      "alternatives": [
+        [
+          "was",
+          "booked",
+          "two weeks",
+          "ago",
+          "by the history department"
+        ]
+      ],
+      "distractors": [
+        {
+          "text": "has been",
+          "trap": "perfect_with_past_marker",
+          "why": "Ago marks a finished time: was booked, not has been booked."
+        },
+        {
+          "text": "since two weeks",
+          "trap": "tense_since_for",
+          "why": "Since needs a starting point; a finished time takes ago and the past simple."
+        }
+      ],
+      "full_response": "No, it was booked by the history department two weeks ago.",
+      "pattern": "passives",
+      "explanation": "A passive about a finished time takes was + past participle."
+    },
+    {
+      "id": "w_build_hard_055",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Why does the campus map look so different?",
+      "frame": [
+        "Several new buildings",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "have",
+        "been",
+        "added",
+        "to the map",
+        "since 2022"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "are",
+          "trap": "tense_since_for",
+          "why": "With since, use the present perfect passive: have been added."
+        },
+        {
+          "text": "in 2022",
+          "trap": "perfect_with_past_marker",
+          "why": "In 2022 is a finished date; with the present perfect, use since 2022."
+        }
+      ],
+      "full_response": "Several new buildings have been added to the map since 2022.",
+      "pattern": "passives",
+      "explanation": "With since + a starting point, the passive takes the present perfect: have been added."
+    },
+    {
+      "id": "w_build_hard_056",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Why can't we use the old survey data?",
+      "frame": [
+        "It",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "is",
+        "said",
+        "to have been",
+        "collected",
+        "without consent"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "having been",
+          "trap": "gerund_infinitive_meaning",
+          "why": "Be said is followed by to + infinitive: is said to have been."
+        },
+        {
+          "text": "without consents",
+          "trap": "uncountable_plural",
+          "why": "Consent in this sense is uncountable."
+        }
+      ],
+      "full_response": "It is said to have been collected without consent.",
+      "pattern": "passives",
+      "explanation": "Is said to have been + past participle reports a belief about a past action."
+    },
+    {
+      "id": "w_build_hard_057",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Why are you using the library computers this week?",
+      "frame": [
+        "I'm",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "having",
+        "my laptop",
+        "repaired",
+        "at the shop",
+        "near the station"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "making repair",
+          "trap": "verb_complement_calque",
+          "why": "To get a service done, use have + object + past participle, not make + verb."
+        },
+        {
+          "text": "repaired my laptop",
+          "trap": "word_order",
+          "why": "With have something done, the object comes before the participle."
+        }
+      ],
+      "full_response": "I'm having my laptop repaired at the shop near the station.",
+      "pattern": "passives",
+      "explanation": "To say someone else does a job for you, use have + object + past participle."
+    },
+    {
+      "id": "w_build_hard_058",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Is the old science building going to be renovated?",
+      "frame": [
+        "No, it",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "is",
+        "scheduled",
+        "to be",
+        "demolished",
+        "next summer"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "for being",
+          "trap": "gerund_infinitive_meaning",
+          "why": "Be scheduled is followed by to + infinitive: scheduled to be demolished."
+        },
+        {
+          "text": "in next summer",
+          "trap": "preposition_calque",
+          "why": "Next summer takes no preposition."
+        }
+      ],
+      "full_response": "No, it is scheduled to be demolished next summer.",
+      "pattern": "passives",
+      "explanation": "Be scheduled to + passive infinitive says what is planned to happen."
+    },
+    {
+      "id": "w_build_hard_059",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "What's the main argument of the reading for Thursday?",
+      "frame": [
+        "That",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "nature",
+        "has been",
+        "shaped",
+        "by human activity",
+        "for centuries"
+      ],
+      "alternatives": [
+        [
+          "nature",
+          "has been",
+          "shaped",
+          "for centuries",
+          "by human activity"
+        ]
+      ],
+      "distractors": [
+        {
+          "text": "the nature",
+          "trap": "article_generic",
+          "why": "Nature in a general sense takes no article."
+        },
+        {
+          "text": "since centuries",
+          "trap": "tense_since_for",
+          "why": "A length of time takes for: for centuries."
+        }
+      ],
+      "full_response": "That nature has been shaped by human activity for centuries.",
+      "pattern": "passives",
+      "explanation": "The present perfect passive with for covers a period up to now, and nature in a general sense takes no article."
+    },
+    {
+      "id": "w_build_hard_060",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Why is the east entrance closed?",
+      "frame": [
+        "It",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "was",
+        "damaged",
+        "during the storm",
+        "last night",
+        "and",
+        "is being repaired"
+      ],
+      "alternatives": [
+        [
+          "was",
+          "damaged",
+          "last night",
+          "during the storm",
+          "and",
+          "is being repaired"
+        ]
+      ],
+      "distractors": [
+        {
+          "text": "has been",
+          "trap": "perfect_with_past_marker",
+          "why": "Last night is a finished time: was damaged, not has been damaged."
+        },
+        {
+          "text": "since last night",
+          "trap": "tense_since_for",
+          "why": "Since needs the present perfect; a finished moment takes the past simple."
+        }
+      ],
+      "full_response": "It was damaged during the storm last night and is being repaired.",
+      "pattern": "passives",
+      "explanation": "A finished time such as last night takes the past simple passive."
+    },
+    {
+      "id": "w_build_hard_061",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Has anyone fixed the heating in the dorms?",
+      "frame": [
+        "Not yet, but",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "it",
+        "is",
+        "supposed",
+        "to be",
+        "repaired",
+        "by Friday"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "being",
+          "trap": "gerund_infinitive_meaning",
+          "why": "Be supposed is followed by to + infinitive: supposed to be repaired."
+        },
+        {
+          "text": "until Friday",
+          "trap": "preposition_calque",
+          "why": "By marks a deadline; until marks how long something lasts."
+        }
+      ],
+      "full_response": "Not yet, but it is supposed to be repaired by Friday.",
+      "pattern": "passives",
+      "explanation": "Be supposed to + passive infinitive says what is expected, and by gives the deadline."
+    },
+    {
+      "id": "w_build_hard_062",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Why are the exam rooms being checked so carefully?",
+      "frame": [
+        "The university insists",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "that",
+        "every phone",
+        "be",
+        "handed in",
+        "before the exam starts"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "to be",
+          "trap": "subjunctive_mandative",
+          "why": "After insist that, use the bare form be, never an infinitive: that every phone be handed in."
+        },
+        {
+          "text": "before that the exam starts",
+          "trap": "preposition_calque",
+          "why": "Before is followed directly by the clause: before the exam starts."
+        }
+      ],
+      "full_response": "The university insists that every phone be handed in before the exam starts.",
+      "pattern": "passives",
+      "explanation": "After insist that, formal English uses the base form, here in the passive: be handed in."
+    },
+    {
+      "id": "w_build_hard_063",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Will the forest recover after the fire?",
+      "frame": [
+        "Probably;",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "nature",
+        "is",
+        "far more resilient",
+        "than",
+        "most people think"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "the nature",
+          "trap": "article_generic",
+          "why": "Nature in a general sense takes no article."
+        },
+        {
+          "text": "as",
+          "trap": "comparative_form",
+          "why": "More … than, never more … as."
+        }
+      ],
+      "full_response": "Probably; nature is far more resilient than most people think.",
+      "pattern": "comparatives",
+      "explanation": "A comparative with more is completed by than."
+    },
+    {
+      "id": "w_build_hard_064",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Do you still enjoy the night shifts?",
+      "frame": [
+        "The longer",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "I",
+        "work",
+        "them,",
+        "the more",
+        "tired I get"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "more tired I get",
+          "trap": "comparative_form",
+          "why": "The second half also needs the: the more tired I get."
+        },
+        {
+          "text": "them since January,",
+          "trap": "tense_since_for",
+          "why": "Since needs the present perfect; this structure keeps the present."
+        }
+      ],
+      "full_response": "The longer I work them, the more tired I get.",
+      "pattern": "comparatives",
+      "explanation": "The … the … needs the in both halves: The longer I work them, the more tired I get."
+    },
+    {
+      "id": "w_build_hard_065",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Is the new library app any good?",
+      "frame": [
+        "It's",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "not",
+        "nearly",
+        "as reliable",
+        "as",
+        "the old website"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "than",
+          "trap": "comparative_form",
+          "why": "As … as, never as … than."
+        },
+        {
+          "text": "nearly not",
+          "trap": "word_order",
+          "why": "Not comes first: not nearly as reliable."
+        }
+      ],
+      "full_response": "It's not nearly as reliable as the old website.",
+      "pattern": "comparatives",
+      "explanation": "An equality comparison is as + adjective + as, and not nearly comes in that order."
+    },
+    {
+      "id": "w_build_hard_066",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Why did you pick that apartment?",
+      "frame": [
+        "It's by far",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "the cheapest",
+        "place",
+        "I've",
+        "ever",
+        "lived in"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "the most cheap",
+          "trap": "comparative_form",
+          "why": "Cheap is one syllable: the cheapest."
+        },
+        {
+          "text": "where I've",
+          "trap": "relative_pronoun",
+          "why": "Where already includes in: the place I've lived in, or where I've lived."
+        }
+      ],
+      "full_response": "It's by far the cheapest place I've ever lived in.",
+      "pattern": "comparatives",
+      "explanation": "One-syllable adjectives take -est, and a relative clause ending in a preposition needs no where."
+    },
+    {
+      "id": "w_build_hard_067",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "How did your second essay go?",
+      "frame": [
+        "I made",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "far",
+        "fewer",
+        "mistakes",
+        "than",
+        "in the first one"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "less",
+          "trap": "quantifier",
+          "why": "Mistakes are countable: fewer, not less."
+        },
+        {
+          "text": "that",
+          "trap": "comparative_form",
+          "why": "A comparison takes than, not that."
+        }
+      ],
+      "full_response": "I made far fewer mistakes than in the first one.",
+      "pattern": "comparatives",
+      "explanation": "With countable nouns, use fewer, and complete the comparison with than."
+    },
+    {
+      "id": "w_build_hard_068",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Did the professor say anything about the final?",
+      "frame": [
+        "He",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "told",
+        "us",
+        "it would be",
+        "much harder",
+        "than",
+        "the midterm"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "said us",
+          "trap": "reported_speech",
+          "why": "Say takes no personal object: told us, or said to us."
+        },
+        {
+          "text": "much more hard",
+          "trap": "comparative_form",
+          "why": "Hard becomes harder, not more hard."
+        }
+      ],
+      "full_response": "He told us it would be much harder than the midterm.",
+      "pattern": "comparatives",
+      "explanation": "Tell takes the person directly, and one-syllable adjectives form the comparative with -er."
+    },
+    {
+      "id": "w_build_hard_069",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Why are you switching to the morning section?",
+      "frame": [
+        "Because the earlier",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "I start,",
+        "the better",
+        "I'm",
+        "able",
+        "to concentrate"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "the best",
+          "trap": "comparative_form",
+          "why": "The … the … uses comparatives in both halves: the better."
+        },
+        {
+          "text": "concentrating",
+          "trap": "gerund_infinitive_meaning",
+          "why": "Be able is followed by to + verb: able to concentrate."
+        }
+      ],
+      "full_response": "Because the earlier I start, the better I'm able to concentrate.",
+      "pattern": "comparatives",
+      "explanation": "The … the … pairs two comparatives: the earlier …, the better …."
+    },
+    {
+      "id": "w_build_hard_070",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "How does this year's cohort compare with last year's?",
+      "frame": [
+        "It is",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "considerably",
+        "smaller",
+        "than",
+        "the one",
+        "we had last year"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "smaller considerably",
+          "trap": "word_order",
+          "why": "The intensifier goes before the comparative: considerably smaller."
+        },
+        {
+          "text": "we have had last year",
+          "trap": "perfect_with_past_marker",
+          "why": "Last year is a finished time: we had, not we have had."
+        }
+      ],
+      "full_response": "It is considerably smaller than the one we had last year.",
+      "pattern": "comparatives",
+      "explanation": "An intensifier such as considerably goes in front of the comparative."
+    },
+    {
+      "id": "w_build_hard_071",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Should I buy the textbook or borrow it?",
+      "frame": [
+        "Borrow it; it",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "isn't",
+        "cheap",
+        "enough",
+        "to buy",
+        "for one term"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "enough cheap",
+          "trap": "word_order",
+          "why": "Enough follows the adjective: cheap enough."
+        },
+        {
+          "text": "for buying",
+          "trap": "gerund_infinitive_meaning",
+          "why": "Adjective + enough is followed by to + verb: cheap enough to buy."
+        }
+      ],
+      "full_response": "Borrow it; it isn't cheap enough to buy for one term.",
+      "pattern": "comparatives",
+      "explanation": "Enough comes after an adjective and is followed by to + verb."
+    },
+    {
+      "id": "w_build_hard_072",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Did the workshop help you prepare for your interview?",
+      "frame": [
+        "Not only",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "did",
+        "it",
+        "improve",
+        "my confidence,",
+        "but it also",
+        "gave me new information"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "it improved",
+          "trap": "negative_inversion_missing",
+          "why": "After Not only in front position, the auxiliary comes before the subject: did it improve."
+        },
+        {
+          "text": "gave me new informations",
+          "trap": "uncountable_plural",
+          "why": "Information is uncountable: new information."
+        }
+      ],
+      "full_response": "Not only did it improve my confidence, but it also gave me new information.",
+      "pattern": "coordination_and_subordination",
+      "explanation": "Not only at the start of a sentence triggers inversion with an auxiliary."
+    },
+    {
+      "id": "w_build_hard_073",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "What happened at the lab meeting?",
+      "frame": [
+        "Having",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "discussed",
+        "the data,",
+        "the team",
+        "decided",
+        "to repeat the trial"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "discussed about",
+          "trap": "preposition_calque",
+          "why": "Discuss takes a direct object: discussed the data."
+        },
+        {
+          "text": "repeating the trial",
+          "trap": "gerund_infinitive_meaning",
+          "why": "Decide is followed by to + verb: decided to repeat."
+        }
+      ],
+      "full_response": "Having discussed the data, the team decided to repeat the trial.",
+      "pattern": "coordination_and_subordination",
+      "explanation": "A perfect participle clause (Having discussed…) must share the subject of the main clause."
+    },
+    {
+      "id": "w_build_hard_074",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Did you make it to the exam on time?",
+      "frame": [
+        "Yes, I",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "got",
+        "there",
+        "on time",
+        "despite",
+        "missing the first bus"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "despite of",
+          "trap": "preposition_calque",
+          "why": "Despite takes no of."
+        },
+        {
+          "text": "to miss the first bus",
+          "trap": "gerund_infinitive_meaning",
+          "why": "After a preposition such as despite, use the -ing form."
+        }
+      ],
+      "full_response": "Yes, I got there on time despite missing the first bus.",
+      "pattern": "coordination_and_subordination",
+      "explanation": "Despite is a preposition, so it is followed by a noun or an -ing form, without of."
+    },
+    {
+      "id": "w_build_hard_075",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Why are you so late?",
+      "frame": [
+        "No sooner",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "had",
+        "I",
+        "reached",
+        "the stop",
+        "than",
+        "the shuttle",
+        "left"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "I had",
+          "trap": "negative_inversion_missing",
+          "why": "After No sooner in front position, the auxiliary comes before the subject: had I reached."
+        },
+        {
+          "text": "when",
+          "trap": "comparative_form",
+          "why": "No sooner is a comparative, so it pairs with than."
+        }
+      ],
+      "full_response": "No sooner had I reached the stop than the shuttle left.",
+      "pattern": "coordination_and_subordination",
+      "explanation": "No sooner at the start of a sentence triggers inversion and pairs with than."
+    },
+    {
+      "id": "w_build_hard_076",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Are you coming to the concert tonight?",
+      "frame": [
+        "I can't go",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "unless",
+        "I",
+        "finish",
+        "my homework",
+        "before seven"
+      ],
+      "alternatives": [
+        [
+          "before seven",
+          "unless",
+          "I",
+          "finish",
+          "my homework"
+        ]
+      ],
+      "distractors": [
+        {
+          "text": "will finish",
+          "trap": "future_in_time_clause",
+          "why": "After unless, the present expresses the future: unless I finish."
+        },
+        {
+          "text": "my homeworks",
+          "trap": "uncountable_plural",
+          "why": "Homework is uncountable."
+        }
+      ],
+      "full_response": "I can't go unless I finish my homework before seven.",
+      "pattern": "coordination_and_subordination",
+      "explanation": "A condition introduced by unless takes the present for a future event."
+    },
+    {
+      "id": "w_build_hard_077",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Do students pick their major for the salary?",
+      "frame": [
+        "Although",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "money",
+        "matters,",
+        "most",
+        "students",
+        "choose",
+        "a subject they enjoy"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "the most",
+          "trap": "quantifier",
+          "why": "Most meaning the majority takes no the: most students; the most is a superlative."
+        },
+        {
+          "text": "a subject they enjoy it",
+          "trap": "relative_pronoun",
+          "why": "A relative clause leaves no pronoun behind: a subject they enjoy, not they enjoy it."
+        }
+      ],
+      "full_response": "Although money matters, most students choose a subject they enjoy.",
+      "pattern": "coordination_and_subordination",
+      "explanation": "Most meaning the majority goes directly before the noun, and a relative clause leaves no extra pronoun."
+    },
+    {
+      "id": "w_build_hard_078",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "How did you get the internship?",
+      "frame": [
+        "It was",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "my supervisor's",
+        "advice",
+        "that",
+        "made",
+        "the difference"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "what",
+          "trap": "cleft_emphasis",
+          "why": "An it-cleft uses that after the focus, never what."
+        },
+        {
+          "text": "advices",
+          "trap": "uncountable_plural",
+          "why": "Advice is uncountable."
+        }
+      ],
+      "full_response": "It was my supervisor's advice that made the difference.",
+      "pattern": "coordination_and_subordination",
+      "explanation": "An it-cleft puts the focus between It was and that."
+    },
+    {
+      "id": "w_build_hard_079",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "What's the hardest part of your job at the help desk?",
+      "frame": [
+        "What",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "I",
+        "find",
+        "hardest",
+        "is",
+        "staying calm with rude callers"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "it is",
+          "trap": "cleft_emphasis",
+          "why": "In a what-cleft, nothing repeats the subject: What I find hardest is…"
+        },
+        {
+          "text": "the most hard",
+          "trap": "comparative_form",
+          "why": "Hard is one syllable: hardest."
+        }
+      ],
+      "full_response": "What I find hardest is staying calm with rude callers.",
+      "pattern": "coordination_and_subordination",
+      "explanation": "A what-cleft is built as What + clause + is + focus."
+    },
+    {
+      "id": "w_build_hard_080",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Why did the project finally get funded?",
+      "frame": [
+        "It was only",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "after",
+        "we",
+        "rewrote",
+        "the budget",
+        "that they approved it"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "which they approved it",
+          "trap": "cleft_emphasis",
+          "why": "A cleft links back with that, never which: It was only after … that they approved it."
+        },
+        {
+          "text": "will rewrite",
+          "trap": "future_in_time_clause",
+          "why": "A time clause after after never takes will."
+        }
+      ],
+      "full_response": "It was only after we rewrote the budget that they approved it.",
+      "pattern": "coordination_and_subordination",
+      "explanation": "It was only after … that … focuses on the moment something happened."
+    }
+  ]
+}

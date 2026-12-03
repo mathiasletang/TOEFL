@@ -99,14 +99,14 @@ interface TrapRow {
   last_seen: string | null;
 }
 
-/** Fall rate per trap on annotated multiple-choice questions ("hard" exercises), last 30 days. */
+/** Fall rate per trap on annotated multiple-choice questions and Build a Sentence items ("hard" exercises), last 30 days. */
 function TrapProfile({ traps }: { traps: TrapRow[] | undefined }) {
   return (
     <div className="card p-6">
       <div className="label mb-1">Trap profile — last 30 days</div>
-      <p className="mb-3 text-xs text-dim">How often you chose a distractor built on each trap, out of the questions that offered it. Only exercises with annotated traps count (internal taxonomy, not an ETS classification).</p>
+      <p className="mb-3 text-xs text-dim">How often you chose a distractor built on each trap (an option, or a chunk in Build a Sentence), out of the items that offered it. Only exercises with annotated traps count (internal taxonomy, not an ETS classification).</p>
       {!traps?.length ? (
-        <p className="text-sm text-dim">No annotated question answered yet. Try Practice with "Hard only".</p>
+        <p className="text-sm text-dim">No annotated item answered yet. Try Practice with "Hard only".</p>
       ) : (
         <table className="w-full text-[13.5px]">
           <thead>
