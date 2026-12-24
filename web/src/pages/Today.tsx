@@ -1,10 +1,35 @@
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { useApi } from "../lib/useApi";
 import { api } from "../lib/api";
 import { Link, useRouter } from "../lib/router";
-import { band, SECTION_ORDER, SECTION_LABEL } from "../lib/format";
+import { band, cap, count, SECTION_ORDER, SECTION_LABEL } from "../lib/format";
+import { useStill } from "../lib/motion";
 import { Spinner, ErrorBox, Notice, ConfidenceTag } from "../components/ui";
-import { IconCheck, IconLock, IconPlus } from "../components/icons";
+import {
+  IconArrowUpRight,
+  IconBook,
+  IconCalendar,
+  IconChart,
+  IconCheck,
+  IconChevronLeft,
+  IconChevronRight,
+  IconFlame,
+  IconLayers,
+  IconLibrary,
+  IconLock,
+  IconMic,
+  IconPlay,
+  IconPlus,
+  IconTarget,
+  IconTimer,
+  SECTION_ICON,
+  type IconComponent,
+} from "../components/icons";
+import { Art } from "../components/Art";
+import { IconBtn, MoreLink, SectionHead, SectionTiles, useToast } from "../components/studio";
+import { DeckButton, Sound } from "../components/words";
+import { cefrForBand } from "../../../shared/bands";
+import { TASK_SECTION, type TaskType } from "../../../shared/schema";
 import { inflectionsOf } from "../../../shared/vocab";
 import { OfficialScoreForm } from "../components/OfficialScoreForm";
 import { SectionBoundary } from "../components/SectionBoundary";
@@ -18,7 +43,7 @@ interface DashboardData {
 }
 interface TriageData {
   remaining: number;
-  entries: Array<{ id: string; headword: string; pos: string; cefr: string; tier: string; definition: string; translation_fr: string; example: string }>;
+  entries: Array<{ id: string; headword: string; ipa?: string; pos: string; cefr: string; tier: string; definition: string; translation_fr: string; example: string }>;
 }
 
 const greeting = (h: number) => (h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening");
@@ -27,289 +52,465 @@ export function Today({ user }: { user: string }) {
   const plan = useApi<Plan>(`/api/users/${user}/plan`);
   const dash = useApi<DashboardData>(`/api/users/${user}/dashboard`);
   const official = useApi<{ scores: OfficialScore[] }>(`/api/users/${user}/official-scores`);
+  const exercises = useApi<Array<{ section: string }>>("/api/exercises");
   const p = plan.data;
   const d = dash.data;
   const activeDrill = d?.active_drill && "session" in d.active_drill ? d.active_drill.session : null;
   const noDiagnostic = d != null && official.data != null && !d.last_full_simulation && (official.data.scores ?? []).length === 0;
-  const active = p?.status === "active";
+  const counts = exercises.data && exercises.data.reduce<Record<string, number>>((a, e) => ({ ...a, [e.section]: (a[e.section] ?? 0) + 1 }), {});
 
   return (
-    <div className="space-y-6">
+    <>
       <SectionBoundary name="Header" onRetry={plan.reload}>
-        {plan.error ? <ErrorBox error={plan.error} onRetry={plan.reload} /> : p ? <Header user={user} plan={p} /> : <Spinner />}
+        <Cover user={user} plan={p} />
       </SectionBoundary>
-
-      {d && (d.active_simulation || activeDrill) && (
-        <Notice tone="warn">
-          {d.active_simulation && (
-            <>
-              Unfinished {d.active_simulation.scope} simulation.{" "}
-              <Link to={`/u/${user}/sim/${d.active_simulation.id}`} className="font-bold underline underline-offset-4">
-                Resume
-              </Link>{" "}
-            </>
-          )}
-          {activeDrill && (
-            <>
-              Unfinished {activeDrill.mode} drill.{" "}
-              <Link to={`/u/${user}/drill/${activeDrill.exercise_id}?mode=${activeDrill.mode}`} className="font-bold underline underline-offset-4">
-                Resume
-              </Link>
-            </>
-          )}
-        </Notice>
-      )}
-
-      {p && (
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
-          <SectionBoundary name="Today's session" onRetry={plan.reload}>
-            {active ? <SessionCard user={user} plan={p} onPlan={plan.setData} /> : <ExamDateCard user={user} plan={p} />}
+      <div className="frame homebase">
+        {plan.error != null && (
+          <div className="mb-8">
+            <ErrorBox error={plan.error} onRetry={plan.reload} />
+          </div>
+        )}
+        {d && (d.active_simulation || activeDrill) && (
+          <div className="mb-8">
+            <Notice tone="warn">
+              {d.active_simulation && (
+                <>
+                  Unfinished {d.active_simulation.scope} simulation.{" "}
+                  <Link to={`/u/${user}/sim/${d.active_simulation.id}`} className="underline underline-offset-4">
+                    Resume
+                  </Link>{" "}
+                </>
+              )}
+              {activeDrill && (
+                <>
+                  Unfinished {activeDrill.mode} drill.{" "}
+                  <Link to={`/u/${user}/drill/${activeDrill.exercise_id}?mode=${activeDrill.mode}`} className="underline underline-offset-4">
+                    Resume
+                  </Link>
+                </>
+              )}
+            </Notice>
+          </div>
+        )}
+        <div className="dashboard">
+          <SectionBoundary name="Today's plan" onRetry={plan.reload}>
+            <Agenda user={user} plan={p} failed={plan.error != null} onPlan={plan.setData} />
           </SectionBoundary>
-          <div className="grid content-start gap-5 sm:grid-cols-2 lg:grid-cols-1">
-            {active && (
-              <SectionBoundary name="Steps today" onRetry={plan.reload}>
-                <StepsRing plan={p} />
+          <SectionBoundary name="Daily word">
+            <DailyWord user={user} />
+          </SectionBoundary>
+          <SectionBoundary name="Exam countdown" onRetry={plan.reload}>
+            <ExamGoal user={user} plan={p} />
+          </SectionBoundary>
+        </div>
+
+        <SectionHead title="Practice by section">
+          <MoreLink to={`/u/${user}/practice`}>All exercises</MoreLink>
+        </SectionHead>
+        <SectionTiles counts={counts} href={(s) => `/u/${user}/practice?section=${s}`} />
+
+        <SectionHead title="Your path">
+          <MoreLink to={`/u/${user}/progress`}>Progress</MoreLink>
+        </SectionHead>
+        <div className="space-y-5">
+          {noDiagnostic && (
+            <SectionBoundary name="Before anything else" onRetry={official.reload}>
+              <BeforeAnything user={user} onSaved={official.reload} />
+            </SectionBoundary>
+          )}
+          <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+            <SectionBoundary name="Projected bands" onRetry={dash.reload}>
+              {dash.error ? <ErrorBox error={dash.error} onRetry={dash.reload} /> : d ? <Unlock projection={d.projection} /> : <Spinner />}
+            </SectionBoundary>
+            {p && (
+              <SectionBoundary name="Streak" onRetry={plan.reload}>
+                <StreakCard plan={p} />
               </SectionBoundary>
             )}
-            <SectionBoundary name="Streak" onRetry={plan.reload}>
-              <StreakCard plan={p} />
-            </SectionBoundary>
           </div>
+          {p?.road && (
+            <SectionBoundary name="The road to the exam" onRetry={plan.reload}>
+              <Road plan={p} road={p.road} />
+            </SectionBoundary>
+          )}
         </div>
-      )}
-
-      <SectionBoundary name="Projected bands" onRetry={dash.reload}>
-        {dash.error ? <ErrorBox error={dash.error} onRetry={dash.reload} /> : d ? <Unlock projection={d.projection} /> : <Spinner />}
-      </SectionBoundary>
-
-      {p?.road && (
-        <SectionBoundary name="The road to the exam" onRetry={plan.reload}>
-          <Road plan={p} road={p.road} />
-        </SectionBoundary>
-      )}
-
-      <div className={`grid gap-5 ${noDiagnostic ? "lg:grid-cols-2" : ""}`}>
-        <SectionBoundary name="Word of the moment">
-          <WordOfTheMoment user={user} />
-        </SectionBoundary>
-        {noDiagnostic && (
-          <SectionBoundary name="Before anything else" onRetry={official.reload}>
-            <BeforeAnything user={user} onSaved={official.reload} />
-          </SectionBoundary>
-        )}
       </div>
-    </div>
+    </>
   );
 }
 
-/** Instead of the plan when there is no (future) exam date. */
-function ExamDateCard({ user, plan }: { user: string; plan: Plan }) {
-  const title = plan.status === "exam_day" ? "Exam day" : plan.status === "past" ? "Set your next exam date" : "Set your exam date";
-  const text =
-    plan.status === "exam_day"
-      ? "No training today — good luck. Set the next date afterwards if you plan another sitting."
-      : plan.status === "past"
-        ? `Your exam date (${plan.exam_date}) has passed. The daily session, the steps and the road to the exam are built backwards from the next one.`
-        : "The daily session, the steps and the road to the exam are built backwards from your exam date.";
+// ---------------------------------------------------------------- 1. cover
+
+/** What the main button of the cover does, in every state of the day. */
+function nextAction(user: string, plan: Plan | null): { label: string; to: string; icon: IconComponent; title: string; sub: string } | null {
+  if (!plan) return null;
+  const home = `/u/${user}`;
+  if (plan.status === "exam_day") return { label: "View progress", to: `${home}/progress`, icon: IconChart, title: "Exam day", sub: "No training today. Good luck!" };
+  if (plan.status !== "active")
+    return {
+      label: "Set exam date",
+      to: `${home}/settings`,
+      icon: IconCalendar,
+      title: plan.status === "past" ? "Exam date passed" : "No exam date yet",
+      sub: "The daily plan is built from it",
+    };
+  const { base, baseDone, current, doneCount } = sessionSteps(plan);
+  if (!current) return { label: "View progress", to: `${home}/progress`, icon: IconChart, title: "Session complete", sub: `${count(doneCount, "step")} done` };
+  const minutes = current.minutes?.total;
+  const step = baseDone ? "Optional" : `Step ${base.indexOf(current) + 1} of ${base.length}`;
+  return {
+    label: baseDone ? "Bonus round" : doneCount ? "Continue session" : "Start session",
+    to: `${home}/session`,
+    icon: IconPlay,
+    title: current.label,
+    sub: minutes ? `${step} · ≈ ${minutes} min` : step,
+  };
+}
+
+function Cover({ user, plan }: { user: string; plan: Plan | null }) {
+  const [still] = useStill(user);
+  const now = new Date();
+  const next = nextAction(user, plan);
+  const Icon = next?.icon;
   return (
-    <section className="card p-6 sm:p-8" aria-labelledby="examdate-title">
-      <h2 id="examdate-title" className="text-xl font-black">
-        {title}
-      </h2>
-      <p className="mt-2 text-sm text-muted">{text}</p>
-      {plan.status !== "exam_day" && (
-        <Link to={`/u/${user}/settings`} className="btn btn-primary mt-5 h-14 w-full rounded-[20px] text-base sm:w-auto sm:px-8">
-          Set your exam date in Settings
-        </Link>
-      )}
+    <section className="cover">
+      <div className="frame inside">
+        <Art still={still} />
+        <div className="greet">
+          <div className="stamp">
+            <IconCalendar size={15} />
+            {now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}
+            <span />
+            <Link to={`/u/${user}/progress`} title="Days in a row with the base of the session done">
+              <IconFlame size={16} />
+              {plan ? `${plan.streak ?? 0} day streak` : "Streak"}
+            </Link>
+          </div>
+          <h1>
+            {greeting(now.getHours())},<br />
+            <i>{user}.</i>
+          </h1>
+          <div className="call">
+            {next && Icon && (
+              <>
+                <Link to={next.to} className="start">
+                  <Icon size={15} fill={Icon === IconPlay ? "currentColor" : "none"} />
+                  {next.label}
+                </Link>
+                <div>
+                  <strong>{next.title}</strong>
+                  <small>{next.sub}</small>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
 
-// ---------------------------------------------------------------- 1. header
-
-function Header({ user, plan }: { user: string; plan: Plan }) {
-  const exam = plan.exam_date ? dayLabel(plan.exam_date, { day: "numeric", month: "long" }) : null;
-  return (
-    <header>
-      <div className="text-[13px] font-extrabold tracking-wide text-dim [font-variant:small-caps]">
-        {dayLabel(plan.date, { weekday: "long", day: "numeric", month: "long" }).toLowerCase()}
-        {plan.phase && <> · {plan.phase.label.toLowerCase()} phase</>}
-      </div>
-      <h1 className="mt-1 text-3xl font-black tracking-tight text-text sm:text-4xl">
-        {greeting(new Date().getHours())}, {user}.
-      </h1>
-      <p className="mt-1 text-[15px] font-semibold text-muted">
-        {plan.status === "active" && exam ? (
-          <>
-            {plan.days_left} {plan.days_left === 1 ? "day" : "days"} to {exam}
-          </>
-        ) : plan.status === "exam_day" ? (
-          "Exam day. No training today — good luck."
-        ) : plan.status === "past" ? (
-          <>
-            Your exam date ({exam}) has passed.{" "}
-            <Link to={`/u/${user}/settings`} className="font-bold text-text underline underline-offset-4">
-              Set the next one
-            </Link>
-          </>
-        ) : (
-          <>
-            No exam date yet.{" "}
-            <Link to={`/u/${user}/settings`} className="font-bold text-text underline underline-offset-4">
-              Set it in Settings
-            </Link>{" "}
-            to get a daily plan built backwards from it.
-          </>
-        )}
-      </p>
-    </header>
-  );
-}
-
-// ---------------------------------------------------------------- 2. today's session
+// ---------------------------------------------------------------- 2. plan of the day
 
 function stepMeta(b: PlanBlock) {
   const parts: string[] = [];
   if (b.detail) parts.push(b.detail);
-  if (b.items != null && b.launch?.kind !== "simulation") parts.push(`${b.items} ${b.items === 1 ? "exercise" : "exercises"}`);
-  if (b.minutes?.total != null) parts.push(`≈ ${b.minutes.total} min`);
+  if (b.items != null && b.launch?.kind !== "simulation") parts.push(count(b.items, "exercise"));
+  if (b.mode === "practice") parts.push("clock hidden");
+  if (b.mode === "strict") parts.push("timed");
   if (b.correction) parts.push(`then ${b.correction.label.toLowerCase()}`);
   return parts.join(" · ");
 }
 
-function SessionCard({ user, plan, onPlan }: { user: string; plan: Plan; onPlan: (p: Plan) => void }) {
+function stepIcon(b: PlanBlock): IconComponent {
+  if (b.launch?.kind === "vocab") return IconLibrary;
+  if (b.launch?.kind === "shadowing") return IconMic;
+  if (b.launch?.kind === "simulation") return IconTimer;
+  return SECTION_ICON[TASK_SECTION[b.task as TaskType] ?? ""] ?? IconLayers;
+}
+
+function Agenda({ user, plan, failed, onPlan }: { user: string; plan: Plan | null; failed: boolean; onPlan: (p: Plan) => void }) {
   const { navigate } = useRouter();
+  const toast = useToast();
   const [busy, setBusy] = useState<string | null>(null);
-  const [err, setErr] = useState<string | null>(null);
-  if (plan.status !== "active") {
+  if (!plan)
     return (
-      <section className="card p-6 sm:p-8" aria-labelledby="session-title">
-        <h2 id="session-title" className="text-xl font-black">
-          Today's session
-        </h2>
-        <p className="mt-2 text-sm text-muted">
-          {plan.status === "exam_day" ? "Rest today. The plan resumes after the exam if you set a new date." : "The daily session is built backwards from your exam date."}
-        </p>
-        {plan.status !== "exam_day" && (
-          <Link to={`/u/${user}/settings`} className="btn mt-4">
-            Set exam date
-          </Link>
-        )}
+      <section className="agenda">
+        <div className="between">
+          <h2>Today’s plan</h2>
+        </div>
+        {failed ? <p className="note">The plan could not be loaded.</p> : <Spinner />}
       </section>
     );
-  }
-  const { base, bonus, baseDone, current } = sessionSteps(plan);
-  const steps = bonus ? [...base, bonus] : base;
+  if (plan.status !== "active") return <FreeAgenda user={user} plan={plan} />;
+
+  const { base, bonus, baseDone, current, doneCount } = sessionSteps(plan);
   const toggle = async (b: PlanBlock) => {
     setBusy(b.id);
-    setErr(null);
     try {
       onPlan(await setStepDone(user, plan.date, b.id, !b.done));
     } catch (e) {
-      setErr(e instanceof Error ? e.message : "Could not save");
+      toast(e instanceof Error ? e.message : "Could not save");
     } finally {
       setBusy(null);
     }
   };
+  const open = async (b: PlanBlock) => {
+    setBusy(b.id);
+    const err = await launchBlock(user, b.launch, navigate);
+    setBusy(null);
+    if (err) toast(err);
+  };
   return (
-    <section className="card p-6 sm:p-8" aria-labelledby="session-title">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="session-title" className="text-xl font-black">
-          Today's session
-        </h2>
-        {plan.phase && <span className="text-xs font-bold text-dim">{plan.phase.goal}</span>}
+    <section className="agenda" aria-labelledby="plan-title">
+      <div className="between">
+        <h2 id="plan-title">Today’s plan</h2>
+        <span className="subtle tally" title={plan.phase ? `${plan.phase.label}: ${plan.phase.goal}` : undefined}>
+          <span className="miniGauge" style={{ "--degree": `${(doneCount / Math.max(1, base.length)) * 360}deg` } as CSSProperties} aria-hidden />
+          {doneCount} / {base.length}
+          <span className="sr-only">steps done</span>
+        </span>
       </div>
-
-      <ol className="mt-5">
-        {steps.map((b, i) => {
-          const isBonus = b === bonus;
-          const locked = isBonus && !baseDone;
-          const isCurrent = b === current;
-          const last = i === steps.length - 1;
+      <ol>
+        {[...base, ...(bonus ? [bonus] : [])].map((b) => {
+          const locked = b === bonus && !baseDone;
+          const Icon = stepIcon(b);
           return (
-            <li key={b.id} className="relative flex gap-4 pb-5 last:pb-0">
-              {!last && <span className={`absolute left-[21px] top-11 bottom-0 w-0.5 ${b.done ? "bg-accent" : "bg-line"} ${steps[i + 1] === bonus ? "border-l-2 border-dashed border-ring bg-transparent" : ""}`} aria-hidden />}
+            <li key={b.id} className={`task ${b.done ? "complete" : ""} ${locked ? "locked" : ""}`} aria-current={b === current ? "step" : undefined}>
               <button
                 type="button"
-                onClick={() => !locked && toggle(b)}
-                disabled={locked || busy != null}
+                className="glyph"
                 aria-pressed={b.done}
+                disabled={locked || busy != null}
+                onClick={() => void toggle(b)}
                 aria-label={locked ? `${b.label}: locked until the base is done` : `${b.done ? "Unmark" : "Mark"} “${b.label}” as done`}
-                title={locked ? "Unlocks when the three base steps are done" : b.done ? "Done — click to undo" : "Mark as done"}
-                className={`relative z-10 flex h-11 shrink-0 items-center justify-center rounded-full text-sm font-black transition-colors ${
-                  b.done
-                    ? "w-11 bg-accent text-on-accent"
-                    : isCurrent
-                      ? "min-w-11 bg-accent px-3 text-on-accent"
-                      : isBonus
-                        ? "w-11 border-2 border-dashed border-ring bg-bg text-dim"
-                        : "w-11 border-2 border-ring bg-bg text-dim hover:border-accent hover:text-text"
-                }`}
+                title={locked ? "Unlocks when the base steps are done" : b.done ? "Done: click to undo" : "Mark as done"}
               >
-                {b.done ? <IconCheck size={18} /> : locked ? <IconLock size={16} /> : isBonus ? <IconPlus size={16} /> : i + 1}
+                {b.done ? <IconCheck /> : locked ? <IconLock /> : <Icon />}
+                {!b.done && !locked && <IconCheck className="tick" />}
               </button>
-              <div className="min-w-0 flex-1 pt-1.5">
-                <div className="flex flex-wrap items-center gap-2">
-                  {isBonus && <span className="label">Bonus round</span>}
-                  <span className={`text-[15px] font-extrabold ${b.done ? "text-dim line-through" : "text-text"}`}>{b.label}</span>
-                  {isCurrent && <span className="chip border-accent bg-accent text-on-accent">now</span>}
-                  {b.mode === "practice" && <span className="chip">Clock hidden</span>}
-                  {b.mode === "strict" && <span className="chip">timed</span>}
-                </div>
-                <div className="mt-0.5 text-[13px] text-dim">{locked ? "Unlocks when the three base steps are done." : stepMeta(b)}</div>
-                {b.diagnostic && !b.done && <p className="mt-2 text-[13px] text-muted">{b.diagnostic.note}</p>}
-              </div>
+              <button type="button" className="open" disabled={locked || busy != null || !b.launch} onClick={() => void open(b)}>
+                <span className="grow">
+                  <strong>{b.label}</strong>
+                  <small>{locked ? "Bonus round · unlocks after the base steps" : b === bonus ? `Bonus round · ${stepMeta(b)}` : stepMeta(b)}</small>
+                </span>
+                {b.minutes?.total != null && <span className="duration">{b.minutes.total} min</span>}
+                <IconChevronRight size={17} />
+              </button>
             </li>
           );
         })}
       </ol>
-
-      <div className="mt-6">
-        <div className="flex gap-1.5" role="img" aria-label={`${steps.filter((s) => s.done).length} of ${steps.length} steps done`}>
-          {steps.map((b) => (
-            <span key={b.id} className={`h-2.5 flex-1 rounded-full ${b.done ? "bg-accent" : b === current ? "bg-ring" : "bg-line"} ${b === bonus && !b.done ? "border border-dashed border-ring bg-transparent" : ""}`} />
-          ))}
-        </div>
-        <div className="mt-2 flex justify-between text-xs font-bold text-dim">
-          <span>
-            {steps.filter((s) => s.done).length} of {steps.length} steps
-          </span>
-        </div>
-      </div>
-
-      <button className="btn btn-primary mt-5 h-14 w-full rounded-[20px] text-base" onClick={() => navigate(`/u/${user}/session`)}>
-        {baseDone && !current ? "Review today's session" : "Start session"}
-      </button>
-      {err && <p className="mt-2 text-sm font-semibold text-bad">{err}</p>}
-      <p className="mt-3 text-xs text-dim">Internal training schedule (config → internal.plan), not an ETS recommendation.</p>
+      {base.map((b) => b.diagnostic && !b.done && <p key={b.id} className="note">{b.diagnostic.note}</p>)}
+      <p className="note">Internal training schedule, not an ETS recommendation.</p>
     </section>
   );
 }
 
-// ---------------------------------------------------------------- 3. ring and streak
-
-function StepsRing({ plan }: { plan: Plan }) {
-  const n = plan.blocks.length || 3;
-  const done = plan.blocks.filter((b) => b.done).length;
-  const r = 44;
-  const c = 2 * Math.PI * r;
+/** Without a plan (no exam date, exam day, date passed): why, and what stays available. */
+function FreeAgenda({ user, plan }: { user: string; plan: Plan }) {
+  const text =
+    plan.status === "exam_day"
+      ? "Rest today. Set the next date afterwards if you plan another sitting."
+      : plan.status === "past"
+        ? `Your exam date (${dayLabel(plan.exam_date!, { day: "numeric", month: "long" })}) has passed. The plan is built backwards from the next one.`
+        : "The daily steps are built backwards from your exam date. Until then, pick your own.";
+  const links: Array<[string, string, string, IconComponent]> = [
+    ["Vocabulary reviews", "Daily session", "/vocab/session", IconLibrary],
+    ["Shadowing", "Repeat short recorded segments", "/shadowing", IconMic],
+    ["Practice", "Choose an exercise", "/practice", IconBook],
+  ];
   return (
-    <section className="card flex items-center gap-5 p-6" aria-label={`${done} of ${n} steps done today`}>
-      <svg width="108" height="108" viewBox="0 0 108 108" aria-hidden className="shrink-0 -rotate-90">
-        <circle cx="54" cy="54" r={r} fill="none" strokeWidth="10" className="stroke-line" />
-        {done > 0 && <circle cx="54" cy="54" r={r} fill="none" strokeWidth="10" strokeLinecap="round" className="stroke-accent" strokeDasharray={`${(done / n) * c} ${c}`} />}
-      </svg>
-      <div>
-        <div className="text-3xl font-black tabular-nums">
-          {done}/{n}
-        </div>
-        <div className="text-sm font-bold text-dim">steps today</div>
-        {plan.base_done && <div className="mt-1 flex items-center gap-1 text-xs font-extrabold text-ok"><IconCheck size={14} /> base done</div>}
+    <section className="agenda" aria-labelledby="plan-title">
+      <div className="between">
+        <h2 id="plan-title">Today’s plan</h2>
       </div>
+      <p className="note !mt-0 mb-2">{text}</p>
+      {plan.status !== "exam_day" &&
+        links.map(([label, detail, to, Icon]) => (
+          <div key={to} className="task">
+            <span className="glyph">
+              <Icon />
+            </span>
+            <Link to={`/u/${user}${to}`} className="open">
+              <span className="grow">
+                <strong>{label}</strong>
+                <small>{detail}</small>
+              </span>
+              <IconChevronRight size={17} />
+            </Link>
+          </div>
+        ))}
     </section>
   );
 }
+
+// ---------------------------------------------------------------- 3. daily word
+
+const WORDS = 5;
+
+/** The next words of the introduction order: read, listen, translate, then sort them like the Triage does. */
+function DailyWord({ user }: { user: string }) {
+  const { data, error, reload } = useApi<TriageData>(`/api/users/${user}/vocab/triage?limit=${WORDS}`);
+  const toast = useToast();
+  const [index, setIndex] = useState(0);
+  const [french, setFrench] = useState(false);
+  const [sorted, setSorted] = useState<Record<string, "deck" | "known">>({});
+  const [busy, setBusy] = useState(false);
+  const entries = data?.entries ?? [];
+  const w = entries[index];
+  const mark = (id: string, v: "deck" | "known" | null) =>
+    setSorted(({ [id]: _, ...rest }) => (v ? { ...rest, [id]: v } : rest));
+  const turn = (d: number) => {
+    setFrench(false);
+    setIndex((index + d + entries.length) % entries.length);
+  };
+  const known = async () => {
+    if (!w) return;
+    const on = sorted[w.id] === "known";
+    setBusy(true);
+    try {
+      if (on) await api.del(`/api/users/${user}/vocab/triage/${w.id}`);
+      else await api.post(`/api/users/${user}/vocab/triage`, { entryId: w.id, decision: "known" });
+      mark(w.id, on ? null : "known");
+      toast(on ? "Back among the new words" : `“${w.headword}” will not come as a new card`);
+    } catch (e) {
+      toast(e instanceof Error ? e.message : "Could not save");
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <section className="word" aria-labelledby="word-title">
+      <div className="between">
+        <h2 id="word-title">Daily word</h2>
+        {w && <DeckButton key={w.id} user={user} id={w.id} on={sorted[w.id] === "deck"} onChange={(on) => mark(w.id, on ? "deck" : null)} />}
+      </div>
+      {error ? (
+        <ErrorBox error={error} onRetry={reload} />
+      ) : !data ? (
+        <Spinner />
+      ) : !w ? (
+        <p className="note">Every word of your introduction order is sorted or already in your deck.</p>
+      ) : (
+        <>
+          <div className="fade wordcontent" key={w.id}>
+            <div className="line">
+              <Link to={`/u/${user}/vocab/entry/${w.id}`} title="Open the entry">
+                <i>{w.headword}</i>
+              </Link>
+              <Sound word={w.headword} />
+            </div>
+            <div className="line phon">
+              {w.ipa && (
+                <>
+                  {w.ipa}
+                  <b>·</b>
+                </>
+              )}
+              {w.pos} <span className="tag">{w.cefr}</span>
+            </div>
+            <p key={String(french)} className="fade" lang={french ? "fr" : undefined}>
+              {french ? w.translation_fr : `${cap(w.definition).replace(/\.$/, "")}.`}
+            </p>
+            <p className="example">{boldEntry(w.example, w.headword)}</p>
+          </div>
+          <div className="between">
+            <button type="button" className="textlink" onClick={() => setFrench(!french)}>
+              {french ? "Show definition" : "Translate to French"}
+            </button>
+            <div className="line pager">
+              <IconBtn label="Previous word" disabled={entries.length < 2} onClick={() => turn(-1)}>
+                <IconChevronLeft />
+              </IconBtn>
+              {index + 1} / {entries.length}
+              <IconBtn label="Next word" disabled={entries.length < 2} onClick={() => turn(1)}>
+                <IconChevronRight />
+              </IconBtn>
+            </div>
+          </div>
+          <div className="between sortword">
+            <button type="button" className="textlink" aria-pressed={sorted[w.id] === "known"} disabled={busy || sorted[w.id] === "deck"} onClick={() => void known()}>
+              <IconCheck size={15} /> {sorted[w.id] === "known" ? "Known: undo" : "I’d use it already"}
+            </button>
+            <Link to={`/u/${user}/vocab/triage`} className="textlink" title={`${data.remaining} new words left in your introduction order, an internal selection`}>
+              Triage <IconArrowUpRight size={15} />
+            </Link>
+          </div>
+        </>
+      )}
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------- 4. exam countdown
+
+const TICKS = 31;
+
+function ExamGoal({ user, plan }: { user: string; plan: Plan | null }) {
+  const settings = `/u/${user}/settings`;
+  const left = plan?.status === "active" ? plan.days_left : plan?.status === "exam_day" ? 0 : null;
+  const horizon = Math.max(TICKS - 1, left ?? 0);
+  const today = left == null ? null : Math.round((TICKS - 1) * (1 - left / horizon));
+  return (
+    <section className="goal" aria-labelledby="goal-title">
+      <div className="between">
+        <h2 id="goal-title">Exam countdown</h2>
+        <Link to={settings} className="iconbtn" title="Edit exam goal" aria-label="Edit exam goal">
+          <IconArrowUpRight />
+        </Link>
+      </div>
+      {!plan ? (
+        <Spinner />
+      ) : (
+        <>
+          <Link to={settings} className="countface">
+            {left == null ? (
+              <h3>
+                Set your <i>{plan.status === "past" ? "next date." : "date."}</i>
+              </h3>
+            ) : left === 0 ? (
+              <h3>
+                Exam <i>day.</i>
+              </h3>
+            ) : (
+              <div>
+                <strong>{left}</strong> {left === 1 ? "day" : "days"} left
+              </div>
+            )}
+            <small>
+              {left == null
+                ? plan.status === "past"
+                  ? `${dayLabel(plan.exam_date!, { day: "numeric", month: "long", year: "numeric" })} has passed`
+                  : "Choose a date in Settings"
+                : dayLabel(plan.exam_date!, { day: "numeric", month: "long", year: "numeric" })}
+              {plan.phase && ` · ${plan.phase.label} phase`}
+            </small>
+          </Link>
+          <div className="ruler" role="img" aria-label={left == null ? "No exam date" : `${count(left, "day")} left, on a scale of the final ${horizon} days`}>
+            {Array.from({ length: TICKS }, (_, i) => (
+              <span key={i} className={today == null ? "" : i >= today ? "ahead" : "behind"} />
+            ))}
+          </div>
+          <Link to={settings} className="goalband">
+            <IconTarget size={17} /> Target band{" "}
+            <b>
+              {band(plan.target_band)} <span>·</span> {cefrForBand(plan.target_band)}
+            </b>
+          </Link>
+          {plan.checkpoint && (
+            <p className="note checkpoint">
+              {plan.checkpoint.label}: {dayLabel(plan.checkpoint.date, { day: "numeric", month: "short" })}
+              {plan.checkpoint.in_days > 0 ? ` (in ${count(plan.checkpoint.in_days, "day")})` : ""}
+            </p>
+          )}
+        </>
+      )}
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------- 5. week
 
 function StreakCard({ plan }: { plan: Plan }) {
   const w = plan.week_days;
@@ -317,8 +518,8 @@ function StreakCard({ plan }: { plan: Plan }) {
     return (
       <section className="card p-6" aria-labelledby="streak-title">
         <div className="flex items-baseline gap-2">
-          <span className="text-4xl font-black tabular-nums">{plan.streak ?? 0}</span>
-          <span id="streak-title" className="text-sm font-bold text-dim">
+          <span className="text-4xl font-semibold tabular-nums">{plan.streak ?? 0}</span>
+          <span id="streak-title" className="text-sm font-semibold text-dim">
             {plan.streak === 1 ? "day" : "days"} in a row
           </span>
         </div>
@@ -330,8 +531,8 @@ function StreakCard({ plan }: { plan: Plan }) {
   return (
     <section className="card p-6" aria-labelledby="streak-title">
       <div className="flex items-baseline gap-2">
-        <span className="text-4xl font-black tabular-nums">{plan.streak ?? 0}</span>
-        <span id="streak-title" className="text-sm font-bold text-dim">
+        <span className="text-4xl font-semibold tabular-nums">{plan.streak ?? 0}</span>
+        <span id="streak-title" className="text-sm font-semibold text-dim">
           {plan.streak === 1 ? "day" : "days"} in a row
         </span>
       </div>
@@ -343,7 +544,7 @@ function StreakCard({ plan }: { plan: Plan }) {
           const state = isDone ? "done" : isToday ? "today" : past ? "missed" : "upcoming";
           return (
             <li key={d} className="flex flex-col items-center gap-1.5">
-              <span className="text-[11px] font-bold text-dim">{dayLabel(d, { weekday: "narrow" })}</span>
+              <span className="text-[11px] font-semibold text-dim">{dayLabel(d, { weekday: "narrow" })}</span>
               <span
                 title={`${dayLabel(d, { weekday: "long", day: "numeric", month: "short" })}: ${state}`}
                 className={`h-6 w-6 rounded-full ${
@@ -360,13 +561,13 @@ function StreakCard({ plan }: { plan: Plan }) {
   );
 }
 
-// ---------------------------------------------------------------- 4. projected bands
+// ---------------------------------------------------------------- 6. projected bands
 
 function Unlock({ projection }: { projection: ProjectionView | undefined }) {
   if (!projection?.sections)
     return (
       <section className="card p-6 sm:p-8">
-        <h2 className="text-xl font-black">Unlock your projected band</h2>
+        <h2>Unlock your projected band</h2>
         <p className="mt-2 text-sm text-muted">No projection is available from the server yet.</p>
       </section>
     );
@@ -374,10 +575,10 @@ function Unlock({ projection }: { projection: ProjectionView | undefined }) {
   return (
     <section className="card p-6 sm:p-8" aria-labelledby="unlock-title">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="unlock-title" className="text-xl font-black">
+        <h2 id="unlock-title">
           Unlock your projected band
         </h2>
-        <span className="text-sm font-bold text-dim">
+        <span className="text-sm font-semibold text-dim">
           {projection.overall.band != null ? (
             <>
               Overall <span className="text-text">{band(projection.overall.band)}</span> · target {band(projection.target_band)}
@@ -394,7 +595,7 @@ function Unlock({ projection }: { projection: ProjectionView | undefined }) {
             return (
               <div key={s} className="tile p-5">
                 <span className="label">{SECTION_LABEL[s]}</span>
-                <div className="mt-2 text-3xl font-black text-dim">—</div>
+                <div className="mt-2 text-3xl font-semibold text-dim">—</div>
                 <p className="mt-2 text-xs text-muted">No data for this section.</p>
               </div>
             );
@@ -410,7 +611,7 @@ function Unlock({ projection }: { projection: ProjectionView | undefined }) {
               </div>
               {locked ? (
                 <>
-                  <div className="mt-2 text-3xl font-black text-dim" aria-label="no projection yet">
+                  <div className="mt-2 text-3xl font-semibold text-dim" aria-label="no projection yet">
                     ?.?
                   </div>
                   <div className="mt-3 h-2 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuemin={0} aria-valuemax={min} aria-valuenow={Math.min(e.n, min)} aria-label={`${SECTION_LABEL[s]} data`}>
@@ -423,8 +624,8 @@ function Unlock({ projection }: { projection: ProjectionView | undefined }) {
                 </>
               ) : (
                 <>
-                  <div className={`mt-2 text-3xl font-black tabular-nums ${e.band! < projection.target_band ? "" : "text-ok"}`}>{band(e.band)}</div>
-                  <div className="mt-1 text-xs font-bold text-dim">{e.range && e.range[0] !== e.range[1] ? `range ${band(e.range[0])}–${band(e.range[1])}` : "narrow range"}</div>
+                  <div className={`mt-2 text-3xl font-semibold tabular-nums`}>{band(e.band)}</div>
+                  <div className="mt-1 text-xs font-semibold text-dim">{e.range && e.range[0] !== e.range[1] ? `range ${band(e.range[0])}–${band(e.range[1])}` : "narrow range"}</div>
                   <ConfidenceTag c={e.confidence} />
                 </>
               )}
@@ -437,7 +638,7 @@ function Unlock({ projection }: { projection: ProjectionView | undefined }) {
   );
 }
 
-// ---------------------------------------------------------------- 5. road to the exam
+// ---------------------------------------------------------------- 7. road to the exam
 
 /** `celebrate` (session end screen): today's dot lights up. */
 export function Road({ plan, road, celebrate }: { plan: Plan; road: NonNullable<Plan["road"]>; celebrate?: boolean }) {
@@ -460,14 +661,14 @@ export function Road({ plan, road, celebrate }: { plan: Plan; road: NonNullable<
   return (
     <section className="card p-6 sm:p-8" aria-labelledby="road-title">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="road-title" className="text-xl font-black">
+        <h2 id="road-title">
           The road to {examLabel}
         </h2>
-        <span className="text-sm font-bold text-dim">
+        <span className="text-sm font-semibold text-dim">
           {doneCount} of {days.filter((d) => d <= today).length} days with the base done
         </span>
       </div>
-      <div className="mt-5 overflow-x-auto pb-2">
+      <div className="relative mt-5 overflow-x-auto pb-2">
         <div style={{ minWidth: n * 18 }}>
           <div className="grid items-center" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }} role="img" aria-label={`${n} days from ${dayLabel(road.start, { day: "numeric", month: "long" })} to the exam; ${doneCount} with the base done`}>
             {days.map((d) => {
@@ -487,7 +688,7 @@ export function Road({ plan, road, celebrate }: { plan: Plan; road: NonNullable<
                 <div
                   key={ph.id}
                   style={{ flexGrow: span(ph.from, ph.to) + (lastPhase ? 1 : 0), flexBasis: 0 }}
-                  className={`min-w-0 rounded-full px-3 py-1.5 text-[11px] font-extrabold ${current ? "bg-accent text-on-accent" : "bg-pill text-muted"}`}
+                  className={`min-w-0 rounded-full px-3 py-1.5 text-[11px] font-semibold ${current ? "bg-accent text-on-accent" : "bg-pill text-muted"}`}
                   title={`${ph.label}: ${dayLabel(ph.from, { day: "numeric", month: "short" })} – ${dayLabel(ph.to, { day: "numeric", month: "short" })}`}
                 >
                   <span className="block truncate">
@@ -500,7 +701,7 @@ export function Road({ plan, road, celebrate }: { plan: Plan; road: NonNullable<
           </div>
         </div>
       </div>
-      <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs font-bold text-dim" aria-label="Legend">
+      <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-dim" aria-label="Legend">
         <Legend dot="h-3.5 w-3.5 bg-accent">Base done</Legend>
         <Legend dot="h-4 w-4 border-[3px] border-accent ring-4 ring-ring">Today</Legend>
         <Legend dot="h-3.5 w-3.5 border-2 border-dashed border-text">Checkpoint (full test)</Legend>
@@ -526,7 +727,7 @@ function Legend({ dot, children }: { dot: string; children: ReactNode }) {
   );
 }
 
-// ---------------------------------------------------------------- 6. word of the moment
+// ---------------------------------------------------------------- 8. example of a word
 
 const SKIP = new Set(["a", "an", "the", "sth", "sb", "someone", "something", "one's", "x", "y"]);
 
@@ -554,84 +755,10 @@ export function boldEntry(example: string, headword: string): ReactNode[] {
     }
     if (chosen.length === sets.length) hit = new Set(chosen);
   }
-  return parts.map((t, i) => (hit.has(i) ? <strong key={i} className="font-black text-text">{t}</strong> : <span key={i}>{t}</span>));
+  return parts.map((t, i) => (hit.has(i) ? <strong key={i} className="font-semibold text-text">{t}</strong> : <span key={i}>{t}</span>));
 }
 
-function WordOfTheMoment({ user }: { user: string }) {
-  const { data, error, reload } = useApi<TriageData>(`/api/users/${user}/vocab/triage?limit=1`);
-  const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState<string | null>(null);
-  const [err, setErr] = useState<string | null>(null);
-  const e = data?.entries[0];
-  const act = async (kind: "known" | "deck") => {
-    if (!e) return;
-    setBusy(true);
-    setErr(null);
-    try {
-      if (kind === "known") await api.post(`/api/users/${user}/vocab/triage`, { entryId: e.id, decision: "known" });
-      else await api.post(`/api/users/${user}/vocab/cards`, { entryId: e.id });
-      setMsg(kind === "known" ? `“${e.headword}” marked as known — it will not come as a new card.` : `“${e.headword}” added to your deck.`);
-      await reload();
-    } catch (x) {
-      setErr(x instanceof Error ? x.message : "Could not save");
-    } finally {
-      setBusy(false);
-    }
-  };
-  return (
-    <section className="card p-6 sm:p-8" aria-labelledby="word-title">
-      <div className="flex items-baseline justify-between gap-2">
-        <h2 id="word-title" className="text-xl font-black">
-          Word of the moment
-        </h2>
-        <Link to={`/u/${user}/vocab/triage`} className="text-xs font-bold text-dim underline underline-offset-4 hover:text-text">
-          Triage
-        </Link>
-      </div>
-      {error ? (
-        <div className="mt-4">
-          <ErrorBox error={error} onRetry={reload} />
-        </div>
-      ) : !data ? (
-        <Spinner />
-      ) : !e ? (
-        <p className="mt-4 text-sm text-muted">Every word of your introduction order is sorted or already in your deck.</p>
-      ) : (
-        <>
-          <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <Link to={`/u/${user}/vocab/entry/${e.id}`} className="text-3xl font-black tracking-tight text-text hover:underline">
-              {e.headword}
-            </Link>
-            <span className="text-sm font-bold text-dim">
-              {e.pos} · {e.cefr}
-            </span>
-          </div>
-          <div className="mt-1 text-[15px] font-semibold text-muted">{e.translation_fr}</div>
-          <p className="mt-3 text-[15px] leading-relaxed text-muted">{boldEntry(e.example, e.headword)}</p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            <button className="btn" disabled={busy} onClick={() => act("known")}>
-              I'd use it already
-            </button>
-            <button className="btn btn-primary" disabled={busy} onClick={() => act("deck")}>
-              <IconPlus size={16} /> Add to my deck
-            </button>
-          </div>
-          <p className="mt-3 text-xs text-dim">
-            Next new word in your introduction order ({data.remaining} left) — an internal selection, not an official list. "I'd use it already" works like the Triage: known words never come as new cards, and one in ten is checked later.
-          </p>
-        </>
-      )}
-      {msg && (
-        <p className="mt-3 flex items-center gap-1.5 text-sm font-bold text-ok" role="status">
-          <IconCheck size={16} /> {msg}
-        </p>
-      )}
-      {err && <p className="mt-3 text-sm font-semibold text-bad">{err}</p>}
-    </section>
-  );
-}
-
-// ---------------------------------------------------------------- 7. before anything else
+// ---------------------------------------------------------------- 9. before anything else
 
 function BeforeAnything({ user, onSaved }: { user: string; onSaved: () => void }) {
   const { navigate } = useRouter();
@@ -645,7 +772,7 @@ function BeforeAnything({ user, onSaved }: { user: string; onSaved: () => void }
   };
   return (
     <section className="card p-6 sm:p-8" aria-labelledby="before-title">
-      <h2 id="before-title" className="text-xl font-black">
+      <h2 id="before-title">
         Before anything else
       </h2>
       <p className="mt-2 text-sm text-muted">The plan needs a starting point. Take a full simulation, or enter the four section bands of an official ETS test you have already taken.</p>
@@ -658,7 +785,7 @@ function BeforeAnything({ user, onSaved }: { user: string; onSaved: () => void }
         </button>
       </div>
       {open && <OfficialScoreForm user={user} onSaved={onSaved} />}
-      {err && <p className="mt-3 text-sm font-semibold text-bad">{err}</p>}
+      {err && <p className="mt-3 text-sm font-semibold text-text">{err}</p>}
     </section>
   );
 }

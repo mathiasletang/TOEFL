@@ -1,7 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { api } from "../lib/api";
+import { fold } from "../lib/finder";
 import { useApi } from "../lib/useApi";
 import { Link, useRouter } from "../lib/router";
-import { TASK_ORDER, TASK_HINT, SECTION_LABEL, SECTION_ORDER, pct, ago } from "../lib/format";
+import { TASK_ORDER, TASK_HINT, SECTION_LABEL, SECTION_ORDER, pct, ago, count } from "../lib/format";
+import { ExerciseRows, type ExerciseRow } from "../components/ExerciseRows";
+import { IconArrowLeft, IconArrowRight, IconShuffle, IconX, SECTION_ICON } from "../components/icons";
+import { Empty, IconBtn, SearchBox, SectionHead, SectionTiles, Tabs, Toggle, useToast } from "../components/studio";
 import { Spinner, ErrorBox, PageTitle } from "../components/ui";
 import { TASK_LABEL, TASK_SECTION, type TaskType } from "../../../shared/schema";
 
@@ -44,175 +49,219 @@ export function useHardOnly(): [boolean, (v: boolean) => void] {
   return [v, setV];
 }
 
-function HardToggle({ on, set }: { on: boolean; set: (v: boolean) => void }) {
-  return (
-    <button type="button" aria-pressed={on} onClick={() => set(!on)} className={`tab border ${on ? "tab-active border-accent" : "border-line"}`} title="Only exercises tagged hard (multiple choice and Build a Sentence), with every trap annotated">
-      Hard only
-    </button>
-  );
-}
+const MODE_TEXT: Record<Mode, string> = {
+  practice: "Work at your own pace: soft timer, replay allowed, no automatic submission.",
+  strict: "Hard timer, automatic submission, audio played once, no answers until submitted.",
+};
 
 export function ModeToggle({ mode, setMode }: { mode: Mode; setMode: (m: Mode) => void }) {
+  return <Tabs label="Mode" items={["practice", "strict"] as const} value={mode} set={setMode} />;
+}
+
+function HardToggle({ on, set }: { on: boolean; set: (v: boolean) => void }) {
   return (
-    <div className="flex items-center gap-3">
-      <div className="inline-flex gap-1 rounded-full border border-line bg-bg p-1" role="radiogroup" aria-label="Mode">
-        {(["strict", "practice"] as const).map((m) => (
-          <button key={m} role="radio" aria-checked={mode === m} onClick={() => setMode(m)} className={`tab ${mode === m ? "tab-active" : ""}`}>
-            {m === "strict" ? "Strict" : "Practice"}
-          </button>
-        ))}
-      </div>
-      <span className="hidden text-xs text-dim md:inline">
-        {mode === "strict" ? "Hard timer, auto-submit, audio once, no answers until submitted." : "Soft timer, replay allowed, no auto-submit."}
-      </span>
+    <div className="line" title="Only exercises tagged hard (multiple choice and Build a Sentence), with every trap annotated">
+      Hard only <Toggle value={on} change={set} label="Hard only" />
     </div>
   );
 }
 
-interface TaskRow {
-  task_type: TaskType;
-  label: string;
-  section: string;
-  count: number;
-}
 interface Metric {
   task_type: TaskType;
   attempts: number;
   recent_accuracy: number | null;
   last_practiced: string | null;
 }
+type View = "exercises" | "tasks";
 
 export function Practice({ user }: { user: string }) {
+  const { navigate } = useRouter();
   const [mode, setMode] = useMode();
   const [hardOnly, setHardOnly] = useHardOnly();
-  const tasks = useApi<TaskRow[]>("/api/task-types");
-  const all = useApi<Array<{ task_type: string; hard: boolean }>>("/api/exercises");
-  const hardCount = (t: string) => (all.data ?? []).filter((e) => e.task_type === t && e.hard).length;
-  const prog = useApi<{ metrics: Metric[] }>(`/api/users/${user}/progress`);
-  if (tasks.loading) return <Spinner />;
-  if (tasks.error) return <ErrorBox error={tasks.error} />;
-  const metric = new Map((prog.data?.metrics ?? []).map((m) => [m.task_type, m]));
+  // The section and the view are part of the address: reload and Back find them again.
+  const [initial] = useState(() => new URLSearchParams(window.location.search));
+  const [section, setSection] = useState<string | null>(() => (SECTION_ORDER as readonly string[]).find((s) => s === initial.get("section")) ?? null);
+  const [view, setView] = useState<View>(initial.get("view") === "tasks" ? "tasks" : "exercises");
+  const [task, setTask] = useState("");
+  const [text, setText] = useState("");
+  const { data, error, reload } = useApi<ExerciseRow[]>(`/api/exercises?userId=${user}`);
+  useEffect(() => {
+    const q = new URLSearchParams({ ...(section ? { section } : {}), ...(view === "tasks" ? { view } : {}) }).toString();
+    window.history.replaceState(null, "", window.location.pathname + (q ? `?${q}` : ""));
+  }, [section, view]);
+
+  const counts = useMemo(() => data && data.reduce<Record<string, number>>((a, e) => ({ ...a, [e.section]: (a[e.section] ?? 0) + 1 }), {}), [data]);
+  const list = useMemo(() => {
+    const q = fold(text);
+    return (data ?? []).filter((e) => (!section || e.section === section) && (!task || e.task_type === task) && (!hardOnly || e.hard) && (!q || fold(`${e.title} ${e.label} ${e.section} ${e.id}`).includes(q)));
+  }, [data, section, task, hardOnly, text]);
+  const choose = (s: string | null) => {
+    setSection(s === section ? null : s);
+    setTask("");
+    setText("");
+  };
+  const reset = () => {
+    setSection(null);
+    setTask("");
+    setText("");
+    setHardOnly(false);
+  };
+  const random = () => {
+    const e = list[Math.floor(Math.random() * list.length)];
+    if (e) navigate(`/u/${user}/drill/${e.id}?mode=${mode}`);
+  };
   return (
-    <div>
-      <PageTitle
-        title="Quick drill"
-        sub={hardOnly ? "Hard only: multiple-choice and Build a Sentence exercises whose traps are all annotated. The correction names the trap you fell into." : "Pick a task type and start immediately."}
-        right={
-          <div className="flex flex-wrap items-center gap-3">
-            <HardToggle on={hardOnly} set={setHardOnly} />
-            <ModeToggle mode={mode} setMode={setMode} />
-          </div>
-        }
-      />
-      <div className="grid gap-5 md:grid-cols-2">
-        {SECTION_ORDER.map((s) => (
-          <div key={s} className="card">
-            <div className="border-b border-line px-4 py-2.5 text-sm font-semibold">{SECTION_LABEL[s]}</div>
-            <div className="divide-y divide-line">
-              {TASK_ORDER.filter((t) => TASK_SECTION[t] === s).map((t) => {
-                const m = metric.get(t);
-                const row = tasks.data?.find((x) => x.task_type === t);
-                return (
-                  <div key={t} className="flex items-center gap-3 px-4 py-3">
-                    <div className="min-w-0 flex-1">
-                      <Link to={`/u/${user}/practice/${t}`} className="text-[14px] font-medium text-text hover:underline">
-                        {TASK_LABEL[t]}
-                      </Link>
-                      <div className="text-xs text-dim">{TASK_HINT[t]}</div>
-                      <div className="text-[11px] text-dim">
-                        {hardOnly ? `${hardCount(t)} hard` : `${row?.count ?? 0} exercises`} · {m?.attempts ? `${m.attempts} done · recent ${pct(m.recent_accuracy)} · ${ago(m.last_practiced)}` : "not practised yet"}
-                      </div>
-                    </div>
-                    {hardOnly && !hardCount(t) ? <span className="text-xs text-dim">no hard exercise</span> : <NextButton user={user} task={t} mode={mode} hard={hardOnly} />}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        ))}
+    <>
+      <PageTitle title="Practice" sub={MODE_TEXT[mode]} right={<ModeToggle mode={mode} setMode={setMode} />} />
+      <SectionTiles counts={counts} selected={section} choose={choose} />
+      <div className="sectionhead between">
+        <div className="line">
+          <h2>{section ? SECTION_LABEL[section] : "All exercises"}</h2>
+          {data && <span className="tag">{list.length}</span>}
+          {section && (
+            <IconBtn label="Show all sections" onClick={() => choose(null)}>
+              <IconX />
+            </IconBtn>
+          )}
+        </div>
+        <button type="button" className="primary" disabled={!list.length} onClick={random}>
+          <IconShuffle /> Random drill
+        </button>
       </div>
-    </div>
+      <div className="filterbar">
+        <Tabs label="View" items={["exercises", "tasks"] as const} value={view} set={setView} names={{ tasks: "By task" }} />
+        {view === "exercises" && (
+          <>
+            <SearchBox label="Search exercises" value={text} set={setText} />
+            <select className="field" aria-label="Task type" value={task} onChange={(e) => setTask(e.target.value)}>
+              <option value="">All task types</option>
+              {TASK_ORDER.filter((t) => !section || TASK_SECTION[t] === section).map((t) => (
+                <option key={t} value={t}>
+                  {TASK_LABEL[t]}
+                </option>
+              ))}
+            </select>
+          </>
+        )}
+        <HardToggle on={hardOnly} set={setHardOnly} />
+      </div>
+      {error ? (
+        <ErrorBox error={error} onRetry={reload} />
+      ) : !data ? (
+        <Spinner />
+      ) : view === "tasks" ? (
+        <TaskList user={user} section={section} mode={mode} hardOnly={hardOnly} exercises={data} />
+      ) : list.length ? (
+        <ExerciseRows key={[section, hardOnly, task, text].join("/")} list={list} href={(e) => `/u/${user}/drill/${e.id}?mode=${mode}`} />
+      ) : (
+        <Empty reset={reset}>No matching exercises</Empty>
+      )}
+      {hardOnly && <p className="note">Hard only: multiple-choice and Build a Sentence exercises whose traps are all annotated. The correction names the trap you fell into.</p>}
+    </>
   );
 }
 
-function NextButton({ user, task, mode, hard }: { user: string; task: TaskType; mode: Mode; hard: boolean }) {
+/** One row per task type with the results so far; Start lets the server pick the most useful exercise. */
+function TaskList({ user, section, mode, hardOnly, exercises }: { user: string; section: string | null; mode: Mode; hardOnly: boolean; exercises: ExerciseRow[] }) {
+  const { data, error } = useApi<{ metrics: Metric[] }>(`/api/users/${user}/progress`);
+  const metric = new Map((data?.metrics ?? []).map((m) => [m.task_type, m]));
+  return (
+    <>
+      {error != null && <ErrorBox error={error} />}
+      <div className="exlist">
+        {TASK_ORDER.filter((t) => !section || TASK_SECTION[t] === section).map((t) => {
+          const m = metric.get(t);
+          const Icon = SECTION_ICON[TASK_SECTION[t]]!;
+          const n = exercises.filter((e) => e.task_type === t && (!hardOnly || e.hard)).length;
+          return (
+            <div key={t} className="row drill">
+              <span className="glyph">
+                <Icon size={19} />
+              </span>
+              <Link to={`/u/${user}/practice/${t}`} className="grow hover:underline">
+                <b>{TASK_LABEL[t]}</b>
+                <small>{TASK_HINT[t]}</small>
+                <small>
+                  {count(n, hardOnly ? "hard exercise" : "exercise")} · {m?.attempts ? `${m.attempts} done · recent ${pct(m.recent_accuracy)} · ${ago(m.last_practiced)}` : "not practised yet"}
+                </small>
+              </Link>
+              <NextButton user={user} task={t} mode={mode} hard={hardOnly} disabled={!n} />
+            </div>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+function NextButton({ user, task, mode, hard, disabled, primary }: { user: string; task: TaskType; mode: Mode; hard: boolean; disabled?: boolean; primary?: boolean }) {
   const [busy, setBusy] = useState(false);
   const { navigate } = useRouter();
+  const toast = useToast();
   return (
     <button
-      className="btn"
-      disabled={busy}
+      type="button"
+      className={primary ? "primary" : "secondary"}
+      disabled={busy || disabled}
+      title={`Start the most useful ${TASK_LABEL[task]} exercise for you`}
       onClick={async () => {
         setBusy(true);
-        const r = await fetch(`/api/users/${user}/next?taskType=${task}${hard ? "&hard=1" : ""}`).then((x) => x.json());
+        try {
+          const r = await api.get<{ exercise_id: string | null }>(`/api/users/${user}/next?taskType=${task}${hard ? "&hard=1" : ""}`);
+          if (r.exercise_id) return navigate(`/u/${user}/drill/${r.exercise_id}?mode=${mode}`);
+          toast("No exercise available for this task.");
+        } catch (e) {
+          toast(e instanceof Error ? e.message : "Could not start");
+        }
         setBusy(false);
-        if (r.exercise_id) navigate(`/u/${user}/drill/${r.exercise_id}?mode=${mode}`);
       }}
     >
-      Start
+      Start <IconArrowRight />
     </button>
   );
-}
-
-interface ExRow {
-  id: string;
-  title: string;
-  difficulty: string;
-  items: number;
-  drill_seconds: number | null;
-  attempts: number;
-  best: number | null;
-  last: string | null;
-  source_type: string;
-  hard?: boolean;
 }
 
 export function PracticeTask({ user, task }: { user: string; task: string }) {
   const [mode, setMode] = useMode();
   const [hardOnly, setHardOnly] = useHardOnly();
-  const { data, error, loading } = useApi<ExRow[]>(`/api/exercises?taskType=${task}&userId=${user}`);
+  const [text, setText] = useState("");
+  const { data, error, reload } = useApi<ExerciseRow[]>(`/api/exercises?taskType=${task}&userId=${user}`);
   const label = TASK_LABEL[task as TaskType] ?? task;
-  if (loading) return <Spinner />;
-  if (error) return <ErrorBox error={error} />;
+  const list = (data ?? []).filter((e) => (!hardOnly || e.hard) && fold(`${e.title} ${e.id}`).includes(fold(text)));
   return (
-    <div>
-      <PageTitle
-        title={label}
-        sub={
-          <>
-            <Link to={`/u/${user}/practice`} className="underline">
-              All tasks
-            </Link>{" "}
-            · {TASK_HINT[task as TaskType]}
-          </>
-        }
-        right={
-          <div className="flex flex-wrap items-center gap-3">
+    <>
+      <Link to={`/u/${user}/practice${TASK_SECTION[task as TaskType] ? `?section=${TASK_SECTION[task as TaskType]}` : ""}`} className="textlink mb-4">
+        <IconArrowLeft size={16} /> All exercises
+      </Link>
+      <PageTitle title={label} sub={TASK_HINT[task as TaskType]} right={<ModeToggle mode={mode} setMode={setMode} />} />
+      <p className="note !-mt-4 mb-6">{MODE_TEXT[mode]}</p>
+      {error ? (
+        <ErrorBox error={error} onRetry={reload} />
+      ) : !data ? (
+        <Spinner />
+      ) : (
+        <>
+          <SectionHead title="Exercises" tag={list.length}>
+            <NextButton user={user} task={task as TaskType} mode={mode} hard={hardOnly} disabled={!list.length} primary />
+          </SectionHead>
+          <div className="filterbar">
+            <SearchBox label="Search exercises" value={text} set={setText} />
             <HardToggle on={hardOnly} set={setHardOnly} />
-            <ModeToggle mode={mode} setMode={setMode} />
           </div>
-        }
-      />
-      <div className="card divide-y divide-line">
-        {hardOnly && !data?.some((e) => e.hard) && <p className="px-4 py-3 text-sm text-dim">No exercise of this task is tagged hard.</p>}
-        {data?.filter((e) => !hardOnly || e.hard).map((e) => (
-          <div key={e.id} className="flex items-center gap-3 px-4 py-3">
-            <div className="min-w-0 flex-1">
-              <div className="truncate text-[14px] font-medium capitalize text-text">{e.title}</div>
-              <div className="text-xs text-dim">
-                <span className="chip mr-2">{e.difficulty}</span>
-                {e.hard && <span className="chip mr-2 border-accent bg-accent text-on-accent">hard</span>}
-                {e.items} item{e.items > 1 ? "s" : ""}
-                {e.drill_seconds ? ` · ${Math.floor(e.drill_seconds / 60)}:${String(e.drill_seconds % 60).padStart(2, "0")} training limit` : ""} · {e.id}
-              </div>
-            </div>
-            <div className="w-36 text-right text-xs text-dim">{e.attempts ? `${e.attempts}× · best ${pct(e.best)} · ${ago(e.last)}` : "new"}</div>
-            <Link to={`/u/${user}/drill/${e.id}?mode=${mode}`} className="btn">
-              {e.attempts ? "Retry" : "Start"}
-            </Link>
-          </div>
-        ))}
-      </div>
-    </div>
+          {list.length ? (
+            <ExerciseRows key={`${hardOnly}/${text}`} list={list} href={(e) => `/u/${user}/drill/${e.id}?mode=${mode}`} />
+          ) : (
+            <Empty
+              reset={() => {
+                setText("");
+                setHardOnly(false);
+              }}
+            >
+              {hardOnly && !data.some((e) => e.hard) ? "No exercise of this task is tagged hard" : "No matching exercises"}
+            </Empty>
+          )}
+        </>
+      )}
+    </>
   );
 }

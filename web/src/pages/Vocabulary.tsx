@@ -1,15 +1,20 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { api } from "../lib/api";
 import { useApi } from "../lib/useApi";
-import { Link } from "../lib/router";
+import { Link, useRouter } from "../lib/router";
 import { Spinner, ErrorBox, Notice, PageTitle, Bar, Kbd } from "../components/ui";
 import { speakText, browserSpeechAvailable, type Playback } from "../lib/audio";
 import { Recording, recordingSupported, browserRecognitionSupported, releaseMicrophone } from "../lib/recorder";
-import { pct } from "../lib/format";
+import { cap, pct } from "../lib/format";
+import { useIndicator } from "../lib/motion";
+import { filterBank, inDeck, NO_FILTER, shuffle, type BankFilter, type BankRow } from "../lib/vocabBank";
+import { Flashcards } from "../components/Flashcards";
+import { Empty, Gauge, More, SearchBox, Tabs } from "../components/studio";
+import { DeckButton, Sound } from "../components/words";
 import { useConfig } from "../lib/config";
 import type { VocabEntry } from "../../../shared/vocab";
 import type { Format } from "../../../shared/vocabSrs";
-import { IconArrowLeft, IconCheck, IconDot, IconSpeaker, IconX } from "../components/icons";
+import { IconArrowLeft, IconArrowRight, IconArrowUpRight, IconBookmark, IconCheck, IconCircleCheck, IconClock, IconDot, IconLayers, IconSpeaker, IconX } from "../components/icons";
 
 // ---------------------------------------------------------------- shared bits
 
@@ -48,7 +53,7 @@ interface CardView {
 }
 
 const TIER_LABEL = (meta: Meta | null, tier: string) => (tier === "personal" ? "Personal" : (meta?.tiers[tier]?.label ?? tier));
-const STATUS_CLS: Record<string, string> = { new: "text-dim", known: "border-ring bg-pill text-text", learning: "border-ring bg-pill text-text", mature: "border-ok/40 bg-ok-soft text-ok" };
+const STATUS_CLS: Record<string, string> = { new: "text-dim", known: "border-ring bg-pill text-text", learning: "border-ring bg-pill text-text", mature: "border-accent bg-accent text-on-accent" };
 const ORIGIN_LABEL: Record<string, string> = { scheduled: "Daily introduction", manual: "Added by you", harvest_ctw: "Missed in Complete the Words", harvest_question: "Missed vocabulary question" };
 
 function useMeta() {
@@ -64,12 +69,13 @@ function VocabNav({ user, active, live }: { user: string; active: "bank" | "tria
     ["session", "Daily session", `/u/${user}/vocab/session`],
     ["stats", "Stats", `/u/${user}/vocab/stats`],
   ] as const;
+  const ref = useIndicator<HTMLElement>(`${active}${!!summary}`);
   return (
-    <nav className="mb-6 flex flex-wrap gap-1" aria-label="Vocabulary">
+    <nav className="pills" ref={ref} aria-label="Vocabulary">
       {tabs.map(([key, label, to]) => (
-        <Link key={key} to={to} aria-current={active === key ? "page" : undefined} className={`tab ${active === key ? "tab-active" : ""}`}>
+        <Link key={key} to={to} aria-current={active === key ? "page" : undefined}>
           {label}
-          {key === "session" && summary && summary.due + summary.new_left > 0 && <span className="ml-1.5 rounded-full bg-accent px-1.5 py-0.5 text-[10px] font-semibold text-on-accent">{summary.due + summary.new_left}</span>}
+          {key === "session" && summary && summary.due + summary.new_left > 0 && <span className="badge">{summary.due + summary.new_left}</span>}
         </Link>
       ))}
     </nav>
@@ -95,7 +101,7 @@ function SpeakButton({ text, url, label = "Listen" }: { text: string; url?: stri
       <button className="btn btn-ghost px-2 py-0.5 text-xs" onClick={play} disabled={busy} aria-label={`${label}: ${text}`}>
         {busy ? <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-ring border-t-text" aria-hidden /> : <IconSpeaker size={16} />} {label}
       </button>
-      {error && <span className="text-xs text-bad">{error}</span>}
+      {error && <span className="text-xs font-semibold text-text">{error}</span>}
     </>
   );
 }
@@ -106,7 +112,7 @@ function EntryCard({ entry, audio, compact }: { entry: VocabEntry; audio?: strin
   return (
     <div className="space-y-3 text-sm">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className="text-xl font-semibold">{entry.headword}</span>
+        <span className="headword">{entry.headword}</span>
         <span className="font-mono text-[13px] text-dim">{entry.ipa}</span>
         <SpeakButton text={entry.headword} url={url("headword")} />
       </div>
@@ -176,121 +182,166 @@ function EntryCard({ entry, audio, compact }: { entry: VocabEntry; audio?: strin
 
 // ---------------------------------------------------------------- bank
 
-interface BankRow {
-  id: string;
-  card_id: string | null;
-  headword: string;
-  kind: string;
-  pos: string | null;
-  cefr: string | null;
-  tier: string;
-  category: string | null;
-  definition: string | null;
-  translation_fr: string | null;
-  status: "new" | "known" | "learning" | "mature";
-  in_deck: boolean;
-  due: boolean;
-  transparent_fr: number | null;
-  transparent: boolean;
-}
+const SCOPES = ["all", "deck", "known"] as const;
 
 export function VocabBank({ user }: { user: string }) {
   const meta = useMeta();
-  const [tier, setTier] = useState("core");
-  const [cefr, setCefr] = useState("");
-  const [category, setCategory] = useState("");
-  const [status, setStatus] = useState("");
-  const [q, setQ] = useState("");
-  const [transparent, setTransparent] = useState("");
-  const [shown, setShown] = useState(150);
-  const query = useMemo(() => new URLSearchParams(Object.entries({ tier, cefr, category, status, q, transparent }).filter(([, v]) => v)).toString(), [tier, cefr, category, status, q, transparent]);
-  const { data, error, loading, setData } = useApi<{ total: number; entries: BankRow[] }>(`/api/users/${user}/vocab/entries?${query}`);
-  useEffect(() => setShown(150), [query]);
-  const add = async (row: BankRow) => {
-    await api.post(`/api/users/${user}/vocab/cards`, { entryId: row.id });
-    if (data) setData({ ...data, entries: data.entries.map((e) => (e.id === row.id ? { ...e, in_deck: true } : e)) });
+  const { navigate } = useRouter();
+  const { data, error, reload, setData } = useApi<{ total: number; entries: BankRow[] }>(`/api/users/${user}/vocab/entries`);
+  const [f, setFilter] = useState<BankFilter>(NO_FILTER);
+  const [shown, setShown] = useState(24);
+  const [open, setOpen] = useState<{ ids: string[]; at: number } | null>(null);
+  const change = (patch: Partial<BankFilter>) => {
+    setFilter((x) => ({ ...x, ...patch }));
+    setShown(24);
   };
-  const tiers = ["core", "extended", "mastery", "personal", ""];
+  const reset = (patch: Partial<BankFilter> = {}) => change({ ...NO_FILTER, ...patch });
+
+  const rows = useMemo(() => data?.entries ?? [], [data]);
+  const byId = useMemo(() => new Map(rows.map((r) => [r.id, r])), [rows]);
+  const list = useMemo(() => filterBank(rows, f), [rows, f]);
+  const total = rows.length;
+  const known = rows.filter((r) => r.status === "known").length;
+  const deck = rows.filter(inDeck).length;
+  const due = rows.filter((r) => r.due).length;
+  const learned = total ? (known + rows.filter((r) => r.status === "mature").length) / total : 0;
+  const topics = Object.entries(meta?.categories ?? {});
+
+  const update = (id: string, patch: Partial<BankRow>) => setData((d) => d && { ...d, entries: d.entries.map((e) => (e.id === id ? { ...e, ...patch } : e)) });
+  // The pack keeps its order while words are sorted from the cards.
+  const launch = () => setOpen({ ids: shuffle(list).map((r) => r.id), at: 0 });
+
   return (
-    <div>
-      <PageTitle title="Vocabulary" sub="1,250 original entries. Tiers and CEFR levels are internal conventions of this app — “Essentials” is an internal high-yield selection, not an official list." />
-      <VocabNav user={user} active="bank" />
-      <div className="mb-3 flex flex-wrap gap-1">
-        {tiers.map((t) => (
-          <button key={t || "all"} className={`btn py-1.5 text-[13px] ${tier === t ? "border-accent bg-accent text-on-accent hover:opacity-90" : ""}`} onClick={() => setTier(t)} title={t && t !== "personal" ? meta?.tiers[t]?.note : undefined}>
-            {t ? TIER_LABEL(meta, t) : "All"}
+    <>
+      <PageTitle
+        title="Vocabulary"
+        sub={total ? `Explore ${total.toLocaleString("en-US")} original words and expressions${topics.length ? ` across ${topics.length} topics` : ""}.` : "Loading the word bank…"}
+        right={<VocabNav user={user} active="bank" />}
+      />
+      <div className="vhero">
+        <section className="ink spotlight">
+          <div>
+            <div className="kicker line">
+              <IconLayers size={17} /> Flashcards
+            </div>
+            <h2>
+              Study your <i>deck.</i>
+            </h2>
+            <button type="button" className="start" disabled={!list.length} onClick={launch}>
+              Start practice <IconArrowRight />
+            </button>
+          </div>
+          <button type="button" className="stack" disabled={!list.length} onClick={launch} aria-label="Shuffle and study the selected words">
+            <span />
+            <span />
+            <span>
+              <i>Aa</i>
+              <small>EN&nbsp; → &nbsp;FR</small>
+            </span>
           </button>
-        ))}
+        </section>
+        <section className="panel vocabstat" aria-labelledby="collection-title">
+          <h2 id="collection-title">My collection</h2>
+          <div className="line">
+            <div title="Known in the triage, or mature in your reviews">
+              <Gauge fraction={learned} size={94}>
+                <b>{Math.round(100 * learned)}%</b>
+              </Gauge>
+            </div>
+            <div>
+              <button type="button" onClick={() => reset({ scope: "known" })}>
+                <IconCircleCheck size={17} /> Known <b>{known}</b>
+              </button>
+              <button type="button" onClick={() => reset({ scope: "deck" })}>
+                <IconBookmark size={17} /> In deck <b>{deck}</b>
+              </button>
+              <button type="button" onClick={() => navigate(`/u/${user}/vocab/session`)} title="Open the daily session">
+                <IconClock size={17} /> Due <b>{due}</b>
+              </button>
+            </div>
+          </div>
+        </section>
       </div>
-      <div className="mb-4 flex flex-wrap items-center gap-2">
-        <input className="input w-56" placeholder="Search word, meaning or French…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search the vocabulary bank" />
-        <select className="input" value={cefr} onChange={(e) => setCefr(e.target.value)} aria-label="CEFR level">
-          <option value="">All levels</option>
-          {["B2", "C1", "C2"].map((c) => (
-            <option key={c}>{c}</option>
-          ))}
-        </select>
-        <select className="input" value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Category">
-          <option value="">All categories</option>
-          {Object.entries(meta?.categories ?? {}).map(([k, label]) => (
+
+      <div className="sectionhead between libtitle">
+        <div className="line">
+          <h2>Word bank</h2>
+          {data && <span className="tag">{list.length.toLocaleString("en-US")}</span>}
+        </div>
+        <Tabs label="Words shown" items={SCOPES} value={f.scope} set={(scope) => change({ scope })} names={{ deck: "In deck" }} />
+      </div>
+      <div className="filterbar">
+        <SearchBox label="Search in English or French" value={f.q} set={(q) => change({ q })} />
+        <select className="field" aria-label="Topic" value={f.category} onChange={(e) => change({ category: e.target.value })}>
+          <option value="">All topics</option>
+          {topics.map(([k, label]) => (
             <option key={k} value={k}>
               {label}
             </option>
           ))}
         </select>
-        <select className="input" value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Status">
+        <select className="field" aria-label="CEFR level" value={f.cefr} onChange={(e) => change({ cefr: e.target.value })}>
+          <option value="">All levels</option>
+          {["B2", "C1", "C2"].map((c) => (
+            <option key={c}>{c}</option>
+          ))}
+        </select>
+        <select className="field" aria-label="Tier" value={f.tier} onChange={(e) => change({ tier: e.target.value })} title={f.tier ? meta?.tiers[f.tier]?.note : undefined}>
+          <option value="">All tiers</option>
+          {["core", "extended", "mastery", "personal"].map((t) => (
+            <option key={t} value={t}>
+              {TIER_LABEL(meta, t)}
+            </option>
+          ))}
+        </select>
+        <select className="field" aria-label="Status" value={f.status} onChange={(e) => change({ status: e.target.value as BankFilter["status"] })}>
           <option value="">Any status</option>
           <option value="new">New</option>
           <option value="learning">Learning</option>
           <option value="mature">Mature</option>
           <option value="due">Due now</option>
-          <option value="known">Known (triage)</option>
-          <option value="in_deck">In my deck</option>
         </select>
-        <select className="input" value={transparent} onChange={(e) => setTransparent(e.target.value)} aria-label="French cognates" title="Words a French speaker understands on sight (transparent_fr ≥ threshold). They are introduced last.">
+        <select className="field" aria-label="French cognates" value={f.transparent} onChange={(e) => change({ transparent: e.target.value as BankFilter["transparent"] })} title="Words a French speaker understands on sight. They are introduced last.">
           <option value="">Any word</option>
           <option value="1">French cognates only</option>
           <option value="0">No French cognates</option>
         </select>
-        {data && <span className="text-xs text-dim">{data.total} entries</span>}
       </div>
-      {error ? <ErrorBox error={error} /> : loading && !data ? <Spinner /> : null}
-      {data && data.entries.length === 0 && <p className="text-sm text-dim">{tier === "personal" ? "No personal cards yet. Words you miss or click on correction screens appear here when they are not in the bank." : "No entry matches these filters."}</p>}
-      {data && data.entries.length > 0 && (
-        <div className="card divide-y divide-line">
-          {data.entries.slice(0, shown).map((e) => (
-            <div key={e.id} className="flex items-center gap-3 px-4 py-2">
-              <div className="min-w-0 flex-1">
-                <Link to={`/u/${user}/vocab/entry/${e.id}`} className="font-medium text-text underline-offset-4 hover:underline">
-                  {e.headword}
-                </Link>
-                {e.pos && <span className="ml-2 text-xs text-dim">{e.pos}</span>}
-                <div className="truncate text-[13px] text-dim">{e.translation_fr ? `${e.translation_fr} — ${e.definition}` : (e.definition ?? "Personal card")}</div>
-              </div>
-              {e.transparent && (
-                <span className="chip border-line text-dim" title={`Transparent for French speakers (similarity ${e.transparent_fr?.toFixed(2)}): introduced last`}>
-                  ≈ FR
+      {error ? (
+        <ErrorBox error={error} onRetry={reload} />
+      ) : !data ? (
+        <Spinner />
+      ) : list.length ? (
+        <div className="lexicon" key={JSON.stringify(f)}>
+          {list.slice(0, shown).map((w, j) => (
+            <article className="lexeme" key={w.id} style={{ "--i": Math.min(j % 24, 7) } as CSSProperties}>
+              <button type="button" className="wordbtn" onClick={() => setOpen({ ids: list.map((r) => r.id), at: j })}>
+                <span className="line">
+                  {w.cefr && <span className="tag">{w.cefr}</span>}
+                  {w.pos ?? "personal"}
+                  {w.transparent && <span title="Transparent for French speakers: introduced last">≈ FR</span>}
+                  {w.status === "known" && <IconCircleCheck size={15} title="Known" />}
                 </span>
-              )}
-              {e.cefr && <span className="chip">{e.cefr}</span>}
-              <span className={`chip ${STATUS_CLS[e.status]}`}>{e.due ? "due" : e.status}</span>
-              {e.in_deck ? (
-                <span className="w-20 text-right text-xs text-dim">in deck</span>
-              ) : (
-                <button className="btn w-20 py-1 text-xs" onClick={() => add(e)} title="Study this word next, before the scheduled introductions">
-                  + Add
-                </button>
-              )}
-            </div>
+                <b>{w.headword}</b>
+                <small>
+                  {w.category ? (meta?.categories[w.category] ?? cap(w.category)) : "Personal card"}
+                  {w.due ? " · due" : w.status === "learning" || w.status === "mature" ? ` · ${w.status}` : ""}
+                </small>
+                <IconArrowUpRight size={17} />
+              </button>
+              {w.tier !== "personal" && w.status !== "known" && <DeckButton user={user} id={w.id} on={inDeck(w)} onChange={(on) => update(w.id, { in_deck: on, status: "new" })} />}
+            </article>
           ))}
         </div>
+      ) : (
+        <Empty reset={() => reset()}>
+          {f.scope === "deck" && !deck ? "Bookmark words to build your deck." : f.scope === "known" && !known ? "Mark a word as known from its flashcard or in the triage." : f.tier === "personal" ? "No personal cards yet. Words you miss or click on correction screens appear here." : "No words in this selection"}
+        </Empty>
       )}
-      {data && data.entries.length > shown && (
-        <button className="btn mt-3" onClick={() => setShown(shown + 300)}>
-          Show more ({data.entries.length - shown} left)
-        </button>
-      )}
-    </div>
+      <More shown={shown} set={setShown} total={list.length} />
+      <p className="note">Tiers and CEFR levels are internal conventions of this app. “Essentials” is an internal high-yield selection, not an official list.</p>
+      {open && <Flashcards user={user} pack={open.ids.flatMap((id) => byId.get(id) ?? [])} initial={open.at} categories={meta?.categories ?? {}} update={update} close={() => setOpen(null)} />}
+    </>
   );
 }
 
@@ -316,7 +367,7 @@ export function VocabEntryPage({ user, entryId }: { user: string; entryId: strin
   return (
     <div className="space-y-5">
       <div className="text-sm">
-        <Link to={`/u/${user}/vocab`} className="inline-flex min-h-11 items-center gap-1.5 font-bold text-dim hover:text-text">
+        <Link to={`/u/${user}/vocab`} className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-dim hover:text-text">
           <IconArrowLeft size={16} /> Vocabulary bank
         </Link>
       </div>
@@ -333,7 +384,7 @@ export function VocabEntryPage({ user, entryId }: { user: string; entryId: strin
           ) : (
             <div className="space-y-3 text-sm">
               <div className="flex items-baseline gap-3">
-                <span className="text-xl font-semibold">{data.personal!.headword}</span>
+                <span className="headword">{data.personal!.headword}</span>
                 <SpeakButton text={data.personal!.headword} />
               </div>
               <span className="chip">Personal card — not in the bank</span>
@@ -504,15 +555,19 @@ export function VocabSession({ user, onFinished }: { user: string; onFinished?: 
   return (
     <div>
       {onFinished ? (
-        summary && <div className="mb-4 text-center text-xs font-bold text-dim">{summary.due} due · {summary.new_left} new left · {summary.reviewed_today} reviewed today</div>
+        summary && <div className="mb-4 text-center text-xs font-semibold text-dim">{summary.due} due · {summary.new_left} new left · {summary.reviewed_today} reviewed today</div>
       ) : (
         <>
           <PageTitle
-            title="Vocabulary"
-            sub="Due reviews first, then today's new words. Spacing is an internal SM-2-style schedule."
-            right={summary && <div className="text-xs text-dim">{summary.due} due · {summary.new_left} new left · {summary.reviewed_today} reviewed today</div>}
+            title="Daily session"
+            sub={
+              <>
+                Due reviews first, then today's new words. Spacing is an internal SM-2-style schedule.
+                {summary && <b className="mt-1 block font-semibold">{summary.due} due · {summary.new_left} new left · {summary.reviewed_today} reviewed today</b>}
+              </>
+            }
+            right={<VocabNav user={user} active="session" live={summary} />}
           />
-          <VocabNav user={user} active="session" live={summary} />
         </>
       )}
       {error != null && <ErrorBox error={error} onRetry={load} />}
@@ -554,12 +609,12 @@ export function VocabSession({ user, onFinished }: { user: string; onFinished?: 
                       <Kbd>{i + 1}</Kbd>
                       <span className="min-w-0 flex-1">{o}</span>
                       {isAnswer && (
-                        <span className="flex items-center gap-1 text-[12px] font-extrabold text-ok">
+                        <span className="flex items-center gap-1 text-[12px] font-semibold text-ok">
                           <IconCheck size={15} /> answer
                         </span>
                       )}
                       {picked && !isAnswer && (
-                        <span className="flex items-center gap-1 text-[12px] font-extrabold text-bad">
+                        <span className="flex items-center gap-1 text-[12px] font-semibold text-bad">
                           <IconX size={15} /> your choice
                         </span>
                       )}
@@ -670,7 +725,7 @@ function SessionEnd({ user, summary, done, right, onRecheck, onFinished }: { use
         {soon && (
           <p className="mt-2 text-sm text-muted">
             A missed card comes back at {new Date(soon).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}.{" "}
-            <button className="font-bold text-text underline underline-offset-4" onClick={onRecheck}>
+            <button className="font-semibold text-text underline underline-offset-4" onClick={onRecheck}>
               Check again
             </button>
           </p>
@@ -813,7 +868,7 @@ function Challenge({ user }: { user: string }) {
           return (
             <li key={w.card_id} className="flex items-baseline gap-2">
               {result && (
-                <span className={`flex items-center gap-1 self-center text-[11px] font-bold ${r?.present ? "text-ok" : r?.present === false ? "text-bad" : "text-dim"}`}>
+                <span className={`flex items-center gap-1 self-center text-[11px] font-semibold ${r?.present ? "text-ok" : r?.present === false ? "text-bad" : "text-dim"}`}>
                   {r?.present ? <IconCheck size={15} /> : r?.present === false ? <IconX size={15} /> : <IconDot size={15} />}
                   {r?.present ? "used" : r?.present === false ? "missing" : "unchecked"}
                 </span>
@@ -847,7 +902,7 @@ function Challenge({ user }: { user: string }) {
               {!canVerifySpeech && <Notice tone="warn">No speech-to-text is available (server or browser): the words cannot be verified automatically, so you will self-evaluate.</Notice>}
               {!data.stt_configured && canVerifySpeech && <p className="mb-2 text-xs text-dim">Transcript from this browser's speech recognition — approximate.</p>}
               {rec ? (
-                <button className="btn btn-danger mt-2" onClick={stop}>
+                <button className="btn mt-2" onClick={stop}>
                   <IconDot filled size={14} /> Recording… {left} s — stop
                 </button>
               ) : (
@@ -859,7 +914,7 @@ function Challenge({ user }: { user: string }) {
           )}
         </>
       )}
-      {err && <p className="mt-2 text-sm text-bad">{err}</p>}
+      {err && <p className="mt-2 text-sm font-semibold text-text">{err}</p>}
       {result && (
         <div className="mt-3 space-y-3 text-sm">
           {result.text ? (
@@ -942,8 +997,7 @@ export function VocabStats({ user }: { user: string }) {
   const max = Math.max(1, ...(data?.reviews_by_day.map((d) => d.reviews) ?? [1]));
   return (
     <div>
-      <PageTitle title="Vocabulary" sub="Counts come from your own reviews in this app. Nothing here is an official measure." />
-      <VocabNav user={user} active="stats" />
+      <PageTitle title="Statistics" sub="Counts come from your own reviews in this app. Nothing here is an official measure." right={<VocabNav user={user} active="stats" />} />
       {error ? <ErrorBox error={error} /> : loading && !data ? <Spinner /> : null}
       {data && (
         <div className="space-y-5">
@@ -959,7 +1013,8 @@ export function VocabStats({ user }: { user: string }) {
           </div>
           <div className="card p-6">
             <div className="label mb-3">Words by state and tier</div>
-            <table className="w-full text-sm">
+            <div className="overflow-x-auto">
+            <table className="w-full min-w-[330px] text-sm">
               <thead>
                 <tr className="text-left text-xs text-dim">
                   <th className="pb-2 font-medium">Tier (internal)</th>
@@ -982,7 +1037,7 @@ export function VocabStats({ user }: { user: string }) {
                       <td className="tabular-nums">{t.mature}</td>
                       <td>
                         <div className="flex items-center gap-2">
-                          <Bar value={t.learning + t.mature} max={Math.max(1, t.total)} tone="ok" />
+                          <Bar value={t.learning + t.mature} max={Math.max(1, t.total)} />
                           <span className="w-16 text-right text-xs tabular-nums text-dim">
                             {t.learning + t.mature}/{t.total}
                           </span>
@@ -992,6 +1047,7 @@ export function VocabStats({ user }: { user: string }) {
                   ))}
               </tbody>
             </table>
+            </div>
           </div>
           <div className="grid gap-4 md:grid-cols-2">
             <div className="card p-6">
@@ -1135,8 +1191,7 @@ export function VocabTriage({ user }: { user: string }) {
 
   return (
     <div>
-      <PageTitle title="Vocabulary" sub="Triage the words that come next, in your introduction order. Words you would use are never introduced; one in ten is checked later by typing it." />
-      <VocabNav user={user} active="triage" />
+      <PageTitle title="Triage" sub="Triage the words that come next, in your introduction order. Words you would use are never introduced; one in ten is checked later by typing it." right={<VocabNav user={user} active="triage" />} />
       {error != null && <ErrorBox error={error} />}
       {loading && !data && <Spinner />}
       {data && (
@@ -1148,7 +1203,7 @@ export function VocabTriage({ user }: { user: string }) {
             <span>{data.total ? Math.round((data.done / data.total) * 100) : 0} %</span>
           </div>
           <div className="mb-3">
-            <Bar value={data.done} max={Math.max(1, data.total)} tone="ok" />
+            <Bar value={data.done} max={Math.max(1, data.total)} />
           </div>
           <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-dim">
             <span>{data.remaining} left to triage</span>
@@ -1165,7 +1220,10 @@ export function VocabTriage({ user }: { user: string }) {
                 <span className="chip">{TIER_LABEL(meta, cur.tier)} · {cur.cefr}</span>
                 {cur.transparent && <span className="chip" title={`Similarity with the French translation: ${cur.transparent_fr?.toFixed(2)}`}>≈ French cognate</span>}
               </div>
-              <div className="text-3xl font-semibold">{cur.headword}</div>
+              <div className="line">
+                <span className="headword">{cur.headword}</span>
+                <Sound word={cur.headword} />
+              </div>
               <div className="mt-1 text-sm text-dim">{cur.pos}</div>
               <p className="reading mt-4 text-[15px]">{cur.example}</p>
               {reveal ? (

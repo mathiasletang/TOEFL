@@ -183,13 +183,12 @@ Everything is configured in `config/toefl-2026.json` → `internal.plan`: phases
 
 The Today page (`/u/:user`) shows, from top to bottom:
 
-- the date, the phase and the number of days to the exam;
-- **Today's session:** the day's steps as a numbered list (current step filled, next steps outlined, done steps checked; click a step's marker to mark it done), the bonus round in dashed outline, a segmented progress bar and **Start session**, which opens the session mode (below). "Clock hidden" marks a block in practice mode;
-- a ring with the steps done today, and the streak with the seven days of the week;
-- **Unlock your projected band:** a tile per section. A section without enough data shows "?.?", a padlock and how many scored items (Reading, Listening: 10) or scored responses (Writing: 5, Speaking: 7) are still needed; otherwise its projected band and range. The internal training estimate note stays under the tiles;
-- **The road to the exam:** one dot per day from the start of the plan (the first fixed-length phase, or your first activity if earlier) to the exam, with the phases below in proportion to their length;
-- **Word of the moment:** the next new word of your introduction order. "I'd use it already" marks it as known, as in the Triage; "Add to my deck" adds it;
-- **Before anything else**, while there is neither a completed full simulation nor an official score: start a full simulation, or enter the four section bands of an official ETS test.
+- the **cover**: the date, the streak, a greeting for the local time, and **Start session** (or **Continue session**, the bonus round, or **Set exam date**, depending on the day). The silver sculpture is drawn on a canvas and can be paused;
+- **Today's plan:** the day's steps (click a step's marker to mark it done, the row to open it), and the bonus round, locked until the base is done. Without an exam date, it links to the reviews, shadowing and practice instead;
+- **Daily word:** the next new words of your introduction order, with pronunciation, translation and arrows. "I'd use it already" marks a word as known, as in the Triage; the bookmark adds it to your deck;
+- **Exam countdown:** days left, phase and target;
+- the four sections, with their number of exercises;
+- **Your path:** **Before anything else**, while there is neither a completed full simulation nor an official score; the projected band per section, or how many scored items (Reading, Listening: 10) or scored responses (Writing: 5, Speaking: 7) are still needed; the streak with the seven days of the week; and **the road to the exam**, one dot per day from the start of the plan to the exam.
 
 **Session mode** (`/u/:user/session`) chains the day's plan full screen, with no navigation: only a thin bar with the progress of each step and a discreet **Exit**.
 
@@ -205,16 +204,23 @@ Official ETS scores are stored in the database (`official_scores`, migration 008
 
 The Progress page also shows:
 
+- exercises, accuracy, time and active days, over the last 7 days or the whole history, with the daily activity (click a day to filter the history) and the accuracy per section. Accuracy covers automatically scored questions only;
 - per-task accuracy, EWMA, trend and speed;
 - the error profile and the critical-path ranking;
-- recent versus historical results, the trend chart and your full attempt history;
+- recent versus historical results, the trend chart and your last 100 attempts;
 - a READY gate scaled to your target.
 
 ---
 
 ### Appearance
 
-Black and white theme with a light and a dark mode. The switch sits in the header and in Settings; light is the default, and the choice is remembered per profile in this browser (applied before the first render, so there is no white flash). Design tokens (colours, radii) live in `web/src/styles.css`; green and red are used only for corrections, always with an icon or a word.
+Black and white interface with a light and a dark theme. The switch sits in the header and in Settings; light is the default. **Reduce motion** in Settings switches off the transitions, the moving sculpture and the buttons that grow near the pointer; the same preference of your system does it too. Both choices are remembered per profile in this browser and applied before the first render.
+
+- **Navigation:** a sticky bar on a computer, a side drawer on a phone or tablet. **Ctrl/Cmd+K** searches the pages, tasks, exercises and words.
+- **Exercises, simulations and the daily session** open full screen, with only a thin bar: Exit, the clock and the progress.
+- **Flashcards** (Vocabulary bank): Space flips the card, ← and → change cards, or swipe. They are for browsing: only the daily session moves the review schedule, and only the bookmark and "I know this" change the state of a word.
+
+Fonts (DM Sans, Instrument Serif) are bundled, so nothing is loaded from the network. Design tokens live in `web/src/styles.css`, the layout and the motion in `web/src/studio.css`. Green and red are used only for corrections, always with an icon or a word.
 
 ## 3. Optional providers (`.env`)
 
@@ -271,7 +277,8 @@ shared/                     isomorphic engine: schemas, CTW rule, scoring, align
                             vocabSrs.ts (vocabulary scheduler, format rotation, question builder)
 server/                     Fastify API, SQLite + migrations, sessions/timing, simulation, analytics, AI, speech,
                             vocabDeck.ts + vocabRoutes.ts (vocabulary deck, session, stats, harvest, challenge)
-web/src/                    React UI: tasks/ (12 interactions + review), pages/ (incl. Vocabulary.tsx), lib/timer.ts (shared timer state machine)
+web/src/                    React UI: tasks/ (12 interactions + review), pages/, components/ (Shell.tsx: navigation, Runner.tsx: full-screen frame,
+                            Art.tsx: sculpture), studio.css (layout and motion), lib/timer.ts (shared timer state machine)
 scripts/validate-content.ts content validator + simulation sufficiency report
 tests/                      Vitest unit and API integration tests
 docs/                       PRD (source), PRD audit, content guide, implementation plan

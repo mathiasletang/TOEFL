@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { api } from "../lib/api";
 import { useConfig } from "../lib/config";
-import { pct } from "../lib/format";
+import { cap, pct, secs } from "../lib/format";
 import { Notice, Spinner } from "../components/ui";
 import { McqQuestion, TrapCallout } from "../components/Mcq";
 import { Passage } from "./Reading";
@@ -11,6 +11,7 @@ import type { ScoreResult, ItemResult } from "../../../shared/scoring";
 import type { AlignOp } from "../../../shared/align";
 import type { CtwDerivation } from "../../../shared/ctw";
 import { IconCheck, IconX } from "../components/icons";
+import { Gauge } from "../components/studio";
 
 export interface ReviewData {
   attempt: {
@@ -41,41 +42,49 @@ const tagLabel = (t: string) => ERROR_TAG_LABELS[t] ?? t.replace(/_/g, " ");
 function ScoreHeader({ d }: { d: ReviewData }) {
   const a = d.attempt;
   const productive = ["write_an_email", "academic_discussion", "take_an_interview", "listen_and_repeat"].includes(a.task_type);
+  const score = a.raw_score == null ? "–" : `${+a.raw_score.toFixed(2)} / ${a.max_score}`;
   return (
-    <div className="card flex flex-wrap items-center gap-x-8 gap-y-3 p-5">
-      <div>
-        <div className="label">{productive ? "Task score (0–5 rubric)" : "Score"}</div>
-        <div className="text-2xl font-semibold tabular-nums">
-          {a.raw_score == null ? "—" : `${+a.raw_score.toFixed(2)} / ${a.max_score}`}
-          {a.accuracy != null && <span className="ml-2 text-base font-normal text-dim">{pct(a.accuracy)}</span>}
+    <section className="panel scoreboard" aria-label="Score">
+      <Gauge fraction={a.raw_score == null ? 0 : a.raw_score / a.max_score} size={92}>
+        <b>{a.accuracy == null ? score : pct(a.accuracy)}</b>
+      </Gauge>
+      <dl>
+        <div>
+          <dt>{productive ? "Task score (0–5 rubric)" : "Score"}</dt>
+          <dd>{score}</dd>
         </div>
-      </div>
-      <div>
-        <div className="label">Time</div>
-        <div className="text-sm tabular-nums text-muted">
-          {Math.round(a.elapsed_ms / 1000)} s{a.time_limit_ms ? ` / ${Math.round(a.time_limit_ms / 1000)} s` : ""}
-          {a.timed_out && <span className="ml-2 chip border-ring bg-pill text-text">auto-submitted</span>}
-          {a.timing_violation && <span className="ml-2 chip border-bad/40 bg-bad-soft text-bad">late submission</span>}
+        <div>
+          <dt>Time</dt>
+          <dd>
+            {secs(a.elapsed_ms)}
+            {a.time_limit_ms ? ` / ${secs(a.time_limit_ms)}` : ""}
+          </dd>
         </div>
-      </div>
-      <div>
-        <div className="label">Mode</div>
-        <div className="text-sm text-muted">{a.simulation_id ? "simulation" : a.mode}</div>
-      </div>
-      {a.error_tags.length > 0 && (
-        <div className="min-w-0 flex-1">
-          <div className="label">Tested skills missed</div>
-          <div className="mt-1 flex flex-wrap gap-1">
-            {a.error_tags.map((t) => (
-              <span key={t} className="chip">
-                {tagLabel(t)}
-              </span>
-            ))}
+        <div>
+          <dt>Mode</dt>
+          <dd>{cap(a.simulation_id ? "simulation" : a.mode)}</dd>
+        </div>
+        {a.error_tags.length > 0 && (
+          <div>
+            <dt>Tested skills missed</dt>
+            <dd className="flex flex-wrap gap-1.5">
+              {a.error_tags.map((t) => (
+                <span key={t} className="chip">
+                  {tagLabel(t)}
+                </span>
+              ))}
+            </dd>
           </div>
+        )}
+      </dl>
+      {(a.timed_out || a.timing_violation) && (
+        <div className="flex flex-wrap gap-1.5">
+          {a.timed_out && <span className="chip">auto-submitted</span>}
+          {a.timing_violation && <span className="chip border-bad/40 bg-bad-soft text-bad">late submission</span>}
         </div>
       )}
-      {a.pending && <div className="w-full text-xs text-text">Part of this response is not scored yet (needs AI evaluation, a transcript or a self-rating).</div>}
-    </div>
+      {a.pending && <p className="note !m-0 w-full">Part of this response is not scored yet (needs AI evaluation, a transcript or a self-rating).</p>}
+    </section>
   );
 }
 
@@ -284,7 +293,7 @@ function SelfRate({ items, onSubmit }: { items: string[]; onSubmit: (r: Record<s
         <div key={k} className="flex items-center gap-2 text-sm">
           <span className="w-20 text-dim">{k}</span>
           {[0, 1, 2, 3, 4, 5].map((n) => (
-            <button key={n} className={`h-11 w-11 rounded-full border text-sm font-bold ${r[k] === n ? "border-accent bg-accent text-on-accent" : "border-ring"}`} onClick={() => setR({ ...r, [k]: n })}>
+            <button key={n} className={`h-11 w-11 rounded-full border text-sm font-semibold ${r[k] === n ? "border-accent bg-accent text-on-accent" : "border-ring"}`} onClick={() => setR({ ...r, [k]: n })}>
               {n}
             </button>
           ))}

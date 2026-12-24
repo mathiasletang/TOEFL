@@ -1,4 +1,34 @@
 import type { ReactNode, SVGProps } from "react";
+import {
+  ArrowUpRight,
+  BookOpen,
+  Bookmark,
+  CalendarDays,
+  ChartNoAxesColumn,
+  CheckCheck,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronsUpDown,
+  CircleCheck,
+  Flame,
+  Grid2x2,
+  Headphones,
+  Layers,
+  LibraryBig,
+  Menu,
+  Mic,
+  Pause,
+  PenLine,
+  ScanLine,
+  Search,
+  Settings,
+  Shuffle,
+  Target,
+  TextSearch,
+  Timer,
+  type LucideIcon,
+} from "lucide-react";
 
 /** Line icons (24 × 24 grid, 1.75 stroke, currentColor). Decorative unless a title is given. */
 type P = SVGProps<SVGSVGElement> & { size?: number; title?: string };
@@ -121,3 +151,41 @@ export const IconPlus = (p: P) => (
     <path d="M12 5v14M5 12h14" />
   </Svg>
 );
+
+/** Icons the set above does not draw come from lucide, with the same size and stroke. */
+const lucide = (Icon: LucideIcon) =>
+  function LucideAdapter({ size = 18, title, ...rest }: P) {
+    return <Icon size={size} strokeWidth={1.75} aria-hidden={title ? undefined : true} aria-label={title} {...rest} ref={undefined} />;
+  };
+
+export const IconArrowUpRight = lucide(ArrowUpRight);
+export const IconBook = lucide(BookOpen);
+export const IconBookmark = lucide(Bookmark);
+export const IconCalendar = lucide(CalendarDays);
+export const IconChart = lucide(ChartNoAxesColumn);
+export const IconCheckAll = lucide(CheckCheck);
+export const IconChevronDown = lucide(ChevronDown);
+export const IconChevronLeft = lucide(ChevronLeft);
+export const IconChevronRight = lucide(ChevronRight);
+export const IconChevrons = lucide(ChevronsUpDown);
+export const IconCircleCheck = lucide(CircleCheck);
+export const IconFlame = lucide(Flame);
+export const IconGrid = lucide(Grid2x2);
+export const IconHeadphones = lucide(Headphones);
+export const IconLayers = lucide(Layers);
+export const IconLibrary = lucide(LibraryBig);
+export const IconMenu = lucide(Menu);
+export const IconMic = lucide(Mic);
+export const IconPause = lucide(Pause);
+export const IconPen = lucide(PenLine);
+export const IconScan = lucide(ScanLine);
+export const IconSearch = lucide(Search);
+export const IconSettings = lucide(Settings);
+export const IconShuffle = lucide(Shuffle);
+export const IconTarget = lucide(Target);
+export const IconTextSearch = lucide(TextSearch);
+export const IconTimer = lucide(Timer);
+
+export type IconComponent = (p: P) => ReactNode;
+/** One icon per TOEFL section, used by the tiles, the lists and the exercise screens. */
+export const SECTION_ICON: Record<string, IconComponent> = { reading: IconBook, listening: IconHeadphones, writing: IconPen, speaking: IconMic };

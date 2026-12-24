@@ -1,7 +1,12 @@
+import { useMemo } from "react";
 import { useApi } from "../lib/useApi";
 import { Link } from "../lib/router";
-import { Spinner, ErrorBox, PageTitle, Notice, Bar } from "../components/ui";
-import { pct, ago } from "../lib/format";
+import { ExerciseRows, type ExerciseRow } from "../components/ExerciseRows";
+import { IconArrowRight, IconReplay, IconScan } from "../components/icons";
+import { MoreLink, Sculpture, SectionHead, Spotlight } from "../components/studio";
+import { Spinner, ErrorBox, PageTitle, Bar } from "../components/ui";
+import { toRevisit } from "../lib/revisit";
+import { pct, ago, count } from "../lib/format";
 import { useMode, ModeToggle } from "./Practice";
 import { TASK_LABEL, type TaskType } from "../../../shared/schema";
 
@@ -22,69 +27,109 @@ interface W {
   sources?: string[];
 }
 
+interface ProgressData {
+  weaknesses: W[];
+  traps?: TrapRow[];
+  attempts?: Array<{ exercise_id: string; accuracy: number | null; submitted_at: string }>;
+}
+
 export function Focus({ user }: { user: string }) {
   const [mode, setMode] = useMode();
   const f = useApi<FocusData>(`/api/users/${user}/focus`);
-  const prog = useApi<{ weaknesses: W[]; traps?: TrapRow[] }>(`/api/users/${user}/progress`);
-  if (f.loading) return <Spinner />;
-  if (f.error) return <ErrorBox error={f.error} />;
+  const prog = useApi<ProgressData>(`/api/users/${user}/progress`);
+  const bank = useApi<ExerciseRow[]>(`/api/exercises?userId=${user}`);
+  const missed = useMemo(() => toRevisit(prog.data?.attempts ?? []), [prog.data]);
+  const rows = useMemo(() => {
+    const byId = new Map((bank.data ?? []).map((e) => [e.id, e]));
+    return missed.flatMap((m) => byId.get(m.exercise_id) ?? []);
+  }, [missed, bank.data]);
+  const accuracy = new Map(missed.map((m) => [m.exercise_id, m]));
+  const loaded = prog.data && bank.data;
+  const next = f.data;
   return (
-    <div className="space-y-5">
-      <PageTitle title="Focus weaknesses" sub="Error-driven selection: your most costly recurring mistakes first, with spaced retries of failed exercises." right={<ModeToggle mode={mode} setMode={setMode} />} />
-      {f.data?.exercise_id ? (
-        <div className="card p-6">
-          <div className="label mb-1">Next targeted exercise</div>
-          <div className="text-lg font-semibold">{f.data.task_type ? TASK_LABEL[f.data.task_type] : ""}</div>
-          <p className="mt-1 text-sm text-muted">{f.data.reason}</p>
-          <div className="mt-4 flex gap-2">
-            <Link to={`/u/${user}/drill/${f.data.exercise_id}?mode=${mode}&from=focus`} className="btn btn-primary">
-              Start
-            </Link>
-            <button className="btn" onClick={f.reload}>
-              Refresh
+    <>
+      <PageTitle title="Focus" sub="Your most costly recurring mistakes first, with spaced retries of the exercises you missed. A perfect score clears each one." right={<ModeToggle mode={mode} setMode={setMode} />} />
+      {f.error ? (
+        <ErrorBox error={f.error} onRetry={f.reload} />
+      ) : (
+        <Spotlight
+          kicker={
+            <>
+              <IconScan size={17} /> Next targeted exercise
+            </>
+          }
+          title={!next ? "…" : next.exercise_id && next.task_type ? TASK_LABEL[next.task_type] : "All clear."}
+          art={<Sculpture type="target" />}
+        >
+          <p>{next?.reason ?? "Choosing from your error profile."}</p>
+          <div className="line flex-wrap">
+            {next?.exercise_id ? (
+              <Link to={`/u/${user}/drill/${next.exercise_id}?mode=${mode}&from=focus`} className="start">
+                Start review <IconArrowRight />
+              </Link>
+            ) : (
+              next && (
+                <Link to={`/u/${user}/practice`} className="start">
+                  Explore practice <IconArrowRight />
+                </Link>
+              )
+            )}
+            <button type="button" className="textlink refresh" disabled={f.loading} onClick={() => void f.reload()}>
+              <IconReplay size={15} /> Refresh
             </button>
           </div>
-        </div>
-      ) : (
-        <Notice>{f.data?.reason ?? "No recommendation yet."}</Notice>
+        </Spotlight>
       )}
-      <div className="card p-6">
-        <div className="label mb-3">Error profile — last 30 days</div>
-        {!prog.data?.weaknesses.length ? (
-          <p className="text-sm text-dim">No errors recorded yet.</p>
-        ) : (
-          <table className="w-full text-[13.5px]">
-            <thead>
-              <tr className="text-left text-xs text-dim">
-                <th className="py-1">Pattern</th>
-                <th>Rate</th>
-                <th className="w-32" />
-                <th>Errors</th>
-                <th>Tasks</th>
-                <th>Last</th>
-              </tr>
-            </thead>
-            <tbody>
+
+      <SectionHead title="For review" tag={loaded ? rows.length : undefined}>
+        <MoreLink to={`/u/${user}/progress`}>History</MoreLink>
+      </SectionHead>
+      {prog.error || bank.error ? (
+        <ErrorBox error={prog.error ?? bank.error} onRetry={() => void Promise.all([prog.reload(), bank.reload()])} />
+      ) : !loaded ? (
+        <Spinner />
+      ) : rows.length ? (
+        <ExerciseRows
+          list={rows}
+          first={6}
+          href={(e) => `/u/${user}/drill/${e.id}?mode=${mode}&from=focus`}
+          detail={(e) => {
+            const m = accuracy.get(e.id);
+            return `${e.label} · last score ${pct(m?.accuracy)} · ${ago(m?.submitted_at)}`;
+          }}
+        />
+      ) : (
+        <p className="note !mt-0">{prog.data?.attempts?.length ? "No scored exercise left to revisit among your recent attempts." : "Missed questions will appear here after practice."}</p>
+      )}
+
+      <div className="analytics single">
+        <section className="panel" aria-labelledby="errors-title">
+          <h2 id="errors-title">Error profile</h2>
+          <p className="note !-mt-2 mb-4">Last 30 days</p>
+          {!prog.data?.weaknesses.length ? (
+            <p className="text-sm text-dim">No errors recorded yet.</p>
+          ) : (
+            <div className="profilelist">
               {prog.data.weaknesses.map((w) => (
-                <tr key={w.tag} className="border-t border-line">
-                  <td className="py-1.5 font-medium">{w.label}</td>
-                  <td className="tabular-nums">{pct(w.rate)}</td>
-                  <td>
-                    <Bar value={w.rate} tone={w.rate > 0.4 ? "bad" : "warn"} />
-                  </td>
-                  <td className="tabular-nums text-muted">
-                    {w.errors}/{w.opportunities}
-                  </td>
-                  <td className="text-xs text-dim">{[...w.task_types.map((t) => TASK_LABEL[t]), ...(w.sources ?? []).filter((x) => x !== "traps").map((x) => (x === "vocabulary" ? "Vocabulary reviews" : x))].join(", ")}</td>
-                  <td className="text-xs text-dim">{ago(w.last_seen)}</td>
-                </tr>
+                <div key={w.tag}>
+                  <div className="between">
+                    <b>{w.label}</b>
+                    <span title={`${count(w.errors, "error")} out of ${w.opportunities} opportunities`}>
+                      {pct(w.rate)} · {w.errors}/{w.opportunities}
+                    </span>
+                  </div>
+                  <Bar value={w.rate} />
+                  <small>
+                    {[...w.task_types.map((t) => TASK_LABEL[t]), ...(w.sources ?? []).filter((x) => x !== "traps").map((x) => (x === "vocabulary" ? "Vocabulary reviews" : x))].join(", ")} · {ago(w.last_seen)}
+                  </small>
+                </div>
               ))}
-            </tbody>
-          </table>
-        )}
+            </div>
+          )}
+        </section>
+        <TrapProfile traps={prog.data?.traps} />
       </div>
-      <TrapProfile traps={prog.data?.traps} />
-    </div>
+    </>
   );
 }
 
@@ -102,42 +147,30 @@ interface TrapRow {
 /** Fall rate per trap on annotated multiple-choice questions and Build a Sentence items ("hard" exercises), last 30 days. */
 function TrapProfile({ traps }: { traps: TrapRow[] | undefined }) {
   return (
-    <div className="card p-6">
-      <div className="label mb-1">Trap profile — last 30 days</div>
-      <p className="mb-3 text-xs text-dim">How often you chose a distractor built on each trap (an option, or a chunk in Build a Sentence), out of the items that offered it. Only exercises with annotated traps count (internal taxonomy, not an ETS classification).</p>
+    <section className="panel" aria-labelledby="traps-title">
+      <h2 id="traps-title">Trap profile</h2>
+      <p className="note !-mt-2 mb-4">
+        Last 30 days. How often you chose a distractor built on each trap (an option, or a chunk in Build a Sentence), out of the items that offered it. Only exercises with annotated traps count (internal taxonomy, not an ETS classification).
+      </p>
       {!traps?.length ? (
-        <p className="text-sm text-dim">No annotated item answered yet. Try Practice with "Hard only".</p>
+        <p className="text-sm text-dim">No annotated item answered yet. Try Practice with “Hard only”.</p>
       ) : (
-        <table className="w-full text-[13.5px]">
-          <thead>
-            <tr className="text-left text-xs text-dim">
-              <th className="py-1">Trap</th>
-              <th>Fall rate</th>
-              <th className="w-32" />
-              <th>Falls</th>
-              <th>Tasks</th>
-            </tr>
-          </thead>
-          <tbody>
-            {traps.map((t) => (
-              <tr key={t.trap} className="border-t border-line">
-                <td className="py-1.5">
-                  <div className="font-medium">{t.label}</div>
-                  <div className="text-xs text-dim">{t.hint}</div>
-                </td>
-                <td className="tabular-nums">{pct(t.rate)}</td>
-                <td>
-                  <Bar value={t.rate} tone={(t.rate ?? 0) > 0.4 ? "bad" : (t.rate ?? 0) > 0 ? "warn" : "dark"} />
-                </td>
-                <td className="tabular-nums text-muted">
-                  {t.falls}/{t.opportunities}
-                </td>
-                <td className="text-xs text-dim">{t.task_types.map((x) => TASK_LABEL[x]).join(", ") || "—"}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="profilelist">
+          {traps.map((t) => (
+            <div key={t.trap}>
+              <div className="between">
+                <b>{t.label}</b>
+                <span title={`${count(t.falls, "fall")} out of ${t.opportunities} opportunities`}>
+                  {pct(t.rate)} · {t.falls}/{t.opportunities}
+                </span>
+              </div>
+              <Bar value={t.rate} />
+              <small>{t.hint}</small>
+              <small>{t.task_types.map((x) => TASK_LABEL[x]).join(", ") || "—"}</small>
+            </div>
+          ))}
+        </div>
       )}
-    </div>
+    </section>
   );
 }

@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "../lib/api";
 import { useRouter } from "../lib/router";
 import { Spinner, ErrorBox, Notice } from "../components/ui";
-import { IconCheck, IconPlay, IconX } from "../components/icons";
+import { Runner } from "../components/Runner";
+import { IconArrowRight, IconCheck, IconPlay } from "../components/icons";
 import { Drill } from "./Drill";
 import { VocabSession } from "./Vocabulary";
 import { Shadowing } from "./Shadowing";
@@ -81,23 +82,23 @@ export function Session({ user }: { user: string }) {
   );
 
   const exit = () => navigate(`/u/${user}`);
-  if (error) return <Frame user={user} plan={plan} bonus={bonus} current={null} onExit={exit}><ErrorBox error={error} onRetry={() => { setError(null); void refresh(readSaved(user)); }} /></Frame>;
-  if (!plan || !screen) return <Frame user={user} plan={null} bonus={false} current={null} onExit={exit}><Spinner label="Preparing today's session…" /></Frame>;
+  if (error) return <Frame plan={plan} bonus={bonus} current={null} onExit={exit}><ErrorBox error={error} onRetry={() => { setError(null); void refresh(readSaved(user)); }} /></Frame>;
+  if (!plan || !screen) return <Frame plan={null} bonus={false} current={null} onExit={exit}><Spinner label="Preparing today's session…" /></Frame>;
 
   const current = screen.screen === "upnext" || screen.screen === "run" ? screen.step.id : null;
   return (
-    <Frame user={user} plan={plan} bonus={bonus} current={current} onExit={exit} onFinishStep={screen.screen === "run" && stepOf(plan, screen.step.id)?.launch?.kind !== "simulation" ? () => completeStep(screen.step.id) : undefined}>
+    <Frame plan={plan} bonus={bonus} current={current} onExit={exit} onFinishStep={screen.screen === "run" && stepOf(plan, screen.step.id)?.launch?.kind !== "simulation" ? () => completeStep(screen.step.id) : undefined}>
       {screen.screen === "unavailable" && (
         <Centered>
           <Notice>There is no session today: {plan.status === "exam_day" ? "it is exam day." : plan.status === "past" ? "your exam date has passed." : "set your exam date in Settings first."}</Notice>
-          <button className="btn mt-4" onClick={exit}>
+          <button className="secondary mt-4" onClick={exit}>
             Back to Today
           </button>
         </Centered>
       )}
       {screen.screen === "upnext" && <UpNext key={screen.step.id} plan={plan} step={stepOf(plan, screen.step.id)!} onStart={() => setScreen({ screen: "run", step: screen.step })} />}
       {screen.screen === "run" && (
-        <div key={screen.step.id} className="motion-safe:animate-rise">
+        <div key={screen.step.id} className="fade">
           <RunStep user={user} plan={plan} step={stepOf(plan, screen.step.id)!} onPlan={setPlan} onDone={() => completeStep(screen.step.id)} onExit={exit} />
         </div>
       )}
@@ -117,44 +118,38 @@ export function Session({ user }: { user: string }) {
   );
 }
 
-// ---------------------------------------------------------------- frame: thin bar, no navigation
+// ---------------------------------------------------------------- frame: one segment per step under the bar
 
-function Frame({ plan, bonus, current, onExit, onFinishStep, children }: { user: string; plan: Plan | null; bonus: boolean; current: string | null; onExit: () => void; onFinishStep?: () => void; children: React.ReactNode }) {
+function Frame({ plan, bonus, current, onExit, onFinishStep, children }: { plan: Plan | null; bonus: boolean; current: string | null; onExit: () => void; onFinishStep?: () => void; children: React.ReactNode }) {
   const segs = plan ? progressSegments(plan, bonus, current as SessionStepId | null) : [];
   const done = segs.filter((s) => s.state === "done").length;
   return (
-    <div className="min-h-screen bg-bg">
-      <header className="sticky top-0 z-20 border-b border-line bg-bg/95 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl items-center gap-4 px-4 py-1.5">
-          <span className="w-16 shrink-0 text-xs font-extrabold tabular-nums text-dim">{segs.length ? `${done}/${segs.length}` : ""}</span>
-          <div className="flex flex-1 gap-1.5" role="progressbar" aria-label="Today's session" aria-valuemin={0} aria-valuemax={segs.length} aria-valuenow={done}>
-            {segs.map((s) => (
-              <span
-                key={s.id}
-                title={`${s.label}: ${s.state === "done" ? "done" : s.state === "current" ? "in progress" : "to do"}`}
-                className={`h-1.5 flex-1 rounded-full transition-colors duration-500 ${s.state === "done" ? "bg-accent" : s.state === "current" ? "bg-ring" : "bg-line"} ${s.id === "optional" && s.state !== "done" ? "border border-dashed border-ring bg-transparent" : ""}`}
-              />
-            ))}
-          </div>
-          <div className="flex shrink-0 items-center gap-1">
-            {onFinishStep && (
-              <button className="btn btn-ghost text-xs text-dim" onClick={onFinishStep} title="Tick this step in the plan and move on">
-                <IconCheck size={15} /> Mark step done
-              </button>
-            )}
-            <button className="btn btn-ghost text-xs text-dim" onClick={onExit} title="Leave the session; it resumes where you left it">
-              <IconX size={15} /> Exit
-            </button>
-          </div>
+    <Runner
+      title={segs.length ? `Today's session · ${done} / ${segs.length}` : "Today's session"}
+      onExit={onExit}
+      right={
+        onFinishStep && (
+          <button type="button" className="line exit" onClick={onFinishStep} title="Tick this step in the plan and move on">
+            <IconCheck /> <span className="max-sm:hidden">Mark step done</span>
+            <span className="sm:hidden">Done</span>
+          </button>
+        )
+      }
+      progress={
+        <div className="sessionbar" role="progressbar" aria-label="Today's session" aria-valuemin={0} aria-valuemax={segs.length} aria-valuenow={done}>
+          {segs.map((s) => (
+            <span key={s.id} className={`${s.state} ${s.id === "optional" ? "extra" : ""}`} title={`${s.label}: ${s.state === "done" ? "done" : s.state === "current" ? "in progress" : "to do"}`} />
+          ))}
         </div>
-      </header>
-      <main className="mx-auto max-w-5xl px-4 py-8">{children}</main>
-    </div>
+      }
+    >
+      {children}
+    </Runner>
   );
 }
 
 function Centered({ children }: { children: React.ReactNode }) {
-  return <div className="mx-auto flex min-h-[60vh] max-w-xl flex-col items-center justify-center text-center motion-safe:animate-rise">{children}</div>;
+  return <div className="mx-auto flex min-h-[60vh] max-w-xl flex-col items-center justify-center text-center fade">{children}</div>;
 }
 
 const stepNumber = (plan: Plan, step: PlanBlock) => (step.id === "optional" ? "Bonus round" : `Step ${["vocab", "shadowing", "main"].indexOf(step.id) + 1} of 3`);
@@ -166,7 +161,7 @@ function stepMeta(step: PlanBlock) {
   return parts.join(" · ");
 }
 const clockLabel = (step: PlanBlock) =>
-  step.launch?.kind === "simulation" ? "Timed — the clock stays visible, as in the test" : step.mode === "strict" ? "Timed — the clock stays visible" : step.mode === "practice" ? "Clock hidden" : null;
+  step.launch?.kind === "simulation" ? "Timed: the clock stays visible, as in the test" : step.mode === "strict" ? "Timed: the clock stays visible" : step.mode === "practice" ? "Clock hidden" : null;
 
 // ---------------------------------------------------------------- up next: starts by itself after 5 s
 
@@ -200,7 +195,7 @@ function UpNext({ plan, step, onStart }: { plan: Plan; step: PlanBlock; onStart:
   return (
     <Centered>
       <div className="label">Up next · {stepNumber(plan, step)}</div>
-      <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">{step.label}</h1>
+      <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">{step.label}</h1>
       <p className="mt-2 text-sm text-muted">{stepMeta(step)}</p>
       {clock && <span className="chip mt-3">{clock}</span>}
       {step.diagnostic && <p className="mt-3 max-w-md text-[13px] text-muted">{step.diagnostic.note}</p>}
@@ -209,14 +204,14 @@ function UpNext({ plan, step, onStart }: { plan: Plan; step: PlanBlock; onStart:
           <circle cx="48" cy="48" r={r} fill="none" strokeWidth="6" className="stroke-line" />
           <circle cx="48" cy="48" r={r} fill="none" strokeWidth="6" strokeLinecap="round" className="stroke-accent" strokeDasharray={`${(left / (AUTOSTART_SECONDS * 1000)) * c} ${c}`} />
         </svg>
-        <span className="absolute inset-0 flex items-center justify-center text-2xl font-black tabular-nums">{paused ? <span className="text-sm text-dim">paused</span> : secs}</span>
+        <span className="absolute inset-0 flex items-center justify-center text-2xl font-semibold tabular-nums">{paused ? <span className="text-sm text-dim">paused</span> : secs}</span>
         <span className="sr-only">{paused ? "Paused" : `Starts in ${secs} seconds`}</span>
       </div>
       <div className="mt-8 flex flex-wrap justify-center gap-2">
-        <button className="btn btn-primary h-14 rounded-[20px] px-8 text-base" onClick={go} autoFocus>
+        <button type="button" className="primary" onClick={go} autoFocus>
           <IconPlay size={18} /> Start now
         </button>
-        <button className="btn h-14 rounded-[20px] px-6 text-base" onClick={() => setPaused(!paused)} aria-pressed={paused}>
+        <button type="button" className="secondary" onClick={() => setPaused(!paused)} aria-pressed={paused}>
           {paused ? "Resume countdown" : "Pause"}
         </button>
       </div>
@@ -228,14 +223,19 @@ function UpNext({ plan, step, onStart }: { plan: Plan; step: PlanBlock; onStart:
 
 function RunStep({ user, plan, step, onPlan, onDone, onExit }: { user: string; plan: Plan; step: PlanBlock; onPlan: (p: Plan) => void; onDone: () => void; onExit: () => void }) {
   const kind = step.launch?.kind ?? (step.id === "vocab" ? "vocab" : step.id === "shadowing" ? "shadowing" : null);
-  if (kind === "vocab") return <VocabSession user={user} onFinished={onDone} />;
-  if (kind === "shadowing") return <Shadowing user={user} onFinished={onDone} />;
+  if (kind === "vocab" || kind === "shadowing")
+    return (
+      <>
+        <h1 className="tasktitle text-center">{step.label}</h1>
+        {kind === "vocab" ? <VocabSession user={user} onFinished={onDone} /> : <Shadowing user={user} onFinished={onDone} />}
+      </>
+    );
   if (kind === "drill") return <DrillBlock user={user} plan={plan} step={step} onPlan={onPlan} onDone={onDone} />;
   if (kind === "simulation" && step.launch?.kind === "simulation") return <SimBlock user={user} scope={step.launch.scope} length={step.launch.length} onDone={onDone} onExit={onExit} />;
   return (
     <Centered>
       <Notice tone="warn">No exercise is available for this step.</Notice>
-      <button className="btn mt-4" onClick={onDone}>
+      <button className="secondary mt-4" onClick={onDone}>
         Mark it done and continue
       </button>
     </Centered>
@@ -281,12 +281,12 @@ function DrillBlock({ user, plan, step, onPlan, onDone }: { user: string; plan: 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="label">Correction · {step.label}</div>
-            <div className="text-sm font-bold text-muted">
+            <div className="text-sm font-semibold text-muted">
               {Math.min(count, step.items ?? count)} of {step.items} exercises done
             </div>
           </div>
-          <button className="btn btn-primary" disabled={busy} onClick={next} autoFocus>
-            {step.items != null && count >= step.items ? "Finish this step" : "Next exercise"}
+          <button type="button" className="primary" disabled={busy} onClick={next} autoFocus>
+            {step.items != null && count >= step.items ? "Finish this step" : "Next exercise"} <IconArrowRight />
           </button>
         </div>
         <ReviewView data={review} onReload={setReview} />
@@ -294,7 +294,7 @@ function DrillBlock({ user, plan, step, onPlan, onDone }: { user: string; plan: 
     );
   return (
     <div className="space-y-3">
-      <div className="text-xs font-bold text-dim">
+      <div className="text-xs font-semibold text-dim">
         {step.label} · exercise {Math.min(count + 1, step.items ?? count + 1)} of {step.items}
       </div>
       <Drill key={exerciseId + plan.date + count} user={user} exerciseId={exerciseId} embedded={{ mode: launch.mode, origin: launch.origin, hideClock: launch.mode === "practice", onSubmitted: setReview }} />
@@ -332,7 +332,7 @@ function SimBlock({ user, scope, length, onDone, onExit }: { user: string; scope
     return (
       <Centered>
         <Notice tone="warn">Another simulation is unfinished. Finish or abandon it first, then come back: the session resumes here.</Notice>
-        <a className="btn mt-4" href={`/u/${user}/sim/${blocked}`}>
+        <a className="secondary mt-4" href={`/u/${user}/sim/${blocked}`}>
           Open the unfinished simulation
         </a>
       </Centered>
@@ -347,13 +347,13 @@ function EndScreen({ plan, celebrate, onBonus, onDone }: { plan: Plan; celebrate
   const canBonus = bonusAvailable(plan);
   return (
     <div className="mx-auto max-w-3xl space-y-6 text-center">
-      <div className="motion-safe:animate-rise">
+      <div className="fade">
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-accent text-on-accent">
           <IconCheck size={30} />
         </div>
-        <h1 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">{plan.optional?.done ? "Bonus round done" : "Today's base is done"}</h1>
+        <h1 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">{plan.optional?.done ? "Bonus round done" : "Today's base is done"}</h1>
         <p className="mt-2 text-[15px] font-semibold text-muted">
-          <span className="text-2xl font-black text-text tabular-nums">{plan.streak}</span> {plan.streak === 1 ? "day" : "days"} in a row
+          <span className="text-2xl font-semibold text-text tabular-nums">{plan.streak}</span> {plan.streak === 1 ? "day" : "days"} in a row
         </p>
       </div>
       {plan.road && (
@@ -361,17 +361,17 @@ function EndScreen({ plan, celebrate, onBonus, onDone }: { plan: Plan; celebrate
           <Road plan={plan} road={plan.road} celebrate={celebrate} />
         </div>
       )}
-      <div className="flex flex-wrap justify-center gap-2 motion-safe:animate-rise">
+      <div className="flex flex-wrap justify-center gap-2 fade">
         {canBonus && (
-          <button className="btn btn-primary h-14 rounded-[20px] px-8 text-base" onClick={onBonus} autoFocus>
+          <button type="button" className="primary" onClick={onBonus} autoFocus>
             Bonus round
           </button>
         )}
-        <button className={`btn h-14 rounded-[20px] px-8 text-base ${canBonus ? "" : "btn-primary"}`} onClick={onDone} autoFocus={!canBonus}>
+        <button type="button" className={canBonus ? "secondary" : "primary"} onClick={onDone} autoFocus={!canBonus}>
           Done for today
         </button>
       </div>
-      {canBonus && plan.optional && <p className="text-xs text-dim">Bonus round: {plan.optional.label}{plan.optional.mode === "practice" ? " · clock hidden" : ""}. Optional — the base already counts for your streak.</p>}
+      {canBonus && plan.optional && <p className="text-xs text-dim">Bonus round: {plan.optional.label}{plan.optional.mode === "practice" ? " · clock hidden" : ""}. Optional: the base already counts for your streak.</p>}
     </div>
   );
 }

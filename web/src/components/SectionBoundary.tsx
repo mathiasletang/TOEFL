@@ -40,7 +40,7 @@ export class SectionBoundary extends Component<Props, State> {
     if (error)
       return (
         <section className="card p-6" role="alert" aria-label={`${this.props.name}: error`}>
-          <div className="flex items-center gap-2 text-sm font-extrabold text-bad">
+          <div className="flex items-center gap-2 text-sm font-semibold text-text">
             <IconAlert size={16} /> {this.props.name} could not be displayed
           </div>
           <p className="mt-1 break-words text-xs text-dim">{error.message || String(error)}</p>

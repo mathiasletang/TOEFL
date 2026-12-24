@@ -69,7 +69,7 @@ export function AudioPanel({ s, total, context }: { s: ReturnType<typeof useStim
           {s.phase === "ready" && "Press Play when you are ready. The audio plays once in strict mode."}
           {s.phase === "playing" && `Playing${total > 1 ? ` · part ${s.seg + 1}/${total}` : ""}…`}
           {s.phase === "done" && "Audio finished."}
-          {s.phase === "error" && <span className="text-bad">Audio unavailable: {s.error}</span>}
+          {s.phase === "error" && <span className="font-semibold text-text">Audio unavailable: {s.error}</span>}
         </div>
         {s.mode && <div className="mt-0.5 text-[11px] text-dim">{AUDIO_MODE_LABEL[s.mode]}</div>}
       </div>

@@ -82,7 +82,7 @@ export function BuildSentence({ ex, value, onChange, ctx }: TaskProps<"build_a_s
             onDragStart={() => setDrag({ from: "bank", chunk: c })}
             onClick={() => place(c)}
             disabled={ctx.locked}
-            className="min-h-11 rounded-btn border border-ring bg-pill px-3.5 py-1.5 text-[15px] font-bold text-text hover:border-accent"
+            className="min-h-11 rounded-btn border border-ring bg-pill px-3.5 py-1.5 text-[15px] font-semibold text-text hover:border-accent"
           >
             {c}
           </button>

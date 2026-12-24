@@ -1,32 +1,49 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { api } from "../lib/api";
 import { useApi } from "../lib/useApi";
 import { useRouter, Link } from "../lib/router";
 import { useConfig } from "../lib/config";
 import { useCountdown, clockOffset } from "../lib/timer";
-import { band, pct, SECTION_LABEL } from "../lib/format";
+import { answerCount } from "../lib/answers";
+import { band, clock, count, pct, SECTION_LABEL } from "../lib/format";
 import { Spinner, ErrorBox, TimerBadge, Notice, PageTitle, ConfidenceTag } from "../components/ui";
 import { TaskView, cleanResponse, isSpeaking } from "../tasks";
-import { TASK_LABEL } from "../../../shared/schema";
+import { TASK_LABEL, type TaskType } from "../../../shared/schema";
 import type { PublicExercise } from "../../../shared/publicView";
-import { IconArrowLeft, IconArrowRight, IconClock } from "../components/icons";
+import { Confirm, Dock, Meter, Runner } from "../components/Runner";
+import { Gauge, SectionHead, Tabs } from "../components/studio";
+import { IconArrowLeft, IconArrowRight, IconArrowUpRight, IconClock, SECTION_ICON } from "../components/icons";
 
 type Scope = "full" | "reading" | "listening" | "writing" | "speaking";
 
-const SCOPES: Array<{ id: Scope; label: string; desc: string }> = [
-  { id: "full", label: "Full test", desc: "Reading → Listening → Writing → Speaking" },
-  { id: "reading", label: "Reading", desc: "Adaptive: Module 1 → Module 2" },
-  { id: "listening", label: "Listening", desc: "Adaptive: Module 1 → Module 2" },
-  { id: "writing", label: "Writing", desc: "Build a Sentence · Email · Discussion" },
-  { id: "speaking", label: "Speaking", desc: "Listen and Repeat · Interview" },
-];
+const SCOPES = ["full", "reading", "listening", "writing", "speaking"] as const;
+const SCOPE_NAME: Record<Scope, string> = { full: "Full test", reading: "Reading", listening: "Listening", writing: "Writing", speaking: "Speaking" };
+
+interface OutlineStep {
+  section: string;
+  label: string;
+  tasks: Partial<Record<TaskType, number>>;
+  minutes: number | null;
+  response_seconds: number | null;
+}
+type Sufficiency = Record<string, { forms: number; blocker: string | null; steps?: OutlineStep[] }>;
+interface PastSimulation {
+  id: string;
+  scope: Scope;
+  length: string;
+  status: string;
+  started_at: string;
+  completed_at: string | null;
+}
+
+const stepSeconds = (s: OutlineStep) => (s.minutes != null ? s.minutes * 60 : (s.response_seconds ?? 0));
 
 export function SimulationLauncher({ user }: { user: string }) {
   const cfg = useConfig();
-  const suff = useApi<Record<string, { forms: number; blocker: string | null }>>("/api/simulations/sufficiency");
-  const history = useApi<Array<{ id: string; scope: string; length: string; status: string; started_at: string; completed_at: string | null }>>(`/api/users/${user}/simulations`);
+  const suff = useApi<Sufficiency>("/api/simulations/sufficiency");
+  const history = useApi<PastSimulation[]>(`/api/users/${user}/simulations`);
   const { navigate } = useRouter();
-  const [scope, setScope] = useState<Scope>("reading");
+  const [scope, setScope] = useState<Scope>("full");
   const [length, setLength] = useState<"full" | "short">("full");
   const [threshold, setThreshold] = useState<number | null>(null);
   const [error, setError] = useState<unknown>(null);
@@ -34,6 +51,9 @@ export function SimulationLauncher({ user }: { user: string }) {
   const thr = threshold ?? cfg?.routing.training_threshold ?? 0.8;
   const key = `${scope}:${length}`;
   const s = suff.data?.[key];
+  const steps = s?.steps ?? [];
+  const seconds = steps.reduce((a, x) => a + stepSeconds(x), 0);
+  const adaptive = scope === "full" || scope === "reading" || scope === "listening";
   const active = history.data?.find((h) => h.status === "active");
 
   const start = async () => {
@@ -49,92 +69,114 @@ export function SimulationLauncher({ user }: { user: string }) {
   };
 
   return (
-    <div className="space-y-5">
-      <PageTitle title="TOEFL simulation" sub="Timed, strict, no answers until the end. Reading and Listening use a two-stage adaptive design (Module 1 routes you to Module 2)." />
+    <>
+      <PageTitle title="Simulation" sub="Timed and strict, with every correction at the end. Reading and Listening are adaptive: Module 1 selects your Module 2." />
       {active && (
-        <Notice tone="warn">
-          You have an unfinished {active.scope} simulation.{" "}
-          <Link to={`/u/${user}/sim/${active.id}`} className="font-medium underline">
-            Resume it
-          </Link>{" "}
-          or abandon it from its page before starting another.
-        </Notice>
+        <div className="mb-6">
+          <Notice tone="warn">
+            You have an unfinished {active.scope} simulation.{" "}
+            <Link to={`/u/${user}/sim/${active.id}`} className="underline underline-offset-4">
+              Resume it
+            </Link>{" "}
+            or abandon it from its page before starting another.
+          </Notice>
+        </div>
       )}
-      <div className="grid gap-5 md:grid-cols-[1.4fr_1fr]">
-        <div className="card space-y-5 p-5">
-          <div>
-            <div className="label mb-2">Scope</div>
-            <div className="grid gap-2 sm:grid-cols-2">
-              {SCOPES.map((o) => (
-                <button key={o.id} onClick={() => setScope(o.id)} className={`rounded-btn border p-3 text-left ${scope === o.id ? "border-accent bg-pill" : "border-line hover:border-text"}`}>
-                  <div className="text-sm font-medium">{o.label}</div>
-                  <div className="text-xs text-dim">{o.desc}</div>
-                </button>
+      <Tabs label="Scope" items={SCOPES} value={scope} set={setScope} names={SCOPE_NAME} />
+      <div className="simgrid">
+        <section className="ink watch" aria-label="Selected simulation">
+          <div className="kicker">Total response time</div>
+          <div className="dial">
+            <svg viewBox="0 0 220 220" aria-hidden>
+              {Array.from({ length: 60 }, (_, i) => (
+                <line key={i} x1={110} x2={110} y1={5} y2={i % 5 ? 13 : 19} strokeWidth={i % 5 ? 1.6 : 2.5} stroke={i < seconds / 60 ? "white" : "#63636b"} transform={`rotate(${i * 6} 110 110)`} />
               ))}
+            </svg>
+            <div key={key} className="fade">
+              <strong>{seconds ? clock(seconds) : "–:–"}</strong>
+              <small>{seconds ? count(steps.length, "part") : "Loading…"}</small>
             </div>
           </div>
-          <div>
-            <div className="label mb-2">Length</div>
-            <div className="flex gap-2">
-              {(["full", "short"] as const).map((l) => (
-                <button key={l} onClick={() => setLength(l)} className={`min-h-11 rounded-full border px-4 py-2 text-sm font-bold ${length === l ? "border-accent bg-pill text-text" : "border-line text-dim hover:text-text"}`} aria-pressed={length === l}>
-                  {l === "full" ? "Official format" : "Short (internal)"}
-                </button>
-              ))}
-            </div>
-            <p className="mt-2 text-xs text-dim">
-              {length === "full"
-                ? "Module composition and timing follow the published ETS blueprint (e.g. Reading Module 1 = 10 Complete the Words + 5 Daily Life + 5 Academic)."
-                : "A reduced composition for a 15–25 minute session. Not an official-format test."}
-            </p>
+          <button type="button" className="start" disabled={busy || !!active || (s != null && s.forms === 0)} onClick={() => void start()}>
+            {busy ? "Preparing…" : "Start simulation"} <IconArrowRight />
+          </button>
+          {s && <small className="text-center !text-[#a1a1aa]">{s.forms === 0 ? `Not enough content: ${s.blocker}` : `The bank supports ${count(s.forms, "distinct form")} of this type.`}</small>}
+        </section>
+        <section className="panel simpanel" aria-labelledby="outline-title">
+          <div className="between flex-wrap">
+            <h2 id="outline-title">{length === "full" ? "Official format" : "Short set"}</h2>
+            <Tabs label="Length" items={["full", "short"] as const} value={length} set={setLength} names={{ full: "Official format", short: "Short (internal)" }} />
           </div>
-          {(scope === "full" || scope === "reading" || scope === "listening") && (
-            <div>
-              <div className="label mb-2">Internal routing threshold</div>
-              <div className="flex items-center gap-3">
-                <input type="range" min={0.5} max={0.95} step={0.05} value={thr} onChange={(e) => setThreshold(Number(e.target.value))} className="w-48" aria-label="Routing threshold" />
-                <span className="font-mono text-sm">{pct(thr)}</span>
+          <p className="note !mt-0">
+            {length === "full" ? "Module composition and timing follow the published ETS blueprint; the counts are numbers of questions." : "A reduced composition for a shorter session. Not an official-format test; the counts are numbers of questions."}
+          </p>
+          {suff.error != null && <ErrorBox error={suff.error} onRetry={suff.reload} />}
+          <div key={key} className="fade">
+            {steps.map((x, j) => (
+              <div className="row" key={j}>
+                <span className="idx">{String(j + 1).padStart(2, "0")}</span>
+                <div className="grow">
+                  {scope === "full" && x.label.startsWith("Module") ? `${SECTION_LABEL[x.section]} · ${x.label}` : x.label}
+                  <small>
+                    {Object.entries(x.tasks)
+                      .map(([t, n]) => `${n} × ${TASK_LABEL[t as TaskType]}`)
+                      .join(" · ")}
+                  </small>
+                </div>
+                <span title={x.minutes == null ? "Sum of the response windows; the prompts add to it" : x.label === "Module 2" ? "Longer of the two paths" : "Module timer"}>{clock(stepSeconds(x))}</span>
               </div>
-              <p className="mt-1 text-xs text-text">{cfg?.routing.ui_warning ?? "Internal training threshold. ETS does not publish its routing cut-off."} Module 1 accuracy ≥ this value routes to the harder Module 2.</p>
+            ))}
+          </div>
+          {adaptive && (
+            <div className="threshold">
+              <label className="between">
+                <span>Internal routing threshold</span>
+                <span className="line">
+                  <input type="range" min={0.5} max={0.95} step={0.05} value={thr} onChange={(e) => setThreshold(Number(e.target.value))} aria-label="Routing threshold" />
+                  <b className="tabular-nums">{pct(thr)}</b>
+                </span>
+              </label>
+              <small>
+                {cfg?.routing.ui_warning ?? "Internal training threshold. ETS does not publish its routing cut-off."} A Module 1 accuracy at or above this value routes to the harder Module 2, whose composition is listed here.
+              </small>
             </div>
           )}
           {error != null && <ErrorBox error={error} />}
-          <div className="flex items-center gap-3">
-            <button className="btn btn-primary" disabled={busy || !!active || (s != null && s.forms === 0)} onClick={start}>
-              {busy ? "Preparing…" : "Start simulation"}
-            </button>
-            {s && <span className="text-xs text-dim">{s.forms === 0 ? `Not enough content: ${s.blocker}` : `Content bank supports ${s.forms} distinct form(s) of this type.`}</span>}
-          </div>
-        </div>
-        <div className="card p-6">
-          <div className="label mb-2">History</div>
-          {!history.data?.length ? (
-            <p className="text-sm text-dim">No simulations yet.</p>
-          ) : (
-            <div className="divide-y divide-line">
-              {history.data.slice(0, 12).map((h) => (
-                <div key={h.id} className="flex items-center justify-between py-2 text-[13px]">
-                  <span>
-                    {h.scope} <span className="text-dim">({h.length})</span>
-                  </span>
-                  {h.status === "completed" ? (
-                    <Link to={`/u/${user}/sim/${h.id}/results`} className="font-bold text-text underline underline-offset-4">
-                      results
-                    </Link>
-                  ) : h.status === "active" ? (
-                    <Link to={`/u/${user}/sim/${h.id}`} className="font-bold text-text underline underline-offset-4">
-                      resume
-                    </Link>
-                  ) : (
-                    <span className="text-xs text-dim">{h.status}</span>
-                  )}
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+        </section>
       </div>
-    </div>
+      <SectionHead title="History" tag={history.data?.length} />
+      {history.error ? (
+        <ErrorBox error={history.error} onRetry={history.reload} />
+      ) : !history.data ? (
+        <Spinner />
+      ) : !history.data.length ? (
+        <p className="note !mt-0">No simulations yet. The first full one is the starting point of your projections.</p>
+      ) : (
+        history.data.slice(0, 12).map((h) => {
+          const inner = (
+            <>
+              <span className="grow">
+                {SCOPE_NAME[h.scope] ?? h.scope}
+                <small>
+                  {new Date(h.completed_at ?? h.started_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })} · {h.length === "full" ? "official format" : "short"}
+                </small>
+              </span>
+              <span className="text-dim">{h.status === "completed" ? "Results" : h.status === "active" ? "Resume" : h.status}</span>
+            </>
+          );
+          return h.status === "completed" || h.status === "active" ? (
+            <Link key={h.id} className="row" to={`/u/${user}/sim/${h.id}${h.status === "completed" ? "/results" : ""}`}>
+              {inner}
+              <IconArrowUpRight />
+            </Link>
+          ) : (
+            <div key={h.id} className="row">
+              {inner}
+            </div>
+          );
+        })
+      )}
+    </>
   );
 }
 
@@ -248,128 +290,180 @@ export function SimulationRunner({ user, simId, onCompleted, onAbandoned }: { us
 
   const timer = useCountdown(cur?.session?.deadline_at, offset, () => void submitStep(true), busy);
 
-  if (error) return <ErrorBox error={error} />;
-  if (!cur) return <Spinner />;
-  const step = cur.step!;
-  const steps = cur.simulation.steps;
+  const [confirming, setConfirming] = useState<"submit" | "abandon" | null>(null);
+  useEffect(() => {
+    if (busy || timer.status === "expired") setConfirming(null);
+  }, [busy, timer.status]);
+
+  const embedded = !!onCompleted;
+  const step = cur?.step ?? null;
+  const steps = cur?.simulation.steps ?? [];
+  const running = !!step?.started;
+  const clockView = running && cur?.session?.deadline_at && <TimerBadge remaining={timer.remaining} total={(step?.minutes ?? 0) * 60000} />;
+  const answered = exercises.map((e) => answerCount(e, state.responses?.[e.id]));
+  const inside = exercises.length ? answered.reduce((a, c) => a + (c.unit === "words" ? Math.min(1, c.done / 100) : c.done / c.total), 0) / exercises.length : 0;
+  const frame = (children: ReactNode) =>
+    embedded ? (
+      <>{children}</>
+    ) : (
+      <Runner
+        title={step ? `Simulation · ${step.index + 1} / ${steps.length}` : "Simulation"}
+        onExit={() => navigate(`/u/${user}/simulate`)}
+        leave={running ? (step?.minutes != null ? "Your answers are saved, but the timer of this module keeps running: when it ends, they are submitted. Resume from Simulation before that." : "Your answers are saved. Resume from Simulation.") : undefined}
+        right={clockView}
+        progress={<Meter fraction={step ? (step.index + (running ? inside : 0)) / steps.length : 0} label="Simulation progress" />}
+      >
+        {children}
+      </Runner>
+    );
+
+  if (error) return frame(<ErrorBox error={error} />);
+  if (!cur || !step) return frame(<Spinner />);
 
   const header = (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3">
-      <div className="flex flex-wrap items-center gap-1.5">
-        {steps.map((s) => (
-          <span key={s.index} className={`rounded-lg px-2 py-0.5 text-[11px] ${s.index === step.index ? "bg-accent text-on-accent" : s.status === "submitted" ? "bg-line text-muted" : "bg-pill text-dim"}`}>
-            {SECTION_LABEL[s.section]} · {s.label}
-          </span>
-        ))}
-      </div>
-      {step.started && cur.session?.deadline_at && <TimerBadge remaining={timer.remaining} total={(step.minutes ?? 0) * 60000} />}
-    </div>
+    <ol className="simsteps" aria-label="Parts of the simulation">
+      {steps.map((s) => (
+        <li key={s.index} className={s.status === "submitted" ? "past" : ""} aria-current={s.index === step.index ? "step" : undefined}>
+          {SECTION_LABEL[s.section]} · {s.label}
+        </li>
+      ))}
+    </ol>
   );
+  const run = async (action: () => Promise<void>) => {
+    setBusy(true);
+    try {
+      await action();
+    } catch (e) {
+      setError(e);
+      setBusy(false);
+    }
+  };
 
-  if (!step.started) {
-    const back = step.allowBack;
-    return (
-      <div className="space-y-5">
+  if (!running) {
+    const Icon = SECTION_ICON[step.section]!;
+    return frame(
+      <div className="fade">
         {header}
-        <div className="card mx-auto max-w-xl space-y-4 p-8 text-center">
-          <div className="label">{SECTION_LABEL[step.section]}</div>
-          <h2 className="text-2xl font-semibold">{step.label}</h2>
-          <p className="text-sm text-muted">
+        <div className="briefing">
+          <div className="kicker line">
+            <Icon /> {SECTION_LABEL[step.section]}
+          </div>
+          <h1>{step.label}</h1>
+          <p>
             {step.minutes != null ? `${step.minutes} minutes · ` : ""}
             {RULES[step.stage] ||
-              (back
+              (step.allowBack
                 ? "You may return to earlier questions within this module, but not to a previous module."
                 : "You cannot return to earlier questions. Each audio plays once.")}
           </p>
-          {step.stage === "router" && <p className="text-xs text-dim">Your Module 1 performance selects your Module 2. {cur.simulation.router.warning}</p>}
+          {step.stage === "router" && <p className="note">Your Module 1 performance selects your Module 2. {cur.simulation.router.warning}</p>}
           {cur.simulation.notices.map((n) => (
-            <p key={n} className="text-xs text-text">
+            <p key={n} className="note">
               {n}
             </p>
           ))}
-          <div className="flex justify-center gap-2">
-            <button
-              className="btn btn-primary"
-              disabled={busy}
-              onClick={async () => {
-                setBusy(true);
-                apply(await api.post<Current>(`/api/simulations/${simId}/start-step`));
-              }}
-            >
-              Begin {step.label}
+          <div className="line">
+            <button type="button" className="primary" disabled={busy} onClick={() => void run(async () => apply(await api.post<Current>(`/api/simulations/${simId}/start-step`)))}>
+              Begin {step.label} <IconArrowRight />
             </button>
-            <button
-              className="btn btn-danger"
-              onClick={async () => {
-                if (!window.confirm("Abandon this simulation? Answers already submitted are kept.")) return;
-                await api.post(`/api/simulations/${simId}/abandon`);
-                if (onAbandoned) onAbandoned();
-                else navigate(`/u/${user}/simulate`);
-              }}
-            >
+            <button type="button" className="secondary danger" disabled={busy} onClick={() => setConfirming("abandon")}>
               Abandon
             </button>
           </div>
         </div>
-      </div>
+        {confirming === "abandon" && (
+          <Confirm
+            title="Abandon this simulation?"
+            action="Abandon"
+            danger
+            close={() => setConfirming(null)}
+            onConfirm={() =>
+              void run(async () => {
+                await api.post(`/api/simulations/${simId}/abandon`);
+                if (onAbandoned) onAbandoned();
+                else navigate(`/u/${user}/simulate`);
+              })
+            }
+          >
+            Answers already submitted are kept in your history, but this simulation will have no result.
+          </Confirm>
+        )}
+      </div>,
     );
   }
 
-  if (!ex) return <Spinner />;
+  if (!ex) return frame(<Spinner />);
   const speaking = isSpeaking(ex.task_type);
   const locked = timer.status === "expired" || busy;
   const isLast = pos === exercises.length - 1;
   const setResp = (v: unknown) => setState((s) => ({ ...s, responses: { ...(s.responses ?? {}), [ex.id]: v } }));
-  const go = (p: number) => setState((s) => ({ ...accountTime(s), pos: p }));
+  const go = (p: number) => {
+    setState((s) => ({ ...accountTime(s), pos: p }));
+    window.scrollTo(0, 0);
+  };
+  const Icon = SECTION_ICON[ex.section]!;
+  const incomplete = answered.filter((c) => c.done < c.total).length;
 
-  return (
-    <div className="space-y-5">
+  return frame(
+    <div>
       {header}
-      <div className="flex items-center justify-between text-xs text-dim">
-        <span>
-          {TASK_LABEL[ex.task_type]} · {pos + 1} of {exercises.length}
-        </span>
-        <span>{step.allowBack ? "You can go back within this module." : "No going back."}</span>
-      </div>
-      <TaskView
-        key={ex.id}
-        ex={ex}
-        value={state.responses?.[ex.id]}
-        onChange={setResp}
-        ctx={{
-          userId: user,
-          sessionId: null,
-          strict: true,
-          locked,
-          onComplete: () => {
-            if (isLast) void submitStep(false);
-            else go(pos + 1);
-          },
-        }}
-      />
-      {!speaking && (
-        <div className="flex items-center justify-between border-t border-line pt-4">
-          <button className="btn" disabled={!step.allowBack || pos === 0 || locked} onClick={() => go(pos - 1)}>
-            <IconArrowLeft size={16} /> Back
-          </button>
-          {isLast ? (
-            <button
-              className="btn btn-primary"
-              disabled={busy}
-              onClick={() => {
-                if (window.confirm(`Submit ${step.label}? You will not be able to return to it.`)) void submitStep(false);
-              }}
-            >
-              {busy ? "Submitting…" : `Submit ${step.label}`}
-            </button>
-          ) : (
-            <button className="btn btn-primary" disabled={locked} onClick={() => go(pos + 1)}>
-              Next <IconArrowRight size={16} />
-            </button>
-          )}
+      <div className="between">
+        <div className="kicker line">
+          <Icon /> {SECTION_LABEL[ex.section]}
+          <span className="tag">
+            {pos + 1} of {exercises.length}
+          </span>
         </div>
+        {embedded ? clockView : <small>{step.allowBack ? "You can go back within this module." : "No going back."}</small>}
+      </div>
+      <h1 className="tasktitle">{TASK_LABEL[ex.task_type]}</h1>
+      <div className="taskstage pageenter" key={ex.id}>
+        <TaskView
+          ex={ex}
+          value={state.responses?.[ex.id]}
+          onChange={setResp}
+          ctx={{
+            userId: user,
+            sessionId: null,
+            strict: true,
+            locked,
+            onComplete: () => {
+              if (isLast) void submitStep(false);
+              else go(pos + 1);
+            },
+          }}
+        />
+      </div>
+      <Dock answers={answered[pos]}>
+        {busy ? (
+          <Spinner label="Submitting…" />
+        ) : (
+          !speaking && (
+            <>
+              {step.allowBack && pos > 0 && (
+                <button type="button" className="secondary" disabled={locked} onClick={() => go(pos - 1)}>
+                  <IconArrowLeft /> Back
+                </button>
+              )}
+              {isLast ? (
+                <button type="button" className="primary" disabled={locked} onClick={() => setConfirming("submit")}>
+                  Submit {step.label} <IconArrowRight />
+                </button>
+              ) : (
+                <button type="button" className="primary" disabled={locked} onClick={() => go(pos + 1)}>
+                  Next <IconArrowRight />
+                </button>
+              )}
+            </>
+          )
+        )}
+      </Dock>
+      {confirming === "submit" && (
+        <Confirm title={`Submit ${step.label}?`} action={incomplete ? "Submit anyway" : "Submit"} close={() => setConfirming(null)} onConfirm={() => void submitStep(false)}>
+          {incomplete ? `${count(incomplete, "exercise")} still incomplete. Empty answers receive no credit. ` : ""}You will not be able to return to this part.
+        </Confirm>
       )}
-    </div>
+    </div>,
   );
 }
 
@@ -384,6 +478,8 @@ interface Results {
   } | null;
   attempts: Array<{ id: string; exercise_id: string; task_type: string; section: string; module_stage: string; raw_score: number | null; max_score: number; accuracy: number | null; pending: number; timed_out: number }>;
 }
+
+const STAGE: Record<string, string> = { router: " · Module 1", module2: " · Module 2" };
 
 export function SimulationResults({ user, simId }: { user: string; simId: string }) {
   const { data, error, loading, reload } = useApi<Results>(`/api/simulations/${simId}/results`);
@@ -409,16 +505,24 @@ export function SimulationResults({ user, simId }: { user: string; simId: string
   };
   return (
     <div className="space-y-5">
-      <PageTitle title={`Simulation results — ${data.simulation.scope} (${data.simulation.length === "full" ? "official format" : "short"})`} sub={r?.disclaimer} />
+      <PageTitle title="Simulation results" sub={`${SCOPE_NAME[data.simulation.scope as Scope] ?? data.simulation.scope} · ${data.simulation.length === "full" ? "official format" : "short set"}. ${r?.disclaimer ?? ""}`}
+        right={
+          <Link to={`/u/${user}/simulate`} className="secondary">
+            All simulations
+          </Link>
+        }
+      />
       {r?.overall && (
-        <div className="card p-6">
-          <div className="label">Internal projected overall</div>
-          <div className="mt-1 flex items-baseline gap-3">
-            <span className="text-4xl font-semibold tabular-nums">{band(r.overall.band)}</span>
-            {r.overall.range && <span className="text-sm text-dim">range {band(r.overall.range[0])}–{band(r.overall.range[1])}</span>}
-            <ConfidenceTag c={r.overall.confidence} />
+        <section className="ink spotlight result">
+          <div>
+            <div className="kicker">Internal projected overall</div>
+            <h2>{r.overall.range ? `Range ${band(r.overall.range[0])}–${band(r.overall.range[1])}` : "Your estimate"}</h2>
+            <p>{r.overall.confidence === "insufficient" ? "Not enough data for a reliable estimate" : `${r.overall.confidence} confidence`}</p>
           </div>
-        </div>
+          <Gauge fraction={(r.overall.band ?? 0) / 6} size={118}>
+            <b>{band(r.overall.band)}</b>
+          </Gauge>
+        </section>
       )}
       <div className="grid gap-4 md:grid-cols-2">
         {Object.entries(r?.sections ?? {}).map(([s, e]) => {
@@ -453,25 +557,27 @@ export function SimulationResults({ user, simId }: { user: string; simId: string
           )}
         </Notice>
       )}
-      <div className="card divide-y divide-line">
+      <section aria-label="Corrections">
+        <SectionHead title="Corrections" tag={data.attempts.length} />
         {data.attempts.map((a) => (
-          <div key={a.id} className="flex items-center gap-3 px-4 py-2 text-[13px]">
-            <span className="w-40 text-dim">{a.module_stage?.replace(":", " · ")}</span>
-            <span className="flex-1">{TASK_LABEL[a.task_type as keyof typeof TASK_LABEL]}</span>
-            <span className="w-28 text-right tabular-nums">
-              {a.raw_score == null ? "pending" : `${+a.raw_score.toFixed(2)}/${a.max_score}`}
-              {a.timed_out && (
-                <span className="ml-1 inline-flex items-center gap-0.5 align-middle text-[11px] font-bold text-dim">
-                  <IconClock size={14} /> timed out
-                </span>
-              )}
+          <Link key={a.id} className="row" to={`/u/${user}/review/${a.id}`}>
+            <span className="grow">
+              {TASK_LABEL[a.task_type as keyof typeof TASK_LABEL]}
+              <small>
+                {SECTION_LABEL[a.section]}
+                {STAGE[a.module_stage?.split(":")[1] ?? ""] ?? ""}
+              </small>
             </span>
-            <Link to={`/u/${user}/review/${a.id}`} className="font-bold text-text underline underline-offset-4">
-              review
-            </Link>
-          </div>
+            {!!a.timed_out && (
+              <span className="chip">
+                <IconClock size={14} /> timed out
+              </span>
+            )}
+            <span className="tabular-nums">{a.raw_score == null ? "Pending" : `${+a.raw_score.toFixed(2)}/${a.max_score}`}</span>
+            <IconArrowUpRight />
+          </Link>
         ))}
-      </div>
+      </section>
     </div>
   );
 }

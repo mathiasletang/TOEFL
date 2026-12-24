@@ -704,6 +704,7 @@ export function triageQueue(db: DB, userId: string, limit = V.triage.batch_size)
     entries: remaining.slice(0, limit).map((e) => ({
       id: e.id,
       headword: e.headword,
+      ipa: e.ipa,
       kind: e.kind,
       pos: e.pos,
       cefr: e.cefr,

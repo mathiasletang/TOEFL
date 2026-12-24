@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type AnchorHTMLAttributes, type ReactNode } from "react";
 
 const RouterCtx = createContext<{ path: string; search: URLSearchParams; navigate: (to: string, replace?: boolean) => void }>({
   path: "/",
@@ -37,16 +37,16 @@ export function match(pattern: string, path: string): Record<string, string> | n
   return out;
 }
 
-export function Link({ to, className, children, title }: { to: string; className?: string; children: ReactNode; title?: string }) {
+export function Link({ to, onClick, children, ...rest }: { to: string } & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href">) {
   const { navigate } = useRouter();
   return (
     <a
       href={to}
-      title={title}
-      className={className}
+      {...rest}
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
         e.preventDefault();
+        onClick?.(e);
         navigate(to);
       }}
     >
