@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import type { PublicMcq } from "../../../shared/publicView";
 import { TRAP_HINTS, TRAP_LABELS, type ReasoningStep, type TrapNote, type TrapType } from "../../../shared/schema";
 import { IconCheck, IconX } from "./icons";
@@ -37,9 +37,21 @@ export function McqQuestion({
     return () => window.removeEventListener("keydown", on);
   }, [q, onChange, disabled, review]);
 
+  // A new question remounts the fieldset, which plays its entrance. If that leaves the keyboard focus nowhere
+  // (the Next button just got disabled, or the option chosen is gone), the new question takes it.
+  const key = q.id + q.stem;
+  const box = useRef<HTMLFieldSetElement>(null);
+  const shown = useRef(key);
+  useEffect(() => {
+    if (shown.current === key) return;
+    shown.current = key;
+    const at = document.activeElement;
+    if (!at || at === document.body || at.matches(":disabled")) box.current?.focus({ preventScroll: true });
+  }, [key]);
+
   return (
-    <fieldset className="space-y-3" disabled={disabled}>
-      <legend className="mb-1 text-[15px] font-bold leading-snug text-text">
+    <fieldset key={key} ref={box} tabIndex={-1} className="space-y-3" disabled={disabled}>
+      <legend className="mb-1 text-[15px] font-semibold leading-snug text-text">
         {number != null && <span className="mr-2 text-dim">{number}{total ? `/${total}` : ""}</span>}
         {q.stem}
       </legend>
@@ -65,17 +77,17 @@ export function McqQuestion({
               onClick={() => !review && onChange(i)}
               className={`flex min-h-11 w-full items-start gap-3 rounded-btn border px-4 py-3 text-left text-[14.5px] leading-snug text-text transition-colors ${cls}`}
             >
-              <span className={`mt-px flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[11px] font-extrabold ${chosen ? "border-accent bg-accent text-on-accent" : "border-ring text-dim"}`}>
+              <span className={`mt-px flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[11px] font-semibold ${chosen ? "border-accent bg-accent text-on-accent" : "border-ring text-dim"}`}>
                 {"ABCD"[i]}
               </span>
               <span className="min-w-0 flex-1">{o}</span>
               {review && isAnswer && (
-                <span className="flex items-center gap-1 text-[12px] font-extrabold text-ok">
+                <span className="flex items-center gap-1 text-[12px] font-semibold text-ok">
                   <IconCheck size={16} /> Correct answer
                 </span>
               )}
               {review && chosen && !isAnswer && (
-                <span className="flex items-center gap-1 text-[12px] font-extrabold text-bad">
+                <span className="flex items-center gap-1 text-[12px] font-semibold text-bad">
                   <IconX size={16} /> Your answer
                 </span>
               )}
@@ -98,12 +110,12 @@ export function McqQuestion({
 export function TrapCallout({ trap, why, chunk }: { trap: TrapType; why: string; chunk?: string }) {
   return (
     <div className="rounded-tile border border-bad/40 bg-bad-soft px-4 py-3 text-[13px] leading-relaxed text-text" role="note">
-      <div className="flex flex-wrap items-baseline gap-x-2 font-extrabold text-bad">
+      <div className="flex flex-wrap items-baseline gap-x-2 font-semibold text-bad">
         <IconX size={15} className="self-center" /> Trap: {TRAP_LABELS[trap]}
         <span className="text-[12px] font-semibold text-muted">— {TRAP_HINTS[trap]}</span>
       </div>
       <p className="mt-1">
-        {chunk && <q className="font-bold">{chunk}</q>} {why}
+        {chunk && <q className="font-semibold">{chunk}</q>} {why}
       </p>
     </div>
   );
@@ -120,13 +132,13 @@ function TrapOrReasoning({ review, chosen }: { review: { answer: number; traps?:
   if (!wrong && chosen != null && review.reasoning?.length)
     return (
       <div className="rounded-tile border border-ok/40 bg-ok-soft px-4 py-3 text-[13px] leading-relaxed text-text" role="note">
-        <div className="flex items-center gap-1.5 font-extrabold text-ok">
+        <div className="flex items-center gap-1.5 font-semibold text-ok">
           <IconCheck size={15} /> Reasoning
         </div>
         <ol className="mt-1.5 space-y-1.5">
           {review.reasoning.map((r, i) => (
             <li key={i} className="flex gap-2">
-              <span className="font-extrabold text-ok">{i + 1}.</span>
+              <span className="font-semibold text-ok">{i + 1}.</span>
               <span>
                 <q className="italic text-muted">{r.quote}</q> → {r.step}
               </span>

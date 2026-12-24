@@ -33,7 +33,7 @@ function QuestionTabs({ n, q, answers, go, locked }: { n: number; q: number; ans
           aria-selected={i === q}
           disabled={locked}
           onClick={() => go(i)}
-          className={`h-11 min-w-11 rounded-full border px-2 text-xs font-extrabold ${i === q ? "border-accent bg-accent text-on-accent" : answers[i] != null ? "border-ring bg-pill text-muted" : "border-line text-dim"}`}
+          className={`h-11 min-w-11 rounded-full border px-2 text-xs font-semibold ${i === q ? "border-accent bg-accent text-on-accent" : answers[i] != null ? "border-ring bg-pill text-muted" : "border-line text-dim"}`}
         >
           {i + 1}
         </button>
@@ -56,7 +56,7 @@ function DailyStimulus({ s }: { s: PublicOf<"read_in_daily_life">["stimulus"] })
   return (
     <div className={`card p-6 ${s.format === "notice" || s.format === "advertisement" ? "border-dashed border-ring bg-bg" : ""}`}>
       <div className="label mb-2">{s.format.replace(/_/g, " ")}</div>
-      {s.title && <h3 className="mb-3 text-[15px] font-semibold text-text">{s.title}</h3>}
+      {s.title && <h2 className="mb-3 text-[15px] font-semibold text-text">{s.title}</h2>}
       {header}
       {s.body && <div className="whitespace-pre-line text-[15px] leading-relaxed text-text">{s.body}</div>}
       {s.messages && (
@@ -150,7 +150,7 @@ export function ReadAcademicPassage({ ex, value, onChange, ctx }: TaskProps<"rea
     <div className="grid gap-6 lg:grid-cols-[1.15fr_1fr]">
       <div className="card max-h-[70vh] overflow-y-auto p-6">
         <div className="label mb-1">{ex.discipline}</div>
-        <h3 className="mb-4 text-lg font-semibold">{ex.title}</h3>
+        <h2 className="mb-4 text-lg font-semibold">{ex.title}</h2>
         <Passage text={ex.passage} highlight={cur.highlight} />
       </div>
       <div>

@@ -34,13 +34,13 @@ export function OfficialScoreForm({ user, onSaved }: { user: string; onSaved: ()
         if (complete) void save();
       }}
     >
-      <label className="block text-sm font-bold">
+      <label className="block text-sm font-semibold">
         Test date
         <input type="date" className="input mt-1 block w-full" max={localToday()} value={date} onChange={(e) => setDate(e.target.value)} required />
       </label>
       <div className="grid grid-cols-2 gap-3">
         {SECTION_ORDER.map((s) => (
-          <label key={s} className="block text-sm font-bold">
+          <label key={s} className="block text-sm font-semibold">
             {SECTION_LABEL[s]}
             <select className="input mt-1 block w-full" value={b[s]} onChange={(e) => setB({ ...b, [s]: e.target.value })} required>
               <option value="">Band…</option>
@@ -56,7 +56,7 @@ export function OfficialScoreForm({ user, onSaved }: { user: string; onSaved: ()
       <button className="btn btn-primary w-full" disabled={!complete || busy}>
         Save official scores
       </button>
-      {err && <p className="text-sm font-semibold text-bad">{err}</p>}
+      {err && <p className="text-sm font-semibold text-text" role="alert">{err}</p>}
       <p className="text-xs text-dim">Copied from your ETS score report and stored on this computer; this app does not verify them. Shown as an anchor on Progress.</p>
     </form>
   );

@@ -196,12 +196,12 @@ function RecordingPanel({ stage, remaining, seconds, label, onStop, allowStop }:
       {stage === "gap" && <div className="text-lg font-medium text-dim">Get ready</div>}
       {stage === "recording" && (
         <>
-          <div className="flex items-center gap-2 text-lg font-semibold text-bad">
-            <span className="h-3 w-3 animate-pulse rounded-full bg-bad" /> Recording
+          <div className="flex items-center gap-2 text-lg font-semibold text-text">
+            <span className="h-3 w-3 animate-pulse rounded-full bg-accent" /> Recording
           </div>
-          <div className="font-mono text-4xl font-semibold tabular-nums">{formatClock(remaining)}</div>
+          <div className="text-5xl font-semibold tabular-nums">{formatClock(remaining)}</div>
           <div className="h-1.5 w-64 overflow-hidden rounded-full bg-line">
-            <div className="h-full bg-bad" style={{ width: `${((remaining ?? 0) / (seconds * 1000)) * 100}%` }} />
+            <div className="h-full bg-accent" style={{ width: `${((remaining ?? 0) / (seconds * 1000)) * 100}%` }} />
           </div>
           {allowStop && (
             <button className="btn" onClick={onStop}>

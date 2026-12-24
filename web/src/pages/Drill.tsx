@@ -1,7 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { api } from "../lib/api";
-import { useRouter, Link } from "../lib/router";
+import { answerCount, isIncomplete } from "../lib/answers";
+import { SECTION_LABEL } from "../lib/format";
+import { useRouter } from "../lib/router";
 import { useCountdown, clockOffset } from "../lib/timer";
+import { Confirm, Dock, Meter, Runner, useConfirm } from "../components/Runner";
+import { IconArrowRight, SECTION_ICON } from "../components/icons";
 import { Spinner, ErrorBox, TimerBadge, Notice } from "../components/ui";
 import { TaskView, cleanResponse, isSpeaking } from "../tasks";
 import { TASK_LABEL } from "../../../shared/schema";
@@ -111,47 +115,79 @@ export function Drill({ user, exerciseId, embedded }: { user: string; exerciseId
     setView((cur) => (cur ? { ...cur, session: { ...cur.session, deadline_at: v.session.deadline_at }, server_now: v.server_now } : cur));
   }, [view]);
 
-  if (error) return <ErrorBox error={error} />;
-  if (!view) return <Spinner label="Preparing exercise…" />;
-  const ex = view.exercise;
-  const strict = view.session.mode === "strict";
-  const speaking = isSpeaking(ex.task_type);
+  const strict = view?.session.mode === "strict";
+  const ex = view?.exercise;
   const locked = strict && timer.status === "expired";
+  const [confirming, setConfirming] = useConfirm(submitting || locked);
 
-  return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3">
-        <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-lg font-semibold">{TASK_LABEL[ex.task_type]}</h1>
-            <span className={`chip ${strict ? "border-accent bg-accent text-on-accent" : ""}`}>{strict ? "strict" : "practice"}</span>
-            <span className="chip">{ex.difficulty}</span>
-          </div>
-          <div className="text-xs text-dim">{ex.id}</div>
+  const frame = (children: ReactNode, right?: ReactNode, fraction = 0) =>
+    embedded ? (
+      <>{children}</>
+    ) : (
+      <Runner
+        title={`${mode === "strict" ? "Strict" : "Practice"}${ex ? ` · ${SECTION_LABEL[ex.section]}` : ""}`}
+        leave={
+          ex && !error
+            ? mode === "strict" && ex.section !== "speaking"
+              ? "Your answers are saved, but the timer keeps running: when it ends, they are submitted. Resume from Today before that."
+              : "Your answers are saved. You can resume this exercise from Today."
+            : undefined
+        }
+        onExit={() => navigate(origin === "focus" ? `/u/${user}/focus` : ex ? `/u/${user}/practice/${ex.task_type}` : `/u/${user}/practice`)}
+        right={right}
+        progress={<Meter fraction={fraction} label="Answered" />}
+      >
+        {children}
+      </Runner>
+    );
+
+  if (error) return frame(<ErrorBox error={error} />);
+  if (!view || !ex) return frame(<Spinner label="Preparing exercise…" />);
+  const speaking = isSpeaking(ex.task_type);
+  const answers = answerCount(ex, response);
+  const Icon = SECTION_ICON[ex.section]!;
+  const clock =
+    view.session.time_limit_ms != null &&
+    !embedded?.hideClock &&
+    (view.session.deadline_at ? <TimerBadge remaining={timer.remaining} total={view.session.time_limit_ms} label={strict ? "" : "soft"} /> : <span className="text-xs text-dim">Timer starts after the audio</span>);
+
+  return frame(
+    <div className="fade">
+      <div className="between">
+        <div className="kicker line">
+          <Icon />
+          {SECTION_LABEL[ex.section]} <span className="tag">{ex.difficulty}</span>
+          {embedded && <span className="tag">{strict ? "timed" : "clock hidden"}</span>}
         </div>
-        <div className="flex items-center gap-3">
-          {view.session.time_limit_ms != null &&
-            !embedded?.hideClock &&
-            (view.session.deadline_at ? (
-              <TimerBadge remaining={timer.remaining} total={view.session.time_limit_ms} label={strict ? "" : "soft"} />
-            ) : (
-              <span className="text-xs text-dim">Timer starts after the audio</span>
-            ))}
-          {!speaking && (
-            <button className="btn btn-primary" disabled={submitting} onClick={() => void submit(false)}>
-              {submitting ? "Submitting…" : "Submit"}
-            </button>
-          )}
-          {!embedded && (
-            <Link to={`/u/${user}/practice/${ex.task_type}`} className="btn btn-ghost text-dim" title="Leave without submitting">
-              Leave
-            </Link>
-          )}
-        </div>
+        {embedded && clock}
       </div>
-      {overtime && !strict && !embedded?.hideClock && <Notice tone="warn">Time is up (practice mode — no auto-submit). In the real test your answer would have been submitted now.</Notice>}
-      <TaskView ex={ex} value={response} onChange={setResponse} ctx={{ userId: user, sessionId: view.session.id, strict, locked, onAudioDone, onComplete: () => void submit(false) }} />
-      {submitting && <Spinner label="Scoring…" />}
-    </div>
+      <h1 className="tasktitle">{TASK_LABEL[ex.task_type]}</h1>
+      {overtime && !strict && !embedded?.hideClock && (
+        <div className="mb-5">
+          <Notice tone="warn">Time is up (practice mode — no auto-submit). In the real test your answer would have been submitted now.</Notice>
+        </div>
+      )}
+      <div className="taskstage">
+        <TaskView ex={ex} value={response} onChange={setResponse} ctx={{ userId: user, sessionId: view.session.id, strict, locked, onAudioDone, onComplete: () => void submit(false) }} />
+      </div>
+      <Dock answers={answers}>
+        {submitting ? (
+          <Spinner label="Scoring…" />
+        ) : (
+          !speaking && (
+            <button type="button" className="primary" onClick={() => (isIncomplete(answers) ? setConfirming(true) : void submit(false))}>
+              Submit exercise <IconArrowRight />
+            </button>
+          )
+        )}
+      </Dock>
+      {confirming && (
+        <Confirm title="Submit incomplete exercise?" action="Submit anyway" close={() => setConfirming(false)} onConfirm={() => void submit(false)}>
+          {answers.unit === "words" ? "You have not written anything yet." : "You still have unanswered questions. Empty answers receive no credit."}
+        </Confirm>
+      )}
+    </div>,
+    clock,
+    answers.unit === "words" ? Math.min(1, answers.done / 100) : answers.done / answers.total,
   );
 }

@@ -103,6 +103,47 @@ function mstFor(section: "reading" | "listening", length: Length): MstSection {
   return length === "full" ? CONFIG.official.mst[section] : CONFIG.internal.short_simulation[section];
 }
 
+/** Build a Sentence in the internal short form (the official-format one is in the config). */
+const SHORT_BUILD = { items: 5, minutes: 3 };
+
+export interface OutlineStep {
+  section: Section;
+  label: string;
+  /** Scored items per task type; for an adaptive Module 2, those of the harder path. */
+  tasks: Composition;
+  /** Module timer (the longer path when the form is adaptive), or null for spoken modules. */
+  minutes: number | null;
+  /** Spoken modules have no module timer: total of their response windows. */
+  response_seconds: number | null;
+}
+
+/** What a form contains and how long it lasts, without drawing any exercise (Simulation page). */
+export function simulationOutline(scope: Scope, length: Length): OutlineStep[] {
+  const O = CONFIG.official;
+  const sections: Section[] = scope === "full" ? ["reading", "listening", "writing", "speaking"] : [scope];
+  return sections.flatMap((section): OutlineStep[] => {
+    if (section === "reading" || section === "listening") {
+      const m = mstFor(section, length);
+      return [
+        { section, label: "Module 1", tasks: m.router, minutes: m.router_minutes, response_seconds: null },
+        { section, label: "Module 2", tasks: m.upper, minutes: Math.max(m.lower_minutes, m.upper_minutes), response_seconds: null },
+      ];
+    }
+    const full = length === "full";
+    if (section === "writing")
+      return [
+        { section, label: "Build a Sentence", tasks: { build_a_sentence: full ? O.writing.build_a_sentence_items : SHORT_BUILD.items }, minutes: full ? CONFIG.internal.writing_build_a_sentence_minutes : SHORT_BUILD.minutes, response_seconds: null },
+        { section, label: "Write an Email", tasks: { write_an_email: 1 }, minutes: O.writing.email_seconds / 60, response_seconds: null },
+        ...(full ? [{ section, label: "Academic Discussion", tasks: { academic_discussion: 1 }, minutes: O.writing.discussion_seconds / 60, response_seconds: null }] : []),
+      ];
+    const n = O.speaking.listen_and_repeat_items;
+    return [
+      { section, label: "Listen and Repeat", tasks: { listen_and_repeat: n }, minutes: null, response_seconds: n * O.speaking.listen_and_repeat_response_seconds_range[1]! },
+      ...(full ? [{ section, label: "Take an Interview", tasks: { take_an_interview: O.speaking.interview_questions }, minutes: null, response_seconds: O.speaking.interview_questions * O.speaking.interview_response_seconds }] : []),
+    ];
+  });
+}
+
 export function planSimulation(db: DB, userId: string, scope: Scope, length: Length): { steps: Step[]; notices: string[] } {
   const pool = listExercises(db);
   const seen = usage(db, userId);
@@ -121,9 +162,9 @@ export function planSimulation(db: DB, userId: string, scope: Scope, length: Len
       add({ section, stage: "router", label: "Module 1", minutes: mst.router_minutes, allowBack: back, exerciseIds: router });
       add({ section, stage: "module2", label: "Module 2", minutes: null, allowBack: back, exerciseIds: [], candidates: { lower, upper, lowerMinutes: mst.lower_minutes, upperMinutes: mst.upper_minutes } });
     } else if (section === "writing") {
-      const nBuild = length === "full" ? CONFIG.official.writing.build_a_sentence_items : 5;
+      const nBuild = length === "full" ? CONFIG.official.writing.build_a_sentence_items : SHORT_BUILD.items;
       const build = pickComposition(pool, { build_a_sentence: nBuild }, used, seen, "mid", "Writing: Build a Sentence");
-      add({ section, stage: "build", label: "Build a Sentence", minutes: length === "full" ? CONFIG.internal.writing_build_a_sentence_minutes : 3, allowBack: true, exerciseIds: build });
+      add({ section, stage: "build", label: "Build a Sentence", minutes: length === "full" ? CONFIG.internal.writing_build_a_sentence_minutes : SHORT_BUILD.minutes, allowBack: true, exerciseIds: build });
       add({ section, stage: "email", label: "Write an Email", minutes: 7, allowBack: false, exerciseIds: pickComposition(pool, { write_an_email: 1 }, used, seen, "mid", "Writing: Email") });
       if (length === "full")
         add({ section, stage: "discussion", label: "Academic Discussion", minutes: 10, allowBack: false, exerciseIds: pickComposition(pool, { academic_discussion: 1 }, used, seen, "mid", "Writing: Discussion") });
@@ -144,7 +185,7 @@ export function planSimulation(db: DB, userId: string, scope: Scope, length: Len
 /** How many disjoint simulation forms the current bank can supply (no exercise reused inside or across forms). */
 export function sufficiency(db: DB) {
   const pool = listExercises(db);
-  const result: Record<string, { forms: number; blocker: string | null }> = {};
+  const result: Record<string, { forms: number; blocker: string | null; steps: OutlineStep[] }> = {};
   const seen = new Map<string, number>();
   for (const scope of ["reading", "listening", "writing", "speaking", "full"] as Scope[])
     for (const length of ["full", "short"] as Length[]) {
@@ -172,7 +213,7 @@ export function sufficiency(db: DB) {
           break;
         }
       }
-      result[`${scope}:${length}`] = { forms, blocker };
+      result[`${scope}:${length}`] = { forms, blocker, steps: simulationOutline(scope, length) };
     }
   return result;
 }

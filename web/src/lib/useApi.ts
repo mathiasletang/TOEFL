@@ -1,20 +1,24 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "./api";
 
 export function useApi<T>(url: string | null) {
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [loading, setLoading] = useState(!!url);
+  // Only the latest request counts: a slow answer to an earlier URL must not replace a newer one.
+  const latest = useRef(0);
   const load = useCallback(async () => {
     if (!url) return;
+    const id = ++latest.current;
     setLoading(true);
     setError(null);
     try {
-      setData(await api.get<T>(url));
+      const v = await api.get<T>(url);
+      if (id === latest.current) setData(v);
     } catch (e) {
-      setError(e);
+      if (id === latest.current) setError(e);
     } finally {
-      setLoading(false);
+      if (id === latest.current) setLoading(false);
     }
   }, [url]);
   useEffect(() => {

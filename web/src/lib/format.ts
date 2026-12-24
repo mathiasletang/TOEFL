@@ -44,3 +44,9 @@ export const TASK_HINT: Record<TaskType, string> = {
   listen_and_repeat: "7 sentences · heard once · 8–12 s each",
   take_an_interview: "4 questions · no preparation · 45 s each",
 };
+
+/** "daily_life" → "Daily life". */
+export const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1).replace(/_/g, " ");
+export const count = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
+/** Seconds as mm:ss. */
+export const clock = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.round(s % 60)).padStart(2, "0")}`;

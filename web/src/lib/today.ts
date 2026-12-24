@@ -82,7 +82,7 @@ export const addDays = (d: string, n: number) => {
 };
 export const localToday = () => addDays(`${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, "0")}-${String(new Date().getDate()).padStart(2, "0")}`, 0);
 export const daysFrom = (a: string, b: string) => Math.round((Date.parse(`${b}T12:00:00`) - Date.parse(`${a}T12:00:00`)) / 86400000);
-export const dayLabel = (d: string, opts: Intl.DateTimeFormatOptions) => new Date(`${d}T12:00:00`).toLocaleDateString("en-GB", opts);
+export const dayLabel = (d: string, opts: Intl.DateTimeFormatOptions) => new Date(`${d}T12:00:00`).toLocaleDateString("en-US", opts);
 
 /** Steps of the day: the base blocks, then the bonus round (unlocked once the base is done). */
 export function sessionSteps(p: Plan) {

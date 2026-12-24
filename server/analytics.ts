@@ -653,6 +653,29 @@ export function trends(db: DB, userId: string, days = 60) {
   };
 }
 
+export interface ActivityRow {
+  date: string;
+  section: Section;
+  attempts: number;
+  ms: number;
+  /** Points on automatically scored tasks only: essays and oral answers are left out. */
+  raw: number;
+  max: number;
+}
+
+/** Practice per local day and section, over the whole history (Progress page). */
+export function activity(db: DB, userId: string): ActivityRow[] {
+  const productive = "('write_an_email', 'academic_discussion', 'listen_and_repeat', 'take_an_interview')";
+  return db
+    .prepare(
+      `SELECT date(submitted_at, 'localtime') date, section, COUNT(*) attempts, COALESCE(SUM(elapsed_ms), 0) ms,
+         COALESCE(SUM(CASE WHEN raw_score IS NOT NULL AND task_type NOT IN ${productive} THEN raw_score END), 0) raw,
+         COALESCE(SUM(CASE WHEN raw_score IS NOT NULL AND task_type NOT IN ${productive} THEN max_score END), 0) max
+       FROM attempts WHERE user_id = ? GROUP BY 1, 2 ORDER BY 1`,
+    )
+    .all(userId) as unknown as ActivityRow[];
+}
+
 /** Recent (last 14 days) vs earlier accuracy per task type. */
 export function recentVsHistorical(db: DB, userId: string) {
   const cut = new Date(Date.now() - 14 * 86400000).toISOString();

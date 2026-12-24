@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, type ReactNode } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { RouterProvider, useRouter, match, Link } from "./lib/router";
 import { UserSelect } from "./pages/UserSelect";
 import { Today } from "./pages/Today";
@@ -11,138 +11,88 @@ import { SimulationLauncher, SimulationRunner, SimulationResults } from "./pages
 import { Progress } from "./pages/Progress";
 import { Settings } from "./pages/Settings";
 import { Shadowing } from "./pages/Shadowing";
-import { applyTheme, readTheme } from "./lib/theme";
-import { IconSwap } from "./components/icons";
-import { ThemeToggle } from "./components/ThemeToggle";
-import { useApi } from "./lib/useApi";
-import { Notice } from "./components/ui";
-import { API_VERSION } from "../../shared/apiVersion";
 import { VocabBank, VocabEntryPage, VocabSession, VocabStats, VocabTriage } from "./pages/Vocabulary";
+import { applyTheme, readTheme } from "./lib/theme";
+import { applyStill, readStill, useMagnify } from "./lib/motion";
+import { ProfilesProvider } from "./lib/profiles";
+import { Shell } from "./components/Shell";
+import { ToastProvider } from "./components/studio";
 
 const USERS = ["Virgile", "Mathias"];
-
-
-function Shell({ user, children, wide }: { user: string; children: ReactNode; wide?: boolean }) {
-  const { path, navigate } = useRouter();
-  const nav = [
-    ["Today", `/u/${user}`],
-    ["Practice", `/u/${user}/practice`],
-    ["Focus weaknesses", `/u/${user}/focus`],
-    ["Vocabulary", `/u/${user}/vocab`],
-    ["Simulation", `/u/${user}/simulate`],
-    ["Progress", `/u/${user}/progress`],
-    ["Settings", `/u/${user}/settings`],
-  ] as const;
-  const other = USERS.find((u) => u !== user)!;
-  return (
-    <div className="min-h-screen">
-      <header className="sticky top-0 z-20 border-b border-line bg-bg/95 backdrop-blur">
-        <div className="mx-auto flex min-h-16 max-w-6xl items-center gap-5 px-4">
-          <Link to={`/u/${user}`} className="flex min-h-11 items-center gap-2.5 rounded-btn text-[15px] font-black tracking-tight" aria-label="TOEFL 2026 Trainer, today">
-            <span className="flex h-9 w-9 items-center justify-center rounded-[12px] bg-accent text-lg font-black text-on-accent" aria-hidden>
-              T
-            </span>
-            <span className="hidden lg:inline">TOEFL 2026</span>
-          </Link>
-          <nav className="flex min-w-0 flex-1 gap-1 overflow-x-auto py-2" aria-label="Main">
-            {nav.map(([label, to]) => {
-              const active = to === `/u/${user}` ? path === to || path === `${to}/session` : path.startsWith(to);
-              return (
-                <Link key={to} to={to} aria-current={active ? "page" : undefined} className={`tab ${active ? "tab-active" : ""}`}>
-                  {label}
-                </Link>
-              );
-            })}
-          </nav>
-          <div className="flex items-center gap-2 text-[13px]">
-            <span className="hidden font-extrabold text-text sm:inline">{user}</span>
-            <button className="btn btn-ghost text-[13px] text-dim" title={`Switch to ${other}`} onClick={() => navigate(`/u/${other}`)}>
-              <IconSwap size={16} /> {other}
-            </button>
-            <ThemeToggle user={user} />
-          </div>
-        </div>
-      </header>
-      <main className={`mx-auto px-4 py-8 ${wide ? "max-w-7xl" : "max-w-6xl"}`}>
-        <ServerVersionNotice />
-        {children}
-      </main>
-    </div>
-  );
-}
-
-/**
- * The page and the API come from the same `npm start`, but an older server process left running on the
- * same port keeps answering with its old API. Say so instead of letting new pages break.
- */
-function ServerVersionNotice() {
-  const { data } = useApi<{ api_version?: number }>("/api/health");
-  if (!data || data.api_version === API_VERSION) return null;
-  return (
-    <div className="mb-6">
-      <Notice tone="warn">
-        The server answering this page is older than the page itself (API {data.api_version ?? 1}, page expects {API_VERSION}): an old process is probably still running on the same port. Stop
-        it (close its terminal, or end the Node.js process), then run <code>npm start</code> again. Some cards may stay empty until then.
-      </Notice>
-    </div>
-  );
-}
 
 function Routes() {
   const { path, navigate } = useRouter();
   const userMatch = path.match(/^\/u\/([^/]+)/);
   const user = userMatch ? decodeURIComponent(userMatch[1]!) : null;
-  // Each profile has its own theme: apply it when the profile changes, before paint.
+  const known = !!user && USERS.includes(user);
+  // Each profile has its own theme and motion setting: apply them when the profile changes, before paint.
   useLayoutEffect(() => {
-    applyTheme(readTheme(user && USERS.includes(user) ? user : null));
-  }, [user]);
+    applyTheme(readTheme(known ? user : null));
+    applyStill(readStill(known ? user : null));
+  }, [user, known]);
   useEffect(() => {
-    if (user && USERS.includes(user)) {
+    if (known) {
       try {
         localStorage.setItem("toefl.lastUser", user);
       } catch {
         /* storage unavailable */
       }
-    }
-  }, [user]);
+    } else if (user) navigate("/", true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user, known]);
   if (!user) return <UserSelect />;
-  if (!USERS.includes(user)) {
-    navigate("/", true);
-    return null;
-  }
+  if (!known) return null;
+
+  // Full screen: no Shell, no navigation.
   let m: Record<string, string> | null;
-  if ((m = match("/u/:user", path))) return <Shell user={user}><Today user={user} /></Shell>;
-  // Session mode is full screen: no Shell, no navigation.
-  if ((m = match("/u/:user/session", path))) return <Session user={user} />;
-  if ((m = match("/u/:user/practice", path))) return <Shell user={user}><Practice user={user} /></Shell>;
-  if ((m = match("/u/:user/practice/:task", path))) return <Shell user={user}><PracticeTask user={user} task={m.task!} /></Shell>;
-  if ((m = match("/u/:user/drill/:ex", path))) return <Shell user={user} wide><Drill user={user} exerciseId={m.ex!} /></Shell>;
-  if ((m = match("/u/:user/review/:attempt", path))) return <Shell user={user} wide><ReviewPage user={user} attemptId={m.attempt!} /></Shell>;
-  if ((m = match("/u/:user/focus", path))) return <Shell user={user}><Focus user={user} /></Shell>;
-  if ((m = match("/u/:user/vocab", path))) return <Shell user={user}><VocabBank user={user} /></Shell>;
-  if ((m = match("/u/:user/vocab/triage", path))) return <Shell user={user}><VocabTriage user={user} /></Shell>;
-  if ((m = match("/u/:user/vocab/session", path))) return <Shell user={user}><VocabSession user={user} /></Shell>;
-  if ((m = match("/u/:user/vocab/stats", path))) return <Shell user={user}><VocabStats user={user} /></Shell>;
-  if ((m = match("/u/:user/vocab/entry/:entry", path))) return <Shell user={user}><VocabEntryPage user={user} entryId={m.entry!} /></Shell>;
-  if ((m = match("/u/:user/shadowing", path))) return <Shell user={user}><Shadowing user={user} /></Shell>;
-  if ((m = match("/u/:user/simulate", path))) return <Shell user={user}><SimulationLauncher user={user} /></Shell>;
-  if ((m = match("/u/:user/sim/:sim", path))) return <Shell user={user} wide><SimulationRunner user={user} simId={m.sim!} /></Shell>;
-  if ((m = match("/u/:user/sim/:sim/results", path))) return <Shell user={user}><SimulationResults user={user} simId={m.sim!} /></Shell>;
-  if ((m = match("/u/:user/progress", path))) return <Shell user={user}><Progress user={user} /></Shell>;
-  if ((m = match("/u/:user/settings", path))) return <Shell user={user}><Settings user={user} /></Shell>;
+  if (match("/u/:user/session", path)) return <Session key={user} user={user} />;
+  if ((m = match("/u/:user/drill/:ex", path))) return <Drill key={m.ex} user={user} exerciseId={m.ex!} />;
+  if ((m = match("/u/:user/sim/:sim", path))) return <SimulationRunner key={m.sim} user={user} simId={m.sim!} />;
+
+  // The page is keyed by profile, so nothing of one profile stays on screen for the other.
   return (
     <Shell user={user}>
-      <p className="text-sm text-dim">
-        Page not found. <Link to={`/u/${user}`} className="font-bold text-text underline underline-offset-4">Today</Link>
-      </p>
+      <Page key={user} user={user} path={path} />
     </Shell>
   );
 }
 
+function Page({ user, path }: { user: string; path: string }) {
+  let m: Record<string, string> | null;
+  if (match("/u/:user", path)) return <Today user={user} />;
+  if (match("/u/:user/practice", path)) return <Practice user={user} />;
+  if ((m = match("/u/:user/practice/:task", path))) return <PracticeTask key={m.task} user={user} task={m.task!} />;
+  if ((m = match("/u/:user/review/:attempt", path))) return <ReviewPage key={m.attempt} user={user} attemptId={m.attempt!} />;
+  if (match("/u/:user/focus", path)) return <Focus user={user} />;
+  if (match("/u/:user/vocab", path)) return <VocabBank user={user} />;
+  if (match("/u/:user/vocab/triage", path)) return <VocabTriage user={user} />;
+  if (match("/u/:user/vocab/session", path)) return <VocabSession user={user} />;
+  if (match("/u/:user/vocab/stats", path)) return <VocabStats user={user} />;
+  if ((m = match("/u/:user/vocab/entry/:entry", path))) return <VocabEntryPage key={m.entry} user={user} entryId={m.entry!} />;
+  if (match("/u/:user/shadowing", path)) return <Shadowing user={user} />;
+  if (match("/u/:user/simulate", path)) return <SimulationLauncher user={user} />;
+  if ((m = match("/u/:user/sim/:sim/results", path))) return <SimulationResults key={m.sim} user={user} simId={m.sim!} />;
+  if (match("/u/:user/progress", path)) return <Progress user={user} />;
+  if (match("/u/:user/settings", path)) return <Settings user={user} />;
+  return (
+    <p className="text-sm text-dim">
+      Page not found.{" "}
+      <Link to={`/u/${user}`} className="font-semibold text-text underline underline-offset-4">
+        Today
+      </Link>
+    </p>
+  );
+}
+
 export function App() {
+  useMagnify();
   return (
     <RouterProvider>
-      <Routes />
+      <ProfilesProvider>
+        <ToastProvider>
+          <Routes />
+        </ToastProvider>
+      </ProfilesProvider>
     </RouterProvider>
   );
 }

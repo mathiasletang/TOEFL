@@ -29,10 +29,12 @@ export function ReviewPage({ user, attemptId }: { user: string; attemptId: strin
   const t = data.exercise.task_type as TaskType;
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3">
+      <div className="heading inner">
         <div>
-          <h1 className="text-lg font-semibold">Review · {TASK_LABEL[t]}</h1>
-          <div className="text-xs text-dim">{data.exercise.id}</div>
+          <h1>Review</h1>
+          <p>
+            {TASK_LABEL[t]} · {data.exercise.id}
+          </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <button className={`btn ${picking ? "border-accent text-text" : ""}`} aria-pressed={picking} onClick={() => setPicking(!picking)} title="Click any word of the correction to add it to your vocabulary deck">
