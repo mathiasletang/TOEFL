@@ -528,6 +528,25 @@
       "synonyms": [],
       "register": "formal",
       "ipa": "/ˈkoʊd ˌswɪtʃɪŋ/"
+    },
+    {
+      "id": "v_ling_playwright",
+      "headword": "playwright",
+      "kind": "word",
+      "pos": "noun",
+      "cefr": "C1",
+      "tier": "extended",
+      "category": "linguistics",
+      "definition": "a person who writes plays",
+      "translation_fr": "dramaturge",
+      "example_academic": "The playwright used comedy to criticize the nobility.",
+      "example_spoken": "We're meeting the playwright after tonight's show.",
+      "collocations": ["famous playwright", "playwright and poet", "young playwright"],
+      "word_family": [],
+      "synonyms": ["dramatist", "author"],
+      "register": "neutral",
+      "ipa": "/ˈpleɪraɪt/",
+      "tags": ["receptive_1"]
     }
   ]
 }

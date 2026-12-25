@@ -144,6 +144,8 @@ Besides the usual fields, each of these entries has an answer as it could be sai
 | Raising the register in emails | 25 |
 | Connectors to structure 45 seconds of speech | 25 |
 
+**Reading and Listening batch.** 500 single words are tagged `receptive_1`: common academic verbs, nouns and adjectives, words of campus conversations, a few discipline terms, and harder C2 words. Candidates were chosen for this app, then checked against general English word frequencies (the open `wordfreq` data). No frequency was measured on real TOEFL tests. They have the usual fields only, not the Interview and Discussion examples of the productive batches.
+
 These are an internal selection, not an official or frequency-based list. `npm run vocab:stock` also proposes the size of the next batch (400 entries if fewer than 400 useful entries are left, 300 up to 600, 200 above; rules in `internal.vocabulary.productive.next_batch`) and lists, per category, the words marked known or to learn in the triage and the failing cards, so the next batch can lean towards the categories with the most gaps.
 
 **Your own words.** A missed Complete the Words gap or a missed vocabulary question adds the word to your deck automatically (function words are ignored). On any correction screen, "Add words to vocabulary" lets you click a word to add it. A word that is not in the bank becomes a personal card with the sentence it came from. Added words are studied before the scheduled introductions.
