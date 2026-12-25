@@ -63,7 +63,7 @@ npm install
 | **Quick Drill** | Practice | Choose any of the 12 task types and start immediately. You get a correction screen after every item. |
 | **Focus Weaknesses** | Focus weaknesses | Picks exercises that target your most costly recurring error patterns, plus spaced retries of failed items. Exercises containing the traps you fall into most come first. |
 | **TOEFL Simulation** | Simulation | Strict, timed sections or a full test. Reading and Listening use Module 1 → Module 2 routing. |
-| **Vocabulary** | Vocabulary | Spaced-repetition practice on the 1,529-entry bank: triage, daily session, bank browser, statistics (see below). |
+| **Vocabulary** | Vocabulary | Spaced-repetition practice on the 2,029-entry bank: triage, daily session, bank browser, statistics (see below). |
 
 **Strict vs Practice** (toggle on Practice / Focus):
 
@@ -89,7 +89,7 @@ npm install
 
 The **Vocabulary** tab has four views.
 
-- **Bank:** browse and search the 1,529 entries, filtered by tier, CEFR level, category, status, and French cognates. The "Essentials" tab comes first. A word's page shows its full content, plays it (server TTS when configured, otherwise the browser voice) and lists the exercises of the bank in which the word appears. That list is built automatically by matching word forms in the exercise texts.
+- **Bank:** browse and search the 2,029 entries, filtered by tier, CEFR level, category, status, and French cognates. The "Essentials" tab comes first. A word's page shows its full content, plays it (server TTS when configured, otherwise the browser voice) and lists the exercises of the bank in which the word appears. That list is built automatically by matching word forms in the exercise texts.
 - **Triage:** sort the words that come next, in your introduction order. The question is **"Would you use it spontaneously when speaking?"**, not "Do you understand it?".
   - **J** = yes: the word is marked known and never introduced. **K** = no: it joins the learning queue, ahead of scheduled words.
   - **Space** shows the meaning and **U** undoes the last decision.
@@ -116,7 +116,7 @@ Each card rotates through eight exercise formats:
 
 Once a card has passed format 1, at least 60 % of its reviews are production formats. Typed answers are classified with the same classes as Complete the Words (spelling, inflection, word formation, meaning), and these errors feed the error profile shown in Focus weaknesses and Progress.
 
-**French cognates.** Each entry has a computed `transparent_fr` score: the similarity between the word and its French translation, after accents, articles and regular spelling correspondences are removed (-ize → -iser, -ity → -ité…). A single word at or above the threshold (0.7, set in config) counts as transparent, which is about 417 entries; expressions and false friends never do. A transparent discipline term cannot be C2: the 117 that were have been moved to Extended / C1.
+**French cognates.** Each entry has a computed `transparent_fr` score: the similarity between the word and its French translation, after accents, articles and regular spelling correspondences are removed (-ize → -iser, -ity → -ité…). A single word at or above the threshold (0.7, set in config) counts as transparent, which is about 542 entries; expressions and false friends never do. A transparent discipline term cannot be C2: the 117 that were have been moved to Extended / C1.
 
 **Productive C2 batch.** 300 Mastery entries are tagged `c2_productive_1`, split into six sub-themes:
 
@@ -164,7 +164,7 @@ The Today page shows a plan built backwards from your exam date (set it in Setti
 - **Main block: 30 to 40 minutes.** Each main block has two steps: the exercises, then an explicit correction step. Writing days end with a rewrite, Speaking days with a re-recording, and Reading, Listening and Focus days with a review of every missed question. The correction step links to the day's latest review.
 - **How the duration is estimated:** drill time limit (`drill_seconds`), plus the audio for listening tasks (the clock starts after it), and the prompts and response windows for speaking tasks. Simulations use the official module minutes.
 - **Weekly balance of the main block:** Writing 35 %, Speaking 30 %, Reading + Listening 20 %, Focus weaknesses 15 %, with Writing on at least 3 days and Speaking on at least 2. With seven blocks of 30–40 minutes and those day minimums, Reading + Listening cannot exceed about 17 %. The plan therefore stays within ±5 points of each target, and `validatePlan()` checks this.
-- **Shadowing:** short segments of at most 25 words cut from the conversation and academic-talk scripts. A segment never comes back within 14 days. Each day gets as many segments as the pool allows under that rule (11 with the current bank, up to 20). Play each segment, speak along three times, then say it once without the text.
+- **Shadowing:** short segments of at most 25 words cut from the conversation and academic-talk scripts. A segment never comes back within 14 days. Each day gets as many segments as the pool allows under that rule (20 with the current bank, which is also the maximum). Play each segment, speak along three times, then say it once without the text.
 - **Last 7 days vs plan:** the plan endpoint still returns the real share of exercise time per category next to the target (drills opened from Focus weaknesses count as focus); it is not shown on the Today page.
 - **Bonus round** (the optional block, unlocked once the base is done), **checkpoints** (a full test at J-55, J-34, J-13 and J-5), and the number of consecutive days with the whole daily base done.
 
@@ -247,18 +247,18 @@ AI evaluation calls the Anthropic Messages API with structured JSON output. Ever
 
 Drop a JSON file into `content/exercises/`, run `npm run validate:content`, then restart. The format, the rules and examples for every task type are in **`docs/CONTENT_GUIDE.md`**.
 
-The same applies to the **vocabulary bank** in `content/vocab/` (1,529 original entries in 20 packs), which the Vocabulary tab uses. Its "Essentials" tier is an internal high-yield selection, not an official list. Entries removed from the files are deactivated; your review history is kept.
+The same applies to the **vocabulary bank** in `content/vocab/` (2,029 original entries in 20 packs), which the Vocabulary tab uses. Its "Essentials" tier is an internal high-yield selection, not an official list. Entries removed from the files are deactivated; your review history is kept.
 
-Invalid exercises and vocabulary entries are never imported. The server logs them and the validator fails. The current bank holds 300 original exercises:
+Invalid exercises and vocabulary entries are never imported. The server logs them and the validator fails. The current bank holds 448 original exercises:
 
 | Section | Exercises | Detail |
 |---|---|---|
-| Reading | 100 | 40 Complete the Words, 36 Daily Life sets, 24 academic passages |
-| Listening | 69 | 40 Choose a Response, 13 conversations, 9 announcements, 7 academic talks |
-| Speaking | 8 | 4 Listen and Repeat sets, 4 interviews |
+| Reading | 136 | 52 Complete the Words, 48 Daily Life sets, 36 academic passages |
+| Listening | 147 | 80 Choose a Response, 29 conversations, 19 announcements, 19 academic talks |
+| Speaking | 42 | 24 Listen and Repeat sets, 18 interviews |
 | Writing | 123 | 111 Build a Sentence (80 of them `hard`), 6 emails, 6 academic discussions |
 
-No exercise is reused inside or across forms. Reading alone can supply 9 official-format forms, but complete full tests are still limited to **2** by the Listening bank (`npm run validate:content` prints the exact counts).
+No exercise is reused inside or across forms. Reading alone can supply 10 official-format forms, but complete full tests are limited to **4** by the Listening bank (`npm run validate:content` prints the exact counts).
 
 ---
 
