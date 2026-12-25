@@ -91,7 +91,7 @@ describe("vocabulary bank (content/vocab)", () => {
   it("matches the internal targets for tiers and CEFR shares", () => {
     const T = CONFIG.internal.vocabulary.targets;
     expect(counts.total).toBe(T.tier.core + T.tier.extended + T.tier.mastery);
-    expect(counts.total).toBe(1529);
+    expect(counts.total).toBe(2029);
     expect(counts.by_tier).toMatchObject(T.tier);
     for (const [level, share] of Object.entries(T.cefr_share)) expect(Math.abs((counts.by_cefr[level] ?? 0) / counts.total - share)).toBeLessThanOrEqual(T.share_tolerance);
     expect(CONFIG.internal.vocabulary.tiers.core.note).toMatch(/Not an official list/);
@@ -109,14 +109,14 @@ describe("vocabulary bank (content/vocab)", () => {
     const db = openDb(":memory:");
     syncVocab(db, v);
     const n = () => (db.prepare("SELECT COUNT(*) c FROM vocab_entries WHERE active = 1").get() as { c: number }).c;
-    expect(n()).toBe(1529);
-    expect(listVocab(db, { tier: "core" })).toHaveLength(400);
+    expect(n()).toBe(2029);
+    expect(listVocab(db, { tier: "core" })).toHaveLength(500);
     expect((db.prepare("SELECT transparent_fr t FROM vocab_entries WHERE id = 'v_acad_analyze'").get() as { t: number }).t).toBe(1);
     expect(getVocabEntry(db, "v_acad_analyze")?.translation_fr).toBe("analyser");
     syncVocab(db, { ...v, entries: v.entries.slice(1) });
-    expect(n()).toBe(1528);
+    expect(n()).toBe(2028);
     syncVocab(db, v);
-    expect(n()).toBe(1529);
+    expect(n()).toBe(2029);
     db.close();
   });
 });
@@ -142,8 +142,8 @@ describe("recalibration for French speakers", () => {
     expect(by("facile").false_friend_fr).toBeTruthy();
     expect(isTransparent(by("subduction"), th)).toBe(true);
     const transparent = v.entries.filter((e) => isTransparent(e, th));
-    expect(transparent.length).toBeGreaterThan(350);
-    expect(transparent.length).toBeLessThan(450);
+    expect(transparent.length).toBeGreaterThan(450);
+    expect(transparent.length).toBeLessThan(600);
   });
 
   it("has no transparent discipline term at C2, and rejects one", () => {
@@ -273,5 +273,15 @@ describe("second productive C2 batch", () => {
     expect(validateVocab([{ data: both }], opts).errors.map((e) => e.message).join("\n")).toMatch(/one productive batch only/);
     const core = { ...base, tier: "core", cefr: "B2" };
     expect(validateVocab([{ data: core }], opts).errors.map((e) => e.message).join("\n")).toMatch(/c2_productive_2 entries belong to the extended or mastery tier/);
+  });
+});
+
+describe("Reading and Listening batch", () => {
+  const batch = readVocab().entries.filter((e) => e.tags.includes("receptive_1"));
+
+  it("has 500 distinct single words", () => {
+    expect(batch).toHaveLength(500);
+    expect(new Set(batch.map((e) => e.headword)).size).toBe(500);
+    expect(batch.every((e) => e.kind === "word")).toBe(true);
   });
 });

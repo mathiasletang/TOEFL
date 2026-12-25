@@ -622,7 +622,7 @@
         "extended": { "label": "Extended (C1)", "cefr": ["B2", "C1"], "note": "C1-level vocabulary by discipline and function; common discipline words that are really B2 are kept here and labelled B2." },
         "mastery": { "label": "Mastery (C2)", "cefr": ["C2"], "note": "C2-level vocabulary: nuance, precision and formal register." }
       },
-      "targets": { "tier": { "core": 400, "extended": 582, "mastery": 547 }, "cefr_share": { "B2": 0.22, "C1": 0.43, "C2": 0.36 }, "share_tolerance": 0.05 },
+      "targets": { "tier": { "core": 500, "extended": 926, "mastery": 603 }, "cefr_share": { "B2": 0.21, "C1": 0.49, "C2": 0.3 }, "share_tolerance": 0.05 },
       "discipline_categories": ["biology", "ecology", "geology", "astronomy", "psychology", "sociology", "anthropology", "economics", "history", "art_history", "linguistics", "environmental_science", "technology"],
       "transparency": {
         "$comment": "transparent_fr = best string similarity (0-1) between a headword and one of its French translations, after accents, articles and regular spelling correspondences are removed. Only single words count as transparent; false friends never do. A transparent discipline term cannot be C2.",

@@ -223,7 +223,7 @@ Both examples must contain the headword, one of its inflections, or a form decla
 | `extended` | Extended (C1) | C1, and B2 for common discipline words | Vocabulary by discipline and function |
 | `mastery` | Mastery (C2) | C2 | Nuance, precision and formal register |
 
-Internal targets (in `config/toefl-2026.json` → `internal.vocabulary`): 400 core, 467 extended, 383 mastery; about 26 % B2, 43 % C1, 31 % C2. The validator warns when the CEFR shares drift by more than 5 points.
+Internal targets (in `config/toefl-2026.json` → `internal.vocabulary`): 500 core, 926 extended, 603 mastery; about 21 % B2, 49 % C1, 30 % C2. The validator warns when the CEFR shares drift by more than 5 points.
 
 Mastery is meant for **productive C2 language for a French speaker**: nuance verbs, hedging, concession, emphasis, spoken discourse markers and precise collocations. Prefer words whose French translation is not a near-copy. A discipline term that is transparent for a French speaker (`transparent_fr` ≥ the threshold in `internal.vocabulary.transparency`, e.g. subduction/subduction) is not C2. File it as extended / C1. The validator rejects it at C2.
 
