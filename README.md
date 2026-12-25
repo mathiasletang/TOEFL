@@ -95,7 +95,7 @@ The **Vocabulary** tab has four views.
   - **Space** shows the meaning and **U** undoes the last decision.
   - Triage resumes where you stopped, with a progress bar.
   - One known word in ten comes back about a week later as typing or a gap fill (`recall_typed` or `cloze_typed`). If you pass, it stays out of your deck; if you fail, it goes back into learning.
-- **Daily session:** due reviews and pending checks first, then new words up to your daily limit (25 by default, up to 40, set per profile in Settings).
+- **Daily session:** due reviews and pending checks first, then new words up to your daily limit (25 by default, up to 100, set per profile in Settings).
   - **6.0 target:** functional language, then academic collocations, phrasal verbs and idioms, French–English false friends, general academic C1–C2 words, then the rest. Discipline terms (biology, geology…) are never introduced by the schedule. They enter your deck only through errors: when you miss questions on an academic passage or a listening set, up to three discipline terms from that text are added. You can also add one yourself.
   - **5.0 or 5.5 target:** the Essentials tier first, then B2 → C1 → C2.
   - **French cognates** always come last, whatever the target.

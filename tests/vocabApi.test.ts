@@ -114,7 +114,7 @@ describe("vocabulary bank routes", () => {
   it("exposes module metadata labelled as internal", async () => {
     const m = (await get("/api/vocab/meta")).json();
     expect(m.new_per_day_default).toBe(25);
-    expect(Math.max(...m.new_per_day_options)).toBe(40);
+    expect(Math.max(...m.new_per_day_options)).toBe(100);
     expect(m.note).toMatch(/internal/i);
     expect(m.tiers.core.note).toMatch(/not an official list/i);
   });
@@ -127,7 +127,7 @@ describe("daily session", () => {
     expect(r.json().vocab_new_per_day).toBe(3);
     expect((await get(`/api/users/${A}/vocab/summary`)).json().new_left).toBe(3);
     expect((await get(`/api/users/${B}/vocab/summary`)).json().new_left).toBe(25);
-    expect((await app.inject({ method: "PATCH", url: `/api/users/${B}`, payload: { vocab_new_per_day: 40 } })).json().vocab_new_per_day).toBe(40);
+    expect((await app.inject({ method: "PATCH", url: `/api/users/${B}`, payload: { vocab_new_per_day: 100 } })).json().vocab_new_per_day).toBe(100);
     await app.inject({ method: "PATCH", url: `/api/users/${B}`, payload: { vocab_new_per_day: 25 } });
     expect((await app.inject({ method: "PATCH", url: `/api/users/${A}`, payload: { vocab_new_per_day: -1 } })).statusCode).toBe(400);
     expect((await get(`/api/users/${A}/dashboard`)).json().vocabulary).toMatchObject({ due: 0, new_left: 3 });
