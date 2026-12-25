@@ -109,6 +109,16 @@ Trap types (internal taxonomy, not an ETS classification): `word_echo` (reuses t
 
 The validator checks that the answer carries no trap, every distractor has one with a `why`, two distractors of a question never share a trap, Listening-only traps stay in Listening, and every reasoning quote appears in the passage, stimulus or audio script. When options are shuffled at load time, each trap moves with its option.
 
+### Writing C2 academic passages
+
+Bank: `content/exercises/reading-c2.json`. Keep the C2 label for passages at this level; a clear, well-signposted text with hard vocabulary is C1 or C1-C2.
+
+- **Passage:** 200–230 words, about 24 words per sentence, Flesch-Kincaid grade about 14 on average. ETS gives 10.5–20 for its more complex texts. The index is only a guide: the difficulty should come from qualified claims, concessions and an implied author position.
+- **Structure:** a claim, an objection that changes its scope, then a limit on that objection. The last sentence should matter for at least one question.
+- **Questions:** at most one detail question. Ask what follows, what a remark is for, what someone would accept, or which finding would count against a view.
+- **Distractors:** each is right about part of the passage and wrong on one point (scope, direction, holder of the view). No option can be removed on common sense alone.
+- `tests/c2Reading.test.ts` checks the sentence length, the question mix and the option lengths: the key must be neither the longest nor the shortest option too often.
+
 ### Writing hard Listening sets
 
 Scripts are read once by TTS, so write them as speech: hesitations (um, well), restarts and reformulations, and no punctuation or capitals that point at the answer.
