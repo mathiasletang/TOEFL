@@ -98,7 +98,7 @@ Multiple-choice questions (all reading and listening sets) use this shape:
 
 ## Traps and reasoning (multiple-choice Reading and Listening)
 
-Optional on any multiple-choice question; **required on every question of an exercise tagged `"hard"`** (only multiple-choice Reading and Listening tasks, and Build a Sentence — see below — can carry this tag). For Listen and Choose a Response the two fields sit at the top level, next to `options`.
+Optional on any multiple-choice question; **required on every question of an exercise tagged `"hard"`** (only multiple-choice Reading and Listening tasks, Complete the Words, which has no traps, and Build a Sentence — see below — can carry this tag). For Listen and Choose a Response the two fields sit at the top level, next to `options`.
 
 | Field | Content |
 |---|---|
@@ -108,6 +108,15 @@ Optional on any multiple-choice question; **required on every question of an exe
 Trap types (internal taxonomy, not an ETS classification): `word_echo` (reuses the text's words with another meaning), `true_but_irrelevant`, `too_extreme` (always, only, entirely where the text is nuanced), `reversal` (cause and effect swapped, negation turned around), `partial_scope` (only part of the text — main-idea questions), `outside_knowledge` (true in the world, not said in the text), `wrong_referent` (it, this, they), `distorted_detail` (number, date or actor swapped), `wrong_attribution` (a view given to the wrong person), `time_shift` (was true, no longer is), and for Listening only `literal_not_intent` and `superseded_info` (information the speaker corrected later).
 
 The validator checks that the answer carries no trap, every distractor has one with a `why`, two distractors of a question never share a trap, Listening-only traps stay in Listening, and every reasoning quote appears in the passage, stimulus or audio script. When options are shuffled at load time, each trap moves with its option.
+
+### Writing hard Listening sets
+
+Scripts are read once by TTS, so write them as speech: hesitations (um, well), restarts and reformulations, and no punctuation or capitals that point at the answer.
+
+- **Listen and Choose a Response:** the answer is never a plain yes or no. Vary the mechanism (implicit polite refusal, answer by a question, irony made clear by context, nuanced agreement or disagreement). The three distractors are `literal_not_intent`, `word_echo` (the same words, or words close to the ear: contract/contact, later/latter) and `true_but_irrelevant`. Read without the prompt, the distractors must sound like natural replies too: no absurd sentences, and give one of them the same indirect shape as the answer when it would otherwise stand out.
+- **Conversations and announcements:** at least one turn in each script — a speaker corrects himself, a plan changes at the end, the decisive point comes after "but" or "actually", a number or a room is changed. Ask about the final version (with a `superseded_info` distractor), the speaker's intention or the next action.
+- **Academic talks:** a theory, its nuance, then a reported objection, with a digression that carries tempting details. At least two of the four questions are about attribution (who thinks what), the professor's attitude or the function of an example.
+- **Before committing:** answer every question from the script alone, then from the options alone (rewrite any option that can be guessed), and check that the key is not systematically the longest or the only hedged option. `tests/hardListening.test.ts` checks the volumes, the trap mix and the length and hedge limits.
 
 ## Grammar traps (hard Build a Sentence)
 

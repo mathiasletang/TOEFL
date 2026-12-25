@@ -156,7 +156,7 @@ export function Practice({ user }: { user: string }) {
       ) : (
         <Empty reset={reset}>No matching exercises</Empty>
       )}
-      {hardOnly && <p className="note">Hard only: multiple-choice and Build a Sentence exercises whose traps are all annotated. The correction names the trap you fell into.</p>}
+      {hardOnly && <p className="note">Hard only: multiple-choice and Build a Sentence exercises whose traps are all annotated, plus dense Complete the Words paragraphs. The correction names the trap you fell into.</p>}
     </>
   );
 }

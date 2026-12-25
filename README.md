@@ -170,12 +170,13 @@ Everything is configured in `config/toefl-2026.json` → `internal.plan`: phases
 
 ### Traps in multiple-choice questions
 
-26 Reading and Listening exercises are tagged `hard`: every distractor names its trap (word echo, too extreme, reversal, partial scope, wrong attribution… 12 types, an internal taxonomy) with one line saying why it is wrong, and every answer has a 1–3 step reasoning quoting the text or script.
+140 Reading and Listening exercises are tagged `hard`: 26 Reading and Listening sets annotated in the existing packs, plus a dedicated hard Reading bank (`content/exercises/reading-hard.json`: 12 academic passages with at least three deduction questions each, 12 rule-based daily-life documents, 12 dense Complete the Words paragraphs) and a hard Listening bank (78 sets, below). In every hard multiple-choice set every distractor names its trap (word echo, too extreme, reversal, partial scope, wrong attribution… 12 types, an internal taxonomy) with one line saying why it is wrong, and every answer has a 1–3 step reasoning quoting the text or script.
 
 - **Correction:** a wrong answer shows "Trap: <type>" and why that option is wrong; a right answer shows the reasoning chain.
 - **Trap profile:** Focus weaknesses shows the fall rate per trap over 30 days (falls out of the questions that offered that trap), and the traps join the error profile. Focus picks exercises that contain the traps you fall into most.
 - **Practice:** a "Hard only" switch keeps only these exercises.
 - **Simulation:** the upper Module 2 draws hard exercises first (unseen ones before seen ones); Module 1 and the lower Module 2 take them last.
+- **Hard Listening bank:** `content/exercises/listening-hard.json` adds 78 hard sets (140 questions): 40 Listen and Choose a Response whose answer is always indirect (implicit refusal, answer by a question, irony, nuanced agreement), each with one literal-reading, one sound-alike and one true-but-irrelevant distractor; 16 conversations and 10 announcements where a speaker corrects himself, a plan or a number changes, or the decisive point comes after "but" or "actually"; 12 academic talks (theory, nuance, objection, digression) with questions on who thinks what, the professor's attitude and the function of an example.
 
 **Grammar traps in Build a Sentence:** 80 more items are tagged `hard` (C1-C2 or C2, 39 at C2): each has two distractor chunks built on errors typical of French speakers (missing inversion after a negative adverb, indirect questions, since/for, mandative subjunctive, clefts, uncountable nouns… 18 types, an internal selection, not an ETS list), each with its trap and why, and a one-sentence rule. Placing such a chunk counts as a fall in the same trap profile and error profile, the correction shows "Trap: <type>", and Focus can pick a Build a Sentence item for a grammar trap. "Hard only" applies to Build a Sentence too. The writing simulation still takes the regular items first.
 
