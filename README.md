@@ -63,7 +63,7 @@ npm install
 | **Quick Drill** | Practice | Choose any of the 12 task types and start immediately. You get a correction screen after every item. |
 | **Focus Weaknesses** | Focus weaknesses | Picks exercises that target your most costly recurring error patterns, plus spaced retries of failed items. Exercises containing the traps you fall into most come first. |
 | **TOEFL Simulation** | Simulation | Strict, timed sections or a full test. Reading and Listening use Module 1 → Module 2 routing. |
-| **Vocabulary** | Vocabulary | Spaced-repetition practice on the 1,250-entry bank: triage, daily session, bank browser, statistics (see below). |
+| **Vocabulary** | Vocabulary | Spaced-repetition practice on the 1,529-entry bank: triage, daily session, bank browser, statistics (see below). |
 
 **Strict vs Practice** (toggle on Practice / Focus):
 
@@ -89,7 +89,7 @@ npm install
 
 The **Vocabulary** tab has four views.
 
-- **Bank:** browse and search the 1,250 entries, filtered by tier, CEFR level, category, status, and French cognates. The "Essentials" tab comes first. A word's page shows its full content, plays it (server TTS when configured, otherwise the browser voice) and lists the exercises of the bank in which the word appears. That list is built automatically by matching word forms in the exercise texts.
+- **Bank:** browse and search the 1,529 entries, filtered by tier, CEFR level, category, status, and French cognates. The "Essentials" tab comes first. A word's page shows its full content, plays it (server TTS when configured, otherwise the browser voice) and lists the exercises of the bank in which the word appears. That list is built automatically by matching word forms in the exercise texts.
 - **Triage:** sort the words that come next, in your introduction order. The question is **"Would you use it spontaneously when speaking?"**, not "Do you understand it?".
   - **J** = yes: the word is marked known and never introduced. **K** = no: it joins the learning queue, ahead of scheduled words.
   - **Space** shows the meaning and **U** undoes the last decision.
@@ -245,9 +245,18 @@ AI evaluation calls the Anthropic Messages API with structured JSON output. Ever
 
 Drop a JSON file into `content/exercises/`, run `npm run validate:content`, then restart. The format, the rules and examples for every task type are in **`docs/CONTENT_GUIDE.md`**.
 
-The same applies to the **vocabulary bank** in `content/vocab/` (1,250 original entries in 20 packs), which the Vocabulary tab uses. Its "Essentials" tier is an internal high-yield selection, not an official list. Entries removed from the files are deactivated; your review history is kept.
+The same applies to the **vocabulary bank** in `content/vocab/` (1,529 original entries in 20 packs), which the Vocabulary tab uses. Its "Essentials" tier is an internal high-yield selection, not an official list. Entries removed from the files are deactivated; your review history is kept.
 
-Invalid exercises and vocabulary entries are never imported. The server logs them and the validator fails. The current bank holds 220 original exercises (Reading: 40 Complete the Words, 36 Daily Life sets, 24 academic passages). No exercise is reused inside or across forms. Reading alone can supply 9 official-format forms, but complete full tests are still limited to **2** by the Listening bank (`npm run validate:content` prints the exact counts).
+Invalid exercises and vocabulary entries are never imported. The server logs them and the validator fails. The current bank holds 300 original exercises:
+
+| Section | Exercises | Detail |
+|---|---|---|
+| Reading | 100 | 40 Complete the Words, 36 Daily Life sets, 24 academic passages |
+| Listening | 69 | 40 Choose a Response, 13 conversations, 9 announcements, 7 academic talks |
+| Speaking | 8 | 4 Listen and Repeat sets, 4 interviews |
+| Writing | 123 | 111 Build a Sentence (80 of them `hard`), 6 emails, 6 academic discussions |
+
+No exercise is reused inside or across forms. Reading alone can supply 9 official-format forms, but complete full tests are still limited to **2** by the Listening bank (`npm run validate:content` prints the exact counts).
 
 ---
 

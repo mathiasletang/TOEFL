@@ -16,7 +16,7 @@ Source hierarchy applied:
 
 ## 1. Target change: C1 → C2
 
-The brief targeted Band 5.0 (C1). The user then asked for **C2**, so the default target is now **Band 6.0** for both profiles. 5.0 and 5.5 stay selectable in Settings.
+The brief targeted Band 5.0 (C1). The user then asked for **C2**, so the default target became **Band 6.0**. Mathias keeps it; Virgile's profile was later set to **Band 5.0** (`internal.profile_targets`). 5.0 and 5.5 stay selectable in Settings.
 
 | Item | PRD (5.0) | Implemented (6.0 default) |
 |---|---|---|
@@ -102,6 +102,7 @@ Interruption and refresh behaviour:
   - Listening: router 8 + 4 + 4 + 4; lower 7 + 4 + 4; upper 3 + 4 + 8.
 - Exercises are picked per form with an exact subset sum (for example, 5 Daily-Life questions = a 2-question set + a 3-question set).
   - Unseen exercises are preferred, then difficulty: lower module → easier, upper → harder.
+  - Exercises tagged `hard` go first to the upper Module 2 (unseen ones before seen ones). Module 1, the lower Module 2 and the writing simulation take them last.
   - No exercise is repeated **within** a form. If a form contains exercises the user has already attempted, the start screen says so.
   - If the bank cannot fill a form, the simulation refuses to start and names the missing task types. There is no silent recycling.
 - **Routing:** `official_router_threshold = null`. The training threshold is 0.80 proportion correct, or a θ cut of 1.0 for the `irt-lite` model. The UI shows the "internal training threshold — ETS does not publish its routing cut-off" warning. The route is revealed only after the section; candidates only see "Module 1" and "Module 2".
@@ -139,7 +140,7 @@ Interruption and refresh behaviour:
 1. **Audio realism.** No recorded ETS-style audio ships with the app. Listening uses server TTS when configured, otherwise browser speech synthesis, which is clearly labelled. You can add your own recordings under `content/audio/`.
 2. **Pronunciation and prosody** are not scored. That would need forced alignment or phoneme models, which are not implemented. The phonetic layer described in the PRD is **not implemented**. Feedback is limited to word accuracy, timing (WPM) and, when available, ASR confidence.
 3. **Browser speech recognition** (the fallback when no STT key is set) works in Chrome/Edge. Chrome sends audio to Google's recognition service; configure a local OpenAI-compatible Whisper server if you need everything to stay offline.
-4. **Content volume.** There are 146 original exercises, enough for 2 full official-format tests plus drills. After that, simulations reuse previously attempted items, with a notice. Add content with `docs/CONTENT_GUIDE.md`.
+4. **Content volume.** There are 300 original exercises (100 Reading, 69 Listening, 8 Speaking, 123 Writing), enough for 2 full official-format tests plus drills. The Listening bank is the limit: Reading alone could supply 9 forms, Writing 6 and Speaking 4. After that, simulations reuse previously attempted items, with a notice. Add content with `docs/CONTENT_GUIDE.md`.
 5. **Uncalibrated difficulty.** Item difficulties and every band mapping are author estimates. Treat projections as directional until you can compare them with an official result.
 6. **Single machine, no authentication.** By design, the server listens only on `127.0.0.1`.
 7. **The PRD's "variance reduction" and per-section "expected hours" model** is implemented as a heuristic priority score. No probability P(overall ≥ target) is computed, because the data to calibrate it does not exist.
