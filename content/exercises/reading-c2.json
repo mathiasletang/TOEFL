@@ -1,0 +1,2394 @@
+{
+  "pack": {
+    "id": "reading_c2_v1",
+    "description": "C2 Reading bank — academic passages with long sentences (readability grade about 14 on average), qualified arguments and close distractors. Every distractor names its trap; every key has a reasoning chain.",
+    "copyright_policy": "Original synthetic content. No operational ETS item copied."
+  },
+  "exercises": [
+    {
+      "id": "r_c2_academic_001",
+      "section": "reading",
+      "task_type": "read_academic_passage",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard",
+        "c2_dense"
+      ],
+      "title": "The Commons Reconsidered",
+      "discipline": "Economics",
+      "passage": "That a resource open to everyone will be exhausted by everyone has seemed to many economists less a hypothesis than an inference from self-interest: each herder who adds an animal to a shared pasture captures the entire gain while bearing only a fraction of the damage. On this reasoning, which Garrett Hardin popularized in 1968, only privatization or state control could forestall ruin.\n\nElinor Ostrom's objection was not that the reasoning was invalid but that its premises were seldom satisfied. Documenting irrigation systems, fisheries and alpine meadows that communities had managed for centuries, she observed that Hardin had described not a commons but the absence of one, namely a resource to which no rules of access applied. Where users could exclude outsiders, monitor one another and impose graduated penalties, restraint proved individually rational.\n\nIt would be a mistake, however, to read her findings as a vindication of local control as such. The arrangements she catalogued were survivors, and survivors reveal little about the frequency of failure. Ostrom herself, wary of replacing one panacea with another, insisted that institutions succeed only insofar as they fit particular circumstances, a conclusion that has proved considerably easier to cite than to apply to resources, such as the atmosphere, whose users can be neither excluded nor readily observed.",
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "On what point would Ostrom and Hardin most likely have agreed?",
+          "options": [
+            "A pasture that no rules protect is liable to be overused.",
+            "Herders who share a pasture rarely act out of self-interest.",
+            "State control is needed once a pasture is open to outsiders.",
+            "Most shared pastures have historically lacked rules of access."
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "Ostrom did not find the reasoning invalid, only inapplicable where rules exist.",
+          "traps": [
+            null,
+            {
+              "trap": "reversal",
+              "why": "Both accept self-interest; Ostrom shows that rules make restraint rational."
+            },
+            {
+              "trap": "wrong_attribution",
+              "why": "This is Hardin's remedy only; Ostrom documents a third path."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Ostrom's point is that his premises were \"seldom satisfied\"."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "not that the reasoning was invalid but that its premises were seldom satisfied",
+              "step": "She accepts the logic when its premises hold."
+            },
+            {
+              "quote": "a resource to which no rules of access applied",
+              "step": "The premise is the absence of rules."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "Why does the author remark that \"survivors reveal little about the frequency of failure\"?",
+          "options": [
+            "To suggest that the communities Ostrom studied later collapsed",
+            "To show that Ostrom overlooked the limits of her own findings",
+            "To argue that communal management fails more often than it survives",
+            "To limit what can be concluded from the cases Ostrom collected"
+          ],
+          "answer_index": 3,
+          "skill": "rhetorical_function",
+          "explanation": "Studying only lasting arrangements says nothing about how many others failed.",
+          "traps": [
+            {
+              "trap": "distorted_detail",
+              "why": "They are the ones that lasted for centuries."
+            },
+            {
+              "trap": "wrong_attribution",
+              "why": "The next sentence says that she was wary of a new panacea."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "The author says the frequency is unknown, not that it is high."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "It would be a mistake, however, to read her findings as a vindication of local control as such",
+              "step": "The author is restricting the conclusion."
+            },
+            {
+              "quote": "The arrangements she catalogued were survivors",
+              "step": "The sample contains only successes."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "What does the passage imply about the atmosphere?",
+          "options": [
+            "It shows that Ostrom's conclusion about institutions was mistaken.",
+            "It could be protected if graduated penalties replaced monitoring.",
+            "It lacks conditions on which the arrangements Ostrom described relied.",
+            "It is the kind of resource that Ostrom cited in support of her view."
+          ],
+          "answer_index": 2,
+          "skill": "inference",
+          "explanation": "Exclusion and monitoring made restraint rational; neither is readily available for the atmosphere.",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "It is hard to apply her conclusion there; that does not refute it."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Penalties presuppose monitoring, and users cannot readily be observed."
+            },
+            null,
+            {
+              "trap": "distorted_detail",
+              "why": "She cited irrigation systems, fisheries and meadows."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Where users could exclude outsiders, monitor one another",
+              "step": "These are the conditions of success."
+            },
+            {
+              "quote": "whose users can be neither excluded nor readily observed",
+              "step": "The atmosphere lacks them."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "The word \"panacea\" in the passage is closest in meaning to",
+          "options": [
+            "popular theory",
+            "universal remedy",
+            "harmful policy",
+            "local arrangement"
+          ],
+          "answer_index": 1,
+          "skill": "vocabulary",
+          "explanation": "She insists that solutions must fit circumstances, so she rejects a single cure for all cases.",
+          "highlight": "panacea",
+          "traps": [
+            {
+              "trap": "true_but_irrelevant",
+              "why": "The theories were popular, but the word names a cure said to work everywhere."
+            },
+            null,
+            {
+              "trap": "reversal",
+              "why": "A panacea is supposed to help."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Local control is one candidate panacea, not the meaning of the word."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "institutions succeed only insofar as they fit particular circumstances",
+              "step": "This is the opposite of one remedy for everything."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "stem": "Which statement best expresses the main point of the passage?",
+          "options": [
+            "Shared resources can be managed collectively, but only under conditions that are not always met.",
+            "Hardin's reasoning about shared resources was invalid, as centuries of successful local management demonstrate.",
+            "Communities that monitor their members and impose graduated penalties have managed some shared resources for centuries.",
+            "Privatization and state control have both proved less effective than management by local communities."
+          ],
+          "answer_index": 0,
+          "skill": "main_idea",
+          "explanation": "The passage moves from Hardin to Ostrom's correction and then to the limits of that correction.",
+          "traps": [
+            null,
+            {
+              "trap": "reversal",
+              "why": "The passage says his reasoning was not invalid."
+            },
+            {
+              "trap": "partial_scope",
+              "why": "This leaves out the limits set in the last paragraph."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "The passage never compares their results."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "restraint proved individually rational",
+              "step": "Collective management is possible."
+            },
+            {
+              "quote": "institutions succeed only insofar as they fit particular circumstances",
+              "step": "But it is conditional."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_c2_academic_002",
+      "section": "reading",
+      "task_type": "read_academic_passage",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard",
+        "c2_dense"
+      ],
+      "title": "The Last Appearance",
+      "discipline": "Paleontology",
+      "passage": "Few inferences appear safer than that a species died out shortly after its latest known fossil was deposited. Yet because preservation is exceptional and collecting uneven, the last individual to be fossilized was almost certainly not the last to live, and the rarer the species, the longer the interval that is likely to separate the two.\n\nPhilip Signor and Jere Lipps drew out the implication in 1982. Suppose that numerous species vanished simultaneously. Their final fossils would nevertheless be scattered through the underlying strata, the abundant species persisting almost to the boundary and the scarce ones apparently disappearing well beneath it. An instantaneous catastrophe would thus present itself, to an observer who took the record at face value, as a protracted decline.\n\nThe argument was promptly enlisted by those who attributed the end-Cretaceous extinctions to an impact, since dwindling ammonite diversity had been among the principal objections to that view. When paleontologists searched the uppermost strata more intensively, several ammonites supposed to have vanished earlier did indeed turn up close to the boundary. What the effect licenses, however, is suspicion rather than reversal: that a sudden extinction can masquerade as a gradual one does not entail that every gradual pattern conceals a sudden one, and distinguishing the two requires estimating how complete the record is, not merely conceding that it is incomplete.",
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "According to the reasoning in the passage, which species would seem to vanish earliest before a sudden extinction?",
+          "options": [
+            "One whose fossils are abundant just below the boundary",
+            "One that had been declining for a long time beforehand",
+            "One whose last fossil lies in the uppermost strata",
+            "One whose individuals were few and seldom preserved"
+          ],
+          "answer_index": 3,
+          "skill": "inference",
+          "explanation": "Scarce species leave a longer gap between the last fossil and the last individual.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "Abundant species persist almost to the boundary."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "The effect needs no real decline."
+            },
+            {
+              "trap": "word_echo",
+              "why": "That species would seem to vanish last."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "the rarer the species, the longer the interval",
+              "step": "Rarity lengthens the gap."
+            },
+            {
+              "quote": "the scarce ones apparently disappearing well beneath it",
+              "step": "They seem to vanish earlier."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "What role does the renewed search for ammonites play in the passage?",
+          "options": [
+            "It establishes that an impact caused the end-Cretaceous extinctions.",
+            "It shows that intensive collecting can make the record complete.",
+            "It supplies a case in which an apparent decline was partly an artifact.",
+            "It illustrates how a gradual extinction may be mistaken for a sudden one."
+          ],
+          "answer_index": 2,
+          "skill": "rhetorical_function",
+          "explanation": "Several species thought to have vanished earlier were found close to the boundary.",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "It removes an objection; it does not prove the cause."
+            },
+            {
+              "trap": "word_echo",
+              "why": "The search was more intensive, but the record remains incomplete."
+            },
+            null,
+            {
+              "trap": "reversal",
+              "why": "The passage describes the opposite mistake."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "several ammonites supposed to have vanished earlier did indeed turn up close to the boundary",
+              "step": "Part of the decline came from poor sampling."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "Which position does the author criticize in the final sentence?",
+          "options": [
+            "Taking the fossil record at face value when species seem to decline",
+            "Treating any gradual disappearance as a sudden one in disguise",
+            "Trying to estimate how complete the fossil record really is",
+            "Conceding that the fossil record is in some respects incomplete"
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "The effect justifies doubt about gradual patterns, not the conclusion that all of them hide a catastrophe.",
+          "traps": [
+            {
+              "trap": "true_but_irrelevant",
+              "why": "That error is discussed earlier; the last sentence warns against the opposite one."
+            },
+            null,
+            {
+              "trap": "reversal",
+              "why": "The author recommends doing this."
+            },
+            {
+              "trap": "word_echo",
+              "why": "The concession is right but \"merely\" conceding is not enough."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "does not entail that every gradual pattern conceals a sudden one",
+              "step": "The overextension is rejected."
+            },
+            {
+              "quote": "suspicion rather than reversal",
+              "step": "Doubt is allowed, the opposite conclusion is not."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "The word \"licenses\" in the passage is closest in meaning to",
+          "options": [
+            "justifies",
+            "requires",
+            "certifies",
+            "conceals"
+          ],
+          "answer_index": 0,
+          "skill": "vocabulary",
+          "explanation": "The sentence says which conclusion the effect gives grounds for.",
+          "highlight": "licenses",
+          "traps": [
+            null,
+            {
+              "trap": "distorted_detail",
+              "why": "The effect permits suspicion; it does not oblige anyone to it."
+            },
+            {
+              "trap": "word_echo",
+              "why": "It echoes the official sense of a license, which does not fit an argument."
+            },
+            {
+              "trap": "wrong_referent",
+              "why": "This verb belongs to the gradual pattern later in the sentence."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "What the effect licenses, however, is suspicion rather than reversal",
+              "step": "It gives grounds for doubt but no more."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "stem": "Which finding would best support the view that a group had truly declined gradually?",
+          "options": [
+            "Its rarest species disappear from the strata well before its most common ones.",
+            "Its last known fossil lies some distance beneath the extinction boundary.",
+            "Its species are found closer to the boundary whenever collecting intensifies.",
+            "Its fossils thin out in strata where preservation is known to be nearly complete."
+          ],
+          "answer_index": 3,
+          "skill": "inference",
+          "explanation": "Only an estimate of completeness can separate a real decline from an apparent one.",
+          "traps": [
+            {
+              "trap": "word_echo",
+              "why": "A sudden extinction would leave the same pattern."
+            },
+            {
+              "trap": "true_but_irrelevant",
+              "why": "This is expected even when a species survived to the boundary."
+            },
+            {
+              "trap": "reversal",
+              "why": "This would suggest that the decline was an artifact."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "distinguishing the two requires estimating how complete the record is",
+              "step": "With a nearly complete record, thinning reflects a real decline."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_c2_academic_003",
+      "section": "reading",
+      "task_type": "read_academic_passage",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard",
+        "c2_dense"
+      ],
+      "title": "When a Measure Becomes a Target",
+      "discipline": "Sociology",
+      "passage": "Statistical indicators owe their usefulness to a correlation that nobody has an incentive to disturb. Examination results reflect what pupils have learned, and waiting times how well a hospital is run, for precisely as long as little depends on them. Once rewards are attached, those being measured discover that the indicator can be improved more cheaply than the thing it indicates, and the correlation that recommended it dissolves.\n\nThe usual examples involve deceit, but deceit is inessential. A teacher who, with complete integrity, devotes additional hours to the subjects examined will raise scores while the unexamined ones languish; no figure has been falsified, yet the scores no longer mean what they did. It is this innocence that makes the phenomenon intractable, for auditing detects fabrication and is blind to displacement.\n\nReformers commonly respond by multiplying indicators, on the assumption that what escapes one will be caught by another. The remedy is not worthless, since distorting ten measures costs more than distorting one, but it consumes the very hours whose use it is supposed to monitor. More promising, some sociologists contend, is to retain indicators while severing them from automatic consequences, thereby restoring the indifference on which their accuracy depended. Whether administrators would long continue to collect figures on which nothing hinged is a question that the proposal's advocates have been slower to address.",
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "Why, according to the passage, does an indicator lose its value once rewards depend on it?",
+          "options": [
+            "Those being measured nearly always resort to falsifying the figure.",
+            "Improving what it stands for no longer raises the figure.",
+            "Raising the figure costs less than improving what it reflects.",
+            "Administrators cease to collect the figure with sufficient care."
+          ],
+          "answer_index": 2,
+          "skill": "inference",
+          "explanation": "The indicator can be improved more cheaply than the thing it indicates.",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "The passage says deceit is inessential."
+            },
+            {
+              "trap": "reversal",
+              "why": "Real improvement would still raise it; it is just more costly."
+            },
+            null,
+            {
+              "trap": "time_shift",
+              "why": "Collection is raised only as a doubt about the later proposal."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "the indicator can be improved more cheaply than the thing it indicates",
+              "step": "The cheap route breaks the link."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "The author describes the teacher as acting \"with complete integrity\" in order to",
+          "options": [
+            "defend teachers against the charge that they falsify results",
+            "show that an indicator can be distorted without any dishonesty",
+            "suggest that examined subjects deserve the additional hours",
+            "explain why auditing succeeds where teachers are honest"
+          ],
+          "answer_index": 1,
+          "skill": "rhetorical_function",
+          "explanation": "The honest teacher proves that deceit is inessential.",
+          "traps": [
+            {
+              "trap": "word_echo",
+              "why": "The author is not answering a charge against teachers."
+            },
+            null,
+            {
+              "trap": "outside_knowledge",
+              "why": "The author makes no judgment on which subjects deserve time."
+            },
+            {
+              "trap": "reversal",
+              "why": "Auditing is blind to this case."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "deceit is inessential",
+              "step": "This is the claim being illustrated."
+            },
+            {
+              "quote": "no figure has been falsified, yet the scores no longer mean what they did",
+              "step": "The distortion occurs without fraud."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "The phrase \"the very hours whose use it is supposed to monitor\" refers to",
+          "options": [
+            "the working time of the people being measured",
+            "the time that auditors spend detecting fabrication",
+            "the waiting times recorded by hospitals",
+            "the additional hours given to examined subjects only"
+          ],
+          "answer_index": 0,
+          "skill": "reference",
+          "explanation": "Supplying ten measures takes working time away from the work itself.",
+          "traps": [
+            null,
+            {
+              "trap": "wrong_referent",
+              "why": "Auditing belongs to the previous paragraph."
+            },
+            {
+              "trap": "word_echo",
+              "why": "These are an example of an indicator, not the time consumed."
+            },
+            {
+              "trap": "partial_scope",
+              "why": "The remark covers all measured work, not only the teacher's extra lessons."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "distorting ten measures costs more than distorting one, but it consumes the very hours",
+              "step": "Multiplying indicators uses up the time of those who are monitored."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "What is the author's view of the proposal in the last paragraph?",
+          "options": [
+            "It is less useful than multiplying the number of indicators.",
+            "It would work only if administrators were themselves measured.",
+            "It rests on what is probably a mistaken account of why indicators were accurate.",
+            "It addresses the cause of the problem but is unlikely to last."
+          ],
+          "answer_index": 3,
+          "skill": "attitude",
+          "explanation": "The proposal restores indifference, yet figures without consequences may cease to be collected.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "The author calls it more promising."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "The passage never suggests this."
+            },
+            {
+              "trap": "wrong_attribution",
+              "why": "The author shares the account: accuracy depended on indifference."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "restoring the indifference on which their accuracy depended",
+              "step": "It targets the cause."
+            },
+            {
+              "quote": "Whether administrators would long continue to collect figures on which nothing hinged",
+              "step": "Its survival is doubtful."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "stem": "Which situation best illustrates what the passage calls \"displacement\"?",
+          "options": [
+            "A clinic reports waits that are shorter than those patients experienced.",
+            "A clinic stops recording waits because no reward depends on them.",
+            "A clinic shortens recorded waits by giving patients briefer consultations.",
+            "A clinic shortens waits by hiring staff and improving its procedures."
+          ],
+          "answer_index": 2,
+          "skill": "inference",
+          "explanation": "Effort moves toward what is measured at the expense of what is not, without false figures.",
+          "traps": [
+            {
+              "trap": "word_echo",
+              "why": "This is fabrication, which auditing detects."
+            },
+            {
+              "trap": "true_but_irrelevant",
+              "why": "This illustrates the doubt in the last sentence."
+            },
+            null,
+            {
+              "trap": "reversal",
+              "why": "Here the figure still reflects a real improvement."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "will raise scores while the unexamined ones languish",
+              "step": "Displacement shifts effort away from what is unmeasured."
+            },
+            {
+              "quote": "auditing detects fabrication and is blind to displacement",
+              "step": "It is distinct from false reporting."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_c2_academic_004",
+      "section": "reading",
+      "task_type": "read_academic_passage",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard",
+        "c2_dense"
+      ],
+      "title": "The Faint Young Sun",
+      "discipline": "Astronomy",
+      "passage": "Models of stellar evolution, which are among the least disputed results in astrophysics, imply that the early Sun shone with roughly 70 percent of its present intensity. A planet receiving so little radiation beneath today's atmosphere should have been frozen for the first half of its history. Yet sediments laid down in liquid water, and minerals suggesting its presence earlier still, testify that Earth was not.\n\nSince the Sun can scarcely be suspected, the discrepancy has generally been charged to the atmosphere. Carl Sagan and George Mullen, who formulated the problem in 1972, invoked ammonia, a potent greenhouse gas that turned out to be destroyed too rapidly by ultraviolet light. Carbon dioxide succeeded it as the favored candidate, and has the attraction of being self-regulating: when a planet cools, the weathering that removes the gas slows, and volcanic emissions accumulate. Ancient soils, however, appear to record concentrations below those required, although how faithfully they do so is contested.\n\nIncreasingly, then, researchers have abandoned the search for a single culprit. A darker surface with less land, some methane and moderately elevated carbon dioxide might each have contributed a share. Such composite explanations are more plausible than their predecessors and, for the same reason, harder to refute, so that the paradox now risks being dissolved by accumulation rather than resolved by evidence.",
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "Why does the author state that the Sun \"can scarcely be suspected\"?",
+          "options": [
+            "Its brightness has remained nearly constant since Earth was formed.",
+            "The models of its early brightness are considered reliable.",
+            "Sediments show that it was brighter than the models imply.",
+            "Sagan and Mullen proved that the atmosphere was responsible."
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "The models of stellar evolution are among the least disputed results in astrophysics.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "It shone at about 70 percent of its present intensity."
+            },
+            null,
+            {
+              "trap": "distorted_detail",
+              "why": "Sediments show liquid water, not solar brightness."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "They proposed ammonia, which failed."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "which are among the least disputed results in astrophysics",
+              "step": "The solar side of the paradox is secure."
+            },
+            {
+              "quote": "the discrepancy has generally been charged to the atmosphere",
+              "step": "So the explanation is sought elsewhere."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "What is said to be an advantage of the carbon dioxide explanation?",
+          "options": [
+            "The gas would build up when temperatures fell.",
+            "The gas is destroyed more slowly by volcanic activity.",
+            "The gas is removed faster by weathering in a cold climate.",
+            "The gas left a clear record in the soils of the period."
+          ],
+          "answer_index": 0,
+          "skill": "detail",
+          "explanation": "Cooling slows removal while volcanic emissions continue.",
+          "traps": [
+            null,
+            {
+              "trap": "word_echo",
+              "why": "Volcanoes emit the gas."
+            },
+            {
+              "trap": "reversal",
+              "why": "Weathering slows when a planet cools."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "The soils appear to count against it, and their record is contested."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "when a planet cools, the weathering that removes the gas slows, and volcanic emissions accumulate",
+              "step": "The gas accumulates in the cold."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "What would follow if ancient soils proved to be an unreliable record?",
+          "options": [
+            "The case for a combination of several factors would be confirmed.",
+            "Ammonia would again become the leading candidate.",
+            "The evidence for liquid water on early Earth would be weakened.",
+            "One objection to carbon dioxide would lose its force."
+          ],
+          "answer_index": 3,
+          "skill": "inference",
+          "explanation": "The soils are the reason given for doubting that there was enough carbon dioxide.",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "It would become less necessary, not confirmed."
+            },
+            {
+              "trap": "time_shift",
+              "why": "Ammonia failed because of ultraviolet light, not because of soils."
+            },
+            {
+              "trap": "wrong_referent",
+              "why": "That evidence comes from sediments and minerals."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "Ancient soils, however, appear to record concentrations below those required",
+              "step": "This is the objection."
+            },
+            {
+              "quote": "how faithfully they do so is contested",
+              "step": "It depends on the soils being reliable."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "What reservation does the author express about composite explanations?",
+          "options": [
+            "They are less plausible than explanations based on one gas.",
+            "They depend on factors that have each been ruled out separately.",
+            "What makes them credible also makes them difficult to test.",
+            "They accumulate evidence that contradicts models of the Sun."
+          ],
+          "answer_index": 2,
+          "skill": "attitude",
+          "explanation": "They are more plausible and, for the same reason, harder to refute.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "The author calls them more plausible."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "Each factor may have contributed a share."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "What accumulates is causes, and the models are not questioned."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "more plausible than their predecessors and, for the same reason, harder to refute",
+              "step": "The strength and the weakness have one source."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "stem": "What distinction does the author draw at the end of the passage?",
+          "options": [
+            "Between evidence from the atmosphere and evidence from the Sun",
+            "Between making a problem disappear and actually explaining it",
+            "Between a paradox that is real and one based on faulty models",
+            "Between older theories and those supported by better evidence"
+          ],
+          "answer_index": 1,
+          "skill": "rhetorical_function",
+          "explanation": "\"Dissolved by accumulation\" is contrasted with \"resolved by evidence\".",
+          "traps": [
+            {
+              "trap": "partial_scope",
+              "why": "This concerns the start of the second paragraph only."
+            },
+            null,
+            {
+              "trap": "outside_knowledge",
+              "why": "The author never says that the models are faulty."
+            },
+            {
+              "trap": "reversal",
+              "why": "The author worries that the newer ones lack a test."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "risks being dissolved by accumulation rather than resolved by evidence",
+              "step": "Adding causes may remove the puzzle without explaining it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_c2_academic_005",
+      "section": "reading",
+      "task_type": "read_academic_passage",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard",
+        "c2_dense"
+      ],
+      "title": "Rebuilt Every Twenty Years",
+      "discipline": "Art History",
+      "passage": "The principal shrine at Ise, in Japan, is commonly described as thirteen centuries old, though no timber in it has stood for much more than twenty years. At intervals interrupted only by civil war, an identical structure has been raised on the adjacent plot and its predecessor dismantled. To visitors schooled in European conservation, for whom authenticity resides in original fabric, the claim of antiquity can seem an amiable fiction.\n\nThe objection presupposes what it ought to establish. If what is preserved is a body of technique, transmitted because each generation of carpenters must exercise it, then an untouched building would represent not the ideal of conservation but its failure, a relic whose makers' knowledge had been permitted to lapse. Delegates meeting at Nara in 1994 accordingly declined to define authenticity by material alone and referred it to the values of the culture concerned.\n\nThat formulation has been praised for its generosity and faulted for the same quality, since a criterion elastic enough to accommodate every tradition may be unable to exclude a commercial replica. Nor is the contrast between East and West as tidy as either party finds convenient. Medieval cathedrals retain far less original stone than their admirers suppose, having been renewed piecemeal by masons whose workshops were, in effect, a slower Ise.",
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "What does the author mean by saying that the objection \"presupposes what it ought to establish\"?",
+          "options": [
+            "It assumes without evidence that the shrine has been rebuilt.",
+            "It takes for granted that age is a matter of material.",
+            "It relies on a definition that was agreed at Nara in 1994.",
+            "It ignores the original fabric that the shrine still contains."
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "Calling the claim a fiction only works if authenticity already means original fabric.",
+          "traps": [
+            {
+              "trap": "distorted_detail",
+              "why": "The rebuilding is a fact that nobody disputes."
+            },
+            null,
+            {
+              "trap": "reversal",
+              "why": "The Nara meeting declined to define authenticity by material alone."
+            },
+            {
+              "trap": "word_echo",
+              "why": "No timber has stood for much more than twenty years."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "for whom authenticity resides in original fabric",
+              "step": "This is the hidden premise."
+            },
+            {
+              "quote": "If what is preserved is a body of technique",
+              "step": "The author offers a different premise."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "From the point of view described in paragraph 2, why might an ancient building that was never altered be a failure?",
+          "options": [
+            "The skills required to build it would have been lost.",
+            "Its materials would have decayed beyond any repair.",
+            "It would no longer reflect the values of its visitors.",
+            "Its makers would have refused to transmit their knowledge."
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "Technique survives only because each generation must exercise it.",
+          "traps": [
+            null,
+            {
+              "trap": "outside_knowledge",
+              "why": "The passage does not mention decay."
+            },
+            {
+              "trap": "word_echo",
+              "why": "The values mentioned are those of the culture concerned."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "Knowledge lapses for lack of practice, not by refusal."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "transmitted because each generation of carpenters must exercise it",
+              "step": "Practice keeps the skill alive."
+            },
+            {
+              "quote": "a relic whose makers' knowledge had been permitted to lapse",
+              "step": "An unaltered building gives no occasion to practice."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "For what reason has the Nara formulation been criticized?",
+          "options": [
+            "It was too rigid to accommodate certain traditions.",
+            "It allowed commercial interests to influence its delegates.",
+            "It treated East and West as though they were the same.",
+            "It offers no clear grounds for rejecting an ordinary copy."
+          ],
+          "answer_index": 3,
+          "skill": "detail",
+          "explanation": "A criterion that accepts every tradition may not be able to exclude a commercial replica.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "It is criticized as too elastic."
+            },
+            {
+              "trap": "word_echo",
+              "why": "The word commercial applies to a replica."
+            },
+            {
+              "trap": "wrong_attribution",
+              "why": "The contrast between East and West is questioned by the author, separately."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "may be unable to exclude a commercial replica",
+              "step": "The definition excludes too little."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "Why does the author call medieval workshops \"a slower Ise\"?",
+          "options": [
+            "To suggest that European masons learned their methods from Japan",
+            "To show that cathedrals keep more original stone than is supposed",
+            "To suggest that European practice resembles what it is contrasted with",
+            "To argue that gradual repair is inferior to complete rebuilding"
+          ],
+          "answer_index": 2,
+          "skill": "rhetorical_function",
+          "explanation": "Cathedrals were also renewed over time by continuing workshops.",
+          "traps": [
+            {
+              "trap": "outside_knowledge",
+              "why": "A resemblance is described, not an influence."
+            },
+            {
+              "trap": "reversal",
+              "why": "They retain far less than their admirers suppose."
+            },
+            null,
+            {
+              "trap": "true_but_irrelevant",
+              "why": "The pace differs, but the author does not rank the two."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Nor is the contrast between East and West as tidy as either party finds convenient",
+              "step": "The contrast is being undermined."
+            },
+            {
+              "quote": "having been renewed piecemeal by masons",
+              "step": "Cathedrals too were rebuilt, only gradually."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "stem": "The word \"piecemeal\" in the passage is closest in meaning to",
+          "options": [
+            "at great cost",
+            "bit by bit",
+            "without permission",
+            "from the original pieces"
+          ],
+          "answer_index": 1,
+          "skill": "vocabulary",
+          "explanation": "The renewal was gradual, which is why it is compared to a slower Ise.",
+          "highlight": "piecemeal",
+          "traps": [
+            {
+              "trap": "outside_knowledge",
+              "why": "Cost is never mentioned."
+            },
+            null,
+            {
+              "trap": "true_but_irrelevant",
+              "why": "Nothing is said about who allowed the work."
+            },
+            {
+              "trap": "word_echo",
+              "why": "It echoes the word piece, but the stone was new."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "in effect, a slower Ise",
+              "step": "The renewal was spread over time."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_c2_academic_006",
+      "section": "reading",
+      "task_type": "read_academic_passage",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard",
+        "c2_dense"
+      ],
+      "title": "Too Many Owners",
+      "discipline": "Economics",
+      "passage": "Property rights are ordinarily defended on the ground that what belongs to nobody is squandered by everybody. That the converse might hold, and that a resource with too many owners might go unused, attracted little notice until Michael Heller, visiting Moscow in the early 1990s, wondered why shops stood empty while merchants traded from flimsy kiosks on the pavement outside them. The rights to a single shop, he found, had been distributed among so many agencies, each able to forbid its use and none able to authorize it alone, that leasing one was scarcely worth attempting.\n\nHeller and Rebecca Eisenberg later extended the analysis to biomedicine, warning that patents on fragments of genes might oblige anyone developing a drug to assemble permissions from dozens of holders, any of whom could hold out for a disproportionate share. The prediction was lucid, influential and, to judge by subsequent surveys, largely unfulfilled: few laboratories reported abandoning projects on that account.\n\nThe surveys do not quite settle the matter. Scientists frequently admitted to ignoring patents altogether, a remedy whose success depends on holders' continuing not to object, and projects never begun for fear of negotiation would leave no trace for a survey to find. A tragedy of underuse, unlike an exhausted pasture, is by its nature inconspicuous.",
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "What was the main obstacle to using the empty shops in Moscow?",
+          "options": [
+            "Many bodies had power to refuse, but none to consent alone.",
+            "Merchants preferred kiosks, which were cheaper to set up outside.",
+            "The shops belonged to nobody and had therefore been neglected.",
+            "One agency held all the rights and declined to lease them."
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "Each agency could forbid the use of a shop and none could authorize it alone.",
+          "traps": [
+            null,
+            {
+              "trap": "outside_knowledge",
+              "why": "The passage gives no such preference."
+            },
+            {
+              "trap": "reversal",
+              "why": "They had too many owners, not none."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "The rights were spread among many agencies."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "each able to forbid its use and none able to authorize it alone",
+              "step": "Vetoes were many and permission required everyone."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "How does the author regard the prediction made by Heller and Eisenberg?",
+          "options": [
+            "As confirmed by scientists who admitted to ignoring patents",
+            "As refuted by surveys whose results leave no room for doubt",
+            "As influential chiefly because it was never properly examined",
+            "As apparently mistaken, though not finally refuted"
+          ],
+          "answer_index": 3,
+          "skill": "attitude",
+          "explanation": "The prediction is called largely unfulfilled, but the surveys have gaps.",
+          "traps": [
+            {
+              "trap": "word_echo",
+              "why": "Ignoring patents explains why projects went on; it does not confirm the prediction."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "The surveys do not quite settle the matter."
+            },
+            {
+              "trap": "reversal",
+              "why": "Surveys did examine it."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "largely unfulfilled",
+              "step": "The evidence so far goes against it."
+            },
+            {
+              "quote": "The surveys do not quite settle the matter",
+              "step": "The question stays open."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "What does the author imply about the practice of ignoring patents?",
+          "options": [
+            "It shows that patents on gene fragments have lapsed.",
+            "It has led holders to demand a disproportionate share.",
+            "It works only while patent holders choose to tolerate it.",
+            "It removes the danger of underuse that Heller had described."
+          ],
+          "answer_index": 2,
+          "skill": "inference",
+          "explanation": "Its success depends on holders continuing not to object.",
+          "traps": [
+            {
+              "trap": "outside_knowledge",
+              "why": "The patents are ignored, not expired."
+            },
+            {
+              "trap": "word_echo",
+              "why": "That was the feared behavior, which few reported."
+            },
+            null,
+            {
+              "trap": "too_extreme",
+              "why": "The solution is precarious, so the danger remains."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "a remedy whose success depends on holders' continuing not to object",
+              "step": "The solution is fragile."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "Why does the author mention \"an exhausted pasture\" in the final sentence?",
+          "options": [
+            "To show that overuse causes more damage than underuse does",
+            "To contrast a loss that can be seen with one that goes unnoticed",
+            "To recall that resources with no owner tend to be neglected",
+            "To suggest that surveys would find little evidence of overuse"
+          ],
+          "answer_index": 1,
+          "skill": "rhetorical_function",
+          "explanation": "Underuse is by its nature inconspicuous, unlike a ruined pasture.",
+          "traps": [
+            {
+              "trap": "true_but_irrelevant",
+              "why": "The comparison concerns visibility, not size."
+            },
+            null,
+            {
+              "trap": "reversal",
+              "why": "Such resources are squandered by overuse, not neglected."
+            },
+            {
+              "trap": "wrong_referent",
+              "why": "It is underuse that surveys may miss."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "unlike an exhausted pasture, is by its nature inconspicuous",
+              "step": "Overuse is visible and underuse is not."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "stem": "Which evidence would best answer the doubt that the author raises about the surveys?",
+          "options": [
+            "Records of drug projects that were considered but never started",
+            "Interviews with more laboratories about projects they had abandoned",
+            "Figures showing how many gene fragments are covered by patents",
+            "Proof that some patent holders had asked for excessive payments"
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "The surveys cannot find projects that never began.",
+          "traps": [
+            null,
+            {
+              "trap": "word_echo",
+              "why": "Abandoned projects are what the surveys already covered."
+            },
+            {
+              "trap": "true_but_irrelevant",
+              "why": "The number of patents does not reveal what was never attempted."
+            },
+            {
+              "trap": "partial_scope",
+              "why": "This shows hold-outs, not the projects lost through fear of them."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "projects never begun for fear of negotiation would leave no trace for a survey to find",
+              "step": "This is the missing evidence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_c2_academic_007",
+      "section": "reading",
+      "task_type": "read_academic_passage",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard",
+        "c2_dense"
+      ],
+      "title": "The Shifting Baseline",
+      "discipline": "Ecology",
+      "passage": "Asked how the sea has changed, fishers near the end of their careers describe losses that their younger colleagues do not report, and it is tempting to put the discrepancy down to nostalgia. Daniel Pauly proposed in 1995 that the error lies rather with the young, or more exactly with everyone: each generation of scientists, no less than of fishers, adopts as its standard the abundance it encountered at the outset, and measures subsequent decline from there. Losses that preceded a career are not underestimated so much as never entered in the account.\n\nRemedies have been sought in sources that biologists were not trained to handle, among them ships' logs, tax records and restaurant menus. These extend the record, but they also displace the difficulty. A catch recorded in 1850 reflects the gear, the market and the honesty of the captain as well as the fish, and pushing the baseline back invites the question of why one should stop there, given that people had been altering coastal waters for millennia.\n\nWhat the historical evidence can supply, then, is not the true condition of the sea, to which management might aspire to return it, but a measure of how arbitrary any chosen starting point must be. That is a less comforting result than many conservationists had hoped for, though hardly a useless one.",
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "How does Pauly's proposal differ from the explanation based on nostalgia?",
+          "options": [
+            "It holds that scientists are less prone to error than fishers.",
+            "It assumes that older fishers exaggerate the early abundance.",
+            "It blames younger fishers for having caused the decline.",
+            "It takes the reports of older fishers to be broadly accurate."
+          ],
+          "answer_index": 3,
+          "skill": "inference",
+          "explanation": "Pauly locates the error with those who report no loss, not with those who do.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "Scientists are affected \"no less than\" fishers."
+            },
+            {
+              "trap": "wrong_attribution",
+              "why": "This is the nostalgia explanation."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Their error is one of perception, not of overfishing."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "it is tempting to put the discrepancy down to nostalgia",
+              "step": "Nostalgia would discredit the older fishers."
+            },
+            {
+              "quote": "the error lies rather with the young",
+              "step": "Pauly shifts the error to the others."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "What is meant by the statement that some losses were \"never entered in the account\"?",
+          "options": [
+            "They were noticed by scientists who chose not to publish them.",
+            "They were judged to be smaller than they had actually been.",
+            "They fell outside the period that observers took as their reference.",
+            "They were left out of logs by captains who lacked honesty."
+          ],
+          "answer_index": 2,
+          "skill": "inference",
+          "explanation": "Decline is measured from the start of a career, so earlier decline is invisible.",
+          "traps": [
+            {
+              "trap": "outside_knowledge",
+              "why": "Nothing suggests that they were noticed."
+            },
+            {
+              "trap": "reversal",
+              "why": "The passage says they were not so much underestimated as missed."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "The honesty of captains concerns the catch records, a later point."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "adopts as its standard the abundance it encountered at the outset",
+              "step": "This sets the reference point."
+            },
+            {
+              "quote": "Losses that preceded a career",
+              "step": "Earlier losses are missed altogether."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "Why does the author mention the gear, the market and the honesty of the captain?",
+          "options": [
+            "To explain why catches in 1850 were lower than those of today",
+            "To indicate that old catches do not measure fish numbers directly",
+            "To argue that logs are less reliable than menus or tax records",
+            "To recommend that biologists stop relying on historical sources"
+          ],
+          "answer_index": 1,
+          "skill": "rhetorical_function",
+          "explanation": "A recorded catch depends on several things besides the abundance of fish.",
+          "traps": [
+            {
+              "trap": "outside_knowledge",
+              "why": "No comparison of catch size is made."
+            },
+            null,
+            {
+              "trap": "distorted_detail",
+              "why": "The sources are not ranked."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "The author finds the evidence limited but not useless."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "reflects the gear, the market and the honesty of the captain as well as the fish",
+              "step": "The record mixes several influences."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "With which statement about restoring the sea would the author most likely agree?",
+          "options": [
+            "Any past state chosen as a goal reflects a decision, not a discovery.",
+            "The state recorded in 1850 is the most defensible goal available.",
+            "The true condition of the sea can be found if records go back far enough.",
+            "Goals are pointless, because people have always altered the sea."
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "The evidence shows how arbitrary any chosen starting point must be.",
+          "traps": [
+            null,
+            {
+              "trap": "distorted_detail",
+              "why": "The date serves only as an example of an uncertain record."
+            },
+            {
+              "trap": "reversal",
+              "why": "The author rejects the idea of a true condition."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "The result is called hardly useless."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "not the true condition of the sea",
+              "step": "History cannot reveal a natural goal."
+            },
+            {
+              "quote": "how arbitrary any chosen starting point must be",
+              "step": "A goal has to be chosen."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "stem": "The word \"displace\" in the passage is closest in meaning to",
+          "options": [
+            "bring to an end",
+            "make more serious",
+            "push further back",
+            "move elsewhere"
+          ],
+          "answer_index": 3,
+          "skill": "vocabulary",
+          "explanation": "The sources solve one problem but raise others of the same kind.",
+          "highlight": "displace",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "The difficulty remains, in another form."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "The passage does not say that the difficulty grows."
+            },
+            {
+              "trap": "word_echo",
+              "why": "It is the baseline that is pushed back."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "These extend the record, but they also displace the difficulty",
+              "step": "The problem shifts from memory to the interpretation of records."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_c2_academic_008",
+      "section": "reading",
+      "task_type": "read_academic_passage",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard",
+        "c2_dense"
+      ],
+      "title": "Does Writing Change Minds?",
+      "discipline": "Anthropology",
+      "passage": "The proposition that literacy transforms thought, and not merely its preservation, was advanced most forcefully by the anthropologist Jack Goody. A spoken statement perishes as it is uttered, whereas a written one can be set beside another and the contradiction between them noticed; lists, tables and formal logic, on his account, are less the products of reflective minds than the instruments that made such minds possible.\n\nThe thesis was awkward to test, because in most societies those who can read have also been to school. The Vai of Liberia offered an escape from the difficulty. Many Vai adults had mastered an indigenous script, acquired at home and used chiefly for letters and accounts, without any formal instruction. Examining them in the 1970s, Sylvia Scribner and Michael Cole found that literacy in the script conferred certain narrow skills, such as explaining how to combine written symbols, but none of the general advantages in abstraction or logical inference, which accompanied schooling instead.\n\nThe result is usually cited as a refutation, and of the bolder formulations it surely is. Goody, however, had been concerned with what writing makes available to a civilization over centuries, a claim that no comparison of individuals could readily overturn. Nor had a script confined to letters and accounts been put to the uses from which he expected so much.",
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "The phrase \"the difficulty\" in paragraph 2 refers to the problem of",
+          "options": [
+            "finding a society in which adults had learned to read",
+            "teaching a script to adults who had never been to school",
+            "separating the effects of reading from those of schooling",
+            "noticing contradictions between statements that are spoken"
+          ],
+          "answer_index": 2,
+          "skill": "reference",
+          "explanation": "Readers had usually been to school, so the two influences could not be told apart.",
+          "traps": [
+            {
+              "trap": "word_echo",
+              "why": "Literate adults were easy to find; unschooled ones were not."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "The adults already knew the script."
+            },
+            null,
+            {
+              "trap": "wrong_referent",
+              "why": "This belongs to Goody's argument in paragraph 1."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "in most societies those who can read have also been to school",
+              "step": "The two factors come together."
+            },
+            {
+              "quote": "without any formal instruction",
+              "step": "The Vai separated them."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "What did Scribner and Cole find about the Vai adults who knew the script?",
+          "options": [
+            "They reasoned more abstractly than adults who could not read.",
+            "They were better than others only at some specific tasks.",
+            "They were worse than others at drawing logical conclusions.",
+            "They gained as much from the script as others did from school."
+          ],
+          "answer_index": 1,
+          "skill": "detail",
+          "explanation": "The script conferred narrow skills but no general advantages.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "No general advantage in abstraction was found."
+            },
+            null,
+            {
+              "trap": "distorted_detail",
+              "why": "They had no advantage; no disadvantage is reported."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "The general advantages came with schooling only."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "literacy in the script conferred certain narrow skills",
+              "step": "The gains were specific."
+            },
+            {
+              "quote": "none of the general advantages",
+              "step": "They did not extend to reasoning in general."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "Why, according to the author, does the study fail to dispose of Goody's thesis entirely?",
+          "options": [
+            "It measured persons, whereas he was describing long-term cultural change.",
+            "It examined adults, whereas he was interested in how children learn.",
+            "It relied on a script that the Vai had borrowed from another people.",
+            "It confirmed that lists and tables make minds more reflective."
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "Goody's claim concerned a civilization over centuries.",
+          "traps": [
+            null,
+            {
+              "trap": "outside_knowledge",
+              "why": "Children are never mentioned."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "The script was indigenous."
+            },
+            {
+              "trap": "reversal",
+              "why": "It found no general advantages."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "what writing makes available to a civilization over centuries",
+              "step": "This is the scale of his claim."
+            },
+            {
+              "quote": "a claim that no comparison of individuals could readily overturn",
+              "step": "The study works on another scale."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "What does the final sentence contribute to the argument?",
+          "options": [
+            "An example of the benefits that Goody had expected from writing",
+            "A concession that Goody's bolder claims were justified after all",
+            "An explanation of why the Vai learned the script at home",
+            "A second reason for doubting that the Vai were a decisive test"
+          ],
+          "answer_index": 3,
+          "skill": "rhetorical_function",
+          "explanation": "Goody expected effects from uses such as logic and tables, not from letters and accounts.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "The script was not used in the ways he had in mind."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "The author agrees that these claims were refuted."
+            },
+            {
+              "trap": "true_but_irrelevant",
+              "why": "Where the script was learned plays no part here."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "Nor had a script confined to letters and accounts been put to the uses",
+              "step": "The word \"nor\" adds a further objection."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "stem": "Which finding would have posed the most serious challenge to the view that Goody actually held?",
+          "options": [
+            "A group of schooled adults who reasoned well but wrote very little",
+            "A second script whose users also gained only a few narrow skills",
+            "A society that developed formal logic over centuries without any writing",
+            "A society that adopted writing and never went on to develop logic"
+          ],
+          "answer_index": 2,
+          "skill": "inference",
+          "explanation": "He held that writing made such thinking possible, so logic without writing would contradict him.",
+          "traps": [
+            {
+              "trap": "true_but_irrelevant",
+              "why": "They would live in a society that has writing."
+            },
+            {
+              "trap": "word_echo",
+              "why": "This would repeat the comparison of individuals."
+            },
+            null,
+            {
+              "trap": "partial_scope",
+              "why": "Writing makes logic possible on his account; it need not produce it."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "the instruments that made such minds possible",
+              "step": "Writing is presented as a necessary condition."
+            },
+            {
+              "quote": "over centuries",
+              "step": "The claim is about societies in the long run."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_c2_academic_009",
+      "section": "reading",
+      "task_type": "read_academic_passage",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard",
+        "c2_dense"
+      ],
+      "title": "The Flood That Geology Refused",
+      "discipline": "Geology",
+      "passage": "In 1923 J Harlen Bretz proposed that the scarred basalt of eastern Washington, with its dry waterfalls and streamless canyons, had been carved within days by a flood of almost inconceivable volume. His colleagues' hostility is often recounted as a parable of dogmatism, yet it was not without foundation. Geology had established itself as a science precisely by declining to invoke catastrophes where slow causes would serve, and Bretz, by his own admission, could not say where the water had come from.\n\nA source existed, though the person best placed to reveal it did so with curious diffidence. Joseph Pardee had long argued that a glacial lake once filled the valleys of western Montana. When Bretz's hypothesis was debated in 1927, Pardee is reported to have remarked privately that he knew the origin of the flood, but he said nothing to the meeting. Not until 1940 did he describe the giant ripples, some of them fifteen meters high, that the lake's sudden drainage had left behind.\n\nBretz lived to see his interpretation accepted and, eventually, amended, for the evidence now indicates not one flood but dozens, released whenever the ice dam failed and formed anew. There is some irony in this. An event once rejected as an affront to uniformity has turned out to be, on its own scale, a recurrent process.",
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "What is the author's view of the opposition that Bretz encountered?",
+          "options": [
+            "It was a clear case of scientists defending a dogma.",
+            "It was justified, since his interpretation proved false.",
+            "It was more reasonable than the familiar story allows.",
+            "It was caused by his refusal to admit gaps in his case."
+          ],
+          "answer_index": 2,
+          "skill": "attitude",
+          "explanation": "The hostility \"was not without foundation\".",
+          "traps": [
+            {
+              "trap": "wrong_attribution",
+              "why": "This is the usual account, which the author qualifies."
+            },
+            {
+              "trap": "reversal",
+              "why": "His interpretation was accepted and then amended."
+            },
+            null,
+            {
+              "trap": "distorted_detail",
+              "why": "He admitted that he could not name a source."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "often recounted as a parable of dogmatism, yet it was not without foundation",
+              "step": "The author corrects the familiar story."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "What can be inferred about Pardee's conduct in 1927?",
+          "options": [
+            "He publicly opposed the idea that a flood had occurred.",
+            "He kept back a fact that would have helped Bretz's case.",
+            "He had not yet concluded that a glacial lake had existed.",
+            "He told the meeting about ripples that he would later describe."
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "The missing source was the weak point of the hypothesis, and Pardee believed he knew it.",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "He said nothing to the meeting."
+            },
+            null,
+            {
+              "trap": "time_shift",
+              "why": "He had long argued that it had."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "He described the ripples only in 1940."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "could not say where the water had come from",
+              "step": "This was the gap."
+            },
+            {
+              "quote": "he knew the origin of the flood, but he said nothing to the meeting",
+              "step": "Pardee could have filled it."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "The word \"diffidence\" in the passage is closest in meaning to",
+          "options": [
+            "hesitancy",
+            "indifference",
+            "hostility",
+            "curiosity"
+          ],
+          "answer_index": 0,
+          "skill": "vocabulary",
+          "explanation": "He made his remark privately and waited thirteen years to publish.",
+          "highlight": "diffidence",
+          "traps": [
+            null,
+            {
+              "trap": "word_echo",
+              "why": "The words look alike, but he was reluctant to speak, not uninterested."
+            },
+            {
+              "trap": "wrong_attribution",
+              "why": "This describes the other colleagues."
+            },
+            {
+              "trap": "true_but_irrelevant",
+              "why": "\"Curious\" here means strange and describes his reluctance."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "he said nothing to the meeting",
+              "step": "He held back."
+            },
+            {
+              "quote": "Not until 1940 did he describe the giant ripples",
+              "step": "The delay confirms his reluctance."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "Why does the author find \"some irony\" in the current interpretation?",
+          "options": [
+            "What Bretz described as slow erosion has proved to be sudden.",
+            "What critics accepted in 1927 has since been largely rejected by geologists.",
+            "What Pardee discovered is now credited entirely to Bretz.",
+            "What seemed to violate a principle now largely conforms to it."
+          ],
+          "answer_index": 3,
+          "skill": "rhetorical_function",
+          "explanation": "The floods recurred, and recurrence is what uniformity asks for.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "Bretz proposed a sudden flood from the beginning."
+            },
+            {
+              "trap": "time_shift",
+              "why": "They rejected the flood then and accept it now."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "The passage does not discuss credit."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "once rejected as an affront to uniformity",
+              "step": "It appeared to break the rule."
+            },
+            {
+              "quote": "on its own scale, a recurrent process",
+              "step": "Repetition makes it regular after all."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "stem": "In what respect did Bretz's original interpretation have to be corrected?",
+          "options": [
+            "The kind of force that had shaped the canyons",
+            "The region in which the canyons had been carved",
+            "The number of times that the event had taken place",
+            "The speed with which each flood had done its work"
+          ],
+          "answer_index": 2,
+          "skill": "inference",
+          "explanation": "The evidence indicates dozens of floods, not one.",
+          "traps": [
+            {
+              "trap": "distorted_detail",
+              "why": "Flooding is still the accepted cause."
+            },
+            {
+              "trap": "word_echo",
+              "why": "The place was never in question."
+            },
+            null,
+            {
+              "trap": "reversal",
+              "why": "The floods are still described as sudden releases."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "not one flood but dozens",
+              "step": "The count was wrong, not the cause."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_c2_academic_010",
+      "section": "reading",
+      "task_type": "read_academic_passage",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard",
+        "c2_dense"
+      ],
+      "title": "Words for Blue",
+      "discipline": "Linguistics",
+      "passage": "Russian obliges its speakers to distinguish lighter blues from darker ones, as English obliges its own to distinguish pink from red. Whether they therefore see the two more distinctly is a question that has been answered in the affirmative, dismissed as absurd and, latterly, reformulated.\n\nIn a much-discussed experiment published in 2007, participants had to decide which of two squares matched a third. Russian speakers responded faster when the shades fell on opposite sides of their lexical boundary than when they fell on the same side, although the physical difference was equal; English speakers showed no such advantage. Taken alone, the result might suggest that vocabulary had recalibrated vision. But the advantage vanished when participants had to rehearse a string of digits silently, a task that occupies verbal resources and leaves sight untouched, whereas an equally taxing spatial task did not disturb it.\n\nThe interpretation this invites is neither of the traditional ones. Language appears to participate in the judgment as it is being made, rather than having permanently altered the perception on which judgment operates. Skeptics reply that an effect measured in milliseconds, and abolished by a few digits, scarcely merits the philosophical weight it is made to bear. They may be right about the weight, but fragility is not the same as unreality, and most discriminations in ordinary life are made with one's words at one's disposal.",
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "Under which condition did Russian speakers respond faster in the experiment?",
+          "options": [
+            "When the physical difference between the shades was greater",
+            "When their language gave the two shades different names",
+            "When they rehearsed a string of digits during the task",
+            "When both shades belonged to the darker of the two blues"
+          ],
+          "answer_index": 1,
+          "skill": "detail",
+          "explanation": "The advantage appeared across the boundary between the two Russian words.",
+          "traps": [
+            {
+              "trap": "distorted_detail",
+              "why": "The physical difference was held equal."
+            },
+            null,
+            {
+              "trap": "reversal",
+              "why": "Rehearsing digits removed the advantage."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Shades on the same side brought no advantage."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "when the shades fell on opposite sides of their lexical boundary",
+              "step": "Different sides of the boundary mean different names."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "What is the significance of the spatial task in the argument?",
+          "options": [
+            "It rules out the possibility that any demanding task would do the same.",
+            "It proves that sight takes no part in matching one color with another.",
+            "It shows that Russian speakers have better spatial skills than English speakers do.",
+            "It demonstrates that the digits had interfered with vision and not with language."
+          ],
+          "answer_index": 0,
+          "skill": "rhetorical_function",
+          "explanation": "An equally taxing task that is not verbal left the advantage intact.",
+          "traps": [
+            null,
+            {
+              "trap": "too_extreme",
+              "why": "Sight is needed; the question is what else takes part."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "No such comparison is made."
+            },
+            {
+              "trap": "reversal",
+              "why": "The digits occupied verbal resources and left sight untouched."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "an equally taxing spatial task did not disturb it",
+              "step": "Difficulty alone does not remove the effect."
+            },
+            {
+              "quote": "a task that occupies verbal resources",
+              "step": "So the verbal nature of the digit task matters."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "Which conclusion does the author consider best supported by the evidence?",
+          "options": [
+            "Words have lasting effects on the way in which colors are perceived.",
+            "Words have no influence on tasks that involve looking at colors.",
+            "Words for colors develop where speakers see colors more distinctly.",
+            "Words assist the comparison of colors while it is being made."
+          ],
+          "answer_index": 3,
+          "skill": "inference",
+          "explanation": "Language participates in the judgment as it is being made.",
+          "traps": [
+            {
+              "trap": "time_shift",
+              "why": "The author rejects a permanent alteration."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "An influence was measured."
+            },
+            {
+              "trap": "reversal",
+              "why": "This turns the direction of influence around."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "Language appears to participate in the judgment as it is being made",
+              "step": "The influence is immediate."
+            },
+            {
+              "quote": "rather than having permanently altered the perception",
+              "step": "It is not lasting."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "How does the author respond to the skeptics?",
+          "options": [
+            "By accepting that the effect is too fragile to be considered real",
+            "By showing that the effect lasts longer than they had supposed",
+            "By granting part of their criticism while denying that it eliminates the effect",
+            "By defending the philosophical weight that the experiment has been given"
+          ],
+          "answer_index": 2,
+          "skill": "attitude",
+          "explanation": "They may be right about the importance claimed, but the effect exists.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "Fragility is not the same as unreality."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "The duration is not disputed."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "The author says that they may be right about the weight."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "They may be right about the weight",
+              "step": "This is the concession."
+            },
+            {
+              "quote": "fragility is not the same as unreality",
+              "step": "This is the limit of the concession."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "stem": "What does the final clause of the passage suggest?",
+          "options": [
+            "The colors that people meet in ordinary life are easier to distinguish.",
+            "The condition in which the effect appears is the usual one outside laboratories.",
+            "The effect would disappear if the experiment were repeated in ordinary life.",
+            "The digits used in the experiment resemble the demands of ordinary life."
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "In everyday life words are available, as they were when the advantage was observed.",
+          "traps": [
+            {
+              "trap": "outside_knowledge",
+              "why": "The clause is about words, not about how easy colors are."
+            },
+            null,
+            {
+              "trap": "reversal",
+              "why": "Words are normally available, so the effect should be present."
+            },
+            {
+              "trap": "word_echo",
+              "why": "The digits create the unusual condition in which words are unavailable."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "most discriminations in ordinary life are made with one's words at one's disposal",
+              "step": "The verbal resources are normally free."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_c2_academic_011",
+      "section": "reading",
+      "task_type": "read_academic_passage",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard",
+        "c2_dense"
+      ],
+      "title": "The Disappearing Peasant Revolt",
+      "discipline": "History",
+      "passage": "Historians of early modern Europe long inferred the temper of the countryside from the frequency of its uprisings, so that a province without revolts passed for a province content. The inference has the convenience of requiring only the documents that authorities chose to compile, and authorities compiled what alarmed them.\n\nJames Scott, whose fieldwork was conducted not in Europe but in a Malaysian village, supplied a reason for distrusting it. Open defiance, he argued, is the recourse of those who have either nothing to lose or some prospect of winning; everyone else delays, pilfers, feigns incomprehension and defames the powerful out of earshot. Such conduct leaves few traces, since the perpetrators have every reason for concealment and their superiors, reluctant to advertise that they are being disobeyed, frequently share it.\n\nThe argument has liberated historians to find resistance almost anywhere, which is its strength and its embarrassment. If deference may be a mask and silence a tactic, it becomes unclear what evidence could ever indicate that a population had in fact acquiesced. Several scholars now prefer to ask narrower questions, such as whether grain went missing more often in years when dues were raised, which an estate's own accounts can answer without anyone's having to pronounce on what the peasants privately felt.",
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "What weakness in the older approach does the first paragraph point out?",
+          "options": [
+            "Its sources recorded only what officials found threatening.",
+            "Its sources were compiled long after the uprisings had ended.",
+            "Its authors exaggerated the number of revolts that took place.",
+            "Its authors refused to use documents produced by authorities."
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "Authorities compiled what alarmed them, so quiet discontent went unrecorded.",
+          "traps": [
+            null,
+            {
+              "trap": "outside_knowledge",
+              "why": "Nothing is said about when they were compiled."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "The fault lies in reading calm as contentment."
+            },
+            {
+              "trap": "reversal",
+              "why": "They used only such documents."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "requiring only the documents that authorities chose to compile",
+              "step": "The sources were selected by officials."
+            },
+            {
+              "quote": "authorities compiled what alarmed them",
+              "step": "The selection favored open revolts."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "In \"frequently share it\", the word \"it\" refers to",
+          "options": [
+            "the habit of defaming the powerful",
+            "the prospect of winning a revolt",
+            "the trace that the conduct leaves",
+            "the wish for concealment"
+          ],
+          "answer_index": 3,
+          "skill": "reference",
+          "explanation": "Superiors also have a reason for concealment: they do not want to seem disobeyed.",
+          "traps": [
+            {
+              "trap": "wrong_referent",
+              "why": "The superiors are the ones defamed."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "This belongs to those who defy openly."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Few traces are left, and they are not what is shared."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "the perpetrators have every reason for concealment and their superiors",
+              "step": "The superiors share the reason for concealment."
+            },
+            {
+              "quote": "reluctant to advertise that they are being disobeyed",
+              "step": "This is their own motive for hiding it."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "Why does the author describe the influence of Scott's argument as an \"embarrassment\" as well as a strength?",
+          "options": [
+            "It rests on a village that had never known a revolt.",
+            "It has led historians to ignore uprisings altogether.",
+            "It leaves no clear way of recognizing real consent.",
+            "It shows that quiet provinces were in fact contented."
+          ],
+          "answer_index": 2,
+          "skill": "inference",
+          "explanation": "If any behavior can be read as hidden resistance, nothing could count as evidence against it.",
+          "traps": [
+            {
+              "trap": "outside_knowledge",
+              "why": "The passage says nothing about revolts there."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "They find resistance in more places; revolts are not ignored."
+            },
+            null,
+            {
+              "trap": "reversal",
+              "why": "It gives a reason to doubt this inference."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "it becomes unclear what evidence could ever indicate that a population had in fact acquiesced",
+              "step": "The claim can no longer be tested."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "The question about missing grain is mentioned as an example of an inquiry that",
+          "options": [
+            "reveals what peasants privately thought about their dues",
+            "can be pursued without making claims about motives",
+            "relies on documents that peasants wrote for themselves",
+            "proves that raising dues was the main cause of revolts"
+          ],
+          "answer_index": 1,
+          "skill": "rhetorical_function",
+          "explanation": "The accounts can answer it without anyone judging what the peasants felt.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "Its merit is that nobody has to pronounce on private feelings."
+            },
+            null,
+            {
+              "trap": "distorted_detail",
+              "why": "It uses the accounts of the estate."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "It concerns the timing of losses, not the cause of revolts."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "which an estate's own accounts can answer",
+              "step": "The evidence exists."
+            },
+            {
+              "quote": "without anyone's having to pronounce on what the peasants privately felt",
+              "step": "No claim about feelings is needed."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "stem": "According to Scott's reasoning, what would a sudden outbreak of open revolt most likely indicate?",
+          "options": [
+            "The rebels now saw a chance of success or had little to lose.",
+            "The rebels had stopped resisting in the ways that they had used before.",
+            "The rebels had until then been satisfied with the way they were treated.",
+            "The authorities had begun to conceal the disobedience that they faced."
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "Open defiance is for those with nothing to lose or some prospect of winning.",
+          "traps": [
+            null,
+            {
+              "trap": "true_but_irrelevant",
+              "why": "This may be so, but it does not explain why they rebelled openly."
+            },
+            {
+              "trap": "wrong_attribution",
+              "why": "This is the older inference that Scott rejects."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Concealment by superiors accompanies hidden resistance."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "the recourse of those who have either nothing to lose or some prospect of winning",
+              "step": "These are the two conditions of open defiance."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_c2_academic_012",
+      "section": "reading",
+      "task_type": "read_academic_passage",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard",
+        "c2_dense"
+      ],
+      "title": "Reading the Placebo",
+      "discipline": "Psychology",
+      "passage": "That patients given an inert pill often improve is beyond dispute; what the improvement demonstrates is not. Henry Beecher's celebrated estimate of 1955, according to which about a third of patients are satisfactorily relieved by placebos, was derived by observing how many got better, as though none would have done so unaided. But people tend to consult doctors, and to enter trials, when their symptoms are at their worst, and symptoms at their worst have little alternative but to subside.\n\nThe obvious corrective is a third group that receives nothing. When two Danish researchers assembled trials that included one, they found in 2001 that placebos scarcely surpassed no treatment on objective measures, and did so only modestly where patients reported their own condition, as with pain. Even that residue is ambiguous, since those who believe themselves treated may be inclined, out of courtesy, to report what they suppose is expected.\n\nIt would be premature to conclude that nothing remains. Drugs that block the body's own opioids have been shown to diminish the relief that placebos afford, which politeness could hardly account for. The defensible position is therefore an untidy one: a genuine effect, confined to certain symptoms, has been credited for decades with recoveries that were mostly the work of time.",
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "What was the flaw in the way in which Beecher obtained his estimate?",
+          "options": [
+            "He included patients who had been given an active drug by mistake.",
+            "He relied on objective measures when patients could have reported their own condition.",
+            "He selected patients whose symptoms were too mild for any improvement to be seen.",
+            "He counted as an effect of the placebo improvements that might have occurred anyway."
+          ],
+          "answer_index": 3,
+          "skill": "inference",
+          "explanation": "He observed how many got better as though none would have done so unaided.",
+          "traps": [
+            {
+              "trap": "outside_knowledge",
+              "why": "The passage mentions no such mistake."
+            },
+            {
+              "trap": "word_echo",
+              "why": "This distinction belongs to the Danish analysis."
+            },
+            {
+              "trap": "reversal",
+              "why": "Patients tend to enter trials when symptoms are at their worst."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "as though none would have done so unaided",
+              "step": "Natural recovery was ignored."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "Why does the author observe that symptoms at their worst \"have little alternative but to subside\"?",
+          "options": [
+            "To suggest that patients wait too long before they seek help",
+            "To explain why placebos work best on the most severe symptoms",
+            "To point out that improvement is likely whatever the treatment",
+            "To imply that patients exaggerate symptoms when entering trials"
+          ],
+          "answer_index": 2,
+          "skill": "inference",
+          "explanation": "From an extreme point, change is most likely to be for the better.",
+          "traps": [
+            {
+              "trap": "outside_knowledge",
+              "why": "No advice about timing is given."
+            },
+            {
+              "trap": "reversal",
+              "why": "The remark removes credit from placebos."
+            },
+            null,
+            {
+              "trap": "wrong_attribution",
+              "why": "Biased reporting is discussed later, about improvement."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "when their symptoms are at their worst",
+              "step": "Observation begins at a peak."
+            },
+            {
+              "quote": "have little alternative but to subside",
+              "step": "Improvement would follow in any case."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "What did the Danish analysis find?",
+          "options": [
+            "Placebos had a clear advantage on both objective and reported measures.",
+            "Placebos had a small advantage where results depended on what patients said.",
+            "Placebos had no advantage at all over receiving no treatment for pain.",
+            "Placebos had more effect on objective measures than on reported pain."
+          ],
+          "answer_index": 1,
+          "skill": "detail",
+          "explanation": "The advantage was modest and limited to self-reported conditions.",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "They scarcely surpassed no treatment on objective measures."
+            },
+            null,
+            {
+              "trap": "distorted_detail",
+              "why": "There was a modest advantage for reported conditions such as pain."
+            },
+            {
+              "trap": "reversal",
+              "why": "The pattern was the other way around."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "did so only modestly where patients reported their own condition",
+              "step": "The advantage was small and depended on reports."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "Why does the author bring up drugs that block the body's own opioids?",
+          "options": [
+            "To show that the relief reported has in part a physical basis",
+            "To show that placebos and opioids are equally effective against pain",
+            "To cast further doubt on the reports of patients who are being polite",
+            "To explain why objective measures failed to detect an improvement"
+          ],
+          "answer_index": 0,
+          "skill": "rhetorical_function",
+          "explanation": "Blocking the opioids reduces the relief, and politeness cannot explain that.",
+          "traps": [
+            null,
+            {
+              "trap": "too_extreme",
+              "why": "Their strength is not compared."
+            },
+            {
+              "trap": "reversal",
+              "why": "The evidence answers that doubt."
+            },
+            {
+              "trap": "true_but_irrelevant",
+              "why": "The drugs are not linked to that finding."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "have been shown to diminish the relief that placebos afford",
+              "step": "The relief depends on body chemistry."
+            },
+            {
+              "quote": "which politeness could hardly account for",
+              "step": "So it is not only biased reporting."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "stem": "Which sentence best summarizes the author's position?",
+          "options": [
+            "The placebo effect is an illusion produced by patients who wish to please.",
+            "The placebo effect is about as strong as Beecher estimated, but only for pain.",
+            "The placebo effect can be measured only in trials with an untreated group.",
+            "The placebo effect exists but has been given credit for much ordinary recovery."
+          ],
+          "answer_index": 3,
+          "skill": "main_idea",
+          "explanation": "A genuine effect has been credited with recoveries that were mostly the work of time.",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "The author says that a genuine effect remains."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "His estimate is rejected."
+            },
+            {
+              "trap": "partial_scope",
+              "why": "This is a point of method, not the conclusion."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "a genuine effect, confined to certain symptoms",
+              "step": "Something real remains."
+            },
+            {
+              "quote": "recoveries that were mostly the work of time",
+              "step": "Most of the credit was undeserved."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

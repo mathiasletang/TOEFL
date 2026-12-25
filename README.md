@@ -172,7 +172,7 @@ Everything is configured in `config/toefl-2026.json` → `internal.plan`: phases
 
 ### Traps in multiple-choice questions
 
-140 Reading and Listening exercises are tagged `hard`: 26 Reading and Listening sets annotated in the existing packs, plus a dedicated hard Reading bank (`content/exercises/reading-hard.json`: 12 academic passages with at least three deduction questions each, 12 rule-based daily-life documents, 12 dense Complete the Words paragraphs) and a hard Listening bank (78 sets, below). In every hard multiple-choice set every distractor names its trap (word echo, too extreme, reversal, partial scope, wrong attribution… 12 types, an internal taxonomy) with one line saying why it is wrong, and every answer has a 1–3 step reasoning quoting the text or script.
+152 Reading and Listening exercises are tagged `hard`: 26 Reading and Listening sets annotated in the existing packs, plus a dedicated hard Reading bank (`content/exercises/reading-hard.json`: 12 academic passages with at least three deduction questions each, 12 rule-based daily-life documents, 12 dense Complete the Words paragraphs), 12 denser C2 academic passages (`content/exercises/reading-c2.json`, ids `r_c2_academic_…`) and a hard Listening bank (78 sets, below). In every hard multiple-choice set every distractor names its trap (word echo, too extreme, reversal, partial scope, wrong attribution… 12 types, an internal taxonomy) with one line saying why it is wrong, and every answer has a 1–3 step reasoning quoting the text or script.
 
 - **Correction:** a wrong answer shows "Trap: <type>" and why that option is wrong; a right answer shows the reasoning chain.
 - **Trap profile:** Focus weaknesses shows the fall rate per trap over 30 days (falls out of the questions that offered that trap), and the traps join the error profile. Focus picks exercises that contain the traps you fall into most.
@@ -249,11 +249,11 @@ Drop a JSON file into `content/exercises/`, run `npm run validate:content`, then
 
 The same applies to the **vocabulary bank** in `content/vocab/` (2,029 original entries in 20 packs), which the Vocabulary tab uses. Its "Essentials" tier is an internal high-yield selection, not an official list. Entries removed from the files are deactivated; your review history is kept.
 
-Invalid exercises and vocabulary entries are never imported. The server logs them and the validator fails. The current bank holds 448 original exercises:
+Invalid exercises and vocabulary entries are never imported. The server logs them and the validator fails. The current bank holds 460 original exercises:
 
 | Section | Exercises | Detail |
 |---|---|---|
-| Reading | 136 | 52 Complete the Words, 48 Daily Life sets, 36 academic passages |
+| Reading | 148 | 52 Complete the Words, 48 Daily Life sets, 48 academic passages |
 | Listening | 147 | 80 Choose a Response, 29 conversations, 19 announcements, 19 academic talks |
 | Speaking | 42 | 24 Listen and Repeat sets, 18 interviews |
 | Writing | 123 | 111 Build a Sentence (80 of them `hard`), 6 emails, 6 academic discussions |
