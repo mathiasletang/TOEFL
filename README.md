@@ -182,6 +182,19 @@ Everything is configured in `config/toefl-2026.json` → `internal.plan`: phases
 
 **Grammar traps in Build a Sentence:** 80 more items are tagged `hard` (C1-C2 or C2, 39 at C2): each has two distractor chunks built on errors typical of French speakers (missing inversion after a negative adverb, indirect questions, since/for, mandative subjunctive, clefts, uncountable nouns… 18 types, an internal selection, not an ETS list), each with its trap and why, and a one-sentence rule. Placing such a chunk counts as a fall in the same trap profile and error profile, the correction shows "Trap: <type>", and Focus can pick a Build a Sentence item for a grammar trap. "Hard only" applies to Build a Sentence too. The writing simulation still takes the regular items first.
 
+### Expert space
+
+Each section has a second space, **Expert** (Practice → Regular / Expert), with 104 exercises that are longer and harder than the test on purpose: 22 Reading, 32 Listening, 32 Writing, 18 Speaking. They come on top of the regular bank, which is unchanged.
+
+| Section | What is different from the test's format |
+|---|---|
+| Reading | Passages of 350–520 words with 6 questions, half of them pairs of texts that partly disagree; rule-heavy documents to apply to new cases; paragraphs with 20 gaps |
+| Listening | Talks of 380–580 words with student objections and 6 questions; conversations and announcements with 4 questions; replies to an implied point |
+| Speaking | Sentences to repeat of up to about 46 syllables; interviews with two-part questions and 60 seconds per answer |
+| Writing | Sentences with 3 distractors and two structures combined; emails with conflicting constraints (15 min); discussions that ask you to answer the strongest objection (20 min) |
+
+Expert exercises are only opened by hand. They never enter simulations, the daily plan, shadowing or the picks of Focus weaknesses, and they do not count in the projected bands, the accuracy per task or the READY gate. Your mistakes on them still feed the error and trap profiles. Difficulty is an author estimate, not an ETS level.
+
 ### Today and progress
 
 The Today page (`/u/:user`) shows, from top to bottom:

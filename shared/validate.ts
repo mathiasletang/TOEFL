@@ -1,7 +1,7 @@
 import { deriveCtw, countWords } from "./ctw";
 import { countSyllables } from "./syllables";
 import { sentenceFromOrder } from "./scoring";
-import { ExerciseSchema, HARD_TAG, LISTENING_ONLY_TRAPS, TRAP_TASKS, TASK_SECTION, basDistractor, isHard, mcqQuestionsOf, type Exercise, type McqQuestion } from "./schema";
+import { ExerciseSchema, EXPERT_TAG, HARD_TAG, LISTENING_ONLY_TRAPS, TRAP_TASKS, TASK_SECTION, basDistractor, isExpert, isHard, mcqQuestionsOf, type Exercise, type McqQuestion } from "./schema";
 
 export interface Issue {
   id: string;
@@ -81,13 +81,15 @@ function normText(s: string): string {
 function checkTraps(ex: Exercise, source: string, err: (m: string) => void) {
   const qs = mcqQuestionsOf(ex);
   const hard = isHard(ex);
+  const annotated = hard || isExpert(ex);
+  const tag = hard ? HARD_TAG : EXPERT_TAG;
   if (hard && !(TRAP_TASKS as readonly string[]).includes(ex.task_type) && ex.task_type !== "complete_the_words")
     err(`only Complete the Words, multiple-choice Reading and Listening exercises and Build a Sentence can be tagged "${HARD_TAG}"`);
   const src = normText(source);
   for (const q of qs) {
     const label = ex.task_type === "listen_choose_response" ? "question" : q.id;
-    if (hard && !q.traps) err(`${label}: a "${HARD_TAG}" exercise needs a trap and a why for every distractor`);
-    if (hard && !q.reasoning) err(`${label}: a "${HARD_TAG}" exercise needs the reasoning of the answer`);
+    if (annotated && !q.traps) err(`${label}: a "${tag}" exercise needs a trap and a why for every distractor`);
+    if (annotated && !q.reasoning) err(`${label}: a "${tag}" exercise needs the reasoning of the answer`);
     if (q.traps) {
       const seen = new Set<string>();
       q.traps.forEach((t, i) => {
@@ -128,19 +130,78 @@ function sourceText(ex: Exercise): string {
   }
 }
 
+/** Longer format of the Expert space, per task; the regular limits (the test's format) are in checkExercise. */
+const EXPERT_LIMITS = {
+  complete_the_words: { words: [100, 160] },
+  read_in_daily_life: { words: [160, 320], questions: 4 },
+  read_academic_passage: { words: [350, 520], questions: 6 },
+  conversation: { words: [240, 420], questions: 4 },
+  announcement: { words: [120, 200], questions: 4 },
+  academic_talk: { words: [380, 580], questions: 6 },
+  write_an_email: { seconds: 900 },
+  academic_discussion: { seconds: 1200, exemplarWords: 200 },
+  take_an_interview: { seconds: 60 },
+  listen_and_repeat: { window: [8, 20] },
+  build_a_sentence: { chunks: 12, distractors: 3 },
+} as const;
+
+/** Format of an Expert exercise (the checks shared with the regular format stay in checkExercise). */
+function checkExpertFormat(ex: Exercise, err: (m: string) => void) {
+  const words = (text: string, [min, max]: readonly [number, number], what: string) => {
+    const n = countWords(text);
+    if (n < min || n > max) err(`${what} has ${n} words (Expert: ${min}–${max})`);
+  };
+  const questions = (n: number, want: number) => n !== want && err(`has ${n} questions (Expert: ${want})`);
+  if (isHard(ex)) err(`use either "${EXPERT_TAG}" or "${HARD_TAG}", not both`);
+  if (ex.difficulty !== "C2") err(`an "${EXPERT_TAG}" exercise must be C2`);
+  switch (ex.task_type) {
+    case "complete_the_words":
+      if (ex.gap_count !== 20) err("an Expert paragraph needs gap_count 20");
+      return words(ex.passage, EXPERT_LIMITS.complete_the_words.words, "passage");
+    case "read_in_daily_life":
+      questions(ex.questions.length, EXPERT_LIMITS.read_in_daily_life.questions);
+      return words(sourceText(ex), EXPERT_LIMITS.read_in_daily_life.words, "stimulus");
+    case "read_academic_passage":
+      questions(ex.questions.length, EXPERT_LIMITS.read_academic_passage.questions);
+      return words(ex.passage, EXPERT_LIMITS.read_academic_passage.words, "passage");
+    case "conversation":
+    case "announcement":
+    case "academic_talk":
+      questions(ex.questions.length, EXPERT_LIMITS[ex.task_type].questions);
+      return words(audioText(ex), EXPERT_LIMITS[ex.task_type].words, "script");
+    default:
+      return;
+  }
+}
+
+/** Number of questions of a regular set, as in the test. */
+function checkRegularCount(ex: Exercise, err: (m: string) => void) {
+  const n = "questions" in ex ? ex.questions.length : 0;
+  if (ex.task_type === "read_in_daily_life" && n > 3) err(`has ${n} questions (ETS: 2–3)`);
+  if (ex.task_type === "read_academic_passage" && n !== 5) err(`has ${n} questions (ETS: 5)`);
+  if ((ex.task_type === "conversation" || ex.task_type === "announcement") && n !== 2) err(`has ${n} questions (ETS: 2)`);
+  if (ex.task_type === "academic_talk" && n !== 4) err(`has ${n} questions (ETS: 4)`);
+  if (ex.task_type === "complete_the_words" && ex.gap_count === 20) err("20 gaps are for the Expert space only");
+  if (ex.task_type === "write_an_email" && ex.requirements.length > 4) err(`has ${ex.requirements.length} requirements (at most 4)`);
+  if (ex.task_type === "build_a_sentence" && ex.distractors.length > 2) err("at most 2 distractors");
+}
+
 function checkExercise(ex: Exercise, err: (m: string) => void, warn: (m: string) => void) {
   if (TASK_SECTION[ex.task_type] !== ex.section) err(`section "${ex.section}" does not match task type ${ex.task_type}`);
   if (ex.drill_seconds != null && (ex.drill_seconds < 20 || ex.drill_seconds > 1800))
     err(`drill_seconds ${ex.drill_seconds} outside 20–1800`);
 
   checkTraps(ex, sourceText(ex), err);
+  const expert = isExpert(ex);
+  if (expert) checkExpertFormat(ex, err);
+  else checkRegularCount(ex, err);
 
   switch (ex.task_type) {
     case "complete_the_words": {
-      const d = deriveCtw(ex.passage);
+      const d = deriveCtw(ex.passage, ex.gap_count);
       d.problems.forEach(err);
       if (ex.passage.includes("\n")) err("Complete the Words passage must be a single paragraph");
-      if (d.wordCount < 70 || d.wordCount > 100) err(`passage has ${d.wordCount} words (ETS: about 70–100)`);
+      if (!expert && (d.wordCount < 70 || d.wordCount > 100)) err(`passage has ${d.wordCount} words (ETS: about 70–100)`);
       if (countWords(d.firstSentence) < 6) warn("first (intact) sentence is very short");
       break;
     }
@@ -150,6 +211,7 @@ function checkExercise(ex: Exercise, err: (m: string) => void, warn: (m: string)
       if (s.table) s.table.rows.forEach((r, i) => r.length !== s.table!.columns.length && err(`table row ${i} has ${r.length} cells, expected ${s.table!.columns.length}`));
       const text = [s.title, s.body, ...(s.messages ?? []).map((m) => m.text), ...(s.table?.rows.flat() ?? []), s.footer, ...s.meta.map((m) => m.value)].filter(Boolean).join(" ");
       const wc = countWords(text);
+      if (expert) break;
       if (wc < 15 || wc > 170) err(`stimulus has ${wc} words (ETS: about 15–150)`);
       else if (wc > 150) warn(`stimulus has ${wc} words (ETS: about 15–150)`);
       checkQuestions(ex.questions, err, text);
@@ -157,6 +219,7 @@ function checkExercise(ex: Exercise, err: (m: string) => void, warn: (m: string)
     }
     case "read_academic_passage": {
       const wc = countWords(ex.passage);
+      if (expert) break;
       if (wc < 150 || wc > 300) err(`passage has ${wc} words (ETS: about 200)`);
       else if (wc < 170 || wc > 260) warn(`passage has ${wc} words (ETS: about 200)`);
       checkQuestions(ex.questions, err, ex.passage);
@@ -167,7 +230,7 @@ function checkExercise(ex: Exercise, err: (m: string) => void, warn: (m: string)
       const norm = ex.options.map((o) => o.trim().toLowerCase());
       if (new Set(norm).size !== 4) err("duplicate options");
       const wc = countWords(audioText(ex));
-      if (wc > 30) warn(`prompt has ${wc} words — a single utterance is expected`);
+      if (wc > (expert ? 60 : 30)) warn(`prompt has ${wc} words — a single utterance is expected`);
       break;
     }
     case "conversation": {
@@ -181,6 +244,7 @@ function checkExercise(ex: Exercise, err: (m: string) => void, warn: (m: string)
     }
     case "announcement": {
       const wc = countWords(audioText(ex));
+      if (expert) break;
       if (wc < 35 || wc > 100) err(`announcement has ${wc} words (ETS: about 40–85)`);
       else if (wc < 40 || wc > 85) warn(`announcement has ${wc} words (ETS: about 40–85)`);
       checkQuestions(ex.questions, err);
@@ -188,6 +252,7 @@ function checkExercise(ex: Exercise, err: (m: string) => void, warn: (m: string)
     }
     case "academic_talk": {
       const wc = countWords(audioText(ex));
+      if (expert) break;
       if (wc < 90 || wc > 280) err(`talk has ${wc} words (ETS: about 100–250)`);
       else if (wc < 100 || wc > 250) warn(`talk has ${wc} words (ETS: about 100–250)`);
       checkQuestions(ex.questions, err);
@@ -196,8 +261,9 @@ function checkExercise(ex: Exercise, err: (m: string) => void, warn: (m: string)
     case "listen_and_repeat": {
       ex.items.forEach((it, i) => {
         if (it.index !== i + 1) err(`item ${i + 1} has index ${it.index}`);
-        if (it.response_seconds < 8 || it.response_seconds > 12)
-          err(`item ${it.index}: response window ${it.response_seconds}s outside ETS range 8–12 s`);
+        const [min, max] = expert ? EXPERT_LIMITS.listen_and_repeat.window : [8, 12];
+        if (it.response_seconds < min || it.response_seconds > max)
+          err(`item ${it.index}: response window ${it.response_seconds}s outside ${expert ? "Expert" : "ETS"} range ${min}–${max} s`);
       });
       const syl = ex.items.map((it) => countSyllables(it.text));
       for (let i = 1; i < syl.length; i++)
@@ -205,12 +271,13 @@ function checkExercise(ex: Exercise, err: (m: string) => void, warn: (m: string)
       for (let i = 1; i < ex.items.length; i++)
         if (ex.items[i]!.response_seconds < ex.items[i - 1]!.response_seconds)
           err(`item ${i + 1} has a shorter response window than item ${i}`);
-      if (syl[6]! > 32) warn(`last item has ${syl[6]} syllables (research prototype range ≈ 6–29)`);
-      if (syl[0]! > 10) warn(`first item has ${syl[0]} syllables (expected a very short opener)`);
+      if (syl[6]! > (expert ? 48 : 32)) warn(`last item has ${syl[6]} syllables (research prototype range ≈ 6–29)`);
+      if (syl[0]! > (expert ? 20 : 10)) warn(`first item has ${syl[0]} syllables (expected a very short opener)`);
       break;
     }
     case "take_an_interview": {
-      if (ex.response_seconds !== 45) err(`response_seconds must be 45 (ETS), got ${ex.response_seconds}`);
+      const want = expert ? EXPERT_LIMITS.take_an_interview.seconds : 45;
+      if (ex.response_seconds !== want) err(`response_seconds must be ${want} (${expert ? "Expert" : "ETS"}), got ${ex.response_seconds}`);
       ex.questions.forEach((q, i) => q.index !== i + 1 && err(`question ${i + 1} has index ${q.index}`));
       const order = ["personal_experience", "preference", "general_opinion", "policy_opinion"];
       ex.questions.forEach((q, i) => q.level !== order[i] && warn(`question ${i + 1} level ${q.level}; expected progression ${order.join(" → ")}`));
@@ -219,7 +286,10 @@ function checkExercise(ex: Exercise, err: (m: string) => void, warn: (m: string)
     case "build_a_sentence": {
       const slots = ex.frame.filter((f) => f === null).length;
       if (slots !== ex.answer.length) err(`frame has ${slots} slots but answer has ${ex.answer.length} chunks`);
-      if (ex.answer.length + ex.distractors.length > 9) err("too many chunks (max 9 including distractors)");
+      const maxChunks = expert ? EXPERT_LIMITS.build_a_sentence.chunks : 9;
+      if (ex.answer.length + ex.distractors.length > maxChunks) err(`too many chunks (max ${maxChunks} including distractors)`);
+      const annotated = isHard(ex) || expert;
+      const tag = expert ? EXPERT_TAG : HARD_TAG;
       const key = (a: string[]) => [...a].sort().join("\u0000");
       for (const alt of ex.alternatives) {
         if (key(alt) !== key(ex.answer)) err(`alternative [${alt.join(" | ")}] is not a permutation of the answer chunks`);
@@ -231,12 +301,12 @@ function checkExercise(ex: Exercise, err: (m: string) => void, warn: (m: string)
       // Grammar traps: on a "hard" item every distractor names its trap and why; no trap twice; the explanation is the rule in one sentence.
       const seen = new Set<string>();
       for (const d of ds) {
-        if (isHard(ex) && (!d.trap || !d.why)) err(`distractor "${d.text}": a "${HARD_TAG}" item needs a trap and a why for every distractor`);
+        if (annotated && (!d.trap || !d.why)) err(`distractor "${d.text}": a "${tag}" item needs a trap and a why for every distractor`);
         if (d.trap && seen.has(d.trap)) err(`two distractors use the same trap "${d.trap}"`);
         if (d.trap) seen.add(d.trap);
       }
-      if (isHard(ex) && ds.length === 0) err(`a "${HARD_TAG}" item needs at least one distractor`);
-      if (isHard(ex) && (ex.explanation.trim().match(/[.!?](\s|$)/g) ?? []).length > 1) err(`a "${HARD_TAG}" item's explanation gives the rule in one sentence`);
+      if (annotated && ds.length === 0) err(`a "${tag}" item needs at least one distractor`);
+      if (annotated && (ex.explanation.trim().match(/[.!?](\s|$)/g) ?? []).length > 1) err(`a "${tag}" item's explanation gives the rule in one sentence`);
       const rebuilt = sentenceFromOrder(ex.frame, ex.answer);
       if (rebuilt !== ex.full_response.trim())
         err(`frame + answer gives "${rebuilt}" but full_response is "${ex.full_response}"`);
@@ -247,12 +317,17 @@ function checkExercise(ex: Exercise, err: (m: string) => void, warn: (m: string)
       break;
     }
     case "write_an_email": {
+      const want = expert ? EXPERT_LIMITS.write_an_email.seconds : 420;
+      if (ex.time_limit_seconds !== want) err(`time_limit_seconds must be ${want}, got ${ex.time_limit_seconds}`);
       if (countWords(ex.exemplar) < 80) warn("exemplar is short for a high-band email");
       break;
     }
     case "academic_discussion": {
+      const want = expert ? EXPERT_LIMITS.academic_discussion.seconds : 600;
+      if (ex.time_limit_seconds !== want) err(`time_limit_seconds must be ${want}, got ${ex.time_limit_seconds}`);
       const wc = countWords(ex.exemplar);
       if (wc < 100) err(`exemplar has ${wc} words; ETS says an effective response has at least 100`);
+      else if (expert && wc < EXPERT_LIMITS.academic_discussion.exemplarWords) err(`exemplar has ${wc} words (Expert: at least ${EXPERT_LIMITS.academic_discussion.exemplarWords})`);
       break;
     }
   }

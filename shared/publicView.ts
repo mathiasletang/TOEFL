@@ -5,7 +5,7 @@
  * during an attempt.
  */
 import { deriveCtw } from "./ctw";
-import { basDistractor, type AudioSegment, type Exercise, type TaskType } from "./schema";
+import { basDistractor, isExpert, type AudioSegment, type Exercise, type TaskType } from "./schema";
 
 export interface PublicMcq {
   id: string;
@@ -22,6 +22,8 @@ interface PublicBase {
   section: Exercise["section"];
   difficulty: Exercise["difficulty"];
   source_type: Exercise["source_type"];
+  /** Part of the Expert space. */
+  expert: boolean;
 }
 
 export type PublicExercise = PublicBase &
@@ -58,10 +60,10 @@ function stableShuffle(items: string[], seed: string): string[] {
 }
 
 export function toPublic(ex: Exercise): PublicExercise {
-  const base = { id: ex.id, section: ex.section, difficulty: ex.difficulty, source_type: ex.source_type };
+  const base = { id: ex.id, section: ex.section, difficulty: ex.difficulty, source_type: ex.source_type, expert: isExpert(ex) };
   switch (ex.task_type) {
     case "complete_the_words": {
-      const d = deriveCtw(ex.passage);
+      const d = deriveCtw(ex.passage, ex.gap_count);
       return {
         ...base,
         task_type: ex.task_type,

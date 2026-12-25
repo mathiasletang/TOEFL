@@ -282,7 +282,7 @@ export function latestAiScores(db: DB, attemptId: string): Record<string, { scor
 export function reviewPayload(db: DB, attempt: AttemptRecord) {
   const ex = getExercise(db, attempt.exercise_id);
   const extra: Record<string, unknown> = {};
-  if (ex?.task_type === "complete_the_words") extra.ctw = deriveCtw(ex.passage);
+  if (ex?.task_type === "complete_the_words") extra.ctw = deriveCtw(ex.passage, ex.gap_count);
   const evaluations = db
     .prepare("SELECT id, item_key, provider, model, status, rubric_score, confidence, result_json, error, created_at FROM ai_evaluations WHERE attempt_id = ? ORDER BY created_at")
     .all(attempt.id)

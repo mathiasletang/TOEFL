@@ -104,7 +104,7 @@ export function scoreExercise(
   switch (ex.task_type) {
     case "complete_the_words": {
       const r = (response ?? { gaps: [] }) as CtwResponse;
-      const d = deriveCtw(ex.passage);
+      const d = deriveCtw(ex.passage, ex.gap_count);
       const items: ItemResult[] = d.gaps.map((g, i) => {
         const typed = (r.gaps?.[i] ?? "").trim();
         const correct = isCtwGapCorrect(g, typed);

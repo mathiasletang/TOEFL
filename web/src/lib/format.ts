@@ -30,6 +30,21 @@ export const TASK_ORDER: TaskType[] = [
   "take_an_interview",
 ];
 
+/** What each task looks like in the Expert space (longer than the test; limits in shared/validate.ts). */
+export const EXPERT_HINT: Record<TaskType, string> = {
+  complete_the_words: "20 truncated words · dense paragraph",
+  read_in_daily_life: "Rules with exceptions · 4 questions",
+  read_academic_passage: "350–520 words, often two texts · 6 questions",
+  listen_choose_response: "The point is implied, never said",
+  conversation: "Goals left unstated, plans that change · 4 questions",
+  announcement: "Different rules per group · 4 questions",
+  academic_talk: "380–580 words with objections · 6 questions",
+  listen_and_repeat: "7 sentences, up to about 46 syllables",
+  take_an_interview: "4 two-part questions · 60 s each",
+  build_a_sentence: "Two structures combined · 3 extra chunks",
+  write_an_email: "Conflicting constraints · 15 min",
+  academic_discussion: "Answer the strongest objection · 20 min",
+};
 export const TASK_HINT: Record<TaskType, string> = {
   complete_the_words: "10 truncated words · exact spelling · target ≤13 s/gap",
   read_in_daily_life: "Notices, messages, schedules · 2–3 questions",

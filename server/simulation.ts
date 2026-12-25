@@ -8,7 +8,7 @@ import type { DB } from "./db";
 import { json, nowIso } from "./db";
 import { CONFIG, type Composition, type MstSection } from "../shared/config";
 import { routeModule1, type RouterConfig, type RouteDecision } from "../shared/router";
-import { exerciseB, isHard, itemCount, type Exercise, type Section, type TaskType } from "../shared/schema";
+import { exerciseB, isExpert, isHard, itemCount, type Exercise, type Section, type TaskType } from "../shared/schema";
 import { listExercises, getExercise } from "./content";
 import { submitAttempt, DEADLINE_GRACE_MS } from "./attempts";
 import { sectionEstimates, combine, userTarget, snapshot } from "./analytics";
@@ -145,7 +145,7 @@ export function simulationOutline(scope: Scope, length: Length): OutlineStep[] {
 }
 
 export function planSimulation(db: DB, userId: string, scope: Scope, length: Length): { steps: Step[]; notices: string[] } {
-  const pool = listExercises(db);
+  const pool = listExercises(db).filter((e) => !isExpert(e));
   const seen = usage(db, userId);
   const used = new Set<string>();
   const steps: Step[] = [];
@@ -184,7 +184,7 @@ export function planSimulation(db: DB, userId: string, scope: Scope, length: Len
 
 /** How many disjoint simulation forms the current bank can supply (no exercise reused inside or across forms). */
 export function sufficiency(db: DB) {
-  const pool = listExercises(db);
+  const pool = listExercises(db).filter((e) => !isExpert(e));
   const result: Record<string, { forms: number; blocker: string | null; steps: OutlineStep[] }> = {};
   const seen = new Map<string, number>();
   for (const scope of ["reading", "listening", "writing", "speaking", "full"] as Scope[])

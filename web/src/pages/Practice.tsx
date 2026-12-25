@@ -3,7 +3,7 @@ import { api } from "../lib/api";
 import { fold } from "../lib/finder";
 import { useApi } from "../lib/useApi";
 import { Link, useRouter } from "../lib/router";
-import { TASK_ORDER, TASK_HINT, SECTION_LABEL, SECTION_ORDER, pct, ago, count } from "../lib/format";
+import { TASK_ORDER, TASK_HINT, EXPERT_HINT, SECTION_LABEL, SECTION_ORDER, pct, ago, count } from "../lib/format";
 import { ExerciseRows, type ExerciseRow } from "../components/ExerciseRows";
 import { IconArrowLeft, IconArrowRight, IconShuffle, IconX, SECTION_ICON } from "../components/icons";
 import { Empty, IconBtn, SearchBox, SectionHead, SectionTiles, Tabs, Toggle, useToast } from "../components/studio";
@@ -66,6 +66,24 @@ function HardToggle({ on, set }: { on: boolean; set: (v: boolean) => void }) {
   );
 }
 
+/** The two spaces of every section: the test's format, and the Expert space (longer and harder than the test). */
+const SPACES = ["regular", "expert"] as const;
+type Space = (typeof SPACES)[number];
+const spaceFromUrl = (): Space => (new URLSearchParams(window.location.search).get("space") === "expert" ? "expert" : "regular");
+const inSpace = (space: Space) => (e: ExerciseRow) => e.expert === (space === "expert");
+
+function SpaceTabs({ space, set }: { space: Space; set: (s: Space) => void }) {
+  return <Tabs label="Space" items={SPACES} value={space} set={set} />;
+}
+
+function ExpertNote() {
+  return (
+    <p className="note !mt-0 mb-5">
+      Expert: longer texts, more questions and more time than the real test, to make you think. Nothing here enters the simulations, the daily plan or your projected bands. Your mistakes still feed Focus weaknesses.
+    </p>
+  );
+}
+
 interface Metric {
   task_type: TaskType;
   attempts: number;
@@ -82,19 +100,23 @@ export function Practice({ user }: { user: string }) {
   const [initial] = useState(() => new URLSearchParams(window.location.search));
   const [section, setSection] = useState<string | null>(() => (SECTION_ORDER as readonly string[]).find((s) => s === initial.get("section")) ?? null);
   const [view, setView] = useState<View>(initial.get("view") === "tasks" ? "tasks" : "exercises");
+  const [space, setSpace] = useState<Space>(spaceFromUrl);
   const [task, setTask] = useState("");
   const [text, setText] = useState("");
   const { data, error, reload } = useApi<ExerciseRow[]>(`/api/exercises?userId=${user}`);
   useEffect(() => {
-    const q = new URLSearchParams({ ...(section ? { section } : {}), ...(view === "tasks" ? { view } : {}) }).toString();
+    const q = new URLSearchParams({ ...(section ? { section } : {}), ...(view === "tasks" ? { view } : {}), ...(space === "expert" ? { space } : {}) }).toString();
     window.history.replaceState(null, "", window.location.pathname + (q ? `?${q}` : ""));
-  }, [section, view]);
+  }, [section, view, space]);
 
-  const counts = useMemo(() => data && data.reduce<Record<string, number>>((a, e) => ({ ...a, [e.section]: (a[e.section] ?? 0) + 1 }), {}), [data]);
+  const expert = space === "expert";
+  const hard = hardOnly && !expert; // every Expert exercise is annotated: the switch only applies to the regular space
+  const rows = useMemo(() => data?.filter(inSpace(space)) ?? null, [data, space]);
+  const counts = useMemo(() => rows && rows.reduce<Record<string, number>>((a, e) => ({ ...a, [e.section]: (a[e.section] ?? 0) + 1 }), {}), [rows]);
   const list = useMemo(() => {
     const q = fold(text);
-    return (data ?? []).filter((e) => (!section || e.section === section) && (!task || e.task_type === task) && (!hardOnly || e.hard) && (!q || fold(`${e.title} ${e.label} ${e.section} ${e.id}`).includes(q)));
-  }, [data, section, task, hardOnly, text]);
+    return (rows ?? []).filter((e) => (!section || e.section === section) && (!task || e.task_type === task) && (!hard || e.hard) && (!q || fold(`${e.title} ${e.label} ${e.section} ${e.id}`).includes(q)));
+  }, [rows, section, task, hard, text]);
   const choose = (s: string | null) => {
     setSection(s === section ? null : s);
     setTask("");
@@ -116,7 +138,10 @@ export function Practice({ user }: { user: string }) {
       <SectionTiles counts={counts} selected={section} choose={choose} />
       <div className="sectionhead between">
         <div className="line">
-          <h2>{section ? SECTION_LABEL[section] : "All exercises"}</h2>
+          <h2>
+            {section ? SECTION_LABEL[section] : "All exercises"}
+            {expert && " · Expert"}
+          </h2>
           {data && <span className="tag">{list.length}</span>}
           {section && (
             <IconBtn label="Show all sections" onClick={() => choose(null)}>
@@ -128,7 +153,9 @@ export function Practice({ user }: { user: string }) {
           <IconShuffle /> Random drill
         </button>
       </div>
+      {expert && <ExpertNote />}
       <div className="filterbar">
+        <SpaceTabs space={space} set={setSpace} />
         <Tabs label="View" items={["exercises", "tasks"] as const} value={view} set={setView} names={{ tasks: "By task" }} />
         {view === "exercises" && (
           <>
@@ -143,26 +170,26 @@ export function Practice({ user }: { user: string }) {
             </select>
           </>
         )}
-        <HardToggle on={hardOnly} set={setHardOnly} />
+        {!expert && <HardToggle on={hardOnly} set={setHardOnly} />}
       </div>
       {error ? (
         <ErrorBox error={error} onRetry={reload} />
-      ) : !data ? (
+      ) : !rows ? (
         <Spinner />
       ) : view === "tasks" ? (
-        <TaskList user={user} section={section} mode={mode} hardOnly={hardOnly} exercises={data} />
+        <TaskList user={user} section={section} mode={mode} hardOnly={hard} expert={expert} exercises={rows} />
       ) : list.length ? (
-        <ExerciseRows key={[section, hardOnly, task, text].join("/")} list={list} href={(e) => `/u/${user}/drill/${e.id}?mode=${mode}`} />
+        <ExerciseRows key={[space, section, hard, task, text].join("/")} list={list} href={(e) => `/u/${user}/drill/${e.id}?mode=${mode}`} />
       ) : (
         <Empty reset={reset}>No matching exercises</Empty>
       )}
-      {hardOnly && <p className="note">Hard only: multiple-choice and Build a Sentence exercises whose traps are all annotated, plus dense Complete the Words paragraphs. The correction names the trap you fell into.</p>}
+      {hard && <p className="note">Hard only: multiple-choice and Build a Sentence exercises whose traps are all annotated, plus dense Complete the Words paragraphs. The correction names the trap you fell into.</p>}
     </>
   );
 }
 
 /** One row per task type with the results so far; Start lets the server pick the most useful exercise. */
-function TaskList({ user, section, mode, hardOnly, exercises }: { user: string; section: string | null; mode: Mode; hardOnly: boolean; exercises: ExerciseRow[] }) {
+function TaskList({ user, section, mode, hardOnly, expert, exercises }: { user: string; section: string | null; mode: Mode; hardOnly: boolean; expert: boolean; exercises: ExerciseRow[] }) {
   const { data, error } = useApi<{ metrics: Metric[] }>(`/api/users/${user}/progress`);
   const metric = new Map((data?.metrics ?? []).map((m) => [m.task_type, m]));
   return (
@@ -178,14 +205,16 @@ function TaskList({ user, section, mode, hardOnly, exercises }: { user: string; 
               <span className="glyph">
                 <Icon size={19} />
               </span>
-              <Link to={`/u/${user}/practice/${t}`} className="grow hover:underline">
+              <Link to={`/u/${user}/practice/${t}${expert ? "?space=expert" : ""}`} className="grow hover:underline">
                 <b>{TASK_LABEL[t]}</b>
-                <small>{TASK_HINT[t]}</small>
+                <small>{(expert ? EXPERT_HINT : TASK_HINT)[t]}</small>
                 <small>
-                  {count(n, hardOnly ? "hard exercise" : "exercise")} · {m?.attempts ? `${m.attempts} done · recent ${pct(m.recent_accuracy)} · ${ago(m.last_practiced)}` : "not practised yet"}
+                  {expert
+                    ? `${count(n, "expert exercise")} · ${exercises.filter((e) => e.task_type === t && e.attempts).length} tried`
+                    : `${count(n, hardOnly ? "hard exercise" : "exercise")} · ${m?.attempts ? `${m.attempts} done · recent ${pct(m.recent_accuracy)} · ${ago(m.last_practiced)}` : "not practised yet"}`}
                 </small>
               </Link>
-              <NextButton user={user} task={t} mode={mode} hard={hardOnly} disabled={!n} />
+              <NextButton user={user} task={t} mode={mode} hard={hardOnly} expert={expert} disabled={!n} />
             </div>
           );
         })}
@@ -194,7 +223,7 @@ function TaskList({ user, section, mode, hardOnly, exercises }: { user: string; 
   );
 }
 
-function NextButton({ user, task, mode, hard, disabled, primary }: { user: string; task: TaskType; mode: Mode; hard: boolean; disabled?: boolean; primary?: boolean }) {
+function NextButton({ user, task, mode, hard, expert, disabled, primary }: { user: string; task: TaskType; mode: Mode; hard: boolean; expert: boolean; disabled?: boolean; primary?: boolean }) {
   const [busy, setBusy] = useState(false);
   const { navigate } = useRouter();
   const toast = useToast();
@@ -207,7 +236,7 @@ function NextButton({ user, task, mode, hard, disabled, primary }: { user: strin
       onClick={async () => {
         setBusy(true);
         try {
-          const r = await api.get<{ exercise_id: string | null }>(`/api/users/${user}/next?taskType=${task}${hard ? "&hard=1" : ""}`);
+          const r = await api.get<{ exercise_id: string | null }>(`/api/users/${user}/next?taskType=${task}${hard ? "&hard=1" : ""}${expert ? "&expert=1" : ""}`);
           if (r.exercise_id) return navigate(`/u/${user}/drill/${r.exercise_id}?mode=${mode}`);
           toast("No exercise available for this task.");
         } catch (e) {
@@ -224,16 +253,23 @@ function NextButton({ user, task, mode, hard, disabled, primary }: { user: strin
 export function PracticeTask({ user, task }: { user: string; task: string }) {
   const [mode, setMode] = useMode();
   const [hardOnly, setHardOnly] = useHardOnly();
+  const [space, setSpace] = useState<Space>(spaceFromUrl);
   const [text, setText] = useState("");
   const { data, error, reload } = useApi<ExerciseRow[]>(`/api/exercises?taskType=${task}&userId=${user}`);
   const label = TASK_LABEL[task as TaskType] ?? task;
-  const list = (data ?? []).filter((e) => (!hardOnly || e.hard) && fold(`${e.title} ${e.id}`).includes(fold(text)));
+  const expert = space === "expert";
+  const hard = hardOnly && !expert;
+  useEffect(() => {
+    window.history.replaceState(null, "", window.location.pathname + (expert ? "?space=expert" : ""));
+  }, [expert]);
+  const rows = (data ?? []).filter(inSpace(space));
+  const list = rows.filter((e) => (!hard || e.hard) && fold(`${e.title} ${e.id}`).includes(fold(text)));
   return (
     <>
-      <Link to={`/u/${user}/practice${TASK_SECTION[task as TaskType] ? `?section=${TASK_SECTION[task as TaskType]}` : ""}`} className="textlink mb-4">
+      <Link to={`/u/${user}/practice?${new URLSearchParams({ ...(TASK_SECTION[task as TaskType] ? { section: TASK_SECTION[task as TaskType] } : {}), ...(expert ? { space } : {}) })}`} className="textlink mb-4">
         <IconArrowLeft size={16} /> All exercises
       </Link>
-      <PageTitle title={label} sub={TASK_HINT[task as TaskType]} right={<ModeToggle mode={mode} setMode={setMode} />} />
+      <PageTitle title={label} sub={(expert ? EXPERT_HINT : TASK_HINT)[task as TaskType]} right={<ModeToggle mode={mode} setMode={setMode} />} />
       <p className="note !-mt-4 mb-6">{MODE_TEXT[mode]}</p>
       {error ? (
         <ErrorBox error={error} onRetry={reload} />
@@ -241,15 +277,17 @@ export function PracticeTask({ user, task }: { user: string; task: string }) {
         <Spinner />
       ) : (
         <>
-          <SectionHead title="Exercises" tag={list.length}>
-            <NextButton user={user} task={task as TaskType} mode={mode} hard={hardOnly} disabled={!list.length} primary />
+          <SectionHead title={expert ? "Expert exercises" : "Exercises"} tag={list.length}>
+            <NextButton user={user} task={task as TaskType} mode={mode} hard={hard} expert={expert} disabled={!list.length} primary />
           </SectionHead>
+          {expert && <ExpertNote />}
           <div className="filterbar">
+            <SpaceTabs space={space} set={setSpace} />
             <SearchBox label="Search exercises" value={text} set={setText} />
-            <HardToggle on={hardOnly} set={setHardOnly} />
+            {!expert && <HardToggle on={hardOnly} set={setHardOnly} />}
           </div>
           {list.length ? (
-            <ExerciseRows key={`${hardOnly}/${text}`} list={list} href={(e) => `/u/${user}/drill/${e.id}?mode=${mode}`} />
+            <ExerciseRows key={`${space}/${hard}/${text}`} list={list} href={(e) => `/u/${user}/drill/${e.id}?mode=${mode}`} />
           ) : (
             <Empty
               reset={() => {
@@ -257,7 +295,7 @@ export function PracticeTask({ user, task }: { user: string; task: string }) {
                 setHardOnly(false);
               }}
             >
-              {hardOnly && !data.some((e) => e.hard) ? "No exercise of this task is tagged hard" : "No matching exercises"}
+              {hard && !rows.some((e) => e.hard) ? "No exercise of this task is tagged hard" : "No matching exercises"}
             </Empty>
           )}
         </>

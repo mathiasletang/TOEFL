@@ -133,6 +133,26 @@ Before adding hard items, run three checks by hand: list every grammatical order
 
 When a learner places an annotated distractor, the attempt records its trap: it counts in the trap profile and the error profile exactly like a multiple-choice trap, and the correction shows "Trap: <type>" with the why.
 
+## Expert space
+
+An exercise tagged `"expert"` belongs to the Expert space of its section (files `content/exercises/*-expert.json`). It is longer and harder than the test on purpose, so it has its own limits:
+
+| Task | Expert format |
+|---|---|
+| complete_the_words | 100–160 words, `"gap_count": 20` |
+| read_in_daily_life | 160–320 words, 4 questions |
+| read_academic_passage | 350–520 words, 6 questions |
+| conversation | 240–420 words, 4 questions |
+| announcement | 120–200 words, 4 questions |
+| academic_talk | 380–580 words, 6 questions |
+| listen_and_repeat | response windows of 8–20 s |
+| take_an_interview | `response_seconds: 60` |
+| build_a_sentence | up to 12 chunks, 3 of them distractors |
+| write_an_email | `time_limit_seconds: 900`, up to 5 requirements |
+| academic_discussion | `time_limit_seconds: 1200`, exemplar of at least 200 words |
+
+Rules: `difficulty` is `C2`; never combine the tag with `"hard"`; traps and reasoning are required as on a hard exercise; set `drill_seconds` for a realistic limit. Hard means holding several positions or conditions at once, not obscure words or ambiguity: every distractor fails on one precise point, and the key must be provable from the text. Before committing, have someone who has not seen the keys answer every question. `tests/expert.test.ts` checks the volumes, the key length and that the space stays out of simulations, the plan and the projections.
+
 ## Recorded audio (optional)
 
 Put audio files at `content/audio/<exercise id>/<key>.mp3`. `.wav`, `.ogg` and `.webm` also work. The keys are:

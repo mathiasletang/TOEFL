@@ -1,0 +1,3276 @@
+{
+ "pack": {
+  "id": "reading_expert_v1",
+  "description": "Expert Reading space: long paired and single academic texts, rule-heavy documents applied to new cases, and dense Complete the Words paragraphs with 20 gaps. Longer and harder than the test on purpose.",
+  "copyright_policy": "Original content. No operational ETS item copied."
+ },
+ "exercises": [
+  {
+   "id": "r_expert_academic_001",
+   "section": "reading",
+   "task_type": "read_academic_passage",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 900,
+   "title": "Rising Wages, Shrinking Soldiers",
+   "discipline": "Economic History",
+   "passage": "Text 1\n\nFor those who believe that industrialization enriched ordinary people almost from the start, the muster rolls of nineteenth-century armies are an embarrassment. In both Britain and the United States, the average height of recruits born in the second quarter of the century fell by a measurable margin in decades when, according to the most careful reconstructions, the purchasing power of wages was holding steady or rising. Adult height is governed largely by nutrition and disease in childhood; it records, in effect, what reached the child rather than what was paid to the father. A wage may buy more bread and yet fail to make up for fouled water and crowded lodgings, since no household can purchase by itself the sanitation its street lacks. That the two series part company is therefore no contradiction to be resolved in favor of one of them: they measure different things, and the divergence is itself the finding. Wage historians were right about incomes; they were wrong only in supposing that incomes settled the question of welfare.\n\nText 2\n\nNothing in the argument that height reflects childhood conditions need be disputed, nor the point that a wage index is silent about sewers. What should be disputed is the tacit premise that the men who were measured stood in a constant relation to the men who were not. Both armies were filled overwhelmingly by volunteers, and a man volunteers in the light of what else he might do. When civilian work pays badly, the barracks attract a broad cross-section of the young; when it pays well, and pays tall, strong men especially well, the army is left with those whom other employers have passed over. A shrinking recruit is thus precisely what one would expect to see in a prospering economy even if the population at large had not lost a centimeter. This does not show that the population kept its height. It shows that the rolls, taken alone, would look much the same whether it had or not. Minimum-height requirements, which are often raised at this point and for which statisticians have devised respectable corrections, are another matter: they cut off the bottom of the sample, whereas the distortion at issue arises from who declines to come at all. The remedy lies in populations that had no choice about being measured, and in several countries that conscripted their young men the decline is indeed fainter or absent. Such countries, admittedly, differed from Britain and the United States in more than their methods of recruitment, and I would not rest the case on them.",
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "Which claim do the authors of both texts accept?",
+     "options": [
+      "The average person grew shorter in the decades under discussion.",
+      "Recruits can be treated as a fair sample of the men of their generation.",
+      "Wage figures alone cannot reveal the health conditions of the time.",
+      "The evidence that wages kept their purchasing power should be distrusted."
+     ],
+     "answer_index": 2,
+     "skill": "inference",
+     "explanation": "Text 1 says incomes did not settle the question of welfare, and Text 2 grants that a wage index is silent about sewers.",
+     "traps": [
+      {
+       "trap": "wrong_attribution",
+       "why": "Only Text 1 holds this; Text 2 says the rolls would look the same whether or not it was so."
+      },
+      {
+       "trap": "reversal",
+       "why": "This is the \"tacit premise\" that Text 2 disputes."
+      },
+      null,
+      {
+       "trap": "word_echo",
+       "why": "Purchasing power is mentioned, but both arguments take steady or rising wages for granted."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "no household can purchase by itself the sanitation its street lacks",
+       "step": "Text 1: a wage does not reveal the state of the street."
+      },
+      {
+       "quote": "nor the point that a wage index is silent about sewers",
+       "step": "Text 2 explicitly declines to dispute that point."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "How would the author of Text 2 most likely respond to the statement in Text 1 that \"the divergence is itself the finding\"?",
+     "options": [
+      "It might come from who enlisted, so no conclusion about welfare follows yet.",
+      "It might vanish if the wages of the period were reconstructed with more care.",
+      "It might result from the minimum heights that recruits were required to reach.",
+      "It proves that the health of the population did not decline after all."
+     ],
+     "answer_index": 0,
+     "skill": "inference",
+     "explanation": "For Text 2, rising wages alone could change the make-up of the army, so the gap between the two series need not say anything about living conditions.",
+     "traps": [
+      null,
+      {
+       "trap": "reversal",
+       "why": "Text 2 needs wages to have risen: prosperity is what would have emptied the barracks of tall men."
+      },
+      {
+       "trap": "word_echo",
+       "why": "Text 2 mentions these requirements only to say that they are \"another matter\"."
+      },
+      {
+       "trap": "too_extreme",
+       "why": "Text 2 says expressly that its argument \"does not show that the population kept its height\"."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "the army is left with those whom other employers have passed over",
+       "step": "Prosperity changes who enlists."
+      },
+      {
+       "quote": "the rolls, taken alone, would look much the same whether it had or not",
+       "step": "So the divergence cannot yet be read as a fact about welfare."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "Why does the author of Text 2 bring up minimum-height requirements?",
+     "options": [
+      "To add a second reason for distrusting the averages taken from the rolls",
+      "To set aside a problem that is easily confused with the one being raised",
+      "To concede that statisticians have already removed the distortion at issue",
+      "To explain why the army recruited fewer tall men as civilian pay improved"
+     ],
+     "answer_index": 1,
+     "skill": "rhetorical_function",
+     "explanation": "The requirements truncate the sample at the bottom, whereas the author's concern is the men who never came forward.",
+     "traps": [
+      {
+       "trap": "reversal",
+       "why": "Respectable corrections exist for this problem, so it is dismissed, not added to the case."
+      },
+      null,
+      {
+       "trap": "wrong_referent",
+       "why": "The corrections deal with the cut-off at the bottom, not with the men who stayed away."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "Tall men stayed away because of better-paid work; a minimum height excludes short men."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "are another matter: they cut off the bottom of the sample",
+       "step": "The author separates this familiar problem from the argument."
+      },
+      {
+       "quote": "whereas the distortion at issue arises from who declines to come at all",
+       "step": "The real problem lies elsewhere."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "Which finding would do most to defend Text 1 against the objection in Text 2?",
+     "options": [
+      "Where wages rose fastest, the height of the men who enlisted fell by the widest margin.",
+      "Where most recruits had grown up, drinking water had become noticeably more polluted.",
+      "When the figures are corrected for minimum-height rules, the fall in height is still visible.",
+      "Where British towns had to measure all their young men, the same birth years show the same fall."
+     ],
+     "answer_index": 3,
+     "skill": "inference",
+     "explanation": "The objection concerns men who chose whether to be measured; a fall among British men who had no such choice would escape it.",
+     "traps": [
+      {
+       "trap": "reversal",
+       "why": "This is what Text 2 predicts: the better civilian pay is, the fewer tall men enlist."
+      },
+      {
+       "trap": "partial_scope",
+       "why": "It fits Text 1's mechanism, but it leaves open whether the recruits were typical."
+      },
+      {
+       "trap": "true_but_irrelevant",
+       "why": "Text 2 already treats these rules as a separate matter."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "The remedy lies in populations that had no choice about being measured",
+       "step": "Text 2 itself names the evidence that would escape its objection."
+      },
+      {
+       "quote": "the distortion at issue arises from who declines to come at all",
+       "step": "If nobody can decline, the distortion disappears and the fall must be real."
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "stem": "Suppose it were shown that well-paid civilian work drew men away from the army without regard to their height or strength. What would follow?",
+     "options": [
+      "Rising wages would no longer account for the falling height of recruits.",
+      "Rising wages would be shown to have improved the health of children.",
+      "The fall in height would have to be explained by minimum-height rules.",
+      "The rolls would have to be rejected as a record of recruits' height."
+     ],
+     "answer_index": 0,
+     "skill": "inference",
+     "explanation": "Text 2's mechanism depends on tall, strong men being especially well paid elsewhere; without that, prosperity makes the army smaller but not shorter.",
+     "traps": [
+      null,
+      {
+       "trap": "true_but_irrelevant",
+       "why": "Who left for civilian work says nothing about childhood conditions."
+      },
+      {
+       "trap": "word_echo",
+       "why": "A minimum height keeps short men out; nothing suggests that it would lower the average."
+      },
+      {
+       "trap": "too_extreme",
+       "why": "The rolls would become more representative, not useless."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "pays tall, strong men especially well",
+       "step": "The mechanism requires employers to favor the tall and strong."
+      },
+      {
+       "quote": "the army is left with those whom other employers have passed over",
+       "step": "If employers did not select by build, those left would be no shorter than the rest."
+      }
+     ]
+    },
+    {
+     "id": "q6",
+     "stem": "How does the author of Text 2 regard the evidence from countries with conscription?",
+     "options": [
+      "It settles the matter, since those men could not refuse to be measured.",
+      "It should be left aside, since those countries were too unlike the other two.",
+      "It shows that conscription protected the health of young men.",
+      "It points in the expected direction but is not decisive."
+     ],
+     "answer_index": 3,
+     "skill": "attitude",
+     "explanation": "The fainter decline supports the argument, but these countries differed in other ways as well.",
+     "traps": [
+      {
+       "trap": "too_extreme",
+       "why": "The author would \"not rest the case\" on it."
+      },
+      {
+       "trap": "reversal",
+       "why": "The author says that the remedy lies there and reports a decline that is \"indeed fainter or absent\"."
+      },
+      {
+       "trap": "outside_knowledge",
+       "why": "Conscription matters here only because it removes the choice of being measured."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "the decline is indeed fainter or absent",
+       "step": "\"Indeed\" marks the evidence as confirming the argument."
+      },
+      {
+       "quote": "I would not rest the case on them",
+       "step": "Because the countries differed in other respects, the support is limited."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r_expert_academic_002",
+   "section": "reading",
+   "task_type": "read_academic_passage",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 900,
+   "title": "What the Chimpanzee Knows",
+   "discipline": "Comparative Psychology",
+   "passage": "When a low-ranking chimpanzee competes with a dominant one for food, it will usually go for the piece that its rival cannot see. The experiments that established this, around the year 2000, were greeted as evidence that the animal grasps what another individual sees, and thus possesses at least the rudiments of a theory of mind. A skeptical school replied that the chimpanzee need grasp nothing of the kind. An animal that has learned that rivals move toward food to which their eyes have been turned, and not otherwise, would choose in exactly the same way; it would be reading behavior, not minds.\n\nThe reply has often been treated as a plea for caution, to be met by accumulating further experiments of the same design. That misses its force. The skeptics' point is not that the evidence is thin but that it is of the wrong sort. Whoever attributes sight to a rival must do so on the basis of something observable, such as the direction of its gaze or the position of a barrier; and whatever the cue may be, a rule that links it directly to the rival's next move will predict what the mind reader predicts. More animals and smaller margins of error, welcome though they are for other reasons, leave the two accounts precisely level.\n\nIt was, to its credit, the skeptical camp that saw what would separate them. Let the animal wear, for the first time, two visors that look alike except in color, one of which turns out to be opaque from within; then confront it with a rival wearing one of them. Nothing in the past conduct of rivals can tell the animal which visor matters, because it has never seen a rival in either. Only its own experience of not seeing could tell it, provided that it takes others to see, or fail to see, as it does itself. Versions of this test have since been run, and great apes have, on the whole, passed them.\n\nDoes that settle the matter? In one respect it does: the claim that apes merely match cues to movements they have already observed is no longer tenable in its original form. Yet some skeptics now suggest that the ape extends to others a rule about itself, such as \"with this on, one cannot get at things,\" without representing anybody's sight. The suggestion is coherent, and I know of no result that excludes it. But the original objection drew its strength from being simpler than the hypothesis it opposed; a rule that is formed in one's own case, transferred to another body and applied to situations never observed is scarcely more economical than the notion of seeing that it was meant to render unnecessary. An explanation that survives by acquiring, one by one, the powers of its rival has not been refuted, but it has less and less claim to be preferred.",
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "According to the author, why would repeating the early experiments on a larger scale not answer the skeptics?",
+     "options": [
+      "The early results had already been accepted as reliable by both sides.",
+      "The number of animals would still be too small to exclude chance.",
+      "Any result that suited one side would suit the other equally well.",
+      "The animals would learn in the course of the tests how rivals behave."
+     ],
+     "answer_index": 2,
+     "skill": "inference",
+     "explanation": "A rule linking cues to movements predicts whatever a mind reader would predict, so more data of the same kind cannot separate the two.",
+     "traps": [
+      {
+       "trap": "outside_knowledge",
+       "why": "The passage never says that the skeptics accepted them; the problem lies in what the results can show."
+      },
+      {
+       "trap": "reversal",
+       "why": "The skeptics' point is \"not that the evidence is thin\"."
+      },
+      null,
+      {
+       "trap": "word_echo",
+       "why": "Learning from rivals is the skeptics' account of the animals' past, not a flaw in repeating the tests."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "The skeptics' point is not that the evidence is thin but that it is of the wrong sort",
+       "step": "Quantity is not the issue."
+      },
+      {
+       "quote": "a rule that links it directly to the rival's next move will predict what the mind reader predicts",
+       "step": "Both accounts expect the same results."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "Why does it matter that the animal has never seen a rival wearing either visor?",
+     "options": [
+      "It could not know from its own experience which visor was the opaque one.",
+      "It could not have learned a rule from what rivals in visors had done.",
+      "It could not use the direction of the rival's gaze to predict its next move.",
+      "It could not assume that rivals see, or fail to see, in the way it does."
+     ],
+     "answer_index": 1,
+     "skill": "inference",
+     "explanation": "Novelty removes any observed link between a visor and a rival's behavior, so a behavior reader would have nothing to go on.",
+     "traps": [
+      {
+       "trap": "reversal",
+       "why": "It has worn both; its own experience is exactly what it can rely on."
+      },
+      null,
+      {
+       "trap": "true_but_irrelevant",
+       "why": "A visor may hide the eyes, but that would be so however familiar it was."
+      },
+      {
+       "trap": "wrong_referent",
+       "why": "That assumption is what success in the test would reveal, not what novelty prevents."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "Nothing in the past conduct of rivals can tell the animal which visor matters",
+       "step": "The skeptics' original mechanism needs past observations."
+      },
+      {
+       "quote": "because it has never seen a rival in either",
+       "step": "Novelty guarantees that there are none."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "Which result would favor the revised suggestion of the skeptics over the view that apes understand seeing?",
+     "options": [
+      "Apes that have never worn the visors fail to predict what a rival in either one will do.",
+      "Apes expect a rival behind a screen to miss food, just as one in the opaque visor does.",
+      "Apes expect a rival in the opaque visor to miss even food that it is already touching.",
+      "Apes choose correctly less often when the rival in the visor ranks below them."
+     ],
+     "answer_index": 2,
+     "skill": "inference",
+     "explanation": "An ape that understood sight would know that touch can replace it; an ape that followed the rule \"with this on, one cannot get at things\" would not.",
+     "traps": [
+      {
+       "trap": "true_but_irrelevant",
+       "why": "Both views require the ape's own experience, so both predict this failure."
+      },
+      {
+       "trap": "reversal",
+       "why": "Treating two different obstacles to sight alike suggests a grasp of seeing itself."
+      },
+      null,
+      {
+       "trap": "distorted_detail",
+       "why": "Rank affects motivation; it does not separate the two explanations."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "\"with this on, one cannot get at things,\" without representing anybody's sight",
+       "step": "The revised rule links the visor to failure in general, not to blindness."
+      },
+      {
+       "quote": "it takes others to see, or fail to see, as it does itself",
+       "step": "The rival view ties the failure to sight, so touch should make a difference."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "In paragraph 4, the word \"economical\" is closest in meaning to",
+     "options": [
+      "inexpensive to put to the test",
+      "brief in the way it is stated",
+      "careful not to overstate results",
+      "sparing in what it assumes"
+     ],
+     "answer_index": 3,
+     "skill": "vocabulary",
+     "explanation": "The author contrasts the revised rule with an objection whose strength was \"being simpler\", that is, supposing less.",
+     "highlight": "economical",
+     "traps": [
+      {
+       "trap": "outside_knowledge",
+       "why": "This is the everyday sense, linked to cost; the comparison is with something \"simpler\"."
+      },
+      {
+       "trap": "word_echo",
+       "why": "The issue is the powers granted to the ape, not the length of the statement."
+      },
+      {
+       "trap": "true_but_irrelevant",
+       "why": "The passage compares how much each account supposes, not how cautiously it is reported."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "the original objection drew its strength from being simpler than the hypothesis it opposed",
+       "step": "The quality at stake is simplicity."
+      },
+      {
+       "quote": "a rule that is formed in one's own case, transferred to another body and applied to situations never observed",
+       "step": "The revised rule supposes so many abilities that it is no longer simple."
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "stem": "What is the author's final assessment of the skeptics' revised explanation?",
+     "options": [
+      "It remains possible but has lost its main advantage.",
+      "It is incoherent, since it borrows the powers of its rival.",
+      "It should be preferred until some result excludes it.",
+      "It merely restates the claim that the visor tests defeated."
+     ],
+     "answer_index": 0,
+     "skill": "attitude",
+     "explanation": "It has not been refuted, but it is hardly simpler than the view it opposes.",
+     "traps": [
+      null,
+      {
+       "trap": "reversal",
+       "why": "The author calls the suggestion \"coherent\"."
+      },
+      {
+       "trap": "too_extreme",
+       "why": "No result excludes it, yet it has \"less and less claim to be preferred\"."
+      },
+      {
+       "trap": "time_shift",
+       "why": "The original claim is untenable; the revised one is new and has not been excluded."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "I know of no result that excludes it",
+       "step": "It is still possible."
+      },
+      {
+       "quote": "has not been refuted, but it has less and less claim to be preferred",
+       "step": "Its former strength, simplicity, has gone."
+      }
+     ]
+    },
+    {
+     "id": "q6",
+     "stem": "Which situation most resembles what the author says has happened to the skeptics' explanation?",
+     "options": [
+      "Two maps of a city agree on every street, so that travelers simply choose the lighter one.",
+      "A budget airline adds one service after another until it costs as much as those it undercut.",
+      "A cheap medicine is withdrawn once a trial shows that a more expensive one works better.",
+      "A small firm copies a rival's products so closely that a court orders it to stop selling them."
+     ],
+     "answer_index": 1,
+     "skill": "inference",
+     "explanation": "In both cases, something chosen for its simplicity or low price survives only by taking on what made its competitor more costly.",
+     "traps": [
+      {
+       "trap": "partial_scope",
+       "why": "This resembles the deadlock of paragraph 2, before the skeptics' account had to change."
+      },
+      null,
+      {
+       "trap": "too_extreme",
+       "why": "The skeptics' account has not been refuted or withdrawn."
+      },
+      {
+       "trap": "word_echo",
+       "why": "\"Rival\" and imitation recur, but nothing here concerns the loss of an initial advantage."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "the original objection drew its strength from being simpler",
+       "step": "It began with one advantage."
+      },
+      {
+       "quote": "An explanation that survives by acquiring, one by one, the powers of its rival",
+       "step": "It keeps going by giving that advantage up, step by step."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r_expert_academic_003",
+   "section": "reading",
+   "task_type": "read_academic_passage",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 900,
+   "title": "The Instrument and the Ear",
+   "discipline": "Musicology",
+   "passage": "Text 1\n\nOf the several objections to performing eighteenth-century music on the instruments of its day, the weakest is that composers would have preferred ours. Perhaps they would have; but then they would have written different music for them. A composer does not first imagine notes and afterwards look about for something to play them on. The ornaments of a Baroque keyboard suite are shaped by the rapid decay of a plucked string, just as the phrasing of a violin sonata is shaped by a bow that articulates more readily than it sustains; transfer either to its modern descendant, and what was a solution becomes a mannerism, the answer to a question that nobody is any longer asking. This is not to say that the modern piano distorts every work it touches, still less that a dull performance is redeemed by gut strings. It is to say that period instruments restore the conditions under which the composer's decisions can be understood as decisions. What we are after is not the recovery of some particular evening in Leipzig in 1730 but the music's own logic, and of that logic the instruments are evidence as surely as the manuscript is.\n\nText 2\n\nThe most thoughtful defenders of period performance have given up the claim that they can offer us what the first audience heard, and the retreat does them credit. I accept, too, what they have put in its place: one learns why a passage is written as it is by discovering what it costs to play. But this is a benefit to whoever is playing, and it does not follow that it is one to whoever is listening. The first listeners did not hear a harpsichord note as quick to fade; having no concert grand to compare it with, they heard simply a keyboard. We, whose ears were formed by the concert grand, hear an absence. The decision that was to be made intelligible thus reaches us with an accent it did not have, and the instrument that gave the composer neutral ground gives us local color. Nor can the listener be restored as a harpsichord can, by stripping away what was added later. None of this is an argument for the piano, which has an accent of its own. It is an argument against supposing that either instrument is without one, and in favor of judging a performance by what it enables us to hear now: a test that period players, I gladly admit, have lately passed more often than their rivals, though not for the reason they usually give.",
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "Which claim do the authors of both texts accept?",
+     "options": [
+      "Old instruments let modern listeners share the experience of early audiences.",
+      "Old instruments can teach a player why the music was composed as it was.",
+      "Old instruments make the composer's decisions clear to whoever is listening.",
+      "Old instruments suit eighteenth-century music better than the piano does."
+     ],
+     "answer_index": 1,
+     "skill": "inference",
+     "explanation": "Text 1 treats the instruments as evidence of the music's logic; Text 2 accepts that playing them explains why a passage is written as it is.",
+     "traps": [
+      {
+       "trap": "reversal",
+       "why": "Text 1 says this is not the aim, and Text 2 praises those who have given up the claim."
+      },
+      null,
+      {
+       "trap": "wrong_attribution",
+       "why": "Text 1 suggests as much; Text 2 denies that the player's insight reaches the listener."
+      },
+      {
+       "trap": "partial_scope",
+       "why": "Text 2 gives no preference in principle: each instrument has \"an accent\"."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "of that logic the instruments are evidence as surely as the manuscript is",
+       "step": "Text 1: the instruments explain the composition."
+      },
+      {
+       "quote": "one learns why a passage is written as it is by discovering what it costs to play",
+       "step": "Text 2 accepts this, for the player."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "In Text 1, what does the phrase \"the answer to a question that nobody is any longer asking\" suggest about certain features of old music?",
+     "options": [
+      "They look arbitrary once the difficulty they dealt with has disappeared.",
+      "They cease to interest performers once audiences have grown used to them.",
+      "They still trouble modern players, who no longer know how to overcome them.",
+      "They would have been left out if composers had had our instruments at hand."
+     ],
+     "answer_index": 0,
+     "skill": "inference",
+     "explanation": "Ornaments that made up for a quickly fading string look like a mere habit of style on an instrument whose notes last.",
+     "traps": [
+      null,
+      {
+       "trap": "word_echo",
+       "why": "\"Nobody is asking\" refers to a technical problem, not to a lack of interest."
+      },
+      {
+       "trap": "reversal",
+       "why": "The difficulty belonged to the old instruments; on modern ones it is gone."
+      },
+      {
+       "trap": "outside_knowledge",
+       "why": "The text says only that the music would have been different, not that these features would be missing."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "shaped by the rapid decay of a plucked string",
+       "step": "The feature responded to a limit of the instrument."
+      },
+      {
+       "quote": "what was a solution becomes a mannerism",
+       "step": "Without the limit, the feature loses its visible purpose."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "Why does the author of Text 1 say \"still less that a dull performance is redeemed by gut strings\"?",
+     "options": [
+      "To suggest that performances on period instruments are more often dull",
+      "To concede that the choice of instrument matters little to a performance",
+      "To prevent the argument from being taken as a promise of good music-making",
+      "To answer the objection that composers would have preferred modern strings"
+     ],
+     "answer_index": 2,
+     "skill": "rhetorical_function",
+     "explanation": "The author rules out a claim that is not being made before stating the one that is.",
+     "traps": [
+      {
+       "trap": "distorted_detail",
+       "why": "No such frequency is claimed; the remark limits the author's own thesis."
+      },
+      {
+       "trap": "too_extreme",
+       "why": "The author goes on to insist on what the instruments restore."
+      },
+      null,
+      {
+       "trap": "wrong_referent",
+       "why": "That objection is dealt with earlier, at the start of the text."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "This is not to say that the modern piano distorts every work it touches, still less",
+       "step": "The sentence lists things that are not being claimed."
+      },
+      {
+       "quote": "It is to say that period instruments restore the conditions",
+       "step": "The actual claim, narrower, comes next."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "How would the author of Text 2 most likely respond to the claim in Text 1 that period instruments \"restore the conditions\" of the composer's decisions?",
+     "options": [
+      "They restore both, but only when the performance is itself a good one.",
+      "They restore neither, since the instruments themselves have been altered.",
+      "They restore those of hearing, provided that the audience knows the period.",
+      "They restore the conditions of playing, but not those of hearing."
+     ],
+     "answer_index": 3,
+     "skill": "inference",
+     "explanation": "Text 2 grants the benefit to the player but argues that the ears of modern listeners cannot be returned to an earlier state.",
+     "traps": [
+      {
+       "trap": "word_echo",
+       "why": "Text 2 does judge performances by results, but holds that hearing cannot be restored at all."
+      },
+      {
+       "trap": "reversal",
+       "why": "Text 2 says that a harpsichord can be restored by removing later additions."
+      },
+      {
+       "trap": "outside_knowledge",
+       "why": "Text 2 mentions no such remedy; it says that the listener cannot be restored."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "this is a benefit to whoever is playing",
+       "step": "The conditions of performance are recovered."
+      },
+      {
+       "quote": "Nor can the listener be restored as a harpsichord can",
+       "step": "The conditions of listening are not."
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "stem": "Imagine listeners who had grown up hearing only harpsichords and had never heard a piano. What would the author of Text 2 expect of them?",
+     "options": [
+      "They would hear every work exactly as its first audience did.",
+      "They would understand a composer's decisions as a player does.",
+      "They would find the piano free of any accent when they first heard it.",
+      "They would not notice the harpsichord's quick decay as a lack."
+     ],
+     "answer_index": 3,
+     "skill": "inference",
+     "explanation": "According to Text 2, we hear an absence only because our ears were formed by the concert grand.",
+     "traps": [
+      {
+       "trap": "too_extreme",
+       "why": "Text 2 explains one difference between ears; it does not say that it is the only one."
+      },
+      {
+       "trap": "wrong_attribution",
+       "why": "That insight comes from playing, whatever the listener is used to."
+      },
+      {
+       "trap": "reversal",
+       "why": "They would be the ones to notice the piano's own accent."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "having no concert grand to compare it with, they heard simply a keyboard",
+       "step": "Without the comparison, nothing seems to be missing."
+      },
+      {
+       "quote": "We, whose ears were formed by the concert grand, hear an absence",
+       "step": "The impression of absence depends on the piano."
+      }
+     ]
+    },
+    {
+     "id": "q6",
+     "stem": "What does the last sentence of Text 2 show about its author's view of period players?",
+     "options": [
+      "Their success proves that their instruments are neutral.",
+      "Their results deserve praise that their theory does not.",
+      "Their success has been exaggerated by those who admire them.",
+      "Their results will be matched once pianists adopt the same test."
+     ],
+     "answer_index": 1,
+     "skill": "attitude",
+     "explanation": "The author admits that they succeed more often than their rivals, but not for the reason they give.",
+     "traps": [
+      {
+       "trap": "reversal",
+       "why": "The author denies that any instrument is without an accent."
+      },
+      null,
+      {
+       "trap": "distorted_detail",
+       "why": "The author \"gladly\" admits that they pass the test more often than their rivals."
+      },
+      {
+       "trap": "outside_knowledge",
+       "why": "Nothing is predicted about pianists."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "have lately passed more often than their rivals",
+       "step": "Their performances are praised."
+      },
+      {
+       "quote": "though not for the reason they usually give",
+       "step": "Their own explanation is rejected."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r_expert_academic_004",
+   "section": "reading",
+   "task_type": "read_academic_passage",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 900,
+   "title": "What a Rule Buys",
+   "discipline": "Legal Theory",
+   "passage": "Lawyers are taught early to choose between rules and standards. A rule says that no one may drive faster than ninety kilometers an hour; a standard says that no one may drive faster than is reasonable in the circumstances. The rule, so the lesson runs, costs more to draft, because the legislature must settle in advance what the standard leaves to be settled afterwards, case by case; in return it tells citizens where they stand. One decides, on this view, how much justice in the unusual case to give up for how much predictability in the ordinary one.\n\nThe lesson is not false, but it rests on an identification that is seldom examined. What a rule has by virtue of its wording is precision: given the facts, anyone who can read can say whether it has been broken. Predictability is a different thing, and belongs not to words but to the conduct of officials: it is the extent to which people can foretell what will actually be done to them. That the first should produce the second is natural enough to expect. It is not, however, guaranteed, and the exceptions are more than curiosities.\n\nConsider a precise rule whose results judges find intolerable. A statute bars, without qualification, any claim filed more than two years after an injury, and a patient discovers in the third year an instrument that a surgeon left inside. Courts confronted with such patients have often declined simply to read out the statute. They have held that the injury \"occurred\" when it was discovered, or that concealment stopped the clock; and every such device, once admitted, must be given limits, which are argued over in their turn. The wording remains as sharp as ever, while the outcome has come to depend on which judge one draws. Consider, conversely, the standard of \"reasonable care,\" applied for generations by courts that publish their reasons and respect one another's decisions. So many situations have been settled that a competent adviser can say with confidence how most new ones will be treated, although the phrase itself tells the client almost nothing.\n\nDefenders of rules will object that the first example is an argument against disobedient judges, not against rules: let judges apply what is written, and precision will deliver what was promised. As far as it goes, the objection is sound. But a legislature drafts for the judges it has, and their readiness to apply a text without flinching is itself affected by what the text requires of them. The moral is not that standards are to be preferred, which would merely reverse the mistake. It is that the question \"How exact shall we be?\" should be preceded by another: how exact can we be here without asking officials for more than they will give?",
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "Which statement best expresses the distinction drawn in paragraph 2?",
+     "options": [
+      "One quality can be judged from a text, the other only from how it is applied.",
+      "One quality belongs to rules, whereas the other is found only in standards.",
+      "One quality is fixed when a law is drafted, the other when it is first read.",
+      "One quality protects citizens in ordinary cases, the other in unusual ones."
+     ],
+     "answer_index": 0,
+     "skill": "main_idea",
+     "explanation": "Precision comes from wording; predictability comes from what officials actually do.",
+     "traps": [
+      null,
+      {
+       "trap": "too_extreme",
+       "why": "Rules are expected to be predictable too, and paragraph 3 shows that standards can be."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "Predictability lies in the conduct of officials over time, not in a first reading."
+      },
+      {
+       "trap": "word_echo",
+       "why": "Ordinary and unusual cases come from the lesson in paragraph 1, not from this distinction."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "What a rule has by virtue of its wording is precision",
+       "step": "The first quality is in the text."
+      },
+      {
+       "quote": "belongs not to words but to the conduct of officials",
+       "step": "The second is in the application."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "In paragraph 3, why does the author discuss \"reasonable care\"?",
+     "options": [
+      "To show that a phrase becomes exact in meaning when courts use it for long",
+      "To show that judges are readier to obey a vague text than an exact one",
+      "To show that people can foresee the effects of a text that is itself vague",
+      "To show that legislatures should prefer standards when judges are competent"
+     ],
+     "answer_index": 2,
+     "skill": "rhetorical_function",
+     "explanation": "It is the converse of the first example: imprecise wording, yet outcomes that a competent adviser can foretell.",
+     "traps": [
+      {
+       "trap": "reversal",
+       "why": "The phrase itself still \"tells the client almost nothing\"; the settled cases do the work."
+      },
+      {
+       "trap": "outside_knowledge",
+       "why": "The author compares outcomes that can be foretold, not degrees of obedience."
+      },
+      null,
+      {
+       "trap": "too_extreme",
+       "why": "The author says that preferring standards \"would merely reverse the mistake\"."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "although the phrase itself tells the client almost nothing",
+       "step": "The wording is vague."
+      },
+      {
+       "quote": "a competent adviser can say with confidence how most new ones will be treated",
+       "step": "Yet the outcomes can be foreseen."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "What does the author concede to the defenders of rules?",
+     "options": [
+      "Judges who depart from an exact rule usually make its results less just.",
+      "Exact rules would bring certainty if judges always applied them as written.",
+      "Exact rules would bring certainty if legislatures drafted them with more care.",
+      "The patient's case is too rare to count against the use of exact rules."
+     ],
+     "answer_index": 1,
+     "skill": "inference",
+     "explanation": "The author calls the objection sound \"as far as it goes\": with obedient judges, precision would deliver predictability.",
+     "traps": [
+      {
+       "trap": "wrong_attribution",
+       "why": "Nobody in the passage says so; the judges act because the result is intolerable."
+      },
+      null,
+      {
+       "trap": "word_echo",
+       "why": "The condition concerns obedient judges, not better drafting."
+      },
+      {
+       "trap": "reversal",
+       "why": "The author says that such exceptions are \"more than curiosities\"."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "let judges apply what is written, and precision will deliver what was promised",
+       "step": "This is the defenders' claim."
+      },
+      {
+       "quote": "As far as it goes, the objection is sound",
+       "step": "The author accepts it, before turning to the judges a legislature actually has."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "Which finding would most weaken the author's reply to the defenders of rules?",
+     "options": [
+      "Judges depart from mild rules as often as they depart from severe ones.",
+      "Judges who depart from severe rules publish detailed reasons for doing so.",
+      "Judges depart from severe rules more often when the claimant is a patient.",
+      "Judges who are free to interpret a rule rarely agree on where its limits lie."
+     ],
+     "answer_index": 0,
+     "skill": "inference",
+     "explanation": "The reply depends on the demands of a text influencing obedience; equal disobedience whatever the text demands would break that link.",
+     "traps": [
+      null,
+      {
+       "trap": "true_but_irrelevant",
+       "why": "Giving reasons does not show whether severity affects their readiness to obey."
+      },
+      {
+       "trap": "partial_scope",
+       "why": "This would suggest that hard cases do move judges, as the author says."
+      },
+      {
+       "trap": "reversal",
+       "why": "This would support the claim that such devices make outcomes uncertain."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "their readiness to apply a text without flinching is itself affected by what the text requires of them",
+       "step": "This is the link on which the reply rests."
+      },
+      {
+       "quote": "a precise rule whose results judges find intolerable",
+       "step": "Severity is supposed to be what provokes evasion."
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "stem": "Which school policy best follows the advice given at the end of the passage?",
+     "options": [
+      "An exact and severe penalty for lateness, with sanctions for teachers who waive it",
+      "A duty to be \"reasonably punctual,\" which each teacher applies as he or she sees fit",
+      "An exact penalty for lateness, from which teachers may depart when they think fit",
+      "An exact penalty for lateness, set at a level that teachers are ready to impose"
+     ],
+     "answer_index": 3,
+     "skill": "inference",
+     "explanation": "The author asks legislators to be as exact as they can without demanding more than officials will deliver.",
+     "traps": [
+      {
+       "trap": "reversal",
+       "why": "This demands obedience instead of asking first what officials will give."
+      },
+      {
+       "trap": "too_extreme",
+       "why": "Replacing rules by standards is the mistake reversed, not the advice."
+      },
+      {
+       "trap": "word_echo",
+       "why": "The wording is exact, but the outcome depends on the teacher, which is the failure described in the third paragraph."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "how exact can we be here without asking officials for more than they will give?",
+       "step": "Exactness should be fitted to the officials' willingness."
+      },
+      {
+       "quote": "The moral is not that standards are to be preferred",
+       "step": "Giving up exactness altogether is not the lesson."
+      }
+     ]
+    },
+    {
+     "id": "q6",
+     "stem": "In paragraph 2, the word \"identification\" is closest in meaning to",
+     "options": [
+      "recognition of something already known",
+      "sympathy with one side of a dispute",
+      "treatment of two things as the same",
+      "naming of the qualities a law should have"
+     ],
+     "answer_index": 2,
+     "skill": "vocabulary",
+     "explanation": "The paragraph goes on to say that predictability \"is a different thing\" from precision: the lesson had equated them.",
+     "highlight": "identification",
+     "traps": [
+      {
+       "trap": "outside_knowledge",
+       "why": "This is the common sense of the word; nothing is being recognized here."
+      },
+      {
+       "trap": "word_echo",
+       "why": "One can \"identify with\" a side, but the paragraph separates two ideas."
+      },
+      null,
+      {
+       "trap": "partial_scope",
+       "why": "The author names two qualities, but what is \"seldom examined\" is the habit of merging them."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "rests on an identification that is seldom examined",
+       "step": "The lesson contains an unnoticed step."
+      },
+      {
+       "quote": "Predictability is a different thing",
+       "step": "The author corrects it by separating what had been equated."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r_expert_academic_005",
+   "section": "reading",
+   "task_type": "read_academic_passage",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 900,
+   "title": "Before the Explosion",
+   "discipline": "Paleontology",
+   "passage": "Text 1\n\nWithin some twenty-five million years after the beginning of the Cambrian period, about 540 million years ago, most of the major animal body plans make their first appearance in the fossil record. Darwin, troubled by such abruptness, supposed that long ages of earlier animals had lived and left no trace, and the supposition has been revived in our own time by those who compare the genes of living animals, estimate the rate at which differences accumulate, and conclude that the main lineages had parted company a hundred million years or more before the Cambrian began. I have no quarrel with the arithmetic. I ask only where the animals were, for the puzzling creatures of the last thirty million years before it do not reach back nearly far enough. The usual reply, that small, soft bodies do not fossilize, was reasonable while few suitable rocks were known; it is less so now that several older deposits have yielded algae and single cells preserved in exquisite detail. Nor is it a question of bodies only. Creatures that burrow disturb the sediment, however soft they may be, and the sediment beneath the Cambrian is, but for simple surface trails near the very end, undisturbed. The explosion was an event in the history of animals, not in the history of fossilization.\n\nText 2\n\nTwo questions are run together whenever it is asked whether the Cambrian explosion was \"real.\" One is when the lineages that lead to today's animals separated; the other is when the members of those lineages acquired the features by which we now tell them apart. Since a lineage does not receive its distinguishing features on the day it separates, an early answer to the first is perfectly compatible with a late answer to the second. The ancestors of snails and of insects may well have gone their separate ways long before the Cambrian, and yet, for tens of millions of years, have been so minute, so simple and so alike that a paleontologist shown them side by side would have had no reason to place them in different groups. That undisturbed sediment tells against early burrowers is clear, and I would go further than many of my colleagues in conceding that, for most of that time, large or active animals were not there to be found. It does not tell against early lineages, for what the rocks fail to show is a way of life, and a genealogy is not a way of life. None of this licenses complacency about the genetic dates. The rates on which they depend are calibrated against fossils, and different calibrations have shifted the estimates by more than a hundred million years. But if the dates are someday moved closer to the Cambrian, it will be because the rates were wrong, not because the rocks were empty.",
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "How would the author of Text 2 most likely judge the last sentence of Text 1?",
+     "options": [
+      "True of how animals were built and lived, but silent on when their lineages split",
+      "True of the way animals lived, but not of the features by which we tell them apart",
+      "False, since the ancestors of snails and insects already differed in appearance",
+      "False, since animals large enough to leave traces have been lost from the record"
+     ],
+     "answer_index": 0,
+     "skill": "inference",
+     "explanation": "Text 2 accepts the late appearance of features and of active animals, but holds that this leaves the date of separation open.",
+     "traps": [
+      null,
+      {
+       "trap": "partial_scope",
+       "why": "Text 2 allows that both came late; what it separates from them is the splitting of lineages."
+      },
+      {
+       "trap": "reversal",
+       "why": "Text 2 imagines them as \"so alike\" that nobody would have separated them."
+      },
+      {
+       "trap": "wrong_attribution",
+       "why": "This is close to Darwin's view; Text 2 concedes that such animals \"were not there to be found\"."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "an early answer to the first is perfectly compatible with a late answer to the second",
+       "step": "The two questions are independent."
+      },
+      {
+       "quote": "large or active animals were not there to be found",
+       "step": "Text 2 accepts Text 1's evidence about bodies and habits."
+      },
+      {
+       "quote": "It does not tell against early lineages",
+       "step": "But that evidence does not date the lineages."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "Which claim do the authors of both texts accept?",
+     "options": [
+      "The main animal lineages had separated well before the Cambrian.",
+      "Genetic estimates are too uncertain to be weighed against the fossils.",
+      "Burrowers were missing for most of the time before the Cambrian.",
+      "Rocks older than the Cambrian could not have preserved soft bodies."
+     ],
+     "answer_index": 2,
+     "skill": "inference",
+     "explanation": "Text 1 points to undisturbed sediment, and Text 2 agrees that it tells against early burrowers.",
+     "traps": [
+      {
+       "trap": "wrong_attribution",
+       "why": "Text 2 thinks it may well be so; Text 1 challenges it by asking where the animals were."
+      },
+      {
+       "trap": "too_extreme",
+       "why": "Text 1 has no quarrel with the arithmetic, and Text 2 only warns against complacency."
+      },
+      null,
+      {
+       "trap": "reversal",
+       "why": "Text 1 cites older deposits that preserved cells in fine detail; Text 2 does not deny it."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "but for simple surface trails near the very end, undisturbed",
+       "step": "Text 1: no burrowing until close to the Cambrian."
+      },
+      {
+       "quote": "That undisturbed sediment tells against early burrowers is clear",
+       "step": "Text 2 agrees on this point."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "Why does the author of Text 1 mention algae and single cells?",
+     "options": [
+      "To argue that simple life was thriving at a time when animals were still rare",
+      "To argue that the oldest animals were too small to be told apart from other cells",
+      "To argue that the genetic estimates agree with the age of the deposits",
+      "To argue that soft animals would have been preserved too if they had existed"
+     ],
+     "answer_index": 3,
+     "skill": "rhetorical_function",
+     "explanation": "If older rocks could record delicate cells, the absence of animals cannot be blamed on poor preservation.",
+     "traps": [
+      {
+       "trap": "true_but_irrelevant",
+       "why": "The deposits may show it, but they are cited to answer the point about fossilization."
+      },
+      {
+       "trap": "wrong_attribution",
+       "why": "The idea of minute, similar ancestors belongs to Text 2."
+      },
+      {
+       "trap": "outside_knowledge",
+       "why": "No such comparison is made; the author accepts the arithmetic without linking it to the deposits."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "The usual reply, that small, soft bodies do not fossilize, was reasonable while few suitable rocks were known",
+       "step": "The author is answering this reply."
+      },
+      {
+       "quote": "it is less so now that several older deposits have yielded algae and single cells",
+       "step": "The finds show that delicate bodies could be preserved."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "Which discovery would be awkward for the author of Text 1 but would fit what the author of Text 2 supposes?",
+     "options": [
+      "Deep, branching burrows in sediment laid down 90 million years before the Cambrian",
+      "Tiny, featureless animal fossils 90 million years older than the Cambrian",
+      "Another deposit older than the Cambrian that contains algae but no trace of animals",
+      "A new calibration that places the separation of lineages just before the Cambrian"
+     ],
+     "answer_index": 1,
+     "skill": "inference",
+     "explanation": "Text 2 imagines minute, simple early animals; Text 1 asks where the animals were and argues that they would have been preserved.",
+     "traps": [
+      {
+       "trap": "partial_scope",
+       "why": "This would trouble both authors: Text 2 concedes that active animals were not there."
+      },
+      null,
+      {
+       "trap": "reversal",
+       "why": "This is what Text 1 expects; it would strengthen its question about where the animals were."
+      },
+      {
+       "trap": "time_shift",
+       "why": "A later date would suit Text 1 and would remove the early separation Text 2 thinks likely."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "I ask only where the animals were",
+       "step": "Text 1's challenge would be answered by such fossils."
+      },
+      {
+       "quote": "so minute, so simple and so alike",
+       "step": "They match Text 2's picture of early ancestors."
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "stem": "What does the author of Text 2 mean by saying that \"a genealogy is not a way of life\"?",
+     "options": [
+      "Lines of descent can be traced only through creatures whose habits are known.",
+      "Lines of descent can be distinct before their members live differently.",
+      "Creatures that live in different ways can belong to the same line of descent.",
+      "Lines of descent matter more than habits when creatures are classified."
+     ],
+     "answer_index": 1,
+     "skill": "inference",
+     "explanation": "The rocks show that certain habits were absent, which says nothing about whether the lineages had already separated.",
+     "traps": [
+      {
+       "trap": "reversal",
+       "why": "The point is that descent and habits can be separated, not that one depends on the other."
+      },
+      null,
+      {
+       "trap": "word_echo",
+       "why": "This may be true, but the argument concerns distinct lines with similar ways of life."
+      },
+      {
+       "trap": "outside_knowledge",
+       "why": "The author ranks neither; the two simply answer different questions."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "what the rocks fail to show is a way of life",
+       "step": "The evidence concerns behavior, such as burrowing."
+      },
+      {
+       "quote": "a lineage does not receive its distinguishing features on the day it separates",
+       "step": "Separation can come long before any visible difference."
+      }
+     ]
+    },
+    {
+     "id": "q6",
+     "stem": "According to Text 2, what kind of evidence should lead scientists to give up the early genetic dates?",
+     "options": [
+      "Proof that most rocks of the period could have preserved soft bodies",
+      "The failure of further well-preserved deposits to yield any animals",
+      "Proof that genetic differences do not build up at the assumed speed",
+      "The discovery that the surface trails were not left by animals at all"
+     ],
+     "answer_index": 2,
+     "skill": "detail",
+     "explanation": "The dates depend on rates of change; only an error in the rates, not empty rocks, would justify moving them.",
+     "traps": [
+      {
+       "trap": "wrong_attribution",
+       "why": "This is Text 1's line of argument; Text 2 holds that empty rocks do not date the lineages."
+      },
+      {
+       "trap": "reversal",
+       "why": "The dates would not be moved \"because the rocks were empty\"."
+      },
+      null,
+      {
+       "trap": "true_but_irrelevant",
+       "why": "Trails tell us about behavior, which Text 2 separates from the date of the lineages."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "it will be because the rates were wrong, not because the rocks were empty",
+       "step": "The author names what would count and what would not."
+      },
+      {
+       "quote": "The rates on which they depend are calibrated against fossils",
+       "step": "The rates are where the uncertainty lies."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r_expert_academic_006",
+   "section": "reading",
+   "task_type": "read_academic_passage",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 900,
+   "title": "The Glass a Day",
+   "discipline": "Epidemiology",
+   "passage": "Text 1\n\nFew curves in epidemiology have been received as gratefully as the one shaped like a J. Plot mortality against drinking, and those who take a glass a day appear to outlive those who take six, which surprises nobody, and also those who take none, which has surprised and pleased a great many. But who are those who take none? In many of the older studies they were whoever reported no drinking at the time of the survey, a group that includes people who used to drink and gave it up because they were ill. Their early deaths were then entered to the account of abstinence. Where investigators have taken the trouble to separate lifelong abstainers from those who have stopped, the advantage of the moderate drinker shrinks, and in the most careful studies it comes close to vanishing. A benefit that dwindles as the method improves is not a benefit that was measured imprecisely; it is one that the imprecision created. Physicians should stop mentioning it.\n\nText 2\n\nThat former drinkers do not belong among the abstainers is now common ground, and studies that put them there should be retired. I am less sure of what is inferred from the shrinkage. To remove one bias from a comparison is not to remove the others. In the countries where most of these studies were made, moderate drinkers are on average richer and better schooled than lifelong abstainers, some of whom, moreover, have never touched alcohol because they have been sickly from childhood. Every one of these differences flatters the glass of wine, and would go on doing so after the last former drinker had been removed. One may take this as a further blow to the glass, and so it is. But note that it cuts against the critic's reasoning as well. If what is left after a correction may still be bias, its size tells us nothing about alcohol, whether it is large or close to nil; biases that remain can conceal a harm as easily as they can counterfeit a benefit. A result of zero, in a comparison that still favors the drinker, would be no verdict of \"harmless.\" What is needed is not a cleaner version of the same comparison but a different one, in which drinking varies for reasons that have nothing to do with wealth or health. Inherited variants that make alcohol unpleasant come near to providing it, and in the populations examined so far, those who carry them drink less without showing any sign of having missed a benefit. I share, then, the critic's advice to physicians. I merely think that it was reached a step too soon.",
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "What is the main objection of the author of Text 2 to the reasoning in Text 1?",
+     "options": [
+      "It reads a meaning into the small remaining gap while other biases are still at work.",
+      "It counts as abstainers people who had stopped drinking because their health was poor.",
+      "It gives physicians advice that the evidence available at present does not support.",
+      "It overlooks careful studies in which the moderate drinkers' lead remained large."
+     ],
+     "answer_index": 0,
+     "skill": "inference",
+     "explanation": "For Text 2, what is left after one correction may still be bias, so its size, even close to nil, shows nothing about alcohol.",
+     "traps": [
+      null,
+      {
+       "trap": "wrong_attribution",
+       "why": "This is the flaw of the older studies, which both authors reject."
+      },
+      {
+       "trap": "reversal",
+       "why": "Text 2 shares the advice; only the route to it is criticized."
+      },
+      {
+       "trap": "outside_knowledge",
+       "why": "Text 2 mentions no such studies; it argues that the size of the lead is uninformative."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "To remove one bias from a comparison is not to remove the others",
+       "step": "The corrected comparison is still distorted."
+      },
+      {
+       "quote": "its size tells us nothing about alcohol, whether it is large or close to nil",
+       "step": "So the shrinkage cannot carry Text 1's conclusion."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "Suppose that a study without former drinkers finds that moderate drinkers live exactly as long as lifelong abstainers. What would the author of Text 2 be most inclined to suspect?",
+     "options": [
+      "Moderate drinking may have no effect, since the main source of error is gone.",
+      "Lifelong abstainers may enjoy better health, since they are richer on average.",
+      "Some former drinkers may still be present, since the two groups should differ.",
+      "Moderate drinking may shorten lives, since the comparison still favors drinkers."
+     ],
+     "answer_index": 3,
+     "skill": "inference",
+     "explanation": "If wealth and schooling flatter the drinkers and they still do no better, something may be working against them.",
+     "traps": [
+      {
+       "trap": "reversal",
+       "why": "Text 2 insists that zero in such a comparison is \"no verdict of 'harmless'\"."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "It is the moderate drinkers who are richer on average."
+      },
+      {
+       "trap": "word_echo",
+       "why": "The case states that they were removed; Text 2's concern is the biases that remain without them."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "Every one of these differences flatters the glass of wine",
+       "step": "The comparison is tilted in favor of drinkers."
+      },
+      {
+       "quote": "biases that remain can conceal a harm as easily as they can counterfeit a benefit",
+       "step": "An equal result may therefore hide a harm."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "In Text 2, the word \"flatters\" is closest in meaning to",
+     "options": [
+      "praises someone in order to win favor",
+      "makes something more pleasant to consume",
+      "gives people a reason to drink more",
+      "makes something look better than it is"
+     ],
+     "answer_index": 3,
+     "skill": "vocabulary",
+     "explanation": "Being richer and better schooled makes moderate drinkers live longer, and wine appears to deserve the credit.",
+     "highlight": "flatters",
+     "traps": [
+      {
+       "trap": "outside_knowledge",
+       "why": "This is the usual sense, but differences in wealth cannot praise anyone."
+      },
+      {
+       "trap": "word_echo",
+       "why": "\"Unpleasant\" occurs later, about inherited variants; the issue here is apparent benefit, not taste."
+      },
+      {
+       "trap": "reversal",
+       "why": "The differences distort the comparison between groups; they are not said to change how much people drink."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "moderate drinkers are on average richer and better schooled than lifelong abstainers",
+       "step": "These advantages would lengthen life anyway."
+      },
+      {
+       "quote": "they can counterfeit a benefit",
+       "step": "The result is an apparent merit that is not real."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "According to Text 2, what makes inherited variants a better basis for comparison?",
+     "options": [
+      "People do not come to carry them by being wealthy or in good health.",
+      "People who carry them give up alcohol completely when they are young.",
+      "They allow researchers to tell lifelong abstainers from former drinkers.",
+      "They reveal which abstainers have been sickly since their childhood."
+     ],
+     "answer_index": 0,
+     "skill": "inference",
+     "explanation": "The author wants drinking to vary for reasons unconnected with wealth or health, and inheritance comes close to that.",
+     "traps": [
+      null,
+      {
+       "trap": "too_extreme",
+       "why": "Carriers \"drink less\"; nothing says that they stop."
+      },
+      {
+       "trap": "true_but_irrelevant",
+       "why": "That separation is a cleaner version of the old comparison, not the different one that is needed."
+      },
+      {
+       "trap": "word_echo",
+       "why": "Childhood sickness is one of the biases; the variants are not a test for it."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "in which drinking varies for reasons that have nothing to do with wealth or health",
+       "step": "This is the requirement."
+      },
+      {
+       "quote": "Inherited variants that make alcohol unpleasant come near to providing it",
+       "step": "The variants almost meet it."
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "stem": "Suppose these variants turned out to protect the heart in a way unrelated to drinking. What would follow for Text 2?",
+     "options": [
+      "The carriers' results would become stronger evidence against moderate drinking.",
+      "The carriers' results would prove that moderate drinking protects the heart.",
+      "The carriers' results would no longer show that drinking less costs nothing.",
+      "The older comparison of drinkers and abstainers would become reliable again."
+     ],
+     "answer_index": 2,
+     "skill": "inference",
+     "explanation": "Carriers might have lost a benefit of drinking and been compensated by the variant itself, so their equal health would prove little.",
+     "traps": [
+      {
+       "trap": "reversal",
+       "why": "The protection would offer another reason why carriers do no worse, so the evidence would weaken."
+      },
+      {
+       "trap": "too_extreme",
+       "why": "A benefit of drinking would become possible again, not proven."
+      },
+      null,
+      {
+       "trap": "true_but_irrelevant",
+       "why": "The faults of the older comparison have nothing to do with these variants."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "those who carry them drink less without showing any sign of having missed a benefit",
+       "step": "The evidence is that carriers do no worse."
+      },
+      {
+       "quote": "biases that remain can conceal a harm as easily as they can counterfeit a benefit",
+       "step": "A separate protective effect would be just such a bias."
+      }
+     ]
+    },
+    {
+     "id": "q6",
+     "stem": "Which argument makes the mistake that Text 2 finds in Text 1?",
+     "options": [
+      "Tutoring is useful: tutored pupils improved, though nobody recorded how the others did.",
+      "Tutoring is useless: its lead shrank once income was considered, though motivation was not.",
+      "Tutoring is useless: pupils chosen for it by lottery did no better than the other pupils.",
+      "Tutoring is useful: it worked in villages, though it has never been tried in larger towns."
+     ],
+     "answer_index": 1,
+     "skill": "inference",
+     "explanation": "One bias is corrected, the lead shrinks, and the remainder is taken as a verdict although another bias has not been examined.",
+     "traps": [
+      {
+       "trap": "partial_scope",
+       "why": "Here the comparison is missing altogether; Text 1 has one and overinterprets what is left of it."
+      },
+      null,
+      {
+       "trap": "reversal",
+       "why": "A lottery is the kind of different comparison that Text 2 recommends."
+      },
+      {
+       "trap": "outside_knowledge",
+       "why": "This stretches a result to new places, a problem that neither text raises."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "the advantage of the moderate drinker shrinks",
+       "step": "Text 1 draws its conclusion from a shrinking lead."
+      },
+      {
+       "quote": "To remove one bias from a comparison is not to remove the others",
+       "step": "The mistake is to forget what has not yet been corrected."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r_expert_academic_007",
+   "section": "reading",
+   "task_type": "read_academic_passage",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 900,
+   "title": "Reading the Resource Curse Backwards",
+   "discipline": "Political Economy",
+   "passage": "Countries that live by exporting oil, gas or minerals have, as a group, grown more slowly since the 1970s than countries that do not, and many of them have been worse governed. The pattern, known as the resource curse, has a stock of explanations, all of them plausible: easy revenue raises the exchange rate and smothers other exports; rulers who need not tax need not listen; wealth that comes out of a single hole in the ground is worth fighting over. What the explanations share is a direction. They all start from the resource and end at the misfortune.\n\nLook, however, at what is usually being measured. In the studies that made the pattern famous, a country's exposure to the curse is the value of its resource exports divided by the size of its whole economy. A ratio can be high because its numerator is large, but it may equally be high because its denominator is small. A country whose factories have closed and whose investors have fled will show a heavy dependence on whatever can still be dug out and sold, even if its deposits are modest; Australia and Canada, which are among the best-endowed places on earth, show a far lighter one, since so much else goes on there. What the ratio captures is dependence; what the explanations speak of is abundance. Once the two are separated, the correlation on which the doctrine was built may be read backwards without violence to a single figure: misgovernment stunts everything but the mine, since ore, unlike engineers, cannot emigrate, and the mine is then blamed for the misgovernment.\n\nSeveral economists have accordingly replaced the ratio with estimates of what lies in the ground per inhabitant, and have found that the curse fades and in some samples turns into a mild blessing. Those who would like to see the doctrine buried have usually stopped there. They should not have. Reserves are not simply lying in wait to be counted: a deposit enters the statistics once someone has paid to look for it, and companies prefer to look where contracts are honored. That well-governed countries should turn out to be rich in known reserves is, for this reason, no better proof that resources do good than the old ratio was that they do harm.\n\nWhat would help is a change in resource wealth in which governments had no hand, such as a leap in the world price or a giant discovery that nobody could have foreseen, followed country by country. Studies of this type exist, and their findings, though not unanimous, are less quotable than either slogan: such windfalls tend to do lasting damage where institutions were weak beforehand, and little where they were not. If that is right, the curse is neither a law of geology nor a statistical mirage. It is a magnifying glass.",
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "What does the author see as the main weakness of the ratio used in the famous studies?",
+     "options": [
+      "It rises when the rest of an economy declines, whatever the deposits are worth.",
+      "It rises when new deposits are found, even if none of the ore is ever exported.",
+      "It makes well-endowed countries appear to depend on resources more than they do.",
+      "It leaves out the revenue that rulers can collect without having to tax anyone."
+     ],
+     "answer_index": 0,
+     "skill": "inference",
+     "explanation": "A shrinking economy makes the denominator smaller, so the ratio grows without any abundance of resources.",
+     "traps": [
+      null,
+      {
+       "trap": "distorted_detail",
+       "why": "The ratio counts exports; unexploited deposits belong to the other measure, reserves."
+      },
+      {
+       "trap": "reversal",
+       "why": "Australia and Canada are well endowed and show a light dependence."
+      },
+      {
+       "trap": "word_echo",
+       "why": "Rulers who need not tax belong to the explanations of the curse, not to the critique of the measure."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "it may equally be high because its denominator is small",
+       "step": "A small economy is enough to raise the ratio."
+      },
+      {
+       "quote": "even if its deposits are modest",
+       "step": "The deposits themselves need not be large."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "Why does the author mention Australia and Canada?",
+     "options": [
+      "To show that sound government can protect a country from the resource curse",
+      "To show that rich countries leave more of their deposits unexploited than others",
+      "To show that being richly endowed does not entail a high score on the ratio",
+      "To show that the famous studies were wrong to count these two as exporters"
+     ],
+     "answer_index": 2,
+     "skill": "rhetorical_function",
+     "explanation": "They have abundant resources but a light dependence, which separates the two ideas that the ratio confuses.",
+     "traps": [
+      {
+       "trap": "outside_knowledge",
+       "why": "The final paragraph may suggest this in general, but here the two countries illustrate a point about measurement."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "Their ratio is light because \"so much else goes on there\", not because they mine less."
+      },
+      null,
+      {
+       "trap": "too_extreme",
+       "why": "The author questions what the ratio measures, not which countries were included."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "which are among the best-endowed places on earth, show a far lighter one",
+       "step": "High abundance, low dependence."
+      },
+      {
+       "quote": "What the ratio captures is dependence; what the explanations speak of is abundance",
+       "step": "The example prepares this distinction."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "What does the author mean by saying that the correlation \"may be read backwards without violence to a single figure\"?",
+     "options": [
+      "The same data rule out the idea that resources harm government.",
+      "The data must be corrected before the opposite idea can be tested.",
+      "The data for earlier decades show the same link as recent ones.",
+      "The same data fit the idea that misrule leads to dependence."
+     ],
+     "answer_index": 3,
+     "skill": "inference",
+     "explanation": "The figures can stay as they are while cause and effect change places.",
+     "traps": [
+      {
+       "trap": "too_extreme",
+       "why": "A second reading becomes possible; the first is not excluded."
+      },
+      {
+       "trap": "reversal",
+       "why": "\"Without violence to a single figure\" means that no number has to be changed."
+      },
+      {
+       "trap": "word_echo",
+       "why": "\"Backwards\" refers to the direction of cause and effect, not to time."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "They all start from the resource and end at the misfortune",
+       "step": "The usual reading runs from resource to misfortune."
+      },
+      {
+       "quote": "misgovernment stunts everything but the mine",
+       "step": "The other reading starts from misgovernment and ends with dependence on the mine."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "According to the author, what do the ratio and the estimates of reserves have in common?",
+     "options": [
+      "Both make natural resources look more harmful than they are.",
+      "Both are influenced by how well a country is governed.",
+      "Both depend on the prices that exported resources can fetch.",
+      "Both measure what lies underground rather than what is sold."
+     ],
+     "answer_index": 1,
+     "skill": "inference",
+     "explanation": "Misgovernment shrinks the economy and raises the ratio; good government attracts exploration and raises known reserves.",
+     "traps": [
+      {
+       "trap": "partial_scope",
+       "why": "This may hold for the ratio; the estimates of reserves make resources look beneficial."
+      },
+      null,
+      {
+       "trap": "outside_knowledge",
+       "why": "The text mentions export value for the ratio only, and never links the reserves to prices."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "Only the estimates of reserves do this; the ratio is built on exports."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "misgovernment stunts everything but the mine",
+       "step": "Bad government pushes the ratio up."
+      },
+      {
+       "quote": "companies prefer to look where contracts are honored",
+       "step": "Good government pushes known reserves up."
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "stem": "Which finding would best support the author's criticism of the studies based on reserves?",
+     "options": [
+      "When well-governed countries discover new deposits, their growth does not become any faster.",
+      "When companies explore badly governed countries, they find less than they do elsewhere.",
+      "When badly governed countries are surveyed at outside expense, large deposits turn up.",
+      "When estimates of reserves are used instead of the ratio, the curse fades in most samples."
+     ],
+     "answer_index": 2,
+     "skill": "inference",
+     "explanation": "The criticism is that reserves are undercounted where contracts are not honored; neutral surveys finding large deposits there would confirm it.",
+     "traps": [
+      {
+       "trap": "true_but_irrelevant",
+       "why": "This concerns the effect of resources, not whether reserves are counted equally everywhere."
+      },
+      {
+       "trap": "reversal",
+       "why": "This would suggest that the differences in reserves are real, against the author's point."
+      },
+      null,
+      {
+       "trap": "word_echo",
+       "why": "This is the result the author is criticizing, not a reason for doubting it."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "a deposit enters the statistics once someone has paid to look for it",
+       "step": "Known reserves depend on who has searched."
+      },
+      {
+       "quote": "companies prefer to look where contracts are honored",
+       "step": "Badly governed countries would therefore appear poorer in reserves than they are."
+      }
+     ]
+    },
+    {
+     "id": "q6",
+     "stem": "Which outcome would the author expect after a sudden, unforeseen rise in the price of ore?",
+     "options": [
+      "Two exporters suffer alike, although only one of them had fragile institutions.",
+      "A stable exporter changes little, while one with fragile institutions fares worse.",
+      "A stable exporter fares worse, while one with fragile institutions is reformed.",
+      "Neither exporter changes much, since the link was an effect of measurement."
+     ],
+     "answer_index": 1,
+     "skill": "inference",
+     "explanation": "Windfalls enlarge what is already there: lasting damage where institutions were weak, little where they were not.",
+     "traps": [
+      {
+       "trap": "too_extreme",
+       "why": "This would be the \"law of geology\" that the author rejects."
+      },
+      null,
+      {
+       "trap": "reversal",
+       "why": "Weak institutions are the ones that windfalls tend to damage."
+      },
+      {
+       "trap": "partial_scope",
+       "why": "This would be the \"statistical mirage\"; the author says that weak countries are really damaged."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "such windfalls tend to do lasting damage where institutions were weak beforehand, and little where they were not",
+       "step": "The effect depends on the institutions already in place."
+      },
+      {
+       "quote": "It is a magnifying glass",
+       "step": "Resources enlarge an existing condition instead of creating one."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r_expert_academic_008",
+   "section": "reading",
+   "task_type": "read_academic_passage",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 900,
+   "title": "The Argument from Absence",
+   "discipline": "Astronomy",
+   "passage": "That nobody has visited us, so far as we can tell, would seem an unpromising premise from which to infer anything about the universe. Since the 1970s, nevertheless, a number of astronomers have inferred from it a great deal. Their argument runs as follows. Many stars in the Galaxy are billions of years older than the Sun. A civilization that sent out ships at even a hundredth of the speed of light, paused at each new world for some centuries, and then sent out more, would have occupied every habitable system within a few tens of millions of years, which is, against the age of the stars, a moment. Nothing in physics forbids it. It is no use replying that most civilizations would lack the means, or the wish, or the patience; for the argument needs only one, and a reply that must hold without exception for every species that has ever lived is not an explanation but a miracle. The ships are not here. Therefore there is nobody to send them, and there never has been.\n\nThe reasoning has an admirable economy, and most of the rejoinders on offer, from the wardens who keep us in ignorance, as if in a zoo, to the law by which every civilization destroys itself, deserve the treatment they receive in it. They are stories about motive, and a single dissenter spoils them. But the demand for an explanation without exceptions is a blade with two edges. Suppose that settlements, on average, die out faster than they found others, as those on small and remote islands have sometimes done. Then every wave of expansion, however eager, comes to a halt by itself, and one need suppose nothing about the wishes of anybody. The explanation would lie in arithmetic rather than in psychology, and arithmetic makes no exceptions.\n\nNor should the premise pass without inspection. \"The ships are not here\" is asserted on the strength of our not having noticed any. Of the space in which a small and silent object might be lying within the solar system, only a minute part has been surveyed closely enough to find it, and the searches for signals from farther off have covered, by one comparison, about as much of what there is to search as a small swimming pool holds of the oceans. An absence is evidence only where a presence would have shown itself.\n\nI do not offer any of this as grounds for believing that we have company. We may well be alone. My complaint is that the conclusion has been presented as a discovery, when what has been discovered is how much must be assumed in order to reach it.",
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "Which of the following is a claim that the author reports without accepting?",
+     "options": [
+      "The lack of visitors shows that no other civilization has ever existed.",
+      "The lack of visitors cannot be explained by the motives of other species.",
+      "The search for signals has covered only a tiny part of what could be searched.",
+      "The human species may be the only civilization that now exists."
+     ],
+     "answer_index": 0,
+     "skill": "inference",
+     "explanation": "The first paragraph sets out the astronomers' conclusion; the last denies that it has been established.",
+     "traps": [
+      null,
+      {
+       "trap": "wrong_attribution",
+       "why": "The author shares this view: stories about motive \"deserve the treatment they receive\"."
+      },
+      {
+       "trap": "word_echo",
+       "why": "The author asserts this in his or her own argument about the premise."
+      },
+      {
+       "trap": "partial_scope",
+       "why": "The author accepts this as a possibility: \"We may well be alone\"."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "Their argument runs as follows",
+       "step": "What follows is the astronomers' reasoning, not the author's."
+      },
+      {
+       "quote": "My complaint is that the conclusion has been presented as a discovery",
+       "step": "The author refuses to treat that conclusion as shown."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "What does the author mean by calling the demand for an explanation without exceptions \"a blade with two edges\"?",
+     "options": [
+      "No account can meet the demand, including the one that the astronomers put forward.",
+      "The demand excludes explanations based on numbers as well as those based on motives.",
+      "The demand is met by the law under which every civilization ends by destroying itself.",
+      "One rival account can meet the demand, and it spares us the astronomers' conclusion."
+     ],
+     "answer_index": 3,
+     "skill": "inference",
+     "explanation": "The demand defeats stories about motive, but an explanation from average survival has no exceptions and does not require that nobody exists.",
+     "traps": [
+      {
+       "trap": "too_extreme",
+       "why": "The author offers an account that does meet it: \"arithmetic makes no exceptions\"."
+      },
+      {
+       "trap": "reversal",
+       "why": "Numbers are exactly what can satisfy the demand."
+      },
+      {
+       "trap": "wrong_referent",
+       "why": "That law is one of the stories spoiled by a single dissenter."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "They are stories about motive, and a single dissenter spoils them",
+       "step": "One edge cuts the usual rejoinders."
+      },
+      {
+       "quote": "arithmetic makes no exceptions",
+       "step": "The other edge serves a rejoinder that cannot be dismissed in this way."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "Why does the author refer to settlements on small and remote islands?",
+     "options": [
+      "To make it plausible that a chain of settlements could end without anyone choosing it",
+      "To make it plausible that settlers lose their wish to travel once they have found a home",
+      "To make it plausible that expansion takes far longer than the astronomers have calculated",
+      "To make it plausible that visitors could remain unnoticed for a very long time"
+     ],
+     "answer_index": 0,
+     "skill": "rhetorical_function",
+     "explanation": "The islands are a familiar case of settlements that died out faster than they founded others, whatever people wanted.",
+     "traps": [
+      null,
+      {
+       "trap": "reversal",
+       "why": "This would be a story about motive, which the author wants to do without."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "The point is that expansion stops, not that it is slow."
+      },
+      {
+       "trap": "word_echo",
+       "why": "Being unnoticed is the subject of the next paragraph, on searches of the solar system."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "settlements, on average, die out faster than they found others",
+       "step": "The islands illustrate this supposition."
+      },
+      {
+       "quote": "one need suppose nothing about the wishes of anybody",
+       "step": "The halt does not depend on choice."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "Which finding would most help the astronomers against the third paragraph?",
+     "options": [
+      "A new calculation shows that slow ships could fill the Galaxy even sooner.",
+      "A survey of the nearest stars finds many planets but picks up no signals.",
+      "A survey able to detect any probe in the solar system finds nothing.",
+      "A small object of unknown origin is found drifting beyond the last planet."
+     ],
+     "answer_index": 2,
+     "skill": "inference",
+     "explanation": "The third paragraph objects that we have hardly looked; a search in which a presence would have shown itself would answer it.",
+     "traps": [
+      {
+       "trap": "true_but_irrelevant",
+       "why": "This strengthens the first step of the argument, not the premise questioned in paragraph 3."
+      },
+      {
+       "trap": "partial_scope",
+       "why": "The nearest stars are a tiny part of what there is to search."
+      },
+      null,
+      {
+       "trap": "reversal",
+       "why": "This would make the premise more doubtful, not less."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "only a minute part has been surveyed closely enough to find it",
+       "step": "The objection is that the search is incomplete."
+      },
+      {
+       "quote": "An absence is evidence only where a presence would have shown itself",
+       "step": "A complete search would turn the absence into evidence."
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "stem": "Which conclusion contains the error described in the last sentence of the third paragraph?",
+     "options": [
+      "A lake holds no eels, since none was found on its bed after it was drained.",
+      "A lake holds no eels, since a net with very wide meshes came up empty.",
+      "A lake holds no eels, since its water is too salty for them to survive in it.",
+      "A lake holds many eels, since the other lakes nearby are known to be full."
+     ],
+     "answer_index": 1,
+     "skill": "inference",
+     "explanation": "Eels would slip through wide meshes, so an empty net says nothing about whether they are there.",
+     "traps": [
+      {
+       "trap": "reversal",
+       "why": "Here a presence would have shown itself, so the absence is good evidence."
+      },
+      null,
+      {
+       "trap": "true_but_irrelevant",
+       "why": "This argues from the conditions, not from a failure to find anything."
+      },
+      {
+       "trap": "outside_knowledge",
+       "why": "This is a doubtful analogy, a different error from the one described."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "An absence is evidence only where a presence would have shown itself",
+       "step": "The method must be able to reveal the thing sought."
+      },
+      {
+       "quote": "asserted on the strength of our not having noticed any",
+       "step": "The error is to treat not noticing as proof."
+      }
+     ]
+    },
+    {
+     "id": "q6",
+     "stem": "What is the author's position on the astronomers' conclusion?",
+     "options": [
+      "It is mistaken, because its main premise has never been properly tested.",
+      "It is sound, although it has been reached through too many assumptions.",
+      "It is weak, and there are better grounds for believing we have company.",
+      "It is not ruled out, but the argument for it does not establish it."
+     ],
+     "answer_index": 3,
+     "skill": "attitude",
+     "explanation": "The author allows that we may be alone but objects to calling this a discovery.",
+     "traps": [
+      {
+       "trap": "too_extreme",
+       "why": "An untested premise leaves the conclusion open: \"We may well be alone\"."
+      },
+      {
+       "trap": "reversal",
+       "why": "The assumptions are exactly why it cannot count as a discovery."
+      },
+      {
+       "trap": "wrong_attribution",
+       "why": "The author says that none of this is offered as grounds for that belief."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "We may well be alone",
+       "step": "The conclusion could be true."
+      },
+      {
+       "quote": "what has been discovered is how much must be assumed in order to reach it",
+       "step": "It rests on assumptions, not on proof."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r_expert_daily_001",
+   "section": "reading",
+   "task_type": "read_in_daily_life",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 480,
+   "stimulus": {
+    "format": "webpage",
+    "title": "Harlow Court Residence — Leaving Before June 30",
+    "body": "Room contracts run from September 1 to June 30. A resident may leave earlier by giving written notice to the Housing Office. Notice takes effect on the day it is received if it arrives by 4:00 p.m. on a working day (Monday to Friday); otherwise it takes effect on the next working day.\n\n1. Rent remains due through the 28th day after the day on which notice takes effect.\n2. If another tenant moves into the room before then, rent is due only through the day before he or she moves in. A tenant proposed by the resident must be approved, for a fee of €40; there is no fee when the room is filled from our waiting list.\n3. When notice takes effect on or after April 1, rent is due through June 30, subject to rule 2.\n4. Rule 3 does not apply to residents leaving for a study placement elsewhere of at least eight weeks, or withdrawing for medical reasons with a certificate. In the medical case, moreover, the period in rule 1 is 14 days.",
+    "footer": "Deposit: €300, returned after you hand in your keys. We deduct €12 for each day, weekends included, between the last day on which rent is due and the day the keys are handed in, the latter counted."
+   },
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "A resident's notice reaches the office at 5:10 p.m. on Friday, March 6. The room stays empty. Through which date is rent due?",
+     "options": [
+      "April 3",
+      "April 6",
+      "March 23",
+      "June 30"
+     ],
+     "answer_index": 1,
+     "skill": "inference",
+     "explanation": "The notice takes effect on Monday, March 9, and the 28th day after that is April 6.",
+     "traps": [
+      {
+       "trap": "distorted_detail",
+       "why": "This counts 28 days from March 6; the notice came after 4:00 p.m. and takes effect on Monday, March 9."
+      },
+      null,
+      {
+       "trap": "wrong_referent",
+       "why": "This applies the 14-day period, which is for medical withdrawals."
+      },
+      {
+       "trap": "time_shift",
+       "why": "Rule 3 covers notice taking effect on or after April 1; here it takes effect in March."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "otherwise it takes effect on the next working day",
+       "step": "Friday at 5:10 p.m. is too late, so the date is Monday, March 9."
+      },
+      {
+       "quote": "Rent remains due through the 28th day after the day on which notice takes effect",
+       "step": "March 9 plus 28 days is April 6."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "Another resident's notice takes effect on March 9. A friend whom this resident proposed is approved and moves into the room on March 20. What does the resident owe?",
+     "options": [
+      "Rent through March 19, plus the €40 fee",
+      "Rent through March 19, with no fee",
+      "Rent through April 6, plus the €40 fee",
+      "Rent through March 20, plus the €40 fee"
+     ],
+     "answer_index": 0,
+     "skill": "inference",
+     "explanation": "Rent stops the day before the new tenant arrives, and a tenant proposed by the resident has to be approved for a fee.",
+     "traps": [
+      null,
+      {
+       "trap": "word_echo",
+       "why": "The fee is waived only when the room is filled from the waiting list."
+      },
+      {
+       "trap": "partial_scope",
+       "why": "This applies rule 1 without the reduction in rule 2."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "Rent is due through the day before the new tenant moves in."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "rent is due only through the day before he or she moves in",
+       "step": "Moving in on March 20 means rent through March 19."
+      },
+      {
+       "quote": "A tenant proposed by the resident must be approved, for a fee of €40",
+       "step": "The friend did not come from the waiting list, so the fee applies."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "Four residents give notice that takes effect on April 14. Which one owes rent through June 30?",
+     "options": [
+      "One leaving for a ten-week study placement, whose room stays empty",
+      "One withdrawing with a medical certificate, whose room stays empty",
+      "One leaving for a six-week study placement, whose room stays empty",
+      "One moving to a private apartment, whose room is filled on May 2 from the waiting list"
+     ],
+     "answer_index": 2,
+     "skill": "inference",
+     "explanation": "A placement shorter than eight weeks brings no exemption, and no new tenant shortens the period.",
+     "traps": [
+      {
+       "trap": "distorted_detail",
+       "why": "Ten weeks is more than the eight required, so rule 3 does not apply."
+      },
+      {
+       "trap": "reversal",
+       "why": "A certified medical withdrawal is exempt from rule 3."
+      },
+      null,
+      {
+       "trap": "partial_scope",
+       "why": "Rule 3 is subject to rule 2: rent is due only through May 1."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "rent is due through June 30, subject to rule 2",
+       "step": "This is the general rule from April 1 when nobody takes the room."
+      },
+      {
+       "quote": "a study placement elsewhere of at least eight weeks",
+       "step": "Six weeks is too short for the exemption."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "A resident withdraws with a medical certificate. The notice takes effect on April 16, the room stays empty, and the keys are handed in on May 4. How much of the deposit is returned?",
+     "options": [
+      "€300",
+      "€276",
+      "€264",
+      "€252"
+     ],
+     "answer_index": 3,
+     "skill": "inference",
+     "explanation": "Rent is due through April 30 (14 days), so May 1 to 4 make four days at €12, or €48.",
+     "traps": [
+      {
+       "trap": "wrong_referent",
+       "why": "This applies the ordinary 28 days (through May 14), which would make May 4 early."
+      },
+      {
+       "trap": "word_echo",
+       "why": "This counts only the two working days, May 1 and May 4; weekends are included."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "This stops at May 3; the day on which the keys are handed in is counted too."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "In the medical case, moreover, the period in rule 1 is 14 days",
+       "step": "April 16 plus 14 days is April 30."
+      },
+      {
+       "quote": "We deduct €12 for each day, weekends included",
+       "step": "May 1, 2, 3 and 4 are four days: €48 off €300 leaves €252."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r_expert_daily_002",
+   "section": "reading",
+   "task_type": "read_in_daily_life",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 480,
+   "stimulus": {
+    "format": "notice",
+    "title": "Imaging Center — Booking the Confocal Microscope",
+    "table": {
+     "columns": [
+      "User status",
+      "Can book ahead",
+      "Weekdays 9:00–17:00",
+      "All other hours"
+     ],
+     "rows": [
+      [
+       "Trainee",
+       "up to 7 days",
+       "€12 per hour, supervised",
+       "not permitted"
+      ],
+      [
+       "Certified",
+       "up to 14 days",
+       "€12 per hour",
+       "€6 per hour"
+      ],
+      [
+       "Certified, on a project shared by two or more laboratories",
+       "up to 28 days",
+       "€9 per hour",
+       "€6 per hour"
+      ]
+     ]
+    },
+    "body": "Each hour of a session is charged at the rate for that hour. Certified users who go more than 120 days without a session return to trainee status until they have taken the refresher course.\n\nCanceling is free with at least 48 hours' notice; with 24 to 48 hours' notice, half the charge is due; with less, the full charge. Hours falling on a Saturday or a Sunday do not count as notice. Nothing is due, however late the cancellation, if another user takes over the slot.\n\nA user who misses a session without canceling pays for it in full. A second missed session in the same term halves, for the rest of that term, the number of days ahead that he or she can book. Sessions missed because of certified illness are neither charged nor counted.",
+    "footer": "Notice is measured from the moment your message reaches us to the start of the session."
+   },
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "A certified user who is not on a shared project books the microscope on a Thursday from 15:00 to 20:00. What will the session cost?",
+     "options": [
+      "€60",
+      "€30",
+      "€42",
+      "€36"
+     ],
+     "answer_index": 2,
+     "skill": "inference",
+     "explanation": "Two hours at €12 and three hours at €6 make €42.",
+     "traps": [
+      {
+       "trap": "too_extreme",
+       "why": "This charges all five hours at the weekday daytime rate, although three of them come after 17:00."
+      },
+      {
+       "trap": "partial_scope",
+       "why": "This charges all five hours at the reduced rate, although two of them come before 17:00."
+      },
+      null,
+      {
+       "trap": "wrong_referent",
+       "why": "This uses €9 an hour before 17:00, the rate for shared projects."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "Each hour of a session is charged at the rate for that hour",
+       "step": "The session has to be split at 17:00."
+      },
+      {
+       "quote": "€12 per hour",
+       "step": "15:00 to 17:00: 2 × €12 = €24."
+      },
+      {
+       "quote": "€6 per hour",
+       "step": "17:00 to 20:00: 3 × €6 = €18, for a total of €42."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "A session is booked for Monday at 10:00. The user's cancellation arrives on the preceding Friday at 15:00. What is due?",
+     "options": [
+      "The full charge, unless the slot is taken over by someone else",
+      "The full charge, even if the slot is taken over by someone else",
+      "Half the charge, unless the slot is taken over by someone else",
+      "Nothing, whether or not the slot is taken over by someone else"
+     ],
+     "answer_index": 0,
+     "skill": "inference",
+     "explanation": "Only 19 hours count as notice, so the full charge is due unless another user takes the slot.",
+     "traps": [
+      null,
+      {
+       "trap": "too_extreme",
+       "why": "Nothing is due if another user takes over, \"however late the cancellation\"."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "Without the weekend, notice is 9 hours on Friday plus 10 on Monday: 19 hours, less than 24."
+      },
+      {
+       "trap": "word_echo",
+       "why": "67 hours separate the two moments, but the 48 weekend hours do not count."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "Hours falling on a Saturday or a Sunday do not count as notice",
+       "step": "9 hours on Friday and 10 on Monday make 19."
+      },
+      {
+       "quote": "with less, the full charge",
+       "step": "19 hours is less than 24."
+      },
+      {
+       "quote": "Nothing is due, however late the cancellation, if another user takes over the slot",
+       "step": "One exception remains."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "A certified user had a last session on March 2 and has not taken the refresher course. On July 6, this user asks for an evening session on July 10. What will happen?",
+     "options": [
+      "The request will be granted if the session is supervised.",
+      "The request will be granted at the rate of €6 per hour.",
+      "The request will be refused, as July 10 is too far ahead.",
+      "The request will be refused, as trainee status applies."
+     ],
+     "answer_index": 3,
+     "skill": "inference",
+     "explanation": "From March 2 to July 6 there are 126 days, so the user is a trainee, and trainees cannot work in the evening.",
+     "traps": [
+      {
+       "trap": "word_echo",
+       "why": "Supervision applies to trainees on weekdays before 17:00; other hours are \"not permitted\"."
+      },
+      {
+       "trap": "time_shift",
+       "why": "This user's certified status ended after 120 days without a session."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "Four days ahead is within the limit for every status."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "Certified users who go more than 120 days without a session return to trainee status",
+       "step": "126 days have passed since March 2."
+      },
+      {
+       "quote": "not permitted",
+       "step": "Trainees have no access outside weekdays 9:00–17:00."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "A certified user on a project shared by three laboratories has missed three sessions this term without canceling, one of them because of certified illness. On October 5, what is the latest date this user can book?",
+     "options": [
+      "November 2",
+      "October 19",
+      "October 12",
+      "October 14"
+     ],
+     "answer_index": 1,
+     "skill": "inference",
+     "explanation": "Two sessions count as missed, which halves 28 days to 14: October 5 plus 14 days is October 19.",
+     "traps": [
+      {
+       "trap": "partial_scope",
+       "why": "This is the normal 28 days, but two missed sessions count, so the period is halved."
+      },
+      null,
+      {
+       "trap": "wrong_referent",
+       "why": "This halves the 14 days of an ordinary certified user."
+      },
+      {
+       "trap": "outside_knowledge",
+       "why": "This assumes a further cut for a third missed session; the notice mentions none, and the illness is not counted."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "up to 28 days",
+       "step": "The project is shared by more than two laboratories."
+      },
+      {
+       "quote": "Sessions missed because of certified illness are neither charged nor counted",
+       "step": "Two of the three count."
+      },
+      {
+       "quote": "A second missed session in the same term halves",
+       "step": "28 days become 14."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r_expert_daily_003",
+   "section": "reading",
+   "task_type": "read_in_daily_life",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 480,
+   "stimulus": {
+    "format": "webpage",
+    "title": "Wayfarer Student Cover — If You Cancel Your Trip",
+    "table": {
+     "columns": [
+      "Reason for canceling",
+      "Share of costs refunded"
+     ],
+     "rows": [
+      [
+       "You are ill or injured",
+       "100%"
+      ],
+      [
+       "A close relative is ill or injured",
+       "80%"
+      ],
+      [
+       "An examination has been moved",
+       "60%"
+      ]
+     ]
+    },
+    "body": "How we calculate a refund. From the costs you have paid, we first subtract anything you can recover elsewhere, for example from an airline. We then apply the percentage in the table, reduce the result to €1,500 if it is higher, and finally subtract a fixed €50.\n\nIllness that begins within 14 days of the day you buy the cover is not insured, unless you bought it no more than three days after making the first booking for the trip. This waiting period does not concern the other reasons in the table, nor injuries.\n\nIf you cancel because of a medical condition that you already had when you bought the cover, the percentage is 50%, provided that you declared it; if you did not, nothing is refunded.\n\nClaims must reach us within 10 days of your cancellation. For later claims, the percentage is lowered by 10 points (for example, from 80% to 70%).",
+    "footer": "\"Close relative\" means a parent, child, brother, sister or partner. Any other relative qualifies only if he or she lives with you."
+   },
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "A student with no earlier medical condition breaks a leg and cancels a trip that cost €2,000. The airline returns €300 of this. The claim is sent the next day. How much will Wayfarer pay?",
+     "options": [
+      "€1,450",
+      "€1,650",
+      "€1,150",
+      "€1,500"
+     ],
+     "answer_index": 0,
+     "skill": "inference",
+     "explanation": "€2,000 − €300 = €1,700; 100% of this is cut to €1,500; minus €50 leaves €1,450.",
+     "traps": [
+      null,
+      {
+       "trap": "partial_scope",
+       "why": "This leaves out the €1,500 limit: €1,700 minus €50."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "This applies the limit first and subtracts the airline's €300 afterwards."
+      },
+      {
+       "trap": "true_but_irrelevant",
+       "why": "This is the limit itself, before the fixed €50 is subtracted."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "we first subtract anything you can recover elsewhere",
+       "step": "€2,000 − €300 = €1,700."
+      },
+      {
+       "quote": "reduce the result to €1,500 if it is higher, and finally subtract a fixed €50",
+       "step": "€1,500 − €50 = €1,450."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "A student who lives alone cancels a €600 trip because a grandmother in another town has fallen ill. What will the student receive?",
+     "options": [
+      "Nothing, because only the illness of the insured student can be covered",
+      "€430, because the illness of a close relative is refunded at 80%",
+      "Nothing, because this relative is not counted as a close one here",
+      "€380, because the percentage is lowered when a relative lives elsewhere"
+     ],
+     "answer_index": 2,
+     "skill": "inference",
+     "explanation": "A grandparent is not on the list of close relatives and qualifies only when living with the student.",
+     "traps": [
+      {
+       "trap": "too_extreme",
+       "why": "The illness of a close relative is covered at 80%."
+      },
+      {
+       "trap": "word_echo",
+       "why": "80% of €600 minus €50 is €430, but this grandmother does not meet the definition."
+      },
+      null,
+      {
+       "trap": "outside_knowledge",
+       "why": "No such reduction exists; points are lost only for late claims."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "\"Close relative\" means a parent, child, brother, sister or partner",
+       "step": "Grandparents are not on the list."
+      },
+      {
+       "quote": "Any other relative qualifies only if he or she lives with you",
+       "step": "This grandmother lives in another town."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "Four students each made the first booking for a trip on May 2 and later canceled. Which one's claim will be refused because of the waiting period?",
+     "options": [
+      "One who bought cover on May 4 and fell ill on May 10",
+      "One who bought cover on May 9 and fell ill on May 27",
+      "One who bought cover on May 9 and was injured on May 12",
+      "One who bought cover on May 9 and fell ill on May 20"
+     ],
+     "answer_index": 3,
+     "skill": "inference",
+     "explanation": "The cover was bought seven days after the booking, and the illness began 11 days after the purchase.",
+     "traps": [
+      {
+       "trap": "partial_scope",
+       "why": "The cover was bought two days after the booking, so the waiting period does not apply."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "The illness began 18 days after the purchase, when the 14 days were over."
+      },
+      {
+       "trap": "word_echo",
+       "why": "The waiting period does not concern injuries."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "Illness that begins within 14 days of the day you buy the cover is not insured",
+       "step": "May 9 to May 20 is 11 days."
+      },
+      {
+       "quote": "unless you bought it no more than three days after making the first booking",
+       "step": "May 2 to May 9 is seven days, so the exception is not met."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "A student declared asthma when buying cover several months ago. Because of it, on June 1, this student cancels a trip that cost €800; no other refund is possible. The claim arrives on June 14. How much will be paid?",
+     "options": [
+      "€350",
+      "€270",
+      "€670",
+      "€300"
+     ],
+     "answer_index": 1,
+     "skill": "inference",
+     "explanation": "The 50% rate falls to 40% because the claim is 13 days after the cancellation: €320 minus €50 is €270.",
+     "traps": [
+      {
+       "trap": "time_shift",
+       "why": "This is 50% minus €50, as if the claim had arrived within 10 days."
+      },
+      null,
+      {
+       "trap": "partial_scope",
+       "why": "This lowers 100% to 90%, ignoring the 50% that applies to earlier conditions."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "This subtracts the €50 before applying 40%; it must be subtracted last."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "the percentage is 50%, provided that you declared it",
+       "step": "The condition was declared, so the rate starts at 50%."
+      },
+      {
+       "quote": "For later claims, the percentage is lowered by 10 points",
+       "step": "June 14 is 13 days after June 1, so the rate is 40%: €320."
+      },
+      {
+       "quote": "finally subtract a fixed €50",
+       "step": "€320 − €50 = €270."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r_expert_daily_004",
+   "section": "reading",
+   "task_type": "read_in_daily_life",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 480,
+   "stimulus": {
+    "format": "notice",
+    "title": "Media Library — Equipment Loans and Fines, Fall Semester",
+    "table": {
+     "columns": [
+      "Item",
+      "Loan period",
+      "Fine per day late",
+      "Maximum fine"
+     ],
+     "rows": [
+      [
+       "Camera",
+       "3 days",
+       "€6",
+       "€90"
+      ],
+      [
+       "Audio recorder",
+       "7 days",
+       "€3",
+       "€45"
+      ],
+      [
+       "Tripod",
+       "7 days",
+       "€1",
+       "€15"
+      ]
+     ]
+    },
+    "body": "The loan period starts on the day after collection. Items are due by 6:00 p.m. on its last day; anything returned after 6:00 p.m. is treated as returned on the following day. The day of return counts as a day late.\n\nDays on which the library is closed are not charged. If, however, another user had reserved the item before it was due, closed days are charged like any others and the daily fine is doubled. The maximum fine does not change.\n\nA loan may be renewed once, for a second period of the same length, provided that you ask before the item is due and that nobody has reserved it.\n\nAnyone owing more than €20 cannot borrow or renew until the debt has been brought down to €20 or less.",
+    "footer": "Closed: every Sunday, and Wednesday, November 11. For this semester's calendar: November 1 is a Sunday."
+   },
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "A student collects a camera on Friday, November 6. Nobody has reserved it. The student returns it on Thursday, November 12, at 6:30 p.m. What is the fine?",
+     "options": [
+      "€24",
+      "€12",
+      "€48",
+      "€18"
+     ],
+     "answer_index": 3,
+     "skill": "inference",
+     "explanation": "Due on Monday, November 9 and treated as returned on November 13: November 10, 12 and 13 are charged at €6.",
+     "traps": [
+      {
+       "trap": "partial_scope",
+       "why": "This charges November 11, when the library was closed."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "This ignores the hour: after 6:00 p.m., the return counts as November 13."
+      },
+      {
+       "trap": "wrong_referent",
+       "why": "This doubles the fine and charges the closed day, as if the camera had been reserved."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "The loan period starts on the day after collection",
+       "step": "November 7, 8 and 9: the camera is due on Monday the 9th."
+      },
+      {
+       "quote": "anything returned after 6:00 p.m. is treated as returned on the following day",
+       "step": "The return counts as Friday, November 13."
+      },
+      {
+       "quote": "Days on which the library is closed are not charged",
+       "step": "The 11th is left out, so three days at €6 make €18."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "An audio recorder is collected on Monday, November 2. On November 4, another student reserves it. It is returned at noon on Thursday, November 12. What is the fine?",
+     "options": [
+      "€12",
+      "€9",
+      "€18",
+      "€6"
+     ],
+     "answer_index": 2,
+     "skill": "inference",
+     "explanation": "The recorder was due on November 9; the 10th, 11th and 12th are all charged at €6.",
+     "traps": [
+      {
+       "trap": "partial_scope",
+       "why": "This doubles the daily fine but forgets that the closed day is charged too."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "This charges all three days but at the ordinary rate of €3."
+      },
+      null,
+      {
+       "trap": "reversal",
+       "why": "This is the fine for an item that nobody has reserved: two days at €3."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "7 days",
+       "step": "November 3 to 9: the recorder is due on Monday the 9th."
+      },
+      {
+       "quote": "closed days are charged like any others and the daily fine is doubled",
+       "step": "The reservation came before the due date: 3 days × €6 = €18."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "Four students who owe nothing each ask to renew a loan that is due on Monday, November 9. Whose request will be granted?",
+     "options": [
+      "One who asks for a first renewal at 6:30 p.m. on November 9",
+      "One who asks for a first renewal at 5:30 p.m. on November 9",
+      "One who asks for a second renewal at 9:00 a.m. on November 7",
+      "One who asks on November 7 for a first renewal of an item reserved the day before"
+     ],
+     "answer_index": 1,
+     "skill": "inference",
+     "explanation": "The item is due at 6:00 p.m. that day, and a first renewal can be requested until then if nobody has reserved it.",
+     "traps": [
+      {
+       "trap": "time_shift",
+       "why": "The item was due at 6:00 p.m., so the request comes too late."
+      },
+      null,
+      {
+       "trap": "partial_scope",
+       "why": "The request is early enough, but a loan can be renewed only once."
+      },
+      {
+       "trap": "reversal",
+       "why": "Renewal is possible only if nobody has reserved the item."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "Items are due by 6:00 p.m. on its last day",
+       "step": "5:30 p.m. is still before the item is due."
+      },
+      {
+       "quote": "A loan may be renewed once",
+       "step": "A first renewal is allowed, unlike a second one."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "A camera that another user had reserved before it was due is returned 12 days late, closed days included. The student has no other debt. What is the least the student must pay in order to borrow again?",
+     "options": [
+      "€70",
+      "€90",
+      "€124",
+      "€52"
+     ],
+     "answer_index": 0,
+     "skill": "inference",
+     "explanation": "12 days at €12 would be €144, but the maximum is €90; paying €70 leaves a debt of €20.",
+     "traps": [
+      null,
+      {
+       "trap": "too_extreme",
+       "why": "This is the whole fine; borrowing is allowed once no more than €20 is owed."
+      },
+      {
+       "trap": "partial_scope",
+       "why": "This leaves €20 of a €144 fine, forgetting the maximum of €90."
+      },
+      {
+       "trap": "wrong_referent",
+       "why": "This leaves €20 of €72, the fine at the ordinary rate of €6."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "the daily fine is doubled. The maximum fine does not change",
+       "step": "12 × €12 = €144, limited to the camera's maximum of €90."
+      },
+      {
+       "quote": "until the debt has been brought down to €20 or less",
+       "step": "€90 − €70 = €20."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r_expert_daily_005",
+   "section": "reading",
+   "task_type": "read_in_daily_life",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 480,
+   "stimulus": {
+    "format": "memo",
+    "title": "Dissertation Fieldwork Grants — Rules for the Coming Round",
+    "meta": [
+     {
+      "label": "From",
+      "value": "Graduate Research Office"
+     },
+     {
+      "label": "Closing date",
+      "value": "October 15, 2026"
+     }
+    ],
+    "body": "Who may apply. Doctoral students who, on the closing date, are in their second, third or fourth year. Years are counted from the date of first enrollment; periods of approved leave are not counted. Anyone who has received a grant from this Office in the 24 months before the closing date must wait for a later round, unless that grant was of €500 or less or was returned unspent.\n\nWhich trips. The trip must begin between January 1 and August 31, 2027, and last at least 21 days. A trip of 10 to 20 days is accepted if a letter from the host institution confirms that the site can be reached only at that time of year.\n\nHow much. €60 per day for the first 30 days and €30 per day after that, plus 75% of the cost of travel tickets. The total may not exceed €3,000.",
+    "footer": "If you come home early. You repay the daily allowance for the days not spent in the field. If the trip ends up shorter than the length required above, you repay the whole daily allowance, unless you were forced to leave by illness or by danger at the site, in which case only the unused days are repaid. Money for tickets already used is never repaid."
+   },
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "Which of these doctoral students may apply in this round?",
+     "options": [
+      "One first enrolled in September 2021, with one year of leave and no earlier grant",
+      "One first enrolled in September 2024, with no leave and a €900 grant, entirely spent, in 2025",
+      "One first enrolled in September 2022, with one year of leave and a €450 grant in 2025",
+      "One first enrolled in September 2026, with no leave and no earlier grant"
+     ],
+     "answer_index": 2,
+     "skill": "inference",
+     "explanation": "Four years minus one of leave places this student in the fourth year, and a grant of €500 or less does not count.",
+     "traps": [
+      {
+       "trap": "distorted_detail",
+       "why": "Five years minus one of leave means that a fifth year has begun."
+      },
+      {
+       "trap": "partial_scope",
+       "why": "The year is right (the third), but a grant above €500 in the last 24 months excludes this student."
+      },
+      null,
+      {
+       "trap": "time_shift",
+       "why": "This student is in the first year on the closing date."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "in their second, third or fourth year",
+       "step": "Enrolled since September 2022, this student would be starting a fifth year if every year counted."
+      },
+      {
+       "quote": "periods of approved leave are not counted",
+       "step": "The year of leave is taken off, which leaves the fourth year."
+      },
+      {
+       "quote": "unless that grant was of €500 or less",
+       "step": "The €450 grant is no obstacle."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "An eligible student plans a 40-day trip with tickets costing €800. How much will the grant be?",
+     "options": [
+      "€3,000",
+      "€2,700",
+      "€2,900",
+      "€2,100"
+     ],
+     "answer_index": 1,
+     "skill": "inference",
+     "explanation": "30 × €60 + 10 × €30 = €2,100, plus 75% of €800 (€600), makes €2,700, below the €3,000 limit.",
+     "traps": [
+      {
+       "trap": "too_extreme",
+       "why": "This pays €60 for all 40 days; after the 30th day the rate is €30."
+      },
+      null,
+      {
+       "trap": "distorted_detail",
+       "why": "This refunds the tickets in full instead of 75% of them."
+      },
+      {
+       "trap": "partial_scope",
+       "why": "This is the daily allowance alone, without the tickets."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "€60 per day for the first 30 days and €30 per day after that",
+       "step": "€1,800 + €300 = €2,100."
+      },
+      {
+       "quote": "plus 75% of the cost of travel tickets",
+       "step": "€600 more makes €2,700."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "An eligible student wants to spend 14 days, from July 10, 2027, at a mountain station. What is the position of this trip?",
+     "options": [
+      "It qualifies as it stands, because it lasts longer than the minimum of 10 days.",
+      "It cannot qualify, because every trip has to last for 21 days or more.",
+      "It qualifies if the student confirms that the work itself can be done in 14 days.",
+      "It qualifies if the host confirms in writing that access is seasonal."
+     ],
+     "answer_index": 3,
+     "skill": "inference",
+     "explanation": "The dates are acceptable, and a 14-day trip is allowed with a letter from the host about seasonal access.",
+     "traps": [
+      {
+       "trap": "partial_scope",
+       "why": "Trips of 10 to 20 days are accepted only with the letter."
+      },
+      {
+       "trap": "too_extreme",
+       "why": "The rules make an exception for sites that can be reached only at one time of year."
+      },
+      {
+       "trap": "wrong_attribution",
+       "why": "The letter must come from the host institution and concern access, not the length of the work."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "The trip must begin between January 1 and August 31, 2027",
+       "step": "July 10 is within the period."
+      },
+      {
+       "quote": "A trip of 10 to 20 days is accepted if a letter from the host institution confirms",
+       "step": "The letter is the condition for 14 days."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "A student received €1,500 as daily allowance for 25 days and €450 for tickets, all used. The student comes home after 18 days because the equipment has broken down. How much must be repaid?",
+     "options": [
+      "€1,500",
+      "€420",
+      "€1,950",
+      "€180"
+     ],
+     "answer_index": 0,
+     "skill": "inference",
+     "explanation": "18 days is less than the 21 required and a breakdown is neither illness nor danger, so the whole daily allowance is due.",
+     "traps": [
+      null,
+      {
+       "trap": "reversal",
+       "why": "This is 7 unused days at €60, the rule for those driven out by illness or danger."
+      },
+      {
+       "trap": "too_extreme",
+       "why": "This includes the tickets, which are never repaid once used."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "This counts only the 3 days missing from the 21 required."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "If the trip ends up shorter than the length required above, you repay the whole daily allowance",
+       "step": "18 days falls short of 21."
+      },
+      {
+       "quote": "unless you were forced to leave by illness or by danger at the site",
+       "step": "Broken equipment is not one of the exceptions."
+      },
+      {
+       "quote": "Money for tickets already used is never repaid",
+       "step": "The €450 is kept."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r_expert_daily_006",
+   "section": "reading",
+   "task_type": "read_in_daily_life",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 480,
+   "stimulus": {
+    "format": "email",
+    "title": "Re: Can I still change my mind?",
+    "meta": [
+     {
+      "label": "From",
+      "value": "Admissions, Summer Language Institute"
+     },
+     {
+      "label": "To",
+      "value": "All registered participants"
+     }
+    ],
+    "body": "Dear participants,\n\nMany of you have asked what happens if you cancel. Session A begins on June 8, Session B on July 6 and Session C on August 3. You have all paid €1,200 in tuition and a €100 registration fee. The share of tuition refunded depends on when your written cancellation reaches us:",
+    "table": {
+     "columns": [
+      "Days before the session begins",
+      "Tuition refunded"
+     ],
+     "rows": [
+      [
+       "30 or more",
+       "90%"
+      ],
+      [
+       "10 to 29",
+       "50%"
+      ],
+      [
+       "1 to 9",
+       "20%"
+      ],
+      [
+       "0, or after the start",
+       "nothing"
+      ]
+     ]
+    },
+    "footer": "You may move to another session once, free of charge, if you ask at least 10 days before your first session begins. Should you cancel later on, however, the days are counted to the start of the session you first chose, if that is earlier. If your visa is refused, we refund 90% at any time before the session begins, provided that the refusal reaches us within seven days of the date on the letter; after that, the table applies. The registration fee is kept in all these cases, and returned only if we ourselves cancel your session. Housing is separate: it is refunded in full if you cancel at least 14 days before the start; otherwise we keep €180."
+   },
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "A participant registered for Session B cancels in a message that arrives on June 12. No other circumstances apply. How much is refunded?",
+     "options": [
+      "€650",
+      "€1,080",
+      "€600",
+      "€240"
+     ],
+     "answer_index": 2,
+     "skill": "inference",
+     "explanation": "June 12 is 24 days before July 6, so half of the €1,200 tuition is refunded and the registration fee is kept.",
+     "traps": [
+      {
+       "trap": "word_echo",
+       "why": "This takes 50% of €1,300, but the registration fee is kept."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "This applies 90%, which requires at least 30 days; June 12 is 24 days before July 6."
+      },
+      null,
+      {
+       "trap": "wrong_referent",
+       "why": "This applies the 20% rate, which is for the last nine days."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "10 to 29",
+       "step": "24 days falls in this range: 50% of the tuition."
+      },
+      {
+       "quote": "The registration fee is kept in all these cases",
+       "step": "Only the €1,200 counts, so €600 is refunded."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "On May 20, a participant moves from Session A to Session C. On June 30, the same participant cancels. How much is refunded?",
+     "options": [
+      "€1,080",
+      "Nothing",
+      "€600",
+      "€100"
+     ],
+     "answer_index": 1,
+     "skill": "inference",
+     "explanation": "The days are counted to June 8, the start of Session A, which had already passed on June 30.",
+     "traps": [
+      {
+       "trap": "partial_scope",
+       "why": "This counts 34 days to August 3, but after a move the first session's date is used when it is earlier."
+      },
+      null,
+      {
+       "trap": "distorted_detail",
+       "why": "This would be right for a cancellation on May 20, 19 days before Session A."
+      },
+      {
+       "trap": "reversal",
+       "why": "The registration fee is the part that is kept, not the part that is returned."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "the days are counted to the start of the session you first chose, if that is earlier",
+       "step": "Session A, June 8, is earlier than Session C."
+      },
+      {
+       "quote": "0, or after the start",
+       "step": "June 30 is after June 8: nothing is refunded."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "A participant in Session C is refused a visa in a letter dated July 20. The participant cancels and forwards the letter in one message, which arrives on July 29. How much is refunded?",
+     "options": [
+      "€240",
+      "€1,080",
+      "€600",
+      "Nothing"
+     ],
+     "answer_index": 0,
+     "skill": "inference",
+     "explanation": "The refusal arrived after nine days, so the table applies: July 29 is five days before August 3, which gives 20%.",
+     "traps": [
+      null,
+      {
+       "trap": "partial_scope",
+       "why": "The 90% rate requires the refusal to arrive within seven days; it took nine."
+      },
+      {
+       "trap": "time_shift",
+       "why": "This counts from the date of the letter, 14 days before the start; what matters is when the message arrives."
+      },
+      {
+       "trap": "too_extreme",
+       "why": "Missing the seven days cancels the special rate, but the table still applies."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "provided that the refusal reaches us within seven days of the date on the letter; after that, the table applies",
+       "step": "July 20 to July 29 is nine days."
+      },
+      {
+       "quote": "1 to 9",
+       "step": "Five days before the start: 20% of €1,200 is €240."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "A participant in Session C has also paid €720 for housing. The participant cancels everything on July 24. What is the total refund?",
+     "options": [
+      "€1,320",
+      "€780",
+      "€1,240",
+      "€1,140"
+     ],
+     "answer_index": 3,
+     "skill": "inference",
+     "explanation": "Ten days before the start, tuition is refunded at 50% (€600) and housing less €180 (€540).",
+     "traps": [
+      {
+       "trap": "partial_scope",
+       "why": "This returns the housing in full, which requires 14 days; July 24 is only 10 days before the start."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "This applies 20% to the tuition, but exactly 10 days still gives 50%."
+      },
+      {
+       "trap": "reversal",
+       "why": "This adds the €100 registration fee, which is kept unless the Institute cancels the session."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "10 to 29",
+       "step": "July 24 is 10 days before August 3: €600 of tuition."
+      },
+      {
+       "quote": "it is refunded in full if you cancel at least 14 days before the start; otherwise we keep €180",
+       "step": "€720 − €180 = €540, for a total of €1,140."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r_expert_ctw_001",
+   "section": "reading",
+   "task_type": "complete_the_words",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 360,
+   "gap_count": 20,
+   "topic": "Antibiotic resistance",
+   "passage": "Antibiotic resistance is frequently described as though bacteria had learned to defend themselves. Strictly speaking, few individual cells become immune through exposure; rather, treatment merely removes susceptible cells, thereby leaving surviving mutants considerably freer to multiply without competition. Whereas the advantage conferred by such mutations is substantial during therapy, it frequently disappears afterwards, since resistance is often costly to maintain. In principle, then, abandoning a drug for a time ought to restore its usefulness. In practice, the reversal is slow and seldom complete, for some strains acquire further mutations that reduce the cost of resistance instead of the resistance itself."
+  },
+  {
+   "id": "r_expert_ctw_002",
+   "section": "reading",
+   "task_type": "complete_the_words",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 360,
+   "gap_count": 20,
+   "topic": "Literary translation",
+   "passage": "A translation is commonly judged by how little of its labor the reader can detect. This ostensibly modest requirement rests upon the questionable assumption that fluency necessarily accompanies scrupulous fidelity, notwithstanding abundant evidence to the contrary. Insofar as strangeness belongs to the original, its disappearance represents neither courtesy nor elegance but a subtle form of censorship. Admittedly, a version that reproduced every foreign turn of phrase would be unreadable, and unreadable books persuade nobody of anything. The translator's task is therefore to decide which difficulties belong to the work itself and which belong merely to the distance between two languages, a decision that no dictionary can make."
+  },
+  {
+   "id": "r_expert_ctw_003",
+   "section": "reading",
+   "task_type": "complete_the_words",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 360,
+   "gap_count": 20,
+   "topic": "Nuclear deterrence",
+   "passage": "A threat deters only if the party that receives it believes that it would be carried out. Paradoxically, the more catastrophic the threatened retaliation, the less credible it becomes, because nobody would rationally choose mutual destruction. Strategists have accordingly recommended deliberate ambiguity, lest an explicit commitment be exposed as hollow, albeit at the risk of encouraging miscalculation. An adversary who cannot tell where the limit lies may keep a prudent distance from it, but may equally cross it without intending to. What prevents deliberate aggression can thus make accidental war more likely, and no doctrine has yet been devised that reduces both dangers at once."
+  },
+  {
+   "id": "r_expert_ctw_004",
+   "section": "reading",
+   "task_type": "complete_the_words",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 360,
+   "gap_count": 20,
+   "topic": "Invasive species",
+   "passage": "Introduced species are routinely blamed for the decline of native ones. Such accusations, however plausible, confuse mere coincidence with causation, inasmuch as newcomers flourish precisely where habitats have already been degraded by human disturbance. Far from driving ecological change, they may merely accompany it. On isolated islands, conversely, where predators were previously unknown, the arrival of a single species of rat or snake has emptied whole forests of their birds, and there the charge is fully deserved. A sensible policy would therefore begin by asking what an introduced species actually does, rather than how recently it came or how conspicuously it has spread since then."
+  },
+  {
+   "id": "r_expert_ctw_005",
+   "section": "reading",
+   "task_type": "complete_the_words",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 360,
+   "gap_count": 20,
+   "topic": "Silence in the archives",
+   "passage": "Historians depend on documents, and documents are produced overwhelmingly by the powerful. Those who neither wrote nor governed typically appear only incidentally, whenever their behavior attracted official suspicion. To interpret this silence as insignificance would therefore be doubly mistaken, for it would ascribe to the voiceless an obscurity actually imposed upon them. Some scholars have responded by reading court records against the grain, listening for what a frightened witness was not supposed to say. The method is ingenious, but it carries a danger of its own: where the evidence is thinnest, the historian's sympathy is most tempted to supply what the sources withhold."
+  },
+  {
+   "id": "r_expert_ctw_006",
+   "section": "reading",
+   "task_type": "complete_the_words",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 360,
+   "gap_count": 20,
+   "topic": "Tacit knowledge",
+   "passage": "A skilled craftsperson can usually do far more than he or she can explain. This discrepancy matters whenever expertise must be communicated, since instructions, however meticulously written, presuppose the very competence that they purport to impart. A novice who followed them literally would therefore fail, not through carelessness but for want of judgment. Hence the persistence of apprenticeship in fields as different as surgery and violin making, even where excellent manuals are available. What the beginner acquires at the master's side is not additional information but a sense of what to ignore, and it is this sense that the manual, by its nature, can neither contain nor mention."
+  },
+  {
+   "id": "r_expert_ctw_007",
+   "section": "reading",
+   "task_type": "complete_the_words",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 360,
+   "gap_count": 20,
+   "topic": "Monetary union",
+   "passage": "Sharing a currency spares neighboring countries the cost and uncertainty of exchange, but it also fixes the value of their money against one another for good. What they relinquish in return is considerably less conspicuous, namely the ability to devalue whenever recession afflicts them unequally. Unless workers migrate readily or prosperous members subsidize struggling ones, adjustment must occur through falling wages, whereas formerly it required only a cheaper currency. Falling wages are not only slower and more painful; they also leave debts unchanged, so that households and firms owe the same sums out of smaller incomes. Whether the gain in trade outweighs this loss depends less on the currency itself than on the political institutions that governments are willing to build around it."
+  },
+  {
+   "id": "r_expert_ctw_008",
+   "section": "reading",
+   "task_type": "complete_the_words",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 360,
+   "gap_count": 20,
+   "topic": "Statistical significance",
+   "passage": "A result that is statistically significant is not thereby important. The phrase conveys only that chance alone would seldom yield comparable data; it is entirely silent regarding the magnitude of whatever effect may exist. Given sufficiently numerous participants, even the most trivial difference will eventually attain significance, regardless of whether anybody would benefit from knowing about it. Conversely, a treatment of real value may fail the test simply because too few patients were enrolled. Neither error would matter much if readers asked how large an effect was before asking whether it was significant, but the order of the questions is, in most reports, the reverse."
+  }
+ ]
+}

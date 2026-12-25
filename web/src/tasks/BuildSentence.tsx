@@ -28,10 +28,11 @@ export function BuildSentence({ ex, value, onChange, ctx }: TaskProps<"build_a_s
     onChange({ order: next });
   };
 
+  const extra = ex.chunks.length - slots;
   let k = 0;
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <p className="text-sm text-dim">Make an appropriate sentence. Click the words in order (or drag them into the boxes). Click a placed word to remove it.{ex.chunks.length > slots ? " One word or phrase will not be used." : ""}</p>
+      <p className="text-sm text-dim">Make an appropriate sentence. Click the words in order (or drag them into the boxes). Click a placed word to remove it.{extra === 1 ? " One word or phrase will not be used." : extra > 1 ? ` ${extra} words or phrases will not be used.` : ""}</p>
       <div className="card space-y-5 p-6">
         <div className="flex gap-3">
           <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-line text-xs font-semibold text-muted">A</span>

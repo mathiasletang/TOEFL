@@ -3,7 +3,7 @@
  * dates (YYYY-MM-DD). The schedule is an internal training plan (config → internal.plan).
  */
 import type { AppConfig, PlanBlockConfig, PlanCategory } from "./config";
-import { TASK_SECTION, TASK_TYPES, type Exercise, type TaskType } from "./schema";
+import { TASK_SECTION, TASK_TYPES, isExpert, type Exercise, type TaskType } from "./schema";
 import { drillSeconds } from "./publicView";
 import { countWords } from "./ctw";
 
@@ -120,6 +120,7 @@ export interface PlanEstimates {
 export function buildEstimates(exercises: Exercise[], cfg: AppConfig): PlanEstimates {
   const sums: Partial<Record<TaskType, [number, number]>> = {};
   for (const ex of exercises) {
+    if (isExpert(ex)) continue; // the plan never schedules the Expert space
     const v = (sums[ex.task_type] ??= [0, 0]);
     v[0] += exerciseSeconds(ex, cfg) / 60;
     v[1]++;
@@ -248,6 +249,7 @@ export interface ShadowSegment {
 export function shadowSegments(exercises: Exercise[], cfg: PlanConfig["shadowing"]): ShadowSegment[] {
   const out: ShadowSegment[] = [];
   for (const ex of exercises) {
+    if (isExpert(ex)) continue;
     if (!cfg.sources.includes(ex.task_type) || !("audio" in ex)) continue;
     const speakers = [...new Set(ex.audio.map((a) => a.speaker))];
     ex.audio.forEach((seg, si) => {

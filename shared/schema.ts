@@ -209,6 +209,11 @@ export const TRAP_HINTS: Record<TrapType, string> = {
 };
 /** Exercises tagged with this are "hard": every option must carry its trap or its reasoning. */
 export const HARD_TAG = "hard";
+/**
+ * Exercises tagged with this form the Expert space of each section: longer and harder than the test on purpose.
+ * They are chosen by hand only — never drawn by simulations, the daily plan or Focus, and left out of the projected bands.
+ */
+export const EXPERT_TAG = "expert";
 /** Task types with multiple-choice questions. */
 export const MCQ_TASKS = ["read_in_daily_life", "read_academic_passage", "listen_choose_response", "conversation", "announcement", "academic_talk"] as const;
 /** Task types whose distractors carry traps, the only ones that can be "hard". */
@@ -269,6 +274,8 @@ export const CompleteTheWordsSchema = z.object({
   topic: nonEmpty,
   /** The full original paragraph. Gaps are derived deterministically (see shared/ctw.ts). */
   passage: nonEmpty,
+  /** Number of gaps: 10 as in the test; an Expert paragraph may ask for 20. */
+  gap_count: z.union([z.literal(10), z.literal(20)]).optional(),
 });
 
 const DailyStimulusSchema = z.object({
@@ -298,7 +305,7 @@ export const ReadInDailyLifeSchema = z.object({
   section: z.literal("reading"),
   task_type: z.literal("read_in_daily_life"),
   stimulus: DailyStimulusSchema,
-  questions: z.array(McqQuestionSchema).min(2).max(3),
+  questions: z.array(McqQuestionSchema).min(2).max(4), // 2–3, or 4 in the Expert space (see validate.ts)
 });
 
 export const ReadAcademicPassageSchema = z.object({
@@ -309,7 +316,7 @@ export const ReadAcademicPassageSchema = z.object({
   discipline: nonEmpty,
   /** Paragraphs separated by a blank line. */
   passage: nonEmpty,
-  questions: z.array(McqQuestionSchema).length(5),
+  questions: z.array(McqQuestionSchema).min(5).max(6), // 5, or 6 in the Expert space
 });
 
 export const ListenChooseResponseSchema = z.object({
@@ -335,18 +342,18 @@ const listeningSetBase = {
 export const ConversationSchema = z.object({
   ...listeningSetBase,
   task_type: z.literal("conversation"),
-  questions: z.array(McqQuestionSchema).length(2),
+  questions: z.array(McqQuestionSchema).min(2).max(4), // 2, or 4 in the Expert space
 });
 export const AnnouncementSchema = z.object({
   ...listeningSetBase,
   task_type: z.literal("announcement"),
-  questions: z.array(McqQuestionSchema).length(2),
+  questions: z.array(McqQuestionSchema).min(2).max(4), // 2, or 4 in the Expert space
 });
 export const AcademicTalkSchema = z.object({
   ...listeningSetBase,
   task_type: z.literal("academic_talk"),
   title: nonEmpty,
-  questions: z.array(McqQuestionSchema).length(4),
+  questions: z.array(McqQuestionSchema).min(4).max(6), // 4, or 6 in the Expert space
 });
 
 export const ListenAndRepeatSchema = z.object({
@@ -402,7 +409,7 @@ export const BuildASentenceSchema = z.object({
   /** Other fully acceptable orders (each must be a permutation of `answer`). */
   alternatives: z.array(z.array(nonEmpty)).default([]),
   /** A plain chunk, or `{ text, trap, why }` (trap and why required on a "hard" item). */
-  distractors: z.array(BasDistractorSchema).max(2).default([]),
+  distractors: z.array(BasDistractorSchema).max(3).default([]),
   /** Full reconstructed response; must equal frame + answer. */
   full_response: nonEmpty,
   pattern: z.enum(BAS_PATTERNS),
@@ -413,12 +420,12 @@ export const WriteAnEmailSchema = z.object({
   ...base,
   section: z.literal("writing"),
   task_type: z.literal("write_an_email"),
-  time_limit_seconds: z.literal(420),
+  time_limit_seconds: z.number().int(),
   scenario: nonEmpty,
   recipient_name: nonEmpty,
   recipient_role: nonEmpty,
   subject: nonEmpty,
-  requirements: z.array(nonEmpty).min(2).max(4),
+  requirements: z.array(nonEmpty).min(2).max(5),
   exemplar: nonEmpty,
   exemplar_label: nonEmpty,
 });
@@ -427,7 +434,7 @@ export const AcademicDiscussionSchema = z.object({
   ...base,
   section: z.literal("writing"),
   task_type: z.literal("academic_discussion"),
-  time_limit_seconds: z.literal(600),
+  time_limit_seconds: z.number().int(),
   course: nonEmpty,
   professor: z.object({ name: nonEmpty, prompt: nonEmpty }),
   students: z.array(z.object({ name: nonEmpty, text: nonEmpty })).length(2),
@@ -493,7 +500,7 @@ export function isMcqSet(
 export function itemCount(ex: Exercise): number {
   switch (ex.task_type) {
     case "complete_the_words":
-      return 10;
+      return ex.gap_count ?? 10;
     case "listen_choose_response":
     case "build_a_sentence":
     case "write_an_email":
@@ -515,6 +522,10 @@ export function exerciseB(ex: Exercise): number {
 /** Exercise tagged "hard" (only multiple-choice tasks and Build a Sentence can be). */
 export function isHard(ex: { tags?: string[] }): boolean {
   return (ex.tags ?? []).includes(HARD_TAG);
+}
+/** Exercise of the Expert space. */
+export function isExpert(ex: { tags?: string[] }): boolean {
+  return (ex.tags ?? []).includes(EXPERT_TAG);
 }
 /** The multiple-choice questions of an exercise, in one shape (Listen and Choose a Response has one, at top level). */
 export function mcqQuestionsOf(ex: Exercise): Array<{ id: string; options: string[]; answer_index: number; traps?: Array<TrapNote | null>; reasoning?: ReasoningStep[] }> {

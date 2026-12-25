@@ -1,0 +1,1425 @@
+{
+ "pack": {
+  "id": "writing_expert_v1",
+  "description": "Expert writing: long Build a Sentence items that combine two structures, emails with conflicting constraints, and academic discussions that ask for more than an opinion. Longer and harder than the test on purpose.",
+  "copyright_policy": "Original content. No operational ETS item copied."
+ },
+ "exercises": [
+  {
+   "id": "w_expert_build_001",
+   "section": "writing",
+   "task_type": "build_a_sentence",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 120,
+   "context": "Has the charity always let outsiders look at its paperwork?",
+   "frame": [
+    "Not until the chief auditor resigned",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "."
+   ],
+   "answer": [
+    "did the trustees demand",
+    "that every",
+    "contract signed",
+    "since 2019",
+    "be",
+    "submitted",
+    "to an outside firm"
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "text": "the trustees demanded",
+     "trap": "negative_inversion_missing",
+     "why": "After a fronted Not until clause, the main clause needs auxiliary + subject: did the trustees demand."
+    },
+    {
+     "text": "to be",
+     "trap": "subjunctive_mandative",
+     "why": "Demand that is followed by subject + base form, with no to: every contract be submitted."
+    },
+    {
+     "text": "contracts signed",
+     "trap": "quantifier",
+     "why": "Every is followed by a singular noun: every contract, never every contracts."
+    }
+   ],
+   "full_response": "Not until the chief auditor resigned did the trustees demand that every contract signed since 2019 be submitted to an outside firm.",
+   "pattern": "noun_complement_clauses",
+   "explanation": "A fronted Not until clause triggers inversion in the main clause, and demand that is followed by the base form of the verb."
+  },
+  {
+   "id": "w_expert_build_002",
+   "section": "writing",
+   "task_type": "build_a_sentence",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 120,
+   "context": "The footnotes in that biography are full of surprises, aren't they?",
+   "frame": [
+    "It was only when the letters were digitized",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "by an expert."
+   ],
+   "answer": [
+    "that anyone thought",
+    "to ask",
+    "the archivist",
+    "why",
+    "the two signatures had",
+    "never been",
+    "compared"
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "text": "did anyone think",
+     "trap": "cleft_emphasis",
+     "why": "It was only when is completed by that + normal order; did anyone think would need Only when without It was."
+    },
+    {
+     "text": "had the two signatures",
+     "trap": "embedded_inversion",
+     "why": "After ask why, the subject comes before the auxiliary: why the two signatures had never been compared."
+    },
+    {
+     "text": "asking",
+     "trap": "verb_complement_calque",
+     "why": "Think in the sense of have the idea takes to + verb or of + -ing, never a bare -ing form."
+    }
+   ],
+   "full_response": "It was only when the letters were digitized that anyone thought to ask the archivist why the two signatures had never been compared by an expert.",
+   "pattern": "embedded_questions",
+   "explanation": "An It was only when cleft continues with that and normal word order, and the indirect question after ask keeps the subject before the auxiliary."
+  },
+  {
+   "id": "w_expert_build_003",
+   "section": "writing",
+   "task_type": "build_a_sentence",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 120,
+   "context": "The panel took that case far more seriously than I expected.",
+   "frame": [
+    "What unsettled them was not the error itself but",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "."
+   ],
+   "answer": [
+    "the ease",
+    "with which",
+    "it had been",
+    "concealed",
+    "from colleagues",
+    "whose work",
+    "depended on it"
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "text": "with that",
+     "trap": "relative_pronoun",
+     "why": "As a relative pronoun, that cannot follow a preposition: the ease with which it had been concealed."
+    },
+    {
+     "text": "had it been",
+     "trap": "word_order",
+     "why": "A relative clause keeps the subject before the auxiliary: with which it had been concealed."
+    },
+    {
+     "text": "depended of it",
+     "trap": "preposition_calque",
+     "why": "Depend takes on, not of: depended on it."
+    }
+   ],
+   "full_response": "What unsettled them was not the error itself but the ease with which it had been concealed from colleagues whose work depended on it.",
+   "pattern": "relative_clauses",
+   "explanation": "In a formal relative clause the preposition comes before which, and the subject still precedes the verb."
+  },
+  {
+   "id": "w_expert_build_004",
+   "section": "writing",
+   "task_type": "build_a_sentence",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 120,
+   "context": "Everyone seems to think the strike should have ended months ago.",
+   "frame": [
+    "Had the board heeded its own advisers in March, the two sides",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "."
+   ],
+   "answer": [
+    "would not",
+    "still be",
+    "arguing",
+    "over",
+    "how much of",
+    "the cost",
+    "each of them should",
+    "bear"
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "text": "will not",
+     "trap": "mixed_conditional_error",
+     "why": "An unreal past condition with a present result takes would, never will: would not still be arguing."
+    },
+    {
+     "text": "should each of them",
+     "trap": "embedded_inversion",
+     "why": "Inside the indirect question the subject comes first: how much each of them should bear."
+    },
+    {
+     "text": "how many of",
+     "trap": "quantifier",
+     "why": "Cost is a single uncountable amount here: how much of the cost."
+    }
+   ],
+   "full_response": "Had the board heeded its own advisers in March, the two sides would not still be arguing over how much of the cost each of them should bear.",
+   "pattern": "conditionals",
+   "explanation": "An inverted unreal past condition can have a present result, expressed with would + base form, and the embedded question keeps statement order."
+  },
+  {
+   "id": "w_expert_build_005",
+   "section": "writing",
+   "task_type": "build_a_sentence",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 120,
+   "context": "Do the extra interviews make the picture any clearer?",
+   "frame": [
+    "The more witnesses we interview,",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "on its own."
+   ],
+   "answer": [
+    "the less certain",
+    "I become",
+    "that",
+    "any single account",
+    "of what",
+    "they saw",
+    "can be trusted"
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "text": "less certain",
+     "trap": "comparative_form",
+     "why": "Both halves of the structure need the: the more witnesses, the less certain."
+    },
+    {
+     "text": "of that",
+     "trap": "relative_pronoun",
+     "why": "A preposition is followed by what when there is no antecedent: of what they saw."
+    },
+    {
+     "text": "any single accounts",
+     "trap": "quantifier",
+     "why": "Any single points to one item, so the noun is singular: any single account."
+    }
+   ],
+   "full_response": "The more witnesses we interview, the less certain I become that any single account of what they saw can be trusted on its own.",
+   "pattern": "comparatives",
+   "explanation": "In a proportional comparison both halves begin with the + comparative, and the adjective keeps its own that-clause."
+  },
+  {
+   "id": "w_expert_build_006",
+   "section": "writing",
+   "task_type": "build_a_sentence",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 120,
+   "context": "I notice the museum still has that map in its main hall.",
+   "frame": [
+    "Much as the curators would like it to be genuine, the map",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "sailed."
+   ],
+   "answer": [
+    "is now widely",
+    "believed",
+    "to have been drawn",
+    "centuries after",
+    "the voyage",
+    "on which",
+    "its author supposedly"
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "text": "that it was drawn",
+     "trap": "verb_complement_calque",
+     "why": "When the subject is not the empty it, is believed takes an infinitive: the map is believed to have been drawn."
+    },
+    {
+     "text": "on what",
+     "trap": "relative_pronoun",
+     "why": "What has no antecedent; after a noun and a preposition, use which: the voyage on which."
+    },
+    {
+     "text": "centuries after that",
+     "trap": "preposition_calque",
+     "why": "Before a noun, after stands alone (après que does not apply): centuries after the voyage."
+    }
+   ],
+   "full_response": "Much as the curators would like it to be genuine, the map is now widely believed to have been drawn centuries after the voyage on which its author supposedly sailed.",
+   "pattern": "passives",
+   "explanation": "When the subject of is believed is a real noun rather than the empty it, an infinitive follows, and it becomes perfect (to have been drawn) when the action is earlier."
+  },
+  {
+   "id": "w_expert_build_007",
+   "section": "writing",
+   "task_type": "build_a_sentence",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 120,
+   "context": "You sounded unusually blunt with the trial's director this morning.",
+   "frame": [
+    "However reluctant",
+    null,
+    null,
+    "to admit it, the evidence",
+    null,
+    null,
+    null,
+    null,
+    null,
+    "before more volunteers are harmed."
+   ],
+   "answer": [
+    "the director may",
+    "be",
+    "leaves us",
+    "no choice",
+    "but to recommend",
+    "abandoning",
+    "the trial"
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "text": "may the director",
+     "trap": "word_order",
+     "why": "After However + adjective the subject comes before the verb: however reluctant the director may be."
+    },
+    {
+     "text": "any choice",
+     "trap": "quantifier",
+     "why": "Any needs a negative or a question before it; this affirmative clause takes no choice but."
+    },
+    {
+     "text": "to abandon",
+     "trap": "verb_complement_calque",
+     "why": "Recommend is not followed directly by to + verb: recommend abandoning."
+    }
+   ],
+   "full_response": "However reluctant the director may be to admit it, the evidence leaves us no choice but to recommend abandoning the trial before more volunteers are harmed.",
+   "pattern": "verb_complement_patterns",
+   "explanation": "However + adjective is followed by subject + verb, and recommend takes the -ing form."
+  },
+  {
+   "id": "w_expert_build_008",
+   "section": "writing",
+   "task_type": "build_a_sentence",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 120,
+   "context": "So the exact chronology of the camp is still unsettled?",
+   "frame": [
+    "Only when the remaining files",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "."
+   ],
+   "answer": [
+    "have been declassified",
+    "will historians",
+    "be able",
+    "to establish",
+    "how long",
+    "the camp",
+    "had been",
+    "operating"
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "text": "will have been declassified",
+     "trap": "future_in_time_clause",
+     "why": "After when, the future is expressed by a present form: have been declassified."
+    },
+    {
+     "text": "historians will",
+     "trap": "negative_inversion_missing",
+     "why": "After a fronted Only when clause, the auxiliary comes before the subject: will historians be able."
+    },
+    {
+     "text": "since how long",
+     "trap": "tense_since_for",
+     "why": "The length of an activity is asked with how long, never since how long."
+    }
+   ],
+   "full_response": "Only when the remaining files have been declassified will historians be able to establish how long the camp had been operating.",
+   "pattern": "modals_and_tense",
+   "explanation": "After when the verb stays in a present form, and the fronted Only when clause makes the main clause invert."
+  },
+  {
+   "id": "w_expert_build_009",
+   "section": "writing",
+   "task_type": "build_a_sentence",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 120,
+   "context": "How could trained historians fall for that letter?",
+   "frame": [
+    "So persuasive",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "accepted it without asking where it had come from."
+   ],
+   "answer": [
+    "was the forgery",
+    "that",
+    "many scholars",
+    "who had",
+    "devoted decades",
+    "to studying",
+    "the poet's letters"
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "text": "the forgery was",
+     "trap": "negative_inversion_missing",
+     "why": "So + adjective at the front makes the clause invert: so persuasive was the forgery."
+    },
+    {
+     "text": "to study",
+     "trap": "verb_complement_calque",
+     "why": "In devote time to, to is a preposition, so it takes the -ing form: to studying."
+    },
+    {
+     "text": "many of scholars",
+     "trap": "quantifier",
+     "why": "Many takes the noun directly; many of needs a determiner: many scholars."
+    }
+   ],
+   "full_response": "So persuasive was the forgery that many scholars who had devoted decades to studying the poet's letters accepted it without asking where it had come from.",
+   "pattern": "coordination_and_subordination",
+   "explanation": "When So + adjective opens the sentence, the verb comes before the subject, and the result follows in a that-clause."
+  },
+  {
+   "id": "w_expert_build_010",
+   "section": "writing",
+   "task_type": "build_a_sentence",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 120,
+   "context": "I hear the ethics board had some harsh words for the proposal.",
+   "frame": [
+    "What the board found most troubling was",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "used."
+   ],
+   "answer": [
+    "the lead author's",
+    "recommendation",
+    "that the participants",
+    "not be",
+    "told",
+    "how",
+    "their answers would be"
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "text": "don't be",
+     "trap": "subjunctive_mandative",
+     "why": "After a recommendation that, the negative is not + base form, with no do: not be told."
+    },
+    {
+     "text": "said",
+     "trap": "reported_speech",
+     "why": "Say cannot have the listener as its subject in the passive: the participants be told, not be said."
+    },
+    {
+     "text": "would their answers be",
+     "trap": "embedded_inversion",
+     "why": "The indirect question keeps the subject before the auxiliary: how their answers would be used."
+    }
+   ],
+   "full_response": "What the board found most troubling was the lead author's recommendation that the participants not be told how their answers would be used.",
+   "pattern": "noun_complement_clauses",
+   "explanation": "A noun such as recommendation is followed by that + subject + base form, with not placed directly before the verb."
+  },
+  {
+   "id": "w_expert_build_011",
+   "section": "writing",
+   "task_type": "build_a_sentence",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 120,
+   "context": "Do outsiders realize how fragile that company's position is?",
+   "frame": [
+    "Were the firm ever to publish its internal audit, investors",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "in court."
+   ],
+   "answer": [
+    "would",
+    "finally learn",
+    "just how",
+    "few of",
+    "its patents",
+    "are worth",
+    "defending"
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "text": "will",
+     "trap": "mixed_conditional_error",
+     "why": "A hypothetical condition with Were takes would in the result clause, never will."
+    },
+    {
+     "text": "little of",
+     "trap": "quantifier",
+     "why": "Patents are countable, so the question is how few of them, not how little."
+    },
+    {
+     "text": "to defend",
+     "trap": "gerund_infinitive_meaning",
+     "why": "Worth is followed by the -ing form: worth defending, never worth to defend."
+    }
+   ],
+   "full_response": "Were the firm ever to publish its internal audit, investors would finally learn just how few of its patents are worth defending in court.",
+   "pattern": "embedded_questions",
+   "explanation": "Were + subject + to is an inverted hypothetical condition, so the result takes would, and worth is followed by the -ing form."
+  },
+  {
+   "id": "w_expert_build_012",
+   "section": "writing",
+   "task_type": "build_a_sentence",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 120,
+   "context": "Which of the specialists caught the mistake in the catalogue?",
+   "frame": [
+    "It was the two interns,",
+    null,
+    null,
+    null,
+    null,
+    ",",
+    null,
+    null,
+    null,
+    "the dates did not match."
+   ],
+   "answer": [
+    "neither of whom",
+    "had ever been",
+    "trained",
+    "to read medieval script",
+    "who first",
+    "noticed",
+    "that"
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "text": "neither of them",
+     "trap": "relative_pronoun",
+     "why": "A non-defining clause needs a relative pronoun: neither of whom had ever been trained."
+    },
+    {
+     "text": "what first",
+     "trap": "cleft_emphasis",
+     "why": "After It was + people, the cleft continues with who or that, never what."
+    },
+    {
+     "text": "to reading medieval script",
+     "trap": "gerund_infinitive_meaning",
+     "why": "Be trained takes to + base form for the skill learned: trained to read."
+    }
+   ],
+   "full_response": "It was the two interns, neither of whom had ever been trained to read medieval script, who first noticed that the dates did not match.",
+   "pattern": "relative_clauses",
+   "explanation": "An it-cleft continues with who after a person, and a quantifier that opens a relative clause about people is followed by of whom."
+  },
+  {
+   "id": "w_expert_build_013",
+   "section": "writing",
+   "task_type": "build_a_sentence",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 120,
+   "context": "Is the old bridge as well documented as people say?",
+   "frame": [
+    "Had it",
+    null,
+    null,
+    null,
+    "every sketch, nobody today",
+    null,
+    null,
+    null,
+    null,
+    "assembled."
+   ],
+   "answer": [
+    "not been for",
+    "one engineer's habit",
+    "of keeping",
+    "would have any",
+    "idea",
+    "how",
+    "the bridge had been"
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "text": "will have any",
+     "trap": "mixed_conditional_error",
+     "why": "An unreal past condition with a present result takes would: nobody today would have any idea."
+    },
+    {
+     "text": "had the bridge been",
+     "trap": "embedded_inversion",
+     "why": "After any idea how, statement order is kept: how the bridge had been assembled."
+    },
+    {
+     "text": "to keep",
+     "trap": "verb_complement_calque",
+     "why": "After someone's habit, use of + -ing: one engineer's habit of keeping."
+    }
+   ],
+   "full_response": "Had it not been for one engineer's habit of keeping every sketch, nobody today would have any idea how the bridge had been assembled.",
+   "pattern": "conditionals",
+   "explanation": "Had it not been for is the inverted form of if it had not been for, and its present result takes would + base form."
+  },
+  {
+   "id": "w_expert_build_014",
+   "section": "writing",
+   "task_type": "build_a_sentence",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 120,
+   "context": "What does the new protocol say about staff who fall ill?",
+   "frame": [
+    "Under no circumstances",
+    null,
+    "who has tested positive",
+    null,
+    null,
+    null,
+    "without first",
+    null,
+    null,
+    null,
+    "by a physician."
+   ],
+   "answer": [
+    "must anyone",
+    "be",
+    "allowed",
+    "to return to work",
+    "undergoing",
+    "a full",
+    "examination"
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "text": "anyone must",
+     "trap": "negative_inversion_missing",
+     "why": "After a fronted Under no circumstances, the modal comes before the subject: must anyone."
+    },
+    {
+     "text": "to undergo",
+     "trap": "gerund_infinitive_meaning",
+     "why": "A preposition such as without is followed by the -ing form: without first undergoing."
+    },
+    {
+     "text": "let",
+     "trap": "verb_complement_calque",
+     "why": "Let has no passive with to + verb; the passive uses be allowed to: be allowed to return."
+    }
+   ],
+   "full_response": "Under no circumstances must anyone who has tested positive be allowed to return to work without first undergoing a full examination by a physician.",
+   "pattern": "passives",
+   "explanation": "A fronted negative phrase such as Under no circumstances triggers inversion, and the passive of let is be allowed to."
+  },
+  {
+   "id": "w_expert_build_015",
+   "section": "writing",
+   "task_type": "build_a_sentence",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 120,
+   "context": "Surely the two capitals have softened their positions by now?",
+   "frame": [
+    "Not once since the treaty",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "within the other's waters."
+   ],
+   "answer": [
+    "was signed",
+    "two decades",
+    "ago",
+    "has either government",
+    "acknowledged",
+    "that the islands",
+    "lie"
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "text": "has been signed",
+     "trap": "perfect_with_past_marker",
+     "why": "Two decades ago is a finished time, so the verb is past simple: was signed."
+    },
+    {
+     "text": "either government has",
+     "trap": "negative_inversion_missing",
+     "why": "After a fronted Not once, the auxiliary comes before the subject: has either government."
+    },
+    {
+     "text": "since two decades",
+     "trap": "tense_since_for",
+     "why": "Since takes a starting point, not a length of time: two decades ago."
+    }
+   ],
+   "full_response": "Not once since the treaty was signed two decades ago has either government acknowledged that the islands lie within the other's waters.",
+   "pattern": "modals_and_tense",
+   "explanation": "A fronted Not once triggers inversion in the present perfect, while the verb with ago stays in the past simple."
+  },
+  {
+   "id": "w_expert_build_016",
+   "section": "writing",
+   "task_type": "build_a_sentence",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 120,
+   "context": "Would you call the tax reform a success?",
+   "frame": [
+    "It did",
+    null,
+    "reduce inequality",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "it had become."
+   ],
+   "answer": [
+    "not so much",
+    "as",
+    "make it",
+    "harder",
+    "for outsiders to see",
+    "just how",
+    "severe"
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "text": "than",
+     "trap": "comparative_form",
+     "why": "Not so much is completed by as, never by than: not so much reduce as make."
+    },
+    {
+     "text": "make",
+     "trap": "verb_complement_calque",
+     "why": "When the real object is an infinitive clause, make needs it: make it harder to see."
+    },
+    {
+     "text": "to outsiders to see",
+     "trap": "preposition_calque",
+     "why": "The person who finds something hard is introduced by for, not to: harder for outsiders."
+    }
+   ],
+   "full_response": "It did not so much reduce inequality as make it harder for outsiders to see just how severe it had become.",
+   "pattern": "comparatives",
+   "explanation": "Not so much is completed by as, and make + adjective + infinitive needs the empty object it."
+  },
+  {
+   "id": "w_expert_build_017",
+   "section": "writing",
+   "task_type": "build_a_sentence",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 120,
+   "context": "Does the book deal honestly with its main source?",
+   "frame": [
+    "She never names the informant,",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "before being printed."
+   ],
+   "answer": [
+    "nor",
+    "does she",
+    "explain",
+    "why",
+    "the accounts",
+    "he gave her",
+    "were altered"
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "text": "she does",
+     "trap": "negative_inversion_missing",
+     "why": "After nor, the auxiliary comes before the subject: nor does she explain."
+    },
+    {
+     "text": "were the accounts",
+     "trap": "embedded_inversion",
+     "why": "After explain why, the subject comes before the verb: why the accounts were altered."
+    },
+    {
+     "text": "what he gave her",
+     "trap": "relative_pronoun",
+     "why": "After a noun the relative is that, which or nothing, never what: the accounts he gave her."
+    }
+   ],
+   "full_response": "She never names the informant, nor does she explain why the accounts he gave her were altered before being printed.",
+   "pattern": "coordination_and_subordination",
+   "explanation": "Nor at the start of a clause triggers inversion, but the indirect question after explain keeps statement order."
+  },
+  {
+   "id": "w_expert_build_018",
+   "section": "writing",
+   "task_type": "build_a_sentence",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 120,
+   "context": "Why is that old verdict suddenly back in the news?",
+   "frame": [
+    "It was the discovery that a witness had been paid",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "a verdict few had ever questioned."
+   ],
+   "answer": [
+    "to remain",
+    "silent",
+    "that finally",
+    "prevented",
+    "the appeal court",
+    "from",
+    "upholding"
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "text": "what finally",
+     "trap": "cleft_emphasis",
+     "why": "The cleft It was the discovery is completed by that, never what: that finally prevented."
+    },
+    {
+     "text": "to uphold",
+     "trap": "verb_complement_calque",
+     "why": "Prevent takes object + from + -ing, not an infinitive: prevented the court from upholding."
+    },
+    {
+     "text": "of",
+     "trap": "preposition_calque",
+     "why": "Prevent takes from, not of: prevented the court from upholding."
+    }
+   ],
+   "full_response": "It was the discovery that a witness had been paid to remain silent that finally prevented the appeal court from upholding a verdict few had ever questioned.",
+   "pattern": "verb_complement_patterns",
+   "explanation": "An it-cleft is completed by that, and prevent takes an object followed by from + -ing."
+  },
+  {
+   "id": "w_expert_build_019",
+   "section": "writing",
+   "task_type": "build_a_sentence",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 120,
+   "context": "Where is disappointment with the government strongest?",
+   "frame": [
+    "Nowhere",
+    null,
+    null,
+    "what ministers promise",
+    null,
+    null,
+    null,
+    null,
+    null,
+    "than in the regions that elected them."
+   ],
+   "answer": [
+    "has the gap",
+    "between",
+    "and",
+    "what",
+    "they deliver",
+    "grown",
+    "wider"
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "text": "the gap has",
+     "trap": "negative_inversion_missing",
+     "why": "After a fronted Nowhere, the auxiliary comes before the subject: has the gap grown."
+    },
+    {
+     "text": "which",
+     "trap": "relative_pronoun",
+     "why": "Which needs an antecedent; the thing that is expressed by what: what they deliver."
+    },
+    {
+     "text": "as wide",
+     "trap": "comparative_form",
+     "why": "Than follows a comparative, not as + adjective: grown wider than."
+    }
+   ],
+   "full_response": "Nowhere has the gap between what ministers promise and what they deliver grown wider than in the regions that elected them.",
+   "pattern": "comparatives",
+   "explanation": "A fronted Nowhere triggers inversion, and what (never which) introduces a clause that has no antecedent."
+  },
+  {
+   "id": "w_expert_build_020",
+   "section": "writing",
+   "task_type": "build_a_sentence",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 120,
+   "context": "Another thirty extension requests came in this morning.",
+   "frame": [
+    "Much as we sympathize with the applicants, it is",
+    null,
+    "the faculty",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "an emergency."
+   ],
+   "answer": [
+    "high time",
+    "stopped",
+    "treating",
+    "every missed",
+    "deadline",
+    "as though it",
+    "were"
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "text": "will stop",
+     "trap": "future_in_time_clause",
+     "why": "After it is high time, a past form refers to the present or future: stopped, never will stop."
+    },
+    {
+     "text": "deadlines",
+     "trap": "quantifier",
+     "why": "Every is followed by a singular noun: every missed deadline."
+    },
+    {
+     "text": "like if it",
+     "trap": "preposition_calque",
+     "why": "Comme si is as if or as though; like cannot stand before if: as though it were."
+    }
+   ],
+   "full_response": "Much as we sympathize with the applicants, it is high time the faculty stopped treating every missed deadline as though it were an emergency.",
+   "pattern": "modals_and_tense",
+   "explanation": "After it is high time the verb takes a past form with present meaning, and as though is followed by were for an unreal comparison."
+  },
+  {
+   "id": "w_expert_email_001",
+   "section": "writing",
+   "task_type": "write_an_email",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "time_limit_seconds": 900,
+   "scenario": "Dr. Amara Lindqvist supervised your first research project and wrote all your recommendation letters. She is opening a new laboratory and has offered you a two-year position, telling you that you are her first choice. You do not want it: you wish to move into science journalism, and two former students have told you privately that she leaves her team little independence. She has to fill the position this week, and you hope to interview her one day. Write an email to Dr. Lindqvist.",
+   "recipient_name": "Dr. Amara Lindqvist",
+   "recipient_role": "Your former research supervisor and mentor",
+   "subject": "Your offer of a position in the new laboratory",
+   "requirements": [
+    "Decline the position clearly enough, and early enough in the message, for her to approach someone else this week.",
+    "Give a truthful reason that concerns your own plans.",
+    "Mention one precise thing you learned from working with her.",
+    "Suggest one specific and modest way of staying in professional contact.",
+    "Do not mention, or lead her to suspect, that you have heard comments about the way she runs her team."
+   ],
+   "exemplar_label": "Model response (target: task score 5)",
+   "exemplar": "Dear Dr. Lindqvist,\n\nThank you for thinking of me first for the new laboratory. I have weighed your offer carefully, and I have decided not to accept it. I am telling you at once, and without leaving the question half open, because I know that you need to fill the position this week.\n\nMy reason is a change of direction. Over the past year I have become less interested in producing research than in explaining it, and I intend to train as a science journalist. A two-year position deserves someone who hopes to build a career at the bench, and I can no longer honestly say that I do.\n\nThat decision owes a good deal to you. When you sent back my first report with the comment \"What would convince someone who disagrees?\" in the margin, I rewrote it four times, and I have asked myself the same question about everything I have written since. It will serve me at least as well in journalism as it did in your laboratory.\n\nI would be sorry to lose touch. Once the laboratory is running, would you consider letting me interview you for a short article on how a research group is built from nothing? An hour of your time would be ample, and there is naturally no need to answer now, when you have far more urgent things to settle.\n\nI wish you every success with the opening, and I look forward to reading the first results.\n\nWith warm regards,\nJulia Brandt"
+  },
+  {
+   "id": "w_expert_email_002",
+   "section": "writing",
+   "task_type": "write_an_email",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "time_limit_seconds": 900,
+   "scenario": "You are a student analyst in the office of institutional research. At yesterday's faculty assembly the dean, Professor Whitcombe, announced to loud applause that the proportion of first-year students who drop out had fallen to 3 percent. Your report says that it fell by 3 percentage points, from 10 to 7 percent. The one-page summary that you sent the dean's office said only \"down 3 points\". A press release repeating the announcement goes out at noon tomorrow. Write an email to the dean.",
+   "recipient_name": "Professor Whitcombe",
+   "recipient_role": "Dean of the faculty",
+   "subject": "First-year dropout figure: a correction before tomorrow's press release",
+   "requirements": [
+    "State precisely what was announced and what the report actually shows.",
+    "Explain why the correction cannot wait beyond noon tomorrow.",
+    "Supply one sentence that could replace the wrong one in the press release.",
+    "Say why the real result is still worth announcing.",
+    "Do not say or imply that the dean misread the document; offer a way to correct the figure without embarrassment."
+   ],
+   "exemplar_label": "Model response (target: task score 5)",
+   "exemplar": "Dear Professor Whitcombe,\n\nI am writing about one figure in yesterday's announcement, which needs to be corrected before the press release goes out at noon tomorrow.\n\nThe assembly was told that the first-year dropout rate had fallen to 3 percent. The report shows that it fell by 3 percentage points, from 10 percent to 7 percent. The one-page summary I sent your office said only \"down 3 points\", without giving either rate. I should have included both, and I apologize for the omission.\n\nThe timing matters because the full report is public. Once the release is out, any journalist who opens the two documents side by side will notice the difference, and the discussion will then be about the number rather than about the students.\n\nIf it is helpful, the sentence in the release could be replaced with this one: \"The proportion of first-year students who leave the university has fallen from 10 to 7 percent.\" Colleagues who attended the assembly could simply be sent the final release with a short note saying that it contains the complete figures.\n\nThe result remains well worth announcing. A fall from 10 to 7 percent means that, among every hundred students who enter, three who would previously have left are still here. That is nearly a third fewer departures.\n\nI am at my desk until six today and from eight tomorrow, and I can check the final text within minutes of receiving it.\n\nYours sincerely,\nDaniel Achebe\nStudent Analyst, Institutional Research"
+  },
+  {
+   "id": "w_expert_email_003",
+   "section": "writing",
+   "task_type": "write_an_email",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "time_limit_seconds": 900,
+   "scenario": "As a member of your residence council, you helped to write, and signed, a rule adopted in September: no resident may host an overnight guest for more than three nights in a row, \"without exception\". Your younger brother now has to go to a hospital near campus on several days, and he needs to stay with you for six nights, from March 9 to March 15. He does not want his health discussed. Write an email to Ms. Okonedo, the residence director.",
+   "recipient_name": "Ms. Okonedo",
+   "recipient_role": "Director of the residence",
+   "subject": "Request concerning the guest rule, March 9 to 15",
+   "requirements": [
+    "Acknowledge openly that you signed the rule and that it allows no exceptions.",
+    "Explain why this situation differs from those the rule was written to prevent.",
+    "Ask for a precise, limited exception and offer at least one safeguard.",
+    "Say what you will do if the answer is no.",
+    "Mention the medical reason while making it clear, politely, that you cannot give details."
+   ],
+   "exemplar_label": "Model response (target: task score 5)",
+   "exemplar": "Dear Ms. Okonedo,\n\nI have an awkward request to make, since it concerns a rule that carries my own signature. In September I helped to write the text limiting overnight guests to three nights in a row, and I agreed to the words \"without exception\". I am now asking you to consider one.\n\nMy younger brother has to go to the hospital on Grove Street several times between March 9 and March 15, and he lives too far away to travel each day. I would like him to stay in my room for those six nights. He has asked me to keep the medical side private, so I hope you will understand if I say no more about it. I can, however, show you the appointment dates.\n\nThe council adopted the rule because some rooms had acquired unofficial extra tenants, which affected both safety and neighbors. A single visit with a fixed end, announced in advance, is not that problem. To keep it that way, I would register my brother at the front desk, obtain my neighbors' written agreement beforehand, and accept that the permission would end on the morning of March 15, whatever happens.\n\nMy seat on the council should not count in my favor. If you decide that the rule must stand, I will respect that decision and arrange for him to spend the last three nights elsewhere. In either case, I intend to propose that the council add a procedure for medical situations that is open to everyone.\n\nCould you let me know by March 2?\n\nYours sincerely,\nLeila Haddad"
+  },
+  {
+   "id": "w_expert_email_004",
+   "section": "writing",
+   "task_type": "write_an_email",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "time_limit_seconds": 900,
+   "scenario": "You chair the student committee that organizes an annual science festival. Mr. Tomasz Varga, a retired bridge engineer, traveled three hours to give a talk that had been moved to the following week. Another committee member had promised to call him about the change and forgot; that person is very upset. Mr. Varga has written to you: \"I found a locked door. Who was responsible for this?\" Write an email to him.",
+   "recipient_name": "Mr. Tomasz Varga",
+   "recipient_role": "Retired engineer and invited speaker",
+   "subject": "Our apology for last Saturday",
+   "requirements": [
+    "Apologize without excuses or conditional phrases such as \"if you were inconvenienced\".",
+    "Explain, in plain terms, what went wrong.",
+    "Answer his question about responsibility honestly, without naming a colleague or hinting that one person made the mistake.",
+    "Offer to repair the cost of the journey, and propose a next step that leaves him entirely free to refuse.",
+    "Describe one concrete change that will prevent the same thing from happening to another speaker."
+   ],
+   "exemplar_label": "Model response (target: task score 5)",
+   "exemplar": "Dear Mr. Varga,\n\nYou traveled three hours on Saturday to speak to our students, and you found a locked door. I am sorry. You had every right to expect better from people who had invited you.\n\nWhat happened is simple. We moved your talk to the following week and did not tell you. The room had been released, the posters had been changed, and the one person who needed to know, you, was never informed.\n\nYou ask who was responsible. The committee was: the invitation was ours, and so was the duty to keep you informed. As its chair, I answer for what it does and for what it fails to do, and I would ask you to direct any criticism to me.\n\nWe will of course refund the whole cost of your journey. A photograph of your tickets or fuel receipts is enough, and the money will reach you within five days, whatever you decide about the rest of this message.\n\nYour talk could still take place on Saturday the 18th at two o'clock, and I would drive you here and back myself. I know, however, that you may have no wish to give us a second Saturday. If so, a single line will do, and nobody will try to persuade you.\n\nFrom now on, no change of date will be published until the speaker has confirmed it to us in writing. It is a rule we should have had already.\n\nWith my sincere apologies,\nRavi Menon\nChair, Science Festival Committee"
+  },
+  {
+   "id": "w_expert_email_005",
+   "section": "writing",
+   "task_type": "write_an_email",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "time_limit_seconds": 900,
+   "scenario": "You work part-time in a university scholarship office. Mrs. Helen Marchetti, whose son Daniel died last year while studying at the university, wishes to fund an annual scholarship in his name, reserved for students from his home village. Only two students have come from that village in ten years, and the university does not accept restrictions that would leave an award unused. A foundation will double any gift that is agreed upon by May 31, three weeks from now. Write an email to Mrs. Marchetti.",
+   "recipient_name": "Mrs. Helen Marchetti",
+   "recipient_role": "A bereaved mother who wishes to fund a scholarship",
+   "subject": "The scholarship in Daniel's name",
+   "requirements": [
+    "Thank her and acknowledge her loss sincerely and briefly.",
+    "Explain that the scholarship cannot be reserved for the village, and why.",
+    "Propose one arrangement that would preserve a real link with the village.",
+    "Mention the foundation's offer and its deadline without making her feel hurried.",
+    "Let her choose how, and with whom, she would like to continue the conversation."
+   ],
+   "exemplar_label": "Model response (target: task score 5)",
+   "exemplar": "Dear Mrs. Marchetti,\n\nThank you for your letter about a scholarship in Daniel's name. All of us in this office were very sorry to learn of his death, and we are touched that you wish other students to benefit from the place where he studied.\n\nThere is one part of your plan that we cannot carry out as it stands. The university is unable to reserve an award for students from a single village if it would often remain unused. In the past ten years, two students have come to us from Daniel's village, so in most years nobody would receive the scholarship, and his name would not be read out at the ceremony.\n\nMay I suggest another possibility? The scholarship could be open to students from any rural community in the region, with first consideration given each year to an applicant from the village. His home village would then be named in the text of the award itself, and somebody would hold it every year.\n\nI should also mention, so that you have all the facts, that a foundation has offered to double gifts agreed upon by May 31. Please do not let that date decide for you. A scholarship set up later would be just as welcome and would honor Daniel just as fully.\n\nWe could talk by telephone, meet here or at your home, or simply continue by letter. If you would prefer to speak with one of Daniel's professors first, I would gladly arrange it.\n\nWith kind regards,\nTessa Moreau\nScholarship Office"
+  },
+  {
+   "id": "w_expert_email_006",
+   "section": "writing",
+   "task_type": "write_an_email",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "time_limit_seconds": 900,
+   "scenario": "You and another student, Ines Duarte, assisted Professor Adeyemi with a study. The professor has just sent you the final draft of the article, which thanks you alone \"for designing the questionnaire\". In fact Ines designed it; you tested it on twelve volunteers and corrected two questions. Ines, who is upset, has told you so in confidence and asked you not to let the professor know that she spoke to you. The article will be submitted on Friday. Write an email to Professor Adeyemi.",
+   "recipient_name": "Professor Adeyemi",
+   "recipient_role": "The professor who directed the study",
+   "subject": "Acknowledgments in the final draft",
+   "requirements": [
+    "State exactly what Ines did and what you did.",
+    "Ask for the correction to be made before Friday, and suggest the new wording.",
+    "Explain why the correction matters, apart from courtesy.",
+    "Avoid suggesting that the professor has been careless or unfair.",
+    "Protect Ines's confidence: do not reveal that she has spoken to you, and write nothing untrue in order to conceal it."
+   ],
+   "exemplar_label": "Model response (target: task score 5)",
+   "exemplar": "Dear Professor Adeyemi,\n\nThank you for sending me the final draft. It was a pleasure to see twelve months of work reduced to eighteen clear pages, and I was honored to find my name in it.\n\nI have to ask for one correction, however, because the acknowledgment gives me credit for something I did not do. The questionnaire was designed by Ines Duarte: the structure, the order of the sections and the wording of the questions are hers. My own part came afterwards. I tested her version on twelve volunteers and corrected two questions that they had found ambiguous. Seen from the outside, the two stages are easily confused.\n\nWould it be possible to change the sentence before the article is submitted on Friday? It could read: \"The author thanks Ines Duarte, who designed the questionnaire, and Marek Nowak, who tested it.\"\n\nThis is more than a matter of politeness. Readers who wish to use the questionnaire again may write to the person named as its designer, and I could not explain the choices behind it. Ines could. She may also need to point to this work when she applies for research positions, whereas I would find it uncomfortable to be asked about it in an interview.\n\nI am sorry to raise this so close to the deadline. If it would save you time, I can send you the corrected paragraph tonight.\n\nWith best wishes,\nMarek Nowak"
+  },
+  {
+   "id": "w_expert_discussion_001",
+   "section": "writing",
+   "task_type": "academic_discussion",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "time_limit_seconds": 1200,
+   "course": "Museum Studies",
+   "professor": {
+    "name": "Professor Achterberg",
+    "prompt": "Many museums hold objects that were acquired legally under the laws of the time, but in circumstances we would now call unequal: a purchase from an official of an occupying power, for instance, or a gift that could hardly have been refused. Suppose that the community of origin asks for such an object back, while the museum has preserved it for a century and shows it free of charge. Should the museum return it? Take a position. Then state the strongest objection to your own view, not merely the most common one, and answer it."
+   },
+   "students": [
+    {
+     "name": "Ingrid",
+     "text": "Legality is the wrong test, because the law in question was written by the side that profited from it. A signature obtained from someone who could not refuse is not consent. What matters is whether the transfer would have taken place between equals. If it would not, keeping the object prolongs the injustice, however well it has been looked after in the meantime."
+    },
+    {
+     "name": "Mateo",
+     "text": "Ingrid's test would empty half of every collection, since few exchanges in history took place between equals. My worry is a different one: who has the right to ask? Communities divide and disagree, and the state that claims an object today may be the heir of those who oppressed its makers. A long-term loan avoids that question, because the object moves without anyone having to decide who is right."
+    }
+   ],
+   "exemplar_label": "Model response (target: task score 5)",
+   "exemplar": "In my view the museum should return the object, and should transfer ownership rather than arrange a loan. Ingrid is right that a century of careful conservation does not repair a transaction that one side was unable to refuse. It gives the museum a claim to gratitude, not to possession.\n\nI would narrow her test, however. \"Between equals\" is too demanding, as Mateo observes, because hardly any historical bargain would pass it. The better question is whether refusal would have been dangerous or pointless. A poor farmer who sells a carving at a low price has made a bad bargain; a village that \"offers\" one to an armed officer has made no bargain at all. The second kind of case is much rarer, so the museum would not be emptied.\n\nThe strongest objection to my position is Mateo's second point, which goes deeper than the usual fear of losing collections. If nobody can say who the rightful claimant is, returning the object may simply create a new injustice, this time with a clear conscience. I accept the premise but not the conclusion. Uncertainty about who should receive an object is a reason for a slow and public procedure in which rival claims are heard; it is not evidence that the present holder should keep it. If two families dispute a stolen watch, it does not become the property of the shop where it was found.\n\nNor is a loan as neutral as it seems. To lend is to act as the owner, so a loan settles the very question that Mateo wants to leave open, and settles it in the museum's favor."
+  },
+  {
+   "id": "w_expert_discussion_002",
+   "section": "writing",
+   "task_type": "academic_discussion",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "time_limit_seconds": 1200,
+   "course": "Bioethics",
+   "professor": {
+    "name": "Professor Halvorsen",
+    "prompt": "Almost every country forbids paying people to donate a kidney, although patients die every year while waiting for one. Some economists and philosophers propose a regulated system in which the state alone would pay donors a fixed sum and would allocate the organs according to medical need, never according to wealth. Would you support such a system? Do not stop at your opinion: say precisely under what condition, or in the light of what evidence, you would change your mind, and explain why that condition matters more to you than any other."
+   },
+   "students": [
+    {
+     "name": "Priya",
+     "text": "What troubles me is not the payment itself but who would accept it. A fixed sum means little to a wealthy person and a great deal to someone in debt, so the risks of surgery would move steadily toward the poor, even if the organs were distributed with perfect fairness. To call that a free choice is to forget that desperation narrows the options before anyone signs a form."
+    },
+    {
+     "name": "Jonas",
+     "text": "We already let people do dangerous work for money, and nobody proposes to protect poor miners by forbidding their wages. Banning payment does not remove desperation; it removes one way out of it, and patients pay for our clean hands with their lives. If poverty is the problem, let us reduce poverty, not outlaw one of the few transactions that saves somebody else."
+    }
+   ],
+   "exemplar_label": "Model response (target: task score 5)",
+   "exemplar": "I would support the system, but only as a limited trial, and I can say what would make me abandon it.\n\nPriya and Jonas disagree less than they appear to. Both accept that the poor would be the first to come forward; they differ on whether this condemns the scheme. Jonas is right that a ban leaves desperate people exactly as desperate as before. His comparison with mining is weaker than it looks, however. A miner who discovers that the work is ruining his health can leave, whereas a donor cannot change his mind the following month. An irreversible decision calls for stronger protection than a dangerous job does.\n\nPriya's argument, for its part, shows that the burden would be unequally shared, not that it would be harmful. Those are separate claims. If donors received lifelong medical care and were better off ten years later, an unequal pattern of donation would still trouble me, but I would not tell people in debt that I had forbidden the offer for their own good.\n\nThat is also where my condition lies. I would change my mind if donors, followed for ten years, turned out to be in worse health or deeper debt than similar people who had not donated. I would not be moved merely by learning that most of them were poor, since I expect that already. The condition is decisive because my whole defense rests on the idea that the exchange benefits both sides. If the donor loses by it, what remains is a system in which one group's bodies are used to repair another's, and no number of lives saved would make me call that a bargain."
+  },
+  {
+   "id": "w_expert_discussion_003",
+   "section": "writing",
+   "task_type": "academic_discussion",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "time_limit_seconds": 1200,
+   "course": "Political Science",
+   "professor": {
+    "name": "Professor Banerjee",
+    "prompt": "Several countries, Ireland among them, have asked assemblies of randomly selected citizens to study divisive questions and to recommend a decision. Some reformers would go further and oblige parliament to adopt what such an assembly recommends. Should it be obliged to do so? This debate contains two questions that are easily confused: whether an assembly is likely to reach good conclusions, and whether it has the right to impose them. Say which of the two each of your classmates is really answering, and then give and defend your own answer to both."
+   },
+   "students": [
+    {
+     "name": "Clara",
+     "text": "Parliament should be bound. Members of an assembly have weeks to question experts, they have no donors to please and no election to win, and people often do revise their views when they are properly informed. A parliament that is free to ignore such careful work turns it into decoration. Citizens will soon notice, and the next time they are invited they will stay at home."
+    },
+    {
+     "name": "Tariq",
+     "text": "Nobody chose these people, and nobody can remove them. When my representative makes a terrible decision, I can vote for somebody else; a citizen drawn at random simply goes home. However wise the recommendation may be, power without accountability is precisely what elections were invented to prevent. Assemblies should advise, and nothing more."
+    }
+   ],
+   "exemplar_label": "Model response (target: task score 5)",
+   "exemplar": "Clara answers the first question and draws a conclusion about the second. Everything she says about time, experts and independence shows that an assembly may judge well; none of it shows that its judgment should bind the rest of us. My doctor's opinion about my health is better than mine, yet it does not become an order. Tariq makes the opposite move. He addresses the right to decide, and explicitly sets wisdom aside with his \"however wise\".\n\nOn the first question I am largely on Clara's side, with one reservation. An assembly deliberates well only if the evidence placed before it is balanced, so its quality depends on whoever chooses the experts. That person is usually an official whom nobody has heard of, and the danger is greater when the result is binding, because there is then more to gain by influencing the choice.\n\nOn the second question I agree with Tariq that an assembly should not legislate, although his reason proves too much. Judges cannot be voted out either, and we accept their authority because they apply rules that others have made and must give public reasons. What an assembly lacks is not only election but any such limit.\n\nClara's fear that recommendations will become decoration still deserves an answer. I would therefore bind parliament to respond, not to obey: within six months it should have to vote on each recommendation and, if it rejects one, publish its reasons. Representatives would remain free to disagree, but no longer free to say nothing. The assembly would then have real influence, while the decision would stay with people whom we can dismiss."
+  },
+  {
+   "id": "w_expert_discussion_004",
+   "section": "writing",
+   "task_type": "academic_discussion",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "time_limit_seconds": 1200,
+   "course": "Law and Technology",
+   "professor": {
+    "name": "Professor Osei",
+    "prompt": "In some court systems, a judge who must decide whether to release a defendant before trial receives a score produced by software. It estimates how likely the person is to miss a court date or to be arrested again. Suppose that such a score proved more accurate, on average, than judges working alone, but that nobody could fully explain how an individual score had been reached. Should judges be allowed to rely on it? Defend a position. Then present the strongest argument against it, and show either why it fails or how far it obliges you to give way."
+   },
+   "students": [
+    {
+     "name": "Wen",
+     "text": "Judges are hardly transparent themselves. They can write elegant reasons for a decision that was really driven by fatigue or prejudice, and no court of appeal can look inside their heads. If the software makes fewer errors, refusing to use it means that more people will be locked up for nothing. I would rather be judged by an unexplained instrument that is usually right than by an eloquent one that is often wrong."
+    },
+    {
+     "name": "Elena",
+     "text": "Accuracy on average is no comfort to the person who is wrongly detained. Defendants must be able to contest the reasons for losing their liberty, and nobody can argue with a number. Besides, the software learns from past arrests, which show where the police were looking as much as who had broken the law. A score may therefore be accurate about arrests and still be mistaken about people."
+    }
+   ],
+   "exemplar_label": "Model response (target: task score 5)",
+   "exemplar": "I would allow judges to use the score in one direction only: it could support a decision to release, but it could never be given as a reason for detention.\n\nThis rule takes something from each side. Wen is right that human reasoning is opaque too, and that needless detention is a real cost of refusing help. Yet there is a difference that Wen passes over. A judge's stated reasons, even when they are not the true ones, can be attacked on appeal; if they are bad, the decision falls. An unexplained score offers nothing to attack. That matters most when liberty is being taken away, and much less when it is being granted, since a released defendant has no need to appeal.\n\nElena's remark about arrests also strengthens the case for asymmetry. If heavily policed districts produce inflated scores, the error will chiefly make harmless people look dangerous. A low score from such data is therefore easier to trust than a high one.\n\nThe strongest argument against me is that the asymmetry would not survive in practice. Once judges expect a low score to favor release, a high one, or a missing one, will silently count against the defendant, whatever the written reasons say. I cannot dismiss this, and it obliges me to give way in part. Judges should have to record a provisional decision before seeing any score, and the score should then be disclosed only if it could change detention into release. If courts were unwilling to accept that procedure, I would rather exclude the software altogether than pretend that a number, once seen, can be ignored."
+  },
+  {
+   "id": "w_expert_discussion_005",
+   "section": "writing",
+   "task_type": "academic_discussion",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "time_limit_seconds": 1200,
+   "course": "Linguistics",
+   "professor": {
+    "name": "Professor Tamura",
+    "prompt": "Around seven thousand languages are spoken today, and a large proportion of them may fall silent within this century. Imagine a small community whose language has only twelve speakers left, all of them elderly. A foundation offers enough money either for a complete archive, with recordings, a dictionary and a grammar, or for a program that would teach the language to the community's children, but not for both. Which would you fund? Explain your choice, then say under what condition you would change your mind, and why that condition is the decisive one."
+   },
+   "students": [
+    {
+     "name": "Sofia",
+     "text": "With twelve elderly speakers, time is the scarce resource. A school can be opened ten years from now if there is something to teach from, but a conversation can never be recorded once the last speaker has died. An archive also leaves the decision to later generations. Hebrew returned as an everyday spoken language partly because centuries of texts were waiting for the people who wanted it back."
+    },
+    {
+     "name": "Malik",
+     "text": "An archive saves a language for linguists, not for its community. Languages live in jokes, quarrels and lullabies, and a recording cannot answer a child. Hebrew is a misleading example, because great numbers of people had never stopped reading it, praying in it and writing it. No child will learn to speak from a grammar kept in a distant library. Teach while the teachers are still alive."
+    }
+   ],
+   "exemplar_label": "Model response (target: task score 5)",
+   "exemplar": "I would fund the archive, although not for quite the reasons that Sofia gives.\n\nHer central point is sound: the two projects do not have the same deadline. If the archive is chosen and proves to be a mistake, a school can still be opened later, at a cost. If the school is chosen and fails, there may be nobody left to record. When one error can be corrected and the other cannot, I prefer to risk the first.\n\nMalik is nevertheless right about Hebrew, and his correction matters. The texts were not enough by themselves; what counted was a large community that already used them. An archive therefore does not keep a language alive, and we should not console ourselves by saying that it does. It preserves a possibility, which is less. His argument also tells us what sort of archive to pay for: not only word lists, but the jokes, quarrels and lullabies he mentions, recorded between speakers and kept in the community, not in a distant library.\n\nI would change my mind if a group of young parents, even ten families, undertook to learn the language alongside their children and to use it at home. General enthusiasm would not persuade me. That condition is decisive because lessons alone rarely create speakers. Children give up a language that they hear only in class, and a program without homes behind it would spend the money and the speakers' last years on teaching a few songs. With those families, on the other hand, the twelve elders would be more than a source of data. They would be the grandparents of a generation of speakers."
+  },
+  {
+   "id": "w_expert_discussion_006",
+   "section": "writing",
+   "task_type": "academic_discussion",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "time_limit_seconds": 1200,
+   "course": "History",
+   "professor": {
+    "name": "Professor Lindgren",
+    "prompt": "Historians are often told not to judge the past by the standards of the present. Yet most of us would hesitate to write about slavery, for example, as if it were simply another custom. Should historians pass moral judgment on the people they study? Be careful, because this debate usually runs together two questions that ought to be separated. Identify them, show where your classmates slide from one to the other, and then defend your own answer to each."
+   },
+   "students": [
+    {
+     "name": "Hugo",
+     "text": "A historian's task is to explain why people acted as they did, and judgment gets in the way. Once we have called a slave owner wicked, we stop asking how an ordinary, churchgoing family could find the practice normal, which is the truly disturbing question. Besides, our descendants will certainly condemn things that we do today without a second thought. We are in no position to judge."
+    },
+    {
+     "name": "Amina",
+     "text": "There was never one single standard of the time. Enslaved people knew perfectly well that slavery was wrong, and so did those who campaigned against it. To excuse the owners as products of their age is to let the powerful speak for everybody. Nor is silence neutral: a calm description of cruelty already tells the reader that it did not matter very much."
+    }
+   ],
+   "exemplar_label": "Model response (target: task score 5)",
+   "exemplar": "The two questions, as I see them, are whether an act was wrong and how far the person who committed it was to blame. The first concerns what was done to the victims; the second concerns what the agent could have known and could have refused to do. A person may do something terrible and yet deserve less blame than another who did the same thing with better knowledge.\n\nHugo slides from the second to the first. The fact that a family found slavery normal may affect how severely we judge that family, but it has no bearing on whether slavery was wrong. His remark about our descendants fails for the same reason: if they condemn us, they may well be right. Amina moves in the opposite direction. She shows that the wrongness of slavery was visible at the time, and then speaks as though every owner must have seen it equally clearly. That has to be established case by case.\n\nMy answer to the first question is that historians should not hide behind neutrality. \"Cruelty\" is sometimes the accurate word, and avoiding it is a distortion, as Amina says. On the second question I would be much more cautious, like Hugo. Blame depends on evidence about what a particular person had read, heard and been offered as an alternative, so it should come at the end of an inquiry, not at the beginning.\n\nJudgment and explanation are therefore not rivals. To decide whether an owner was to blame, we must first find out which objections had reached him and how he silenced them. That is precisely the disturbing question that Hugo wants us to keep asking."
+  }
+ ]
+}

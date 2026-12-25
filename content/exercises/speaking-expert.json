@@ -1,0 +1,769 @@
+{
+  "pack": {
+    "id": "speaking_expert_v1",
+    "description": "Expert space, harder than the test on purpose: Listen and Repeat (7 sentences rising to about 38-46 syllables) and Take an Interview (4 demanding two-part questions, 60 s each).",
+    "copyright_policy": "Original content. No operational ETS item copied."
+  },
+  "exercises": [
+    {
+      "id": "s_expert_repeat_001",
+      "section": "speaking",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "expert"
+      ],
+      "task_type": "listen_and_repeat",
+      "scenario": "You are helping the staff of a public aquarium during school visits. Listen to the head keeper and repeat exactly what you hear.",
+      "speaker_voice": "female",
+      "items": [
+        {
+          "index": 1,
+          "text": "Whatever you do, never tap on the glass, not even gently.",
+          "response_seconds": 10
+        },
+        {
+          "index": 2,
+          "text": "It's the smaller tank, not the taller one, that the octopus keeps getting out of.",
+          "response_seconds": 11
+        },
+        {
+          "index": 3,
+          "text": "The rays are fed at three every day, and the sharks, believe it or not, only twice a week.",
+          "response_seconds": 12
+        },
+        {
+          "index": 4,
+          "text": "Visitors may touch the starfish, the crabs and the sea snails, but on no account the little jellyfish.",
+          "response_seconds": 14
+        },
+        {
+          "index": 5,
+          "text": "Should a child drop something into the pool, don't reach in after it; tell whoever is on duty, and then wait.",
+          "response_seconds": 16
+        },
+        {
+          "index": 6,
+          "text": "What most people take for a plant is actually an animal, and what they take for a rock is usually a fish that hasn't moved since breakfast.",
+          "response_seconds": 18
+        },
+        {
+          "index": 7,
+          "text": "Had the pump failed at night rather than at noon, we would have lost every fish in the main tank except the eels, which can manage with far less oxygen than you'd think.",
+          "response_seconds": 20
+        }
+      ]
+    },
+    {
+      "id": "s_expert_repeat_002",
+      "section": "speaking",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "expert"
+      ],
+      "task_type": "listen_and_repeat",
+      "scenario": "You are learning to lead small groups of visitors through a cave. Listen to the senior guide and repeat exactly what you hear.",
+      "speaker_voice": "male",
+      "items": [
+        {
+          "index": 1,
+          "text": "Mind your head just here; the ceiling is lower than it looks.",
+          "response_seconds": 10
+        },
+        {
+          "index": 2,
+          "text": "Not until we reach the second chamber will you be able to stand up straight.",
+          "response_seconds": 11
+        },
+        {
+          "index": 3,
+          "text": "The tunnel on the right is twelve feet long, whereas the one on the left is closer to twenty.",
+          "response_seconds": 12
+        },
+        {
+          "index": 4,
+          "text": "You're welcome to take pictures of the walls, the lake and the columns, but please, whatever happens, not of the bats.",
+          "response_seconds": 14
+        },
+        {
+          "index": 5,
+          "text": "If your lamp goes out, which it really shouldn't, stay exactly where you are until the person behind you has caught up.",
+          "response_seconds": 16
+        },
+        {
+          "index": 6,
+          "text": "The water you can hear beneath us isn't the stream we crossed earlier but another one, which nobody has ever followed to its source.",
+          "response_seconds": 18
+        },
+        {
+          "index": 7,
+          "text": "Were we to switch off all the lights, as I'm about to do, you'd find that your eyes never adjust, however long you wait, because down here there's no light for them to adjust to.",
+          "response_seconds": 20
+        }
+      ]
+    },
+    {
+      "id": "s_expert_repeat_003",
+      "section": "speaking",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "expert"
+      ],
+      "task_type": "listen_and_repeat",
+      "scenario": "You are assisting in a ceramics studio that is open to students. Listen to the studio manager and repeat exactly what you hear.",
+      "speaker_voice": "female",
+      "items": [
+        {
+          "index": 1,
+          "text": "Don't open the oven until I've checked the temperature.",
+          "response_seconds": 10
+        },
+        {
+          "index": 2,
+          "text": "The clay on the top shelf is for beginners; the rest has already been paid for.",
+          "response_seconds": 11
+        },
+        {
+          "index": 3,
+          "text": "Anything thicker than your thumb has to dry for two weeks, not two days, before it can be fired.",
+          "response_seconds": 12
+        },
+        {
+          "index": 4,
+          "text": "It isn't actually the heat that breaks most pots but the water that's still trapped inside them when they go in.",
+          "response_seconds": 14
+        },
+        {
+          "index": 5,
+          "text": "The cups, the plates and even the tall vases can all go in this evening, but the tiles will have to wait until Thursday.",
+          "response_seconds": 16
+        },
+        {
+          "index": 6,
+          "text": "If you can't tell whether a piece is dry, hold it against your cheek for a moment; if it feels cold, it's still wet, whatever it may look like.",
+          "response_seconds": 18
+        },
+        {
+          "index": 7,
+          "text": "The student whose vase fell over had been told, not once but twice, that wet pieces go on the lower rack, where nobody can knock them, and never on the one beside the door.",
+          "response_seconds": 20
+        }
+      ]
+    },
+    {
+      "id": "s_expert_repeat_004",
+      "section": "speaking",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "expert"
+      ],
+      "task_type": "listen_and_repeat",
+      "scenario": "You are spending the summer working in a mountain hut for hikers. Listen to the hut manager and repeat exactly what you hear.",
+      "speaker_voice": "male",
+      "items": [
+        {
+          "index": 1,
+          "text": "Your boots come off at the door, however tired you may be.",
+          "response_seconds": 10
+        },
+        {
+          "index": 2,
+          "text": "Breakfast is at five, not because we like it but because you'll need the daylight.",
+          "response_seconds": 11
+        },
+        {
+          "index": 3,
+          "text": "There are twelve beds upstairs and twenty blankets, so nobody should be cold, only crowded.",
+          "response_seconds": 12
+        },
+        {
+          "index": 4,
+          "text": "Those of you who are leaving before dawn should pack tonight, so that the rest of us can go on sleeping.",
+          "response_seconds": 14
+        },
+        {
+          "index": 5,
+          "text": "Never have I seen the weather change as quickly as it did last week, and I've been up here for eleven summers.",
+          "response_seconds": 16
+        },
+        {
+          "index": 6,
+          "text": "If you haven't reached the lake by noon, turn back, no matter how close it looks and no matter what the people ahead of you decide.",
+          "response_seconds": 18
+        },
+        {
+          "index": 7,
+          "text": "The bridge that's marked on the old map was washed away two springs ago, so unless you're prepared to get wet, take the upper path, which is longer by an hour but a good deal safer.",
+          "response_seconds": 20
+        }
+      ]
+    },
+    {
+      "id": "s_expert_repeat_005",
+      "section": "speaking",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "expert"
+      ],
+      "task_type": "listen_and_repeat",
+      "scenario": "You are joining the shore team of a university sailing club. Listen to the safety officer and repeat exactly what you hear.",
+      "speaker_voice": "female",
+      "items": [
+        {
+          "index": 1,
+          "text": "Nobody leaves the dock without a life jacket, not even me.",
+          "response_seconds": 10
+        },
+        {
+          "index": 2,
+          "text": "Hardly had we set off last Sunday when the wind turned right around on us.",
+          "response_seconds": 11
+        },
+        {
+          "index": 3,
+          "text": "It's the rope with the red thread that you have to pull, not the one with the red tape on it.",
+          "response_seconds": 12
+        },
+        {
+          "index": 4,
+          "text": "Boats seven, eight and eleven are ready to go; boat nine still has a leak that none of us can find.",
+          "response_seconds": 14
+        },
+        {
+          "index": 5,
+          "text": "If you do tip over, stay with the boat, because it's a lot easier to see from the shore than your head is.",
+          "response_seconds": 16
+        },
+        {
+          "index": 6,
+          "text": "What worries me isn't so much the wind as the current, which you won't even notice until you try to come back and find that you can't.",
+          "response_seconds": 18
+        },
+        {
+          "index": 7,
+          "text": "Had the two of them turned back when the flag went up, as they had been asked to, they would have been ashore by four instead of being towed in, soaked and rather embarrassed, just after dark.",
+          "response_seconds": 20
+        }
+      ]
+    },
+    {
+      "id": "s_expert_repeat_006",
+      "section": "speaking",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "expert"
+      ],
+      "task_type": "listen_and_repeat",
+      "scenario": "You are helping at a polling station on the day of a local election. Listen to the officer in charge and repeat exactly what you hear.",
+      "speaker_voice": "male",
+      "items": [
+        {
+          "index": 1,
+          "text": "The doors open at seven sharp, and not a minute before.",
+          "response_seconds": 10
+        },
+        {
+          "index": 2,
+          "text": "Check the name first, then the address, and only then hand over the ballot.",
+          "response_seconds": 11
+        },
+        {
+          "index": 3,
+          "text": "Anyone who is already in line at eight may still vote, even if it takes us until nine.",
+          "response_seconds": 12
+        },
+        {
+          "index": 4,
+          "text": "You may explain how to fill in the form, but you mustn't say, or even hint at, whom you'd choose yourself.",
+          "response_seconds": 14
+        },
+        {
+          "index": 5,
+          "text": "If somebody makes a mistake, take back the spoiled ballot, put it in the envelope, and only then give them a new one.",
+          "response_seconds": 16
+        },
+        {
+          "index": 6,
+          "text": "On no account should a box be opened, moved or left alone, even for a moment, unless both of the observers are able to see it.",
+          "response_seconds": 18
+        },
+        {
+          "index": 7,
+          "text": "We were fifteen ballots short in the first box and had fifteen too many in the second, and it was midnight before anyone noticed that a bundle had been put back in the wrong one.",
+          "response_seconds": 20
+        }
+      ]
+    },
+    {
+      "id": "s_expert_repeat_007",
+      "section": "speaking",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "expert"
+      ],
+      "task_type": "listen_and_repeat",
+      "scenario": "You are learning to run a small weather station on the roof of a science building. Listen to the technician and repeat exactly what you hear.",
+      "speaker_voice": "female",
+      "items": [
+        {
+          "index": 1,
+          "text": "Take the reading at eye level, or it won't be accurate.",
+          "response_seconds": 10
+        },
+        {
+          "index": 2,
+          "text": "The rain gauge has to be emptied every morning, whether or not it has rained.",
+          "response_seconds": 11
+        },
+        {
+          "index": 3,
+          "text": "Write down exactly what the instrument says, not whatever you think it ought to have said.",
+          "response_seconds": 12
+        },
+        {
+          "index": 4,
+          "text": "Yesterday was a good deal colder than this, but it didn't feel like it, since there was hardly any wind.",
+          "response_seconds": 14
+        },
+        {
+          "index": 5,
+          "text": "The sensors on the north side can be washed with water, and so can the mast, but the glass dome needs a dry cloth.",
+          "response_seconds": 16
+        },
+        {
+          "index": 6,
+          "text": "Seldom do the two thermometers disagree by more than half a degree, and when they do, it's nearly always the newer one that's wrong.",
+          "response_seconds": 18
+        },
+        {
+          "index": 7,
+          "text": "If I had known that the storm would arrive on Tuesday rather than Thursday, I would have sent somebody up to cover the recorder, which, as you can see, has not been quite the same since.",
+          "response_seconds": 20
+        }
+      ]
+    },
+    {
+      "id": "s_expert_repeat_008",
+      "section": "speaking",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "expert"
+      ],
+      "task_type": "listen_and_repeat",
+      "scenario": "You are assisting the interpreters at an international conference. Listen to the technical coordinator and repeat exactly what you hear.",
+      "speaker_voice": "male",
+      "items": [
+        {
+          "index": 1,
+          "text": "Your microphone is live whenever the small light is red.",
+          "response_seconds": 10
+        },
+        {
+          "index": 2,
+          "text": "Speak to the person at the back, not to the one who's nodding at the front.",
+          "response_seconds": 11
+        },
+        {
+          "index": 3,
+          "text": "The French booth is on channel two, and the Spanish one, at least for now, is on channel ten.",
+          "response_seconds": 12
+        },
+        {
+          "index": 4,
+          "text": "No sooner does one interpreter stop than the other has to be ready to take over.",
+          "response_seconds": 14
+        },
+        {
+          "index": 5,
+          "text": "Headsets, batteries and chargers go back in the blue case, whereas anything with a cable stays where it is.",
+          "response_seconds": 16
+        },
+        {
+          "index": 6,
+          "text": "If a speaker reads too fast, which most of them will, wave the yellow card, and if that doesn't work, wave it again, only higher.",
+          "response_seconds": 18
+        },
+        {
+          "index": 7,
+          "text": "The speaker we were expecting at two has been moved to tomorrow, so tomorrow's speaker will be on at two instead, assuming that her train, which is already late, gets in.",
+          "response_seconds": 20
+        }
+      ]
+    },
+    {
+      "id": "s_expert_interview_001",
+      "section": "speaking",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "expert"
+      ],
+      "task_type": "take_an_interview",
+      "scenario": "A researcher in the philosophy department is interviewing students about how and why people change their minds.",
+      "interviewer_voice": "female",
+      "response_seconds": 60,
+      "questions": [
+        {
+          "index": 1,
+          "prompt": "Tell me about something, large or small, that you used to believe quite firmly and no longer do. What actually changed your mind? And, looking back, what would it take to change it back again?",
+          "level": "personal_experience"
+        },
+        {
+          "index": 2,
+          "prompt": "Suppose you've been wrong about something for months, and a friend has noticed. They can tell you today, in front of other people, or next week, in private, after you've acted on the mistake. Which would you rather they did, and what would you be giving up?",
+          "level": "preference"
+        },
+        {
+          "index": 3,
+          "prompt": "You might say that changing your mind shows maturity. But someone could answer that a person whose opinions move with every good argument has no real convictions, and can't be relied on. What's the strongest thing to be said for that view, and where, if anywhere, does it go wrong?",
+          "level": "general_opinion"
+        },
+        {
+          "index": 4,
+          "prompt": "Imagine a rule that every major decision by a city council is reviewed after two years and can be reversed. Mistakes would get corrected, but nobody could count on anything lasting. Would you support that rule? Tell me which cost you're prepared to accept, and who would end up paying it.",
+          "level": "policy_opinion"
+        }
+      ]
+    },
+    {
+      "id": "s_expert_interview_002",
+      "section": "speaking",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "expert"
+      ],
+      "task_type": "take_an_interview",
+      "scenario": "A student magazine is interviewing people about honesty in everyday life.",
+      "interviewer_voice": "male",
+      "response_seconds": 60,
+      "questions": [
+        {
+          "index": 1,
+          "prompt": "Think of a time when telling the truth was a little awkward. Nothing too private: perhaps a present you didn't like, or a meal that went wrong. What did you say in the end, and would you say the same thing today?",
+          "level": "personal_experience"
+        },
+        {
+          "index": 2,
+          "prompt": "Imagine you've spent weeks on a piece of work, and it's due tomorrow, too late to change much. Would you rather hear tonight that it has a serious weakness, or find out afterward? Tell me why, and what might make you choose the other way.",
+          "level": "preference"
+        },
+        {
+          "index": 3,
+          "prompt": "People often defend small lies as a form of kindness. But here's an objection: once I know that you tell kind lies, I can never quite believe your compliments, so the kindness destroys itself. How would you reply? And does your reply still work for the awkward moment you described?",
+          "level": "general_opinion"
+        },
+        {
+          "index": 4,
+          "prompt": "Suppose employers had to give everyone they turn down the real reasons, in writing. Applicants would learn something, but some would be hurt, and managers might start writing only what's safe. Should that be required? Explain what we'd lose with the rule, what we'd lose without it, and which loss you'd choose.",
+          "level": "policy_opinion"
+        }
+      ]
+    },
+    {
+      "id": "s_expert_interview_003",
+      "section": "speaking",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "expert"
+      ],
+      "task_type": "take_an_interview",
+      "scenario": "You are taking part in a study about how people explain success and failure.",
+      "interviewer_voice": "female",
+      "response_seconds": 60,
+      "questions": [
+        {
+          "index": 1,
+          "prompt": "Describe something that went well for you: an exam, a match, even a chance meeting. How much of it was your own doing, and how much was luck? And would the people who know you divide it up in the same way?",
+          "level": "personal_experience"
+        },
+        {
+          "index": 2,
+          "prompt": "Suppose there's one place left on a course you really want. You can compete for it, knowing that some of the others have had far better preparation, or you can enter a draw in which everyone's chances are equal. Which would you choose, and what bothers you about your own choice?",
+          "level": "preference"
+        },
+        {
+          "index": 3,
+          "prompt": "A lot of people say that success is mostly hard work. Now, a critic might reply that even the ability to work hard is something you're lucky to have, so nobody really deserves anything. Is there a good answer to that, or does part of it convince you?",
+          "level": "general_opinion"
+        },
+        {
+          "index": 4,
+          "prompt": "Imagine a university that takes everyone above a certain standard and then picks among them by lottery. There'd be less stress and less favoritism, but a brilliant applicant could lose to someone who only just qualified. Would you adopt it? Tell me what you'd say to that applicant, whichever way you decide.",
+          "level": "policy_opinion"
+        }
+      ]
+    },
+    {
+      "id": "s_expert_interview_004",
+      "section": "speaking",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "expert"
+      ],
+      "task_type": "take_an_interview",
+      "scenario": "You are being interviewed for a radio program about giving and taking advice.",
+      "interviewer_voice": "male",
+      "response_seconds": 60,
+      "questions": [
+        {
+          "index": 1,
+          "prompt": "Tell me about a piece of advice that you decided not to follow. Why did you set it aside, and how did things turn out? Then the harder part: does the way it turned out actually prove that you were right, or wrong, to ignore it?",
+          "level": "personal_experience"
+        },
+        {
+          "index": 2,
+          "prompt": "You have an important choice to make, and time for just one conversation. You can talk to an expert who doesn't know you at all, or to a close friend who knows nothing about the subject. Who do you call, and what will you miss by not calling the other?",
+          "level": "preference"
+        },
+        {
+          "index": 3,
+          "prompt": "It sounds sensible to say that we should trust experts. But experts have been confidently wrong before, and most of us can't tell when. So isn't it more reasonable simply to trust our own judgment? Give that argument its due first, and then tell me whether you accept it.",
+          "level": "general_opinion"
+        },
+        {
+          "index": 4,
+          "prompt": "Suppose a government had to follow its technical experts on questions like flood protection, even when most voters disagreed. Decisions might be better informed, but people would lose their say. Would you accept that? Where would you draw the line, and what would still worry you about the line you've drawn?",
+          "level": "policy_opinion"
+        }
+      ]
+    },
+    {
+      "id": "s_expert_interview_005",
+      "section": "speaking",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "expert"
+      ],
+      "task_type": "take_an_interview",
+      "scenario": "You are taking part in a study about waiting, lines and what people consider fair.",
+      "interviewer_voice": "female",
+      "response_seconds": 60,
+      "questions": [
+        {
+          "index": 1,
+          "prompt": "Tell me about a time when you had to wait for something much longer than you'd expected. What made the wait bearable, or unbearable? And was it really the length of time that mattered, or was it something else?",
+          "level": "personal_experience"
+        },
+        {
+          "index": 2,
+          "prompt": "Imagine two services. With the first, you wait a full hour, but you know exactly when your turn will come. With the second, it usually takes twenty minutes, but it can take two hours. You have plans tonight. Which do you pick, and what would make you switch?",
+          "level": "preference"
+        },
+        {
+          "index": 3,
+          "prompt": "Most of us feel that first come, first served is fair. But somebody might object that it simply rewards people with free time, and that a parent with two jobs will always be last. Does that objection defeat the whole idea, or only limit it? How would you decide?",
+          "level": "general_opinion"
+        },
+        {
+          "index": 4,
+          "prompt": "A city office wants to let people pay to skip the line. The money would hire more staff, so everyone would wait less, including those who never pay. Would you allow it? If so, what are we giving up? If not, how do you justify the longer wait to the people in line?",
+          "level": "policy_opinion"
+        }
+      ]
+    },
+    {
+      "id": "s_expert_interview_006",
+      "section": "speaking",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "expert"
+      ],
+      "task_type": "take_an_interview",
+      "scenario": "An engineering student is interviewing people about repairing, keeping and replacing everyday objects.",
+      "interviewer_voice": "male",
+      "response_seconds": 60,
+      "questions": [
+        {
+          "index": 1,
+          "prompt": "Think of an object that you've kept for longer than was strictly reasonable. What is it, and why have you held on to it? And tell me honestly: is there anything that would finally make you let it go?",
+          "level": "personal_experience"
+        },
+        {
+          "index": 2,
+          "prompt": "Your phone breaks. Repairing it costs exactly as much as replacing it, but the repair takes ten days, and you'd have nothing to use in the meantime. A new one you could have this afternoon. What do you do, and what would have to change for you to do the opposite?",
+          "level": "preference"
+        },
+        {
+          "index": 3,
+          "prompt": "Repairing things is usually presented as the responsible choice. But the reply is that some old machines use so much more energy than new ones that keeping them alive does more harm than good. How much of your view survives that? Try to give me one case on each side.",
+          "level": "general_opinion"
+        },
+        {
+          "index": 4,
+          "prompt": "Suppose manufacturers had to supply spare parts for every product for fifteen years. Things would last longer, but prices would rise, and that would hit people with little money first. Should that be the law? Tell me how you'd answer someone who can no longer afford a new washing machine.",
+          "level": "policy_opinion"
+        }
+      ]
+    },
+    {
+      "id": "s_expert_interview_007",
+      "section": "speaking",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "expert"
+      ],
+      "task_type": "take_an_interview",
+      "scenario": "You are being interviewed for a study about risk and caution in everyday life.",
+      "interviewer_voice": "female",
+      "response_seconds": 60,
+      "questions": [
+        {
+          "index": 1,
+          "prompt": "Tell me about a small risk that you chose to take, something like speaking in public, trying a new activity or setting off without a plan. What were you afraid would happen? And did the fear turn out to be a good guide?",
+          "level": "personal_experience"
+        },
+        {
+          "index": 2,
+          "prompt": "Let's say you have one month to learn something difficult, like climbing or sailing. One teacher never lets you fail, so you progress safely but slowly. The other lets you make mistakes, and some of them will hurt. Who do you choose, and what might make you regret it?",
+          "level": "preference"
+        },
+        {
+          "index": 3,
+          "prompt": "Many people feel that adults should be free to take their own risks. The usual reply is that no risk is purely your own, because when things go wrong, others have to rescue you and pay for it. How far does that reply go? Does it leave any freedom at all?",
+          "level": "general_opinion"
+        },
+        {
+          "index": 4,
+          "prompt": "A town takes the high swings and climbing frames out of its playgrounds. There are fewer broken arms, but bored children start playing near the road instead. What should the town do next? Choose one policy, and be clear about which harm you're accepting, because there will be some.",
+          "level": "policy_opinion"
+        }
+      ]
+    },
+    {
+      "id": "s_expert_interview_008",
+      "section": "speaking",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "expert"
+      ],
+      "task_type": "take_an_interview",
+      "scenario": "A linguistics student is interviewing people about the languages they speak and the ones they would like to speak.",
+      "interviewer_voice": "male",
+      "response_seconds": 60,
+      "questions": [
+        {
+          "index": 1,
+          "prompt": "Describe a moment when you couldn't quite say what you meant, in your own language or in another one. What did you do about it? And do you think the other person ended up with the wrong idea, or just a slightly different one?",
+          "level": "personal_experience"
+        },
+        {
+          "index": 2,
+          "prompt": "Suppose you could either speak one foreign language almost perfectly or get by in five, with plenty of mistakes in each. Whatever you choose, you can't improve afterward. Which would you take, and what kind of conversation would you be sorry never to have?",
+          "level": "preference"
+        },
+        {
+          "index": 3,
+          "prompt": "People often say that when a language disappears, a whole way of seeing the world goes with it. A skeptic would answer that speakers give up a language because another one serves them better, and that it's their choice to make. What does the skeptic get right, and what's missing?",
+          "level": "general_opinion"
+        },
+        {
+          "index": 4,
+          "prompt": "Imagine a region where every school subject must be taught in the local language. The language survives, but some students later struggle at universities that don't use it. Should the rule stay, go or change? Whatever you choose, tell me who ends up worse off, and why you accept that.",
+          "level": "policy_opinion"
+        }
+      ]
+    },
+    {
+      "id": "s_expert_interview_009",
+      "section": "speaking",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "expert"
+      ],
+      "task_type": "take_an_interview",
+      "scenario": "An anthropology student is recording interviews about customs and traditions.",
+      "interviewer_voice": "female",
+      "response_seconds": 60,
+      "questions": [
+        {
+          "index": 1,
+          "prompt": "Tell me about a tradition you know well. It could belong to a school, a town, a team or just a group of friends. What's the point of it, as far as you can see, and what would really be lost if it quietly stopped?",
+          "level": "personal_experience"
+        },
+        {
+          "index": 2,
+          "prompt": "Imagine you're organizing a yearly celebration, and you can't please everyone. Either you keep its exact form, which newcomers find puzzling, or you keep its spirit in a new form, which older members won't recognize. Which do you protect, and what do you say to the disappointed side?",
+          "level": "preference"
+        },
+        {
+          "index": 3,
+          "prompt": "Some people say we should only keep customs that we can give a reason for. But perhaps a custom that has lasted for centuries is useful in ways nobody can explain, and we only find out when it's gone. Is that a good argument, or could it defend almost anything?",
+          "level": "general_opinion"
+        },
+        {
+          "index": 4,
+          "prompt": "A town's festival attracts so many visitors that the local shops survive because of it, yet residents say it has become a show for strangers. Should the council limit the number of visitors? Take a position, and tell me who loses money, or something other than money, as a result.",
+          "level": "policy_opinion"
+        }
+      ]
+    },
+    {
+      "id": "s_expert_interview_010",
+      "section": "speaking",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "expert"
+      ],
+      "task_type": "take_an_interview",
+      "scenario": "A law student is interviewing people about rules and the exceptions we make to them.",
+      "interviewer_voice": "male",
+      "response_seconds": 60,
+      "questions": [
+        {
+          "index": 1,
+          "prompt": "Tell me about a time when someone made an exception for you, or refused to make one. How did it feel at that moment? And does it look any different now, if you put yourself in the other person's place?",
+          "level": "personal_experience"
+        },
+        {
+          "index": 2,
+          "prompt": "Suppose you're choosing between two training programs. In one, every rule is strict, and you always know where you stand. In the other, the staff judge each case individually, so a lot depends on them. You'll probably need one favor along the way. Which do you choose, and what's the danger in it?",
+          "level": "preference"
+        },
+        {
+          "index": 3,
+          "prompt": "It seems only human to bend a rule when somebody has a good reason. But consider this: the people who get exceptions are usually the ones confident enough to ask, so we end up rewarding the loud and punishing the quiet. Does that change your view of exceptions? Why, or why not?",
+          "level": "general_opinion"
+        },
+        {
+          "index": 4,
+          "prompt": "A college decides to accept no late work at all, for any reason. The arguments stop and teachers save hours, but a few students with real emergencies fail. Would you keep the rule, drop it or replace it? Tell me what your choice costs, and how you'd defend it to those who pay.",
+          "level": "policy_opinion"
+        }
+      ]
+    }
+  ]
+}

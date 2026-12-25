@@ -102,7 +102,7 @@ export function deriveItems(ex: Exercise): ItemRow[] {
   const b = exerciseB(ex);
   switch (ex.task_type) {
     case "complete_the_words":
-      return deriveCtw(ex.passage).gaps.map((g, i) => ({ item_key: `gap${i + 1}`, kind: "gap", prompt: g.visible, answer: g.full, accepted: null, skill: "complete_the_words", b }));
+      return deriveCtw(ex.passage, ex.gap_count).gaps.map((g, i) => ({ item_key: `gap${i + 1}`, kind: "gap", prompt: g.visible, answer: g.full, accepted: null, skill: "complete_the_words", b }));
     case "listen_choose_response":
       return [{ item_key: "q1", kind: "mcq", prompt: ex.audio[0]!.text, answer: ex.answer_index, accepted: null, skill: ex.skill, b }];
     case "build_a_sentence":
