@@ -106,6 +106,440 @@
         { "index": 3, "prompt": "Many people believe that memorizing information is less important now that we can look everything up online. Do you agree?", "level": "general_opinion" },
         { "index": 4, "prompt": "If you could change one thing about how universities assess students, what would it be, and what effect do you think it would have?", "level": "policy_opinion" }
       ]
+    },
+    {
+      "id": "s_repeat_005", "section": "speaking", "task_type": "listen_and_repeat", "difficulty": "B2-C1", "source_type": "ets_format_synthetic",
+      "scenario": "You are starting a part-time job in a campus bicycle repair shop. Listen to the shop manager and repeat exactly what you hear.",
+      "speaker_voice": "female",
+      "items": [
+        { "index": 1, "text": "Check the brakes first.", "response_seconds": 8 },
+        { "index": 2, "text": "The spare tires are on the top shelf.", "response_seconds": 8 },
+        { "index": 3, "text": "Write the owner's name on a tag before you begin.", "response_seconds": 9 },
+        { "index": 4, "text": "Customers should leave their locks and lights with us at the front counter.", "response_seconds": 10 },
+        { "index": 5, "text": "If a wheel is badly bent, explain that we will have to order a new one.", "response_seconds": 11 },
+        { "index": 6, "text": "Simple repairs are usually finished the same day, unless several bikes arrive at once.", "response_seconds": 12 },
+        { "index": 7, "text": "When the owner comes back, go over the work you have done and suggest a short test ride around the parking area.", "response_seconds": 12 }
+      ]
+    },
+    {
+      "id": "s_repeat_006", "section": "speaking", "task_type": "listen_and_repeat", "difficulty": "B2-C1", "source_type": "ets_format_synthetic",
+      "scenario": "You are helping new residents on the day they move into a student residence. Listen to the residence director and repeat exactly what you hear.",
+      "speaker_voice": "male",
+      "items": [
+        { "index": 1, "text": "The keys are in this box.", "response_seconds": 8 },
+        { "index": 2, "text": "New residents sign in at the front desk.", "response_seconds": 8 },
+        { "index": 3, "text": "Large suitcases can go up in the service elevator.", "response_seconds": 9 },
+        { "index": 4, "text": "Ask everyone to report any damage in their room by tomorrow evening.", "response_seconds": 10 },
+        { "index": 5, "text": "Parents may help with the unpacking, but their cars cannot stay in front of the building.", "response_seconds": 11 },
+        { "index": 6, "text": "If someone has lost a room key, send that person to the office on the ground floor.", "response_seconds": 12 },
+        { "index": 7, "text": "Once all the boxes have been carried upstairs, invite the new residents to join us for dinner in the common room.", "response_seconds": 12 }
+      ]
+    },
+    {
+      "id": "s_repeat_007", "section": "speaking", "task_type": "listen_and_repeat", "difficulty": "B2-C1", "source_type": "ets_format_synthetic",
+      "scenario": "You are training to serve meals in a university dining hall. Listen to the kitchen supervisor and repeat exactly what you hear.",
+      "speaker_voice": "female",
+      "items": [
+        { "index": 1, "text": "Wash your hands before serving.", "response_seconds": 8 },
+        { "index": 2, "text": "Clean trays are stacked beside the soup.", "response_seconds": 8 },
+        { "index": 3, "text": "Vegetarian dishes are served at the second counter.", "response_seconds": 9 },
+        { "index": 4, "text": "Tell me right away if we are running low on rice or salad.", "response_seconds": 10 },
+        { "index": 5, "text": "Students who have food allergies can ask to see a full list of ingredients.", "response_seconds": 11 },
+        { "index": 6, "text": "Please wipe down the empty tables regularly, even when the dining hall is crowded.", "response_seconds": 12 },
+        { "index": 7, "text": "After the last meal has been served, the food that we have not used is packed and delivered to a local charity.", "response_seconds": 12 }
+      ]
+    },
+    {
+      "id": "s_repeat_008", "section": "speaking", "task_type": "listen_and_repeat", "difficulty": "B2-C1", "source_type": "ets_format_synthetic",
+      "scenario": "You are volunteering at a weekend farmers' market near campus. Listen to the market organizer and repeat exactly what you hear.",
+      "speaker_voice": "male",
+      "items": [
+        { "index": 1, "text": "The market opens early.", "response_seconds": 8 },
+        { "index": 2, "text": "Fresh bread is sold beside the fountain.", "response_seconds": 8 },
+        { "index": 3, "text": "Most of the farmers bring their own tables and signs.", "response_seconds": 9 },
+        { "index": 4, "text": "Please remind visitors to keep their dogs away from the food stands.", "response_seconds": 10 },
+        { "index": 5, "text": "If it starts to rain, help the sellers move their boxes under the covered walkway.", "response_seconds": 11 },
+        { "index": 6, "text": "Shoppers often ask where the fruit was grown, so read the labels before the crowd arrives.", "response_seconds": 12 },
+        { "index": 7, "text": "When the market closes, make sure that every seller has cleaned the space and taken home whatever has not been sold.", "response_seconds": 12 }
+      ]
+    },
+    {
+      "id": "s_repeat_009", "section": "speaking", "task_type": "listen_and_repeat", "difficulty": "C1", "source_type": "ets_format_synthetic",
+      "scenario": "You are learning to guide visitors through a small history museum. Listen to the head guide and repeat exactly what you hear.",
+      "speaker_voice": "female",
+      "items": [
+        { "index": 1, "text": "Start in the first gallery.", "response_seconds": 8 },
+        { "index": 2, "text": "Speak slowly, and face the group at all times.", "response_seconds": 8 },
+        { "index": 3, "text": "Photographs are allowed, but flash can damage the paintings.", "response_seconds": 9 },
+        { "index": 4, "text": "The oldest map in the collection was drawn by a local merchant.", "response_seconds": 10 },
+        { "index": 5, "text": "Give visitors a moment to look around before you begin your explanation.", "response_seconds": 11 },
+        { "index": 6, "text": "If somebody asks a question you cannot answer, write it down and promise to find out.", "response_seconds": 12 },
+        { "index": 7, "text": "The temporary exhibition, which opened last month, has attracted more visitors than anyone expected.", "response_seconds": 12 }
+      ]
+    },
+    {
+      "id": "s_repeat_010", "section": "speaking", "task_type": "listen_and_repeat", "difficulty": "C1", "source_type": "ets_format_synthetic",
+      "scenario": "You are joining the team of a student radio station. Listen to the program director and repeat exactly what you hear.",
+      "speaker_voice": "male",
+      "items": [
+        { "index": 1, "text": "The red light means we are live.", "response_seconds": 8 },
+        { "index": 2, "text": "Keep your phone outside the studio.", "response_seconds": 8 },
+        { "index": 3, "text": "Test your microphone before the program begins.", "response_seconds": 9 },
+        { "index": 4, "text": "Guests should arrive early so that we can check their sound levels.", "response_seconds": 10 },
+        { "index": 5, "text": "If you lose your place in the script, pause briefly and carry on as normal.", "response_seconds": 11 },
+        { "index": 6, "text": "Never play a song on the air until you have confirmed that we have permission to use it.", "response_seconds": 12 },
+        { "index": 7, "text": "Listeners who call during the show should be asked for their first name and the topic they would like to discuss.", "response_seconds": 12 }
+      ]
+    },
+    {
+      "id": "s_repeat_011", "section": "speaking", "task_type": "listen_and_repeat", "difficulty": "C1", "source_type": "ets_format_synthetic",
+      "scenario": "You are volunteering in a university botanical garden. Listen to the head gardener and repeat exactly what you hear.",
+      "speaker_voice": "female",
+      "items": [
+        { "index": 1, "text": "Water the ferns every morning.", "response_seconds": 8 },
+        { "index": 2, "text": "The tools are stored behind the greenhouse.", "response_seconds": 8 },
+        { "index": 3, "text": "Visitors must stay on the marked paths at all times.", "response_seconds": 9 },
+        { "index": 4, "text": "Some of these plants are so rare that they no longer grow in the wild.", "response_seconds": 10 },
+        { "index": 5, "text": "Remove any yellow leaves you notice, but leave the flowers exactly as they are.", "response_seconds": 11 },
+        { "index": 6, "text": "The tropical house has to be kept warm and humid, so close both doors behind you.", "response_seconds": 12 },
+        { "index": 7, "text": "Although the cactus collection looks tough, it can be ruined in a week by someone who waters it too generously.", "response_seconds": 12 }
+      ]
+    },
+    {
+      "id": "s_repeat_012", "section": "speaking", "task_type": "listen_and_repeat", "difficulty": "C1", "source_type": "ets_format_synthetic",
+      "scenario": "You are working at the technology help desk of a university. Listen to the support manager and repeat exactly what you hear.",
+      "speaker_voice": "male",
+      "items": [
+        { "index": 1, "text": "Always ask for the ticket number.", "response_seconds": 8 },
+        { "index": 2, "text": "Most problems are solved by a simple restart.", "response_seconds": 8 },
+        { "index": 3, "text": "Never ask a student to tell you a password.", "response_seconds": 9 },
+        { "index": 4, "text": "New laptops have to be registered before they can join the network.", "response_seconds": 10 },
+        { "index": 5, "text": "If the printer on this floor stops responding, check the cable before you call me.", "response_seconds": 11 },
+        { "index": 6, "text": "Students who cannot open their email should first make sure that their account is still active.", "response_seconds": 12 },
+        { "index": 7, "text": "When you cannot fix a problem yourself, describe what you have already tried and pass the request to a colleague.", "response_seconds": 12 }
+      ]
+    },
+    {
+      "id": "s_repeat_013", "section": "speaking", "task_type": "listen_and_repeat", "difficulty": "C1", "source_type": "ets_format_synthetic",
+      "scenario": "You are training as an attendant at a university sports center. Listen to the center manager and repeat exactly what you hear.",
+      "speaker_voice": "female",
+      "items": [
+        { "index": 1, "text": "Members show their cards here.", "response_seconds": 8 },
+        { "index": 2, "text": "Towels can be rented for a small fee.", "response_seconds": 8 },
+        { "index": 3, "text": "The climbing wall is closed for repairs until Friday.", "response_seconds": 9 },
+        { "index": 4, "text": "Anyone using the weight room for the first time needs a short introduction.", "response_seconds": 10 },
+        { "index": 5, "text": "Tennis courts may be reserved a week in advance, either online or at this desk.", "response_seconds": 11 },
+        { "index": 6, "text": "If a member is injured, call the first aid team before you fill in the accident report.", "response_seconds": 12 },
+        { "index": 7, "text": "Because the evening classes are so popular, people who miss two of them lose the right to book in advance.", "response_seconds": 12 }
+      ]
+    },
+    {
+      "id": "s_repeat_014", "section": "speaking", "task_type": "listen_and_repeat", "difficulty": "C1", "source_type": "ets_format_synthetic",
+      "scenario": "You are helping to run a career fair at your university. Listen to the career adviser and repeat exactly what you hear.",
+      "speaker_voice": "male",
+      "items": [
+        { "index": 1, "text": "Name badges are on the table.", "response_seconds": 8 },
+        { "index": 2, "text": "Employers will set up in the main hall.", "response_seconds": 8 },
+        { "index": 3, "text": "Encourage students to bring several copies of their resume.", "response_seconds": 9 },
+        { "index": 4, "text": "The quiet rooms upstairs have been set aside for short interviews.", "response_seconds": 10 },
+        { "index": 5, "text": "Some companies are offering internships, while others are hiring graduates only.", "response_seconds": 11 },
+        { "index": 6, "text": "Students who feel nervous can practice introducing themselves with one of our advisers.", "response_seconds": 12 },
+        { "index": 7, "text": "Before the employers leave, thank them for coming and ask whether they would be interested in taking part next year.", "response_seconds": 12 }
+      ]
+    },
+    {
+      "id": "s_repeat_015", "section": "speaking", "task_type": "listen_and_repeat", "difficulty": "C1-C2", "source_type": "ets_format_synthetic",
+      "scenario": "You are joining an archaeology team for a summer excavation. Listen to the site director and repeat exactly what you hear.",
+      "speaker_voice": "female",
+      "items": [
+        { "index": 1, "text": "Dig slowly and stay low.", "response_seconds": 8 },
+        { "index": 2, "text": "Every bucket of soil has to be sieved.", "response_seconds": 8 },
+        { "index": 3, "text": "Leave each object in place until it has been photographed.", "response_seconds": 9 },
+        { "index": 4, "text": "The pieces of pottery we found yesterday may be older than the wall.", "response_seconds": 10 },
+        { "index": 5, "text": "Had it not rained so heavily last week, we would have reached the lower level by now.", "response_seconds": 11 },
+        { "index": 6, "text": "Whatever you uncover, resist the temptation to clean it before the specialist has seen it.", "response_seconds": 12 },
+        { "index": 7, "text": "What looks like a simple change in the color of the soil is often the only sign that a building once stood here.", "response_seconds": 12 }
+      ]
+    },
+    {
+      "id": "s_repeat_016", "section": "speaking", "task_type": "listen_and_repeat", "difficulty": "C1-C2", "source_type": "ets_format_synthetic",
+      "scenario": "You are assisting backstage at a university theater. Listen to the stage manager and repeat exactly what you hear.",
+      "speaker_voice": "male",
+      "items": [
+        { "index": 1, "text": "Stay quiet behind the curtain.", "response_seconds": 8 },
+        { "index": 2, "text": "Props go back on the table after each scene.", "response_seconds": 8 },
+        { "index": 3, "text": "The actors need a clear path to the dressing rooms.", "response_seconds": 9 },
+        { "index": 4, "text": "Do not move any of the furniture unless I give you the signal.", "response_seconds": 10 },
+        { "index": 5, "text": "The second costume change is so quick that two people have to help with it.", "response_seconds": 11 },
+        { "index": 6, "text": "Should one of the lights fail during the performance, let the technician deal with it.", "response_seconds": 12 },
+        { "index": 7, "text": "Not until the audience has left the building are we allowed to take down the set and return the borrowed furniture.", "response_seconds": 12 }
+      ]
+    },
+    {
+      "id": "s_repeat_017", "section": "speaking", "task_type": "listen_and_repeat", "difficulty": "C1-C2", "source_type": "ets_format_synthetic",
+      "scenario": "You are helping at a public evening in a university observatory. Listen to the astronomer in charge and repeat exactly what you hear.",
+      "speaker_voice": "female",
+      "items": [
+        { "index": 1, "text": "Let your eyes adjust first.", "response_seconds": 8 },
+        { "index": 2, "text": "Use only the red lamps on the terrace.", "response_seconds": 8 },
+        { "index": 3, "text": "Children may need a step to reach the telescope.", "response_seconds": 9 },
+        { "index": 4, "text": "The clearer the sky is, the longer the line will be at the main dome.", "response_seconds": 10 },
+        { "index": 5, "text": "Visitors are often disappointed that distant galaxies appear as pale smudges.", "response_seconds": 11 },
+        { "index": 6, "text": "If clouds roll in, we will move everyone indoors and begin the presentation early.", "response_seconds": 12 },
+        { "index": 7, "text": "Remind people that the light they are seeing tonight left some of those stars long before anyone had built a telescope.", "response_seconds": 12 }
+      ]
+    },
+    {
+      "id": "s_repeat_018", "section": "speaking", "task_type": "listen_and_repeat", "difficulty": "C1-C2", "source_type": "ets_format_synthetic",
+      "scenario": "You are training to supervise written examinations at a university. Listen to the examinations officer and repeat exactly what you hear.",
+      "speaker_voice": "male",
+      "items": [
+        { "index": 1, "text": "Place one booklet on each desk.", "response_seconds": 8 },
+        { "index": 2, "text": "Bags must be left at the back of the room.", "response_seconds": 8 },
+        { "index": 3, "text": "No one may enter once the first half hour has passed.", "response_seconds": 9 },
+        { "index": 4, "text": "Candidates who need extra paper should raise a hand and wait.", "response_seconds": 10 },
+        { "index": 5, "text": "Make a note of the exact time whenever a student leaves the room.", "response_seconds": 11 },
+        { "index": 6, "text": "If you suspect that someone is cheating, stay calm and inform the senior supervisor.", "response_seconds": 12 },
+        { "index": 7, "text": "Under no circumstances should you comment on a question, even if a candidate insists that it is wrong.", "response_seconds": 12 }
+      ]
+    },
+    {
+      "id": "s_repeat_019", "section": "speaking", "task_type": "listen_and_repeat", "difficulty": "C1-C2", "source_type": "ets_format_synthetic",
+      "scenario": "You are volunteering at a campus recycling center. Listen to the coordinator and repeat exactly what you hear.",
+      "speaker_voice": "female",
+      "items": [
+        { "index": 1, "text": "Glass goes in the green bins.", "response_seconds": 8 },
+        { "index": 2, "text": "Rinse the containers before you sort them.", "response_seconds": 8 },
+        { "index": 3, "text": "Old batteries are collected in a separate box.", "response_seconds": 9 },
+        { "index": 4, "text": "Paper that is covered in grease cannot be recycled with the rest.", "response_seconds": 10 },
+        { "index": 5, "text": "One careless item can be enough to spoil an entire load of clean plastic.", "response_seconds": 11 },
+        { "index": 6, "text": "We would rather people asked us a question than guessed which container to use.", "response_seconds": 12 },
+        { "index": 7, "text": "Since the new sorting system was introduced, the amount of waste we send to the landfill has dropped by half.", "response_seconds": 12 }
+      ]
+    },
+    {
+      "id": "s_repeat_020", "section": "speaking", "task_type": "listen_and_repeat", "difficulty": "C1-C2", "source_type": "ets_format_synthetic",
+      "scenario": "You are working in the lost property office of a large university. Listen to the office manager and repeat exactly what you hear.",
+      "speaker_voice": "male",
+      "items": [
+        { "index": 1, "text": "Label everything you receive.", "response_seconds": 8 },
+        { "index": 2, "text": "Umbrellas are kept in the tall cabinet.", "response_seconds": 8 },
+        { "index": 3, "text": "Valuable items must be locked away immediately.", "response_seconds": 9 },
+        { "index": 4, "text": "Ask people to describe the object before you show it to them.", "response_seconds": 10 },
+        { "index": 5, "text": "Anything that nobody has claimed by the end of the term is given away.", "response_seconds": 11 },
+        { "index": 6, "text": "It is surprising how many students never realize that their belongings are here.", "response_seconds": 12 },
+        { "index": 7, "text": "If two people claim the same item, keep it here until one of them can prove that it really belongs to them.", "response_seconds": 12 }
+      ]
+    },
+    {
+      "id": "s_repeat_021", "section": "speaking", "task_type": "listen_and_repeat", "difficulty": "C2", "source_type": "ets_format_synthetic",
+      "scenario": "You are preparing for a geology field trip as a student assistant. Listen to the trip leader and repeat exactly what you hear.",
+      "speaker_voice": "female",
+      "items": [
+        { "index": 1, "text": "Pack for wet weather.", "response_seconds": 8 },
+        { "index": 2, "text": "Sturdy boots are required on the coastal path.", "response_seconds": 8 },
+        { "index": 3, "text": "Nobody should approach the edge of the cliff alone.", "response_seconds": 9 },
+        { "index": 4, "text": "Samples are worthless unless you record precisely where you found them.", "response_seconds": 10 },
+        { "index": 5, "text": "The tide comes in faster than you would think, so keep an eye on the water.", "response_seconds": 11 },
+        { "index": 6, "text": "Were the weather to turn suddenly, we would head straight back to the shelter by the road.", "response_seconds": 12 },
+        { "index": 7, "text": "The dark layers at the bottom of the cliff, which most visitors never notice, are the reason we come here.", "response_seconds": 12 }
+      ]
+    },
+    {
+      "id": "s_repeat_022", "section": "speaking", "task_type": "listen_and_repeat", "difficulty": "C2", "source_type": "ets_format_synthetic",
+      "scenario": "You are learning to assist in a university recording studio. Listen to the sound engineer and repeat exactly what you hear.",
+      "speaker_voice": "male",
+      "items": [
+        { "index": 1, "text": "Turn the volume down first.", "response_seconds": 8 },
+        { "index": 2, "text": "Cables should be coiled loosely, never folded.", "response_seconds": 8 },
+        { "index": 3, "text": "The singer would like slightly less echo in her headphones.", "response_seconds": 9 },
+        { "index": 4, "text": "However good the first take sounds, we always record at least one more.", "response_seconds": 10 },
+        { "index": 5, "text": "A faint hum in the background usually means that something is badly connected.", "response_seconds": 11 },
+        { "index": 6, "text": "Rarely does a band play its best in the first hour, so give them time to settle in.", "response_seconds": 12 },
+        { "index": 7, "text": "What matters most is not how much the equipment costs, but how carefully you listen to what the band is doing.", "response_seconds": 12 }
+      ]
+    },
+    {
+      "id": "s_repeat_023", "section": "speaking", "task_type": "listen_and_repeat", "difficulty": "C2", "source_type": "ets_format_synthetic",
+      "scenario": "You are volunteering at an animal shelter near your university. Listen to the shelter manager and repeat exactly what you hear.",
+      "speaker_voice": "female",
+      "items": [
+        { "index": 1, "text": "Approach the dogs calmly.", "response_seconds": 8 },
+        { "index": 2, "text": "The older cats prefer to be left alone.", "response_seconds": 8 },
+        { "index": 3, "text": "Food bowls are washed separately from the bedding.", "response_seconds": 9 },
+        { "index": 4, "text": "Never let two dogs meet for the first time without a member of staff.", "response_seconds": 10 },
+        { "index": 5, "text": "Some of the animals were neglected for years before they were brought to us.", "response_seconds": 11 },
+        { "index": 6, "text": "However friendly a dog may seem, have its owner's permission in writing before you walk it.", "response_seconds": 12 },
+        { "index": 7, "text": "Families who wish to adopt are asked to visit several times, so that neither they nor the animal feels rushed.", "response_seconds": 12 }
+      ]
+    },
+    {
+      "id": "s_repeat_024", "section": "speaking", "task_type": "listen_and_repeat", "difficulty": "C2", "source_type": "ets_format_synthetic",
+      "scenario": "You are starting work in the archive of a university library. Listen to the archivist and repeat exactly what you hear.",
+      "speaker_voice": "male",
+      "items": [
+        { "index": 1, "text": "Handle each page with care.", "response_seconds": 8 },
+        { "index": 2, "text": "Only pencils are permitted at this table.", "response_seconds": 8 },
+        { "index": 3, "text": "The letters are arranged by date rather than by author.", "response_seconds": 9 },
+        { "index": 4, "text": "Researchers must request documents at least a day before their visit.", "response_seconds": 10 },
+        { "index": 5, "text": "Had these photographs been stored in a damp room, they would have faded long ago.", "response_seconds": 11 },
+        { "index": 6, "text": "Some of the diaries are so fragile that readers are given a digital copy instead.", "response_seconds": 12 },
+        { "index": 7, "text": "Not only does the archive keep official records, but it also holds letters from people whom history forgot.", "response_seconds": 12 }
+      ]
+    },
+    {
+      "id": "s_interview_005", "section": "speaking", "task_type": "take_an_interview", "difficulty": "B2-C1", "source_type": "ets_format_synthetic",
+      "scenario": "You are taking part in a university housing office survey about where and how students live.",
+      "interviewer_voice": "female", "response_seconds": 45,
+      "questions": [
+        { "index": 1, "prompt": "Describe the place where you live now. What do you like about it, and what would you change if you could?", "level": "personal_experience" },
+        { "index": 2, "prompt": "Would you rather share an apartment with several friends or live alone in a smaller place? Why?", "level": "preference" },
+        { "index": 3, "prompt": "Some people say that living with others is one of the most valuable parts of a student's education. Do you agree or disagree? Why?", "level": "general_opinion" },
+        { "index": 4, "prompt": "Should universities guarantee a room on campus to every first-year student, even if this means building less for other purposes? Explain your position.", "level": "policy_opinion" }
+      ]
+    },
+    {
+      "id": "s_interview_006", "section": "speaking", "task_type": "take_an_interview", "difficulty": "B2-C1", "source_type": "ets_format_synthetic",
+      "scenario": "A nutrition researcher is interviewing students about their eating habits.",
+      "interviewer_voice": "male", "response_seconds": 45,
+      "questions": [
+        { "index": 1, "prompt": "What did you eat yesterday, and was it a typical day for you? Tell me about it.", "level": "personal_experience" },
+        { "index": 2, "prompt": "Do you prefer cooking your own meals or eating in a cafeteria or restaurant? What are your reasons?", "level": "preference" },
+        { "index": 3, "prompt": "Some people think that students eat badly mainly because they lack time, while others think they simply do not know how to cook. What is your view?", "level": "general_opinion" },
+        { "index": 4, "prompt": "Should university cafeterias stop selling unhealthy food, or should students be free to choose? Explain what you would recommend.", "level": "policy_opinion" }
+      ]
+    },
+    {
+      "id": "s_interview_007", "section": "speaking", "task_type": "take_an_interview", "difficulty": "B2-C1", "source_type": "ets_format_synthetic",
+      "scenario": "You have agreed to take part in a study about physical activity among young adults.",
+      "interviewer_voice": "female", "response_seconds": 45,
+      "questions": [
+        { "index": 1, "prompt": "Tell me about a sport or physical activity you have tried. What made you continue or give it up?", "level": "personal_experience" },
+        { "index": 2, "prompt": "When you exercise, do you prefer to be part of a team or to train by yourself? Why?", "level": "preference" },
+        { "index": 3, "prompt": "Some people feel that competitive sports teach children important lessons, while others feel that they create too much pressure. What do you think?", "level": "general_opinion" },
+        { "index": 4, "prompt": "Should universities require all students to take at least one physical education course? Why or why not?", "level": "policy_opinion" }
+      ]
+    },
+    {
+      "id": "s_interview_008", "section": "speaking", "task_type": "take_an_interview", "difficulty": "B2-C1", "source_type": "ets_format_synthetic",
+      "scenario": "The student union is interviewing students about clubs, events and social life on campus.",
+      "interviewer_voice": "male", "response_seconds": 45,
+      "questions": [
+        { "index": 1, "prompt": "Think of an event or a club that you enjoyed taking part in. What was it, and why did you enjoy it?", "level": "personal_experience" },
+        { "index": 2, "prompt": "Would you rather attend a large event with hundreds of people or a small gathering with people you know? Why?", "level": "preference" },
+        { "index": 3, "prompt": "Some people claim that students who join many clubs do better in their studies. Do you find that convincing? Why or why not?", "level": "general_opinion" },
+        { "index": 4, "prompt": "If your university had extra money for student life, should it fund a few large events or many small clubs? Explain your choice.", "level": "policy_opinion" }
+      ]
+    },
+    {
+      "id": "s_interview_009", "section": "speaking", "task_type": "take_an_interview", "difficulty": "C1", "source_type": "ets_format_synthetic",
+      "scenario": "You are participating in a research project about how young people follow the news.",
+      "interviewer_voice": "female", "response_seconds": 45,
+      "questions": [
+        { "index": 1, "prompt": "Tell me about a news story that caught your attention recently. How did you hear about it?", "level": "personal_experience" },
+        { "index": 2, "prompt": "Do you prefer to read the news, watch it, or listen to it? What makes that format work well for you?", "level": "preference" },
+        { "index": 3, "prompt": "Some people argue that social media has made the public better informed. Others say it has done the opposite. Which view is closer to your own, and why?", "level": "general_opinion" },
+        { "index": 4, "prompt": "Should schools teach students how to judge whether a news source is reliable, or is that the responsibility of families? Explain your position.", "level": "policy_opinion" }
+      ]
+    },
+    {
+      "id": "s_interview_010", "section": "speaking", "task_type": "take_an_interview", "difficulty": "C1", "source_type": "ets_format_synthetic",
+      "scenario": "A researcher from the education department is interviewing students about online and in-person classes.",
+      "interviewer_voice": "male", "response_seconds": 45,
+      "questions": [
+        { "index": 1, "prompt": "Describe a class, either online or in person, that you found especially engaging. What made it work?", "level": "personal_experience" },
+        { "index": 2, "prompt": "If a course were available both online and in a classroom, which version would you choose, and why?", "level": "preference" },
+        { "index": 3, "prompt": "Some teachers believe that students participate less when a class is held online. Based on what you have seen, is that true?", "level": "general_opinion" },
+        { "index": 4, "prompt": "Should universities make recordings of all their lectures available to students? What would be the main benefits or risks?", "level": "policy_opinion" }
+      ]
+    },
+    {
+      "id": "s_interview_011", "section": "speaking", "task_type": "take_an_interview", "difficulty": "C1", "source_type": "ets_format_synthetic",
+      "scenario": "You are being interviewed for a study about volunteering and community service.",
+      "interviewer_voice": "female", "response_seconds": 45,
+      "questions": [
+        { "index": 1, "prompt": "Tell me about a time when you helped someone outside your family. What did you do, and how did it make you feel?", "level": "personal_experience" },
+        { "index": 2, "prompt": "If you had one free afternoon a week to volunteer, would you rather work directly with people or do something behind the scenes? Why?", "level": "preference" },
+        { "index": 3, "prompt": "Some people say that helping others only counts if you expect nothing in return. Do you agree with that idea? Why or why not?", "level": "general_opinion" },
+        { "index": 4, "prompt": "Should community service be a requirement for graduating from high school or university? Explain why you think so.", "level": "policy_opinion" }
+      ]
+    },
+    {
+      "id": "s_interview_012", "section": "speaking", "task_type": "take_an_interview", "difficulty": "C1", "source_type": "ets_format_synthetic",
+      "scenario": "A city planning team is interviewing residents about parks and public spaces.",
+      "interviewer_voice": "male", "response_seconds": 45,
+      "questions": [
+        { "index": 1, "prompt": "Describe a park or another public place that you enjoy visiting. What do you usually do there?", "level": "personal_experience" },
+        { "index": 2, "prompt": "When you want to relax, would you rather spend time in nature or in a lively part of the city? Why?", "level": "preference" },
+        { "index": 3, "prompt": "Some residents think that parks are a luxury when a city does not have enough housing. How do you respond to that argument?", "level": "general_opinion" },
+        { "index": 4, "prompt": "If your city closed one of its main streets to cars and turned it into a public space, what consequences would you expect, good or bad?", "level": "policy_opinion" }
+      ]
+    },
+    {
+      "id": "s_interview_013", "section": "speaking", "task_type": "take_an_interview", "difficulty": "C1", "source_type": "ets_format_synthetic",
+      "scenario": "You are taking part in a marketing study about how students shop.",
+      "interviewer_voice": "female", "response_seconds": 45,
+      "questions": [
+        { "index": 1, "prompt": "Tell me about something you bought recently that you were pleased with or regretted buying. What happened?", "level": "personal_experience" },
+        { "index": 2, "prompt": "Do you prefer to buy a few expensive things that last or cheaper things that you replace more often? Why?", "level": "preference" },
+        { "index": 3, "prompt": "Some people believe that advertising mostly persuades us to buy things we do not need. To what extent do you agree?", "level": "general_opinion" },
+        { "index": 4, "prompt": "Should companies be required to repair the products they sell for a certain number of years? What effects might such a rule have?", "level": "policy_opinion" }
+      ]
+    },
+    {
+      "id": "s_interview_014", "section": "speaking", "task_type": "take_an_interview", "difficulty": "C1-C2", "source_type": "ets_format_synthetic",
+      "scenario": "The international office is interviewing students about travel and studying abroad.",
+      "interviewer_voice": "male", "response_seconds": 45,
+      "questions": [
+        { "index": 1, "prompt": "Describe a trip that changed the way you see a place or a group of people. What did you learn from it?", "level": "personal_experience" },
+        { "index": 2, "prompt": "If you could study in another country, would you choose one that is similar to your own or one that is very different? Why?", "level": "preference" },
+        { "index": 3, "prompt": "Some people say that you can only understand a culture if you speak its language. Do you think that is an exaggeration? Explain.", "level": "general_opinion" },
+        { "index": 4, "prompt": "Should a semester abroad be compulsory for certain degrees, even though it can be expensive? How would you deal with the question of cost?", "level": "policy_opinion" }
+      ]
+    },
+    {
+      "id": "s_interview_015", "section": "speaking", "task_type": "take_an_interview", "difficulty": "C1-C2", "source_type": "ets_format_synthetic",
+      "scenario": "A psychologist is interviewing students about teamwork and leadership.",
+      "interviewer_voice": "female", "response_seconds": 45,
+      "questions": [
+        { "index": 1, "prompt": "Tell me about a group project you worked on. What role did you play, and how well did the group work together?", "level": "personal_experience" },
+        { "index": 2, "prompt": "In a group, would you rather be the person who makes the decisions or the person who carries them out well? Why?", "level": "preference" },
+        { "index": 3, "prompt": "It is sometimes said that good leaders are born, not made. How convincing do you find this idea?", "level": "general_opinion" },
+        { "index": 4, "prompt": "Should every member of a student group receive the same grade, or should grades reflect individual contributions? Explain how you would make the system fair.", "level": "policy_opinion" }
+      ]
+    },
+    {
+      "id": "s_interview_016", "section": "speaking", "task_type": "take_an_interview", "difficulty": "C1-C2", "source_type": "ets_format_synthetic",
+      "scenario": "You are participating in a research study about sleep, stress and time management.",
+      "interviewer_voice": "male", "response_seconds": 45,
+      "questions": [
+        { "index": 1, "prompt": "Think about a particularly busy week you have had. How did you organize your time, and what would you do differently now?", "level": "personal_experience" },
+        { "index": 2, "prompt": "Do you work better early in the morning or late at night? How does that affect the way you plan your day?", "level": "preference" },
+        { "index": 3, "prompt": "Some people treat being constantly busy as a sign of success. What is your opinion of that attitude?", "level": "general_opinion" },
+        { "index": 4, "prompt": "Some universities are considering starting all classes later in the morning. Would this be a wise change, or would it create new problems? Explain.", "level": "policy_opinion" }
+      ]
+    },
+    {
+      "id": "s_interview_017", "section": "speaking", "task_type": "take_an_interview", "difficulty": "C2", "source_type": "ets_format_synthetic",
+      "scenario": "You are being interviewed for a documentary about the role of the arts in everyday life.",
+      "interviewer_voice": "female", "response_seconds": 45,
+      "questions": [
+        { "index": 1, "prompt": "Tell me about a film, a book, a piece of music or a work of art that made a strong impression on you. Why did it stay with you?", "level": "personal_experience" },
+        { "index": 2, "prompt": "Would you rather experience a performance live, with all its imperfections, or enjoy a polished recording at home? Why?", "level": "preference" },
+        { "index": 3, "prompt": "Some critics argue that a work of art should be judged separately from the behavior of the person who created it. Where do you stand on this?", "level": "general_opinion" },
+        { "index": 4, "prompt": "When public money is limited, should governments continue to support the arts, or should artists depend on audiences and private donors? Defend your position.", "level": "policy_opinion" }
+      ]
+    },
+    {
+      "id": "s_interview_018", "section": "speaking", "task_type": "take_an_interview", "difficulty": "C2", "source_type": "ets_format_synthetic",
+      "scenario": "A sociologist is interviewing students about privacy and digital technology.",
+      "interviewer_voice": "male", "response_seconds": 45,
+      "questions": [
+        { "index": 1, "prompt": "Describe a situation in which you had to decide how much personal information to share online. What did you decide?", "level": "personal_experience" },
+        { "index": 2, "prompt": "Would you accept a less convenient service in exchange for better protection of your personal data? Why or why not?", "level": "preference" },
+        { "index": 3, "prompt": "Some people say that those who have nothing to hide have no reason to worry about privacy. How would you respond to them?", "level": "general_opinion" },
+        { "index": 4, "prompt": "Who should be mainly responsible for protecting young people online: governments, technology companies or parents? Justify your answer and mention one likely difficulty.", "level": "policy_opinion" }
+      ]
     }
   ]
 }
