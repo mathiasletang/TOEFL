@@ -528,6 +528,44 @@
       "synonyms": ["omnipresent", "pervasive"],
       "register": "formal",
       "ipa": "/juːˈbɪkwɪtəs/"
+    },
+    {
+      "id": "v_tech_hull",
+      "headword": "hull",
+      "kind": "word",
+      "pos": "noun",
+      "cefr": "C1",
+      "tier": "extended",
+      "category": "technology",
+      "definition": "the main body of a ship",
+      "translation_fr": "coque (de navire)",
+      "example_academic": "Copper sheets protected the hull from worms.",
+      "example_spoken": "We scraped the hull of my uncle's boat all weekend.",
+      "collocations": ["wooden hull", "ship's hull", "damage the hull"],
+      "word_family": [],
+      "synonyms": ["body", "frame"],
+      "register": "neutral",
+      "ipa": "/hʌl/",
+      "tags": ["receptive_1"]
+    },
+    {
+      "id": "v_tech_rust",
+      "headword": "rust",
+      "kind": "word",
+      "pos": "noun",
+      "cefr": "C1",
+      "tier": "extended",
+      "category": "technology",
+      "definition": "the reddish-brown substance that forms on iron when it gets wet",
+      "translation_fr": "rouille",
+      "example_academic": "A layer of rust weakened the iron supports.",
+      "example_spoken": "My bike is covered in rust because I left it outside.",
+      "collocations": ["covered in rust", "prevent rust", "rust forms"],
+      "word_family": [{"form": "rusty", "pos": "adjective"}, {"form": "rust", "pos": "verb"}],
+      "synonyms": ["corrosion"],
+      "register": "neutral",
+      "ipa": "/rʌst/",
+      "tags": ["receptive_1"]
     }
   ]
 }

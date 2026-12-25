@@ -528,6 +528,25 @@
       "synonyms": ["seep", "drain"],
       "register": "formal",
       "ipa": "/liːtʃ/"
+    },
+    {
+      "id": "v_env_conserve",
+      "headword": "conserve",
+      "kind": "word",
+      "pos": "verb",
+      "cefr": "B2",
+      "tier": "extended",
+      "category": "environmental_science",
+      "definition": "to use as little of something as possible, or to protect it from being lost",
+      "translation_fr": "préserver, économiser",
+      "example_academic": "Desert animals conserve water by staying underground during the day.",
+      "example_spoken": "We're trying to conserve energy, so please switch off the lights.",
+      "collocations": ["conserve energy", "conserve water", "conserve resources"],
+      "word_family": [{"form": "conservation", "pos": "noun"}],
+      "synonyms": ["save", "protect"],
+      "register": "neutral",
+      "ipa": "/kənˈsɜːrv/",
+      "tags": ["receptive_1"]
     }
   ]
 }

@@ -528,6 +528,25 @@
       "synonyms": [],
       "register": "formal",
       "ipa": "/ˈhæbɪtəbəl ˌzoʊn/"
+    },
+    {
+      "id": "v_astro_radiate",
+      "headword": "radiate",
+      "kind": "word",
+      "pos": "verb",
+      "cefr": "C1",
+      "tier": "extended",
+      "category": "astronomy",
+      "definition": "to send out heat or light, or to spread out from a center",
+      "translation_fr": "rayonner, irradier",
+      "example_academic": "The planet radiates more heat than it receives from the sun.",
+      "example_spoken": "You can feel the heat radiating off the sidewalk.",
+      "collocations": ["radiate heat", "radiate from", "radiate outward"],
+      "word_family": [{"form": "radiation", "pos": "noun"}, {"form": "radiant", "pos": "adjective"}],
+      "synonyms": ["emit", "give off"],
+      "register": "neutral",
+      "ipa": "/ˈreɪdieɪt/",
+      "tags": ["receptive_1"]
     }
   ]
 }
