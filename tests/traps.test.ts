@@ -95,12 +95,16 @@ describe("trap validator", () => {
     expect(messages(invented)).toMatch(/reasoning quote not found/);
   });
 
-  it("keeps annotations optional on other exercises, and refuses the hard tag outside multiple choice", () => {
+  it("keeps annotations optional on other exercises, and allows the hard tag only on Reading/Listening multiple choice, Complete the Words and Build a Sentence", () => {
     const plain = byId(bank.find((e) => e.task_type === "read_academic_passage" && !isHard(e))!.id);
     expect(messages(plain)).toBe("");
     const ctw = byId(bank.find((e) => e.task_type === "complete_the_words")!.id);
     ctw.tags = [...ctw.tags, HARD_TAG];
-    expect(messages(ctw)).toMatch(/only multiple-choice/);
+    expect(messages(ctw)).toBe("");
+    expect(messages(byId(bank.find((e) => e.task_type === "build_a_sentence" && isHard(e))!.id))).toBe("");
+    const email = byId(bank.find((e) => e.task_type === "write_an_email")!.id);
+    email.tags = [...email.tags, HARD_TAG];
+    expect(messages(email)).toMatch(/can be tagged "hard"/);
   });
 });
 
