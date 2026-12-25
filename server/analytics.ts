@@ -8,7 +8,7 @@ import { json, nowIso } from "./db";
 import { CONFIG, thetaToBand, proportionToBand } from "../shared/config";
 import { estimateTheta } from "../shared/irt";
 import { roundHalf, minimumSumFor, cefrForBand, overallBand, type SectionBands } from "../shared/bands";
-import { SECTIONS, TASK_TYPES, TASK_SECTION, TASK_LABEL, TRAP_HINTS, TRAP_LABELS, TRAP_TYPES, TRAP_TASKS, isHard, trapsOf, type Section, type TaskType, type TrapType } from "../shared/schema";
+import { SECTIONS, TASK_TYPES, TASK_SECTION, TASK_LABEL, TRAP_HINTS, TRAP_LABELS, TRAP_TYPES, EXPERT_TAG, TRAP_TASKS, isExpert, isHard, trapsOf, type Section, type TaskType, type TrapType } from "../shared/schema";
 import { ERROR_TAG_LABELS } from "../shared/errors";
 import { listExercises } from "./content";
 
@@ -51,6 +51,12 @@ interface ItemRow {
   attempt_id: string;
 }
 
+/**
+ * Expert exercises are deliberately outside the test's format: their results feed the error and trap profiles,
+ * but not the projected bands, the accuracy per task or the READY gate.
+ */
+const NOT_EXPERT = `AND exercise_id NOT IN (SELECT id FROM exercises WHERE EXISTS (SELECT 1 FROM json_each(tags_json) WHERE value = '${EXPERT_TAG}'))`;
+
 function items(db: DB, userId: string, where = "", params: unknown[] = []): ItemRow[] {
   return db
     .prepare(
@@ -82,7 +88,7 @@ function receptiveEstimate(db: DB, userId: string, section: "reading" | "listeni
           `SELECT ir.* FROM item_responses ir JOIN attempts a ON a.id = ir.attempt_id WHERE a.simulation_id = ? AND ir.section = ? AND ir.correct IS NOT NULL`,
         )
         .all(scope.simulationId, section) as ItemRow[])
-    : items(db, userId, "AND section = ? AND correct IS NOT NULL", [section]).slice(0, P.recent_window_items);
+    : items(db, userId, `AND section = ? AND correct IS NOT NULL ${NOT_EXPERT}`, [section]).slice(0, P.recent_window_items);
   const n = rows.length;
   const conf = confidenceFor(n, P.min_items_for_estimate, 40);
   const acc = n ? rows.filter((r) => r.correct).length / n : null;
@@ -107,7 +113,7 @@ function productiveRubrics(db: DB, userId: string, taskType: string, limit: numb
   const rows = (
     simulationId
       ? db.prepare(`SELECT ir.score, ir.max_score FROM item_responses ir JOIN attempts a ON a.id = ir.attempt_id WHERE a.simulation_id = ? AND ir.task_type = ? AND ir.score IS NOT NULL`).all(simulationId, taskType)
-      : db.prepare(`SELECT score, max_score FROM item_responses WHERE user_id = ? AND task_type = ? AND score IS NOT NULL ORDER BY created_at DESC, id DESC LIMIT ?`).all(userId, taskType, limit)
+      : db.prepare(`SELECT score, max_score FROM item_responses WHERE user_id = ? AND task_type = ? AND score IS NOT NULL ${NOT_EXPERT} ORDER BY created_at DESC, id DESC LIMIT ?`).all(userId, taskType, limit)
   ) as Array<{ score: number; max_score: number }>;
   return rows.map((r) => r.score / r.max_score);
 }
@@ -255,7 +261,7 @@ export function taskMetrics(db: DB, userId: string): TaskMetric[] {
   const now = Date.now();
   return TASK_TYPES.map((t) => {
     const atts = db
-      .prepare("SELECT accuracy, elapsed_ms, submitted_at, max_score, timing_violation, result_json FROM attempts WHERE user_id = ? AND task_type = ? ORDER BY submitted_at ASC")
+      .prepare(`SELECT accuracy, elapsed_ms, submitted_at, max_score, timing_violation, result_json FROM attempts WHERE user_id = ? AND task_type = ? ${NOT_EXPERT} ORDER BY submitted_at ASC`)
       .all(userId, t) as Array<{ accuracy: number | null; elapsed_ms: number; submitted_at: string; max_score: number; timing_violation: number; result_json: string }>;
     const scored = atts.filter((a) => a.accuracy != null);
     let ew: number | null = null;
@@ -266,7 +272,7 @@ export function taskMetrics(db: DB, userId: string): TaskMetric[] {
     }
     const trend = ewSeries.length >= 4 ? ewSeries[ewSeries.length - 1]! - ewSeries[Math.max(0, ewSeries.length - 4)]! : null;
     const its = db
-      .prepare("SELECT correct, score, max_score FROM item_responses WHERE user_id = ? AND task_type = ? AND score IS NOT NULL ORDER BY created_at DESC, id DESC LIMIT 30")
+      .prepare(`SELECT correct, score, max_score FROM item_responses WHERE user_id = ? AND task_type = ? AND score IS NOT NULL ${NOT_EXPERT} ORDER BY created_at DESC, id DESC LIMIT 30`)
       .all(userId, t) as Array<{ correct: number | null; score: number; max_score: number }>;
     const recent = its.length ? its.reduce((a, r) => a + r.score / r.max_score, 0) / its.length : null;
     const objective = TARGET_SECONDS[t] != null;
@@ -282,7 +288,7 @@ export function taskMetrics(db: DB, userId: string): TaskMetric[] {
       label: TASK_LABEL[t],
       section: TASK_SECTION[t],
       attempts: atts.length,
-      items: (db.prepare("SELECT COUNT(*) c FROM item_responses WHERE user_id = ? AND task_type = ?").get(userId, t) as { c: number }).c,
+      items: (db.prepare(`SELECT COUNT(*) c FROM item_responses WHERE user_id = ? AND task_type = ? ${NOT_EXPERT}`).get(userId, t) as { c: number }).c,
       recent_accuracy: recent,
       ewma: ew,
       trend,
@@ -492,10 +498,11 @@ export function recommendations(db: DB, userId: string): Recommendation[] {
 /**
  * Choose the next exercise of a task type: unseen first, then exercises with
  * previously failed items (older than 1 day), then least recently attempted.
+ * Expert exercises are returned only when asked for (`expert`), and then nothing else.
  * For Build a Sentence / MCQ sets, a focus tag biases selection toward that pattern/skill.
  */
-export function pickExercise(db: DB, userId: string, taskType: TaskType, focusTag: string | null = null, exclude: string[] = [], opts: { trapBias?: TrapType[]; hardOnly?: boolean; requireTrap?: TrapType } = {}) {
-  const all = listExercises(db, { taskType }).filter((e) => !exclude.includes(e.id) && (!opts.hardOnly || isHard(e)) && (!opts.requireTrap || trapsOf(e).has(opts.requireTrap)));
+export function pickExercise(db: DB, userId: string, taskType: TaskType, focusTag: string | null = null, exclude: string[] = [], opts: { trapBias?: TrapType[]; hardOnly?: boolean; expert?: boolean; requireTrap?: TrapType } = {}) {
+  const all = listExercises(db, { taskType }).filter((e) => isExpert(e) === !!opts.expert && !exclude.includes(e.id) && (!opts.hardOnly || isHard(e)) && (!opts.requireTrap || trapsOf(e).has(opts.requireTrap)));
   if (!all.length) return null;
   const stats = new Map(
     (
@@ -610,7 +617,7 @@ export function readyGate(db: DB, userId: string) {
     }
   }
   const rub = (t: TaskType, lim: number) =>
-    (db.prepare("SELECT score FROM item_responses WHERE user_id = ? AND task_type = ? AND score IS NOT NULL ORDER BY created_at DESC LIMIT ?").all(userId, t, lim) as Array<{ score: number }>).map((r) => r.score);
+    (db.prepare(`SELECT score FROM item_responses WHERE user_id = ? AND task_type = ? AND score IS NOT NULL ${NOT_EXPERT} ORDER BY created_at DESC LIMIT ?`).all(userId, t, lim) as Array<{ score: number }>).map((r) => r.score);
   const rubricChecks: Array<[string, TaskType, number, number]> = [
     ["Email median rubric", "write_an_email", G.email_median_rubric, 5],
     ["Discussion median rubric", "academic_discussion", G.discussion_median_rubric, 5],
@@ -681,7 +688,7 @@ export function recentVsHistorical(db: DB, userId: string) {
   const cut = new Date(Date.now() - 14 * 86400000).toISOString();
   return TASK_TYPES.map((t) => {
     const q = (op: string) =>
-      db.prepare(`SELECT AVG(score / max_score) v, COUNT(*) n FROM item_responses WHERE user_id = ? AND task_type = ? AND score IS NOT NULL AND created_at ${op} ?`).get(userId, t, cut) as { v: number | null; n: number };
+      db.prepare(`SELECT AVG(score / max_score) v, COUNT(*) n FROM item_responses WHERE user_id = ? AND task_type = ? AND score IS NOT NULL AND created_at ${op} ? ${NOT_EXPERT}`).get(userId, t, cut) as { v: number | null; n: number };
     const recent = q(">=");
     const earlier = q("<");
     return { task_type: t, label: TASK_LABEL[t], recent: recent.v, recent_n: recent.n, earlier: earlier.v, earlier_n: earlier.n };

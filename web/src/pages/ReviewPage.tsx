@@ -4,7 +4,7 @@ import { useApi } from "../lib/useApi";
 import { Link, useRouter } from "../lib/router";
 import { Spinner, ErrorBox, Notice } from "../components/ui";
 import { ReviewView, type ReviewData } from "../tasks/Review";
-import { TASK_LABEL, type TaskType } from "../../../shared/schema";
+import { TASK_LABEL, isExpert, type TaskType } from "../../../shared/schema";
 import { useMode } from "./Practice";
 import { WordPicker } from "../components/WordPicker";
 import { IconArrowRight } from "../components/icons";
@@ -19,7 +19,7 @@ export function ReviewPage({ user, attemptId }: { user: string; attemptId: strin
     if (!data) return;
     const t = data.exercise.task_type;
     Promise.all([
-      api.get<{ exercise_id: string | null }>(`/api/users/${user}/next?taskType=${t}&exclude=${data.exercise.id}`).catch(() => ({ exercise_id: null })),
+      api.get<{ exercise_id: string | null }>(`/api/users/${user}/next?taskType=${t}&exclude=${data.exercise.id}${isExpert(data.exercise) ? "&expert=1" : ""}`).catch(() => ({ exercise_id: null })),
       api.get<{ exercise_id: string | null; reason: string }>(`/api/users/${user}/focus`).catch(() => null),
     ]).then(([s, f]) => setNext({ same: s.exercise_id, focus: f }));
   }, [data, user]);
@@ -33,7 +33,8 @@ export function ReviewPage({ user, attemptId }: { user: string; attemptId: strin
         <div>
           <h1>Review</h1>
           <p>
-            {TASK_LABEL[t]} · {data.exercise.id}
+            {TASK_LABEL[t]}
+            {isExpert(data.exercise) && " · Expert"} · {data.exercise.id}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">

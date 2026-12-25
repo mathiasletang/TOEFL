@@ -50,7 +50,7 @@ export function splitWord(word: string): { visible: string; missing: string } {
   return { visible: word.slice(0, v), missing: word.slice(v) };
 }
 
-export function deriveCtw(passage: string): CtwDerivation {
+export function deriveCtw(passage: string, gapCount: number = CTW_GAP_COUNT): CtwDerivation {
   const problems: string[] = [];
   const text = passage.replace(/\s+/g, " ").trim();
   const end = firstSentenceEnd(text);
@@ -63,7 +63,7 @@ export function deriveCtw(passage: string): CtwDerivation {
   let wordPos = 0; // position of the word among words after the first sentence
   WORD_RE.lastIndex = cut;
   let m: RegExpExecArray | null;
-  while ((m = WORD_RE.exec(text)) && gaps.length < CTW_GAP_COUNT) {
+  while ((m = WORD_RE.exec(text)) && gaps.length < gapCount) {
     const isTarget = wordPos % 2 === 1;
     wordPos++;
     if (!isTarget) continue;
@@ -82,7 +82,7 @@ export function deriveCtw(passage: string): CtwDerivation {
     cursor = m.index + word.length;
   }
   if (cursor < text.length) segments.push({ type: "text", text: text.slice(cursor) });
-  if (gaps.length !== CTW_GAP_COUNT) problems.push(`Only ${gaps.length} gaps could be derived (need ${CTW_GAP_COUNT}).`);
+  if (gaps.length !== gapCount) problems.push(`Only ${gaps.length} gaps could be derived (need ${gapCount}).`);
 
   const wordCount = countWords(text);
   return { segments, gaps, firstSentence: text.slice(0, cut), wordCount, problems };

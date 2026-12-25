@@ -1,0 +1,4964 @@
+{
+ "pack": {
+  "id": "listening_expert_v1",
+  "description": "Expert Listening space — talks with objections and partial concessions, conversations between speakers with unstated goals, announcements with layered rules, and replies to an implied point. Longer and harder than the test on purpose. Every distractor names its trap; every key has a reasoning chain quoting the script.",
+  "copyright_policy": "Original content. No operational ETS item copied."
+ },
+ "exercises": [
+  {
+   "id": "l_expert_talk_001",
+   "section": "listening",
+   "task_type": "academic_talk",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 420,
+   "title": "Why the Zebra Has Stripes",
+   "context": "Listen to part of a discussion in a biology class.",
+   "audio": [
+    {
+     "speaker": "Professor",
+     "voice": "female",
+     "text": "Last week I promised you the answer to an old question, why zebras have stripes. Let me clear away the answer most of you grew up with, camouflage. The stripes break up the outline, the lion gets confused. It's a lovely idea, and it falls apart as soon as you test it. At the distance where a lion starts hunting, in poor light, the stripes just blur into gray. So, the current favorite is biting flies. Horseflies carry disease, zebras have short hair, and flies seem to have trouble landing on stripes. And here's what won people over. Researchers put coats on horses, plain coats and striped ones, in the same field, and far fewer flies settled on the striped ones."
+    },
+    {
+     "speaker": "Student",
+     "voice": "male",
+     "text": "Sorry, but doesn't that only tell us what stripes do now? I mean, a nose holds up your glasses. That's not why we have noses."
+    },
+    {
+     "speaker": "Professor",
+     "voice": "female",
+     "text": "Right, and I'll give you half of that. A coat on a horse can't tell you why anything evolved. What it can do is sink a story. If the flies had landed just as happily, we'd have dropped the idea that afternoon. So it passed a test it could have failed. That's all it did, but it isn't nothing."
+    },
+    {
+     "speaker": "Student",
+     "voice": "male",
+     "text": "But then, um, couldn't the lion story come back the same way?"
+    },
+    {
+     "speaker": "Professor",
+     "voice": "female",
+     "text": "It could, if anybody found the effect. Nobody has, not with lions. They don't take fewer zebras than you'd expect. If anything, they take more. Now, the detail everyone loves is that the flies came just as close to the striped horses. They simply didn't slow down in time, and some of them bumped into the coat and bounced off. And a team in Japan painted stripes on cows, and that worked too, which farmers were very pleased about. So the trick isn't peculiar to horses. Charming, but it's still about the present. What does bear on the past is geography. If flies are the cause, stripes should be boldest where flies are worst. Compare whole species, horses, asses, zebras, and that's roughly what one group found. But look inside a single species, the plains zebra, and another group found that the best predictor was temperature. Warmer places, bolder stripes. Now, flies like warmth as well, so temperature might just be standing in for flies. Or it might not. Nobody's got decent fly counts from those places. So, where does that leave me? Ten years ago I told students the case was closed. What I'd say now is duller. Flies tell us what stripes are good for, and they're the best candidate we have for why stripes arose. A candidate. Show me bold stripes in a warm place with hardly any flies, and I'd let it go."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "What does the professor concede when the student compares stripes to a nose?",
+     "options": [
+      "The experiment with the horses gives the fly explanation no support.",
+      "Experiments like this one cannot establish the origin of a trait.",
+      "The lion explanation deserves to be revived on the same grounds.",
+      "Stripes on a coat affect flies differently from stripes on a zebra."
+     ],
+     "answer_index": 1,
+     "skill": "inference",
+     "explanation": "She grants that a coat on a horse says nothing about why stripes evolved, and only that.",
+     "traps": [
+      {
+       "trap": "too_extreme",
+       "why": "She says it passed a test it could have failed, which \"isn't nothing\"."
+      },
+      null,
+      {
+       "trap": "wrong_referent",
+       "why": "That is his second remark, and she answers that nobody has found the effect."
+      },
+      {
+       "trap": "outside_knowledge",
+       "why": "Neither of them questions whether coats behave like real stripes."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "I'll give you half of that",
+       "step": "The concession is limited."
+      },
+      {
+       "quote": "A coat on a horse can't tell you why anything evolved",
+       "step": "This is the half she grants."
+      },
+      {
+       "quote": "That's all it did, but it isn't nothing",
+       "step": "This is the half she keeps."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "Why does the professor say that the idea would have been dropped \"that afternoon\"?",
+     "options": [
+      "To show how easily researchers give up an idea they once liked",
+      "To admit that the idea rests on a single afternoon of observation",
+      "To explain what became of the idea that stripes confuse lions",
+      "To show in what way the experiment put the idea at risk"
+     ],
+     "answer_index": 3,
+     "skill": "rhetorical_function",
+     "explanation": "A different result would have sunk the fly story, so surviving the test counts for something.",
+     "traps": [
+      {
+       "trap": "literal_not_intent",
+       "why": "The speed is a figure of speech; her point is that the test could have gone the other way."
+      },
+      {
+       "trap": "word_echo",
+       "why": "The afternoon is imaginary: it belongs to the result that did not happen."
+      },
+      {
+       "trap": "wrong_referent",
+       "why": "The idea in question is the one about flies, not camouflage."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "What it can do is sink a story",
+       "step": "The experiment could have refuted the idea."
+      },
+      {
+       "quote": "So it passed a test it could have failed",
+       "step": "Survival counts because failure was possible."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "What does the professor think the painted cows add to the discussion?",
+     "options": [
+      "The effect is not limited to horses, but its origin stays unexplained.",
+      "The effect holds for other animals, so flies did shape the zebra's past.",
+      "The effect has a practical use, which makes the result easier to trust.",
+      "The effect is stronger on cows, which flies seldom approach closely."
+     ],
+     "answer_index": 0,
+     "skill": "rhetorical_function",
+     "explanation": "Cows widen the present effect; they do not say why stripes evolved.",
+     "traps": [
+      null,
+      {
+       "trap": "reversal",
+       "why": "She says the cow result is \"still about the present\"."
+      },
+      {
+       "trap": "true_but_irrelevant",
+       "why": "Farmers were pleased, but she draws no confidence from that."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "No strength is compared, and flies came just as close to striped horses."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "So the trick isn't peculiar to horses",
+       "step": "The cows extend the effect."
+      },
+      {
+       "quote": "Charming, but it's still about the present",
+       "step": "They leave the evolutionary question open."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "How do the two geographical studies relate to each other, according to the professor?",
+     "options": [
+      "They point to the same predictor, though one covers fewer species.",
+      "They contradict each other, so geography probably has nothing to offer.",
+      "They point to different predictors that might reflect a single cause.",
+      "They show that heat produces stripes and that flies merely follow."
+     ],
+     "answer_index": 2,
+     "skill": "organization",
+     "explanation": "Across species flies fit; within one species temperature fits best, and warmth may be a proxy for flies.",
+     "traps": [
+      {
+       "trap": "distorted_detail",
+       "why": "One points to flies, the other to temperature."
+      },
+      {
+       "trap": "too_extreme",
+       "why": "She says geography does bear on the past; what is missing is fly counts."
+      },
+      null,
+      {
+       "trap": "reversal",
+       "why": "She suggests that temperature may stand in for flies, not that flies are a by-product."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "that's roughly what one group found",
+       "step": "Across species, flies predict stripes."
+      },
+      {
+       "quote": "another group found that the best predictor was temperature",
+       "step": "Within one species, another variable wins."
+      },
+      {
+       "quote": "temperature might just be standing in for flies",
+       "step": "The two results may come from one cause."
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "stem": "Which discovery would lead the professor to abandon the fly explanation?",
+     "options": [
+      "Faintly striped herds in a cool region where biting insects are rare",
+      "Boldly striped herds in a hot region where biting insects are rare",
+      "Proof that insects approach striped and plain animals equally often",
+      "Proof that temperature predicts stripes within a second zebra species"
+     ],
+     "answer_index": 1,
+     "skill": "inference",
+     "explanation": "Bold stripes, warmth and almost no flies would separate the two variables against flies.",
+     "traps": [
+      {
+       "trap": "reversal",
+       "why": "That is exactly what the fly explanation predicts."
+      },
+      null,
+      {
+       "trap": "true_but_irrelevant",
+       "why": "This is already known, and she still favors flies."
+      },
+      {
+       "trap": "partial_scope",
+       "why": "Without fly counts, temperature could still be standing in for flies."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "Nobody's got decent fly counts from those places",
+       "step": "The missing evidence concerns flies in warm places."
+      },
+      {
+       "quote": "Show me bold stripes in a warm place with hardly any flies, and I'd let it go",
+       "step": "She names the result that would change her mind."
+      }
+     ]
+    },
+    {
+     "id": "q6",
+     "stem": "How does the professor's conclusion differ from what she announces at the start?",
+     "options": [
+      "She promises to defend camouflage and ends by defending flies.",
+      "She promises an answer and ends by preferring temperature.",
+      "She promises a new experiment and ends by dismissing its result.",
+      "She promises an answer and ends with a favored hypothesis."
+     ],
+     "answer_index": 3,
+     "skill": "main_idea",
+     "explanation": "The promised answer becomes \"a candidate\".",
+     "traps": [
+      {
+       "trap": "wrong_attribution",
+       "why": "Camouflage is the view her students grew up with, and she attacks it at once."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "Temperature is a complication; flies remain her best candidate."
+      },
+      {
+       "trap": "too_extreme",
+       "why": "She keeps the experiment, within limits."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "Last week I promised you the answer",
+       "step": "The opening suggests a settled question."
+      },
+      {
+       "quote": "Ten years ago I told students the case was closed",
+       "step": "She has moved away from certainty."
+      },
+      {
+       "quote": "they're the best candidate we have for why stripes arose",
+       "step": "The end offers a leading hypothesis only."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l_expert_talk_002",
+   "section": "listening",
+   "task_type": "academic_talk",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 420,
+   "title": "The Keyboard That Would Not Go Away",
+   "context": "Listen to part of a discussion in an economic history class.",
+   "audio": [
+    {
+     "speaker": "Professor",
+     "voice": "male",
+     "text": "I'm going to give you the most famous example in my field, and then, well, I'm going to spoil it. The theory's called path dependence. An early accident, hardly noticed at the time, can lock a whole market into an inferior standard. And the proof is under your fingers. The keyboard. It was laid out in the eighteen seventies, for clumsy machines full of metal arms, and it's still here, long after the metal arms went. In the nineteen thirties a rival layout appeared, the Dvorak, named after its inventor. The American navy tried it during the war, and reported that retrained typists were so much faster that the training paid for itself within days. And nobody switched. So there you are. The market chose wrong, and it stayed wrong."
+    },
+    {
+     "speaker": "Student 1",
+     "voice": "female",
+     "text": "But if it paid for itself in days, um, why wouldn't some big company just do it? Retrain its own people and pocket the difference?"
+    },
+    {
+     "speaker": "Professor",
+     "voice": "male",
+     "text": "That's the question that should bother you. The usual reply is that typists learned what employers had, and employers bought what typists knew, so nobody could move first. And for a small office that hires its typists already trained, I think that reply works. For a large firm that does its own training, it doesn't. So yes. With a gain that size, somebody should have moved."
+    },
+    {
+     "speaker": "Student 2",
+     "voice": "male",
+     "text": "Unless the gain wasn't that size."
+    },
+    {
+     "speaker": "Professor",
+     "voice": "male",
+     "text": "Unless the gain wasn't that size. When economists went back to the navy report, the groups of typists hadn't been comparable to begin with, and it looks as though Dvorak himself had a hand in the trials. A later government test, in the fifties, found no advantage at all. Dvorak, by the way, is supposed to have said that he was tired of trying to do something worthwhile for the human race. It's a wonderful line. It tells you a lot about Dvorak and nothing about keyboards."
+    },
+    {
+     "speaker": "Student 1",
+     "voice": "female",
+     "text": "So path dependence is wrong, then."
+    },
+    {
+     "speaker": "Professor",
+     "voice": "male",
+     "text": "Careful. What falls is the word inferior. That a decision from the eighteen seventies settles what you type on this morning, that stands. Nobody would draw this layout from scratch today. What we've lost is our best proof that being stuck with it costs us much. Those are two claims, and the textbook slides from one to the other. Now, railway tracks may serve the theory better. Britain once had two widths. The narrower one won, mainly because there was already more of it, although in the speed trials the broad one had done better. That's closer to what we need. Even there, though, narrow track was cheaper to build through hills, so I wouldn't lean on it too hard. So here's where I come down. History does choose, and sometimes for silly reasons. Whether it chooses badly has to be shown, case by case. And the bigger the loss you claim, the harder you'll have to work to explain why nobody came along to collect it."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "What does the professor grant in reply to the woman's question?",
+     "options": [
+      "The standard reply fails for offices that hire trained typists.",
+      "Large firms were right to be satisfied with the older keyboard.",
+      "The standard reply fails for firms that train their own staff.",
+      "Typists and employers each waited for the government to act first."
+     ],
+     "answer_index": 2,
+     "skill": "inference",
+     "explanation": "The \"nobody could move first\" reply covers small offices, not large firms with their own training.",
+     "traps": [
+      {
+       "trap": "reversal",
+       "why": "For those small offices he thinks the reply works."
+      },
+      {
+       "trap": "too_extreme",
+       "why": "He says somebody should have moved if the gain was real, not that staying was right."
+      },
+      null,
+      {
+       "trap": "distorted_detail",
+       "why": "They waited for each other; the government only ran a later test."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "for a small office that hires its typists already trained, I think that reply works",
+       "step": "The reply is kept for one case."
+      },
+      {
+       "quote": "For a large firm that does its own training, it doesn't",
+       "step": "It is given up for the case she raised."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "What does the man's remark contribute to the discussion?",
+     "options": [
+      "It turns the puzzle into a reason to doubt the navy's figures.",
+      "It defends the idea that no company was able to move first.",
+      "It points out that a large firm gains less than a small office does.",
+      "It asks the professor to go over the navy's results once more."
+     ],
+     "answer_index": 0,
+     "skill": "rhetorical_function",
+     "explanation": "If nobody collected a huge gain, perhaps the gain was not huge.",
+     "traps": [
+      null,
+      {
+       "trap": "wrong_attribution",
+       "why": "That is the usual reply, which the professor has just limited."
+      },
+      {
+       "trap": "word_echo",
+       "why": "\"That size\" is the size of the gain, not of the firm."
+      },
+      {
+       "trap": "literal_not_intent",
+       "why": "It sounds unfinished, but it offers a solution rather than a request."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "With a gain that size, somebody should have moved",
+       "step": "The puzzle depends on the size of the gain."
+      },
+      {
+       "quote": "Unless the gain wasn't that size",
+       "step": "He questions the premise."
+      },
+      {
+       "quote": "the groups of typists hadn't been comparable to begin with",
+       "step": "The professor confirms that the report was unreliable."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "Why does the professor quote what Dvorak is supposed to have said?",
+     "options": [
+      "To suggest that Dvorak may have influenced the navy's trials",
+      "To show that markets often ignore the people who improve things",
+      "To explain why the test of the nineteen fifties was more careful",
+      "To share a story he enjoys but then rules out as evidence"
+     ],
+     "answer_index": 3,
+     "skill": "rhetorical_function",
+     "explanation": "He calls it a wonderful line and denies it any bearing on keyboards.",
+     "traps": [
+      {
+       "trap": "true_but_irrelevant",
+       "why": "He does say so, but as a separate point, before the quotation."
+      },
+      {
+       "trap": "literal_not_intent",
+       "why": "That is Dvorak's complaint; the professor says it tells us nothing about keyboards."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "He makes no link between the remark and the later test."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "It's a wonderful line",
+       "step": "He tells it for pleasure."
+      },
+      {
+       "quote": "It tells you a lot about Dvorak and nothing about keyboards",
+       "step": "He excludes it from the argument."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "Which claim about the keyboard does the professor still accept at the end?",
+     "options": [
+      "Its users pay a heavy price for not changing to a rival.",
+      "Its present form is owed to a choice made generations ago.",
+      "Its form is the one that a designer would still choose now.",
+      "Its survival proves that it suited typists from the start."
+     ],
+     "answer_index": 1,
+     "skill": "detail",
+     "explanation": "Lock-in stands; costly lock-in does not.",
+     "traps": [
+      {
+       "trap": "superseded_info",
+       "why": "That is the claim whose best proof has been lost."
+      },
+      null,
+      {
+       "trap": "reversal",
+       "why": "Nobody would draw this layout from scratch today, he says."
+      },
+      {
+       "trap": "too_extreme",
+       "why": "He says the loss is unproven, not that the layout was good."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "That a decision from the eighteen seventies settles what you type on this morning, that stands",
+       "step": "He keeps the claim about history."
+      },
+      {
+       "quote": "What we've lost is our best proof that being stuck with it costs us much",
+       "step": "He gives up the claim about the cost."
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "stem": "Why does the professor say that railway tracks are \"closer to what we need\"?",
+     "options": [
+      "The width that won was the cheaper one to build in hilly country.",
+      "The width that lost had been laid over a greater distance.",
+      "The width that lost had performed better when the two were tested.",
+      "The width that won is still the one in use in Britain today."
+     ],
+     "answer_index": 2,
+     "skill": "inference",
+     "explanation": "The theory needs a worse standard that won by accident, and the broad track had done better in trials.",
+     "traps": [
+      {
+       "trap": "reversal",
+       "why": "This weakens the example: it gives the winner a merit of its own."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "There was already more of the narrow track, the one that won."
+      },
+      null,
+      {
+       "trap": "outside_knowledge",
+       "why": "True, but he never mentions it, and it would not show that the choice was bad."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "can lock a whole market into an inferior standard",
+       "step": "The theory needs an inferior winner."
+      },
+      {
+       "quote": "although in the speed trials the broad one had done better",
+       "step": "The loser performed better."
+      }
+     ]
+    },
+    {
+     "id": "q6",
+     "stem": "According to the professor's final position, what must be explained by someone who claims that a standard has caused huge losses?",
+     "options": [
+      "Why no one profited from putting something better in its place",
+      "Why it was adopted for reasons that had little to do with quality",
+      "Why today's designers would be unlikely to come up with it",
+      "Why its users were trained in days rather than in months"
+     ],
+     "answer_index": 0,
+     "skill": "inference",
+     "explanation": "A big loss is a big unclaimed profit, and that silence needs explaining.",
+     "traps": [
+      null,
+      {
+       "trap": "partial_scope",
+       "why": "Silly reasons are common; they do not show that the choice was bad."
+      },
+      {
+       "trap": "true_but_irrelevant",
+       "why": "This is true of the keyboard, whose cost remains unproven."
+      },
+      {
+       "trap": "word_echo",
+       "why": "The days of training belong to the navy report, not to the final position."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "why wouldn't some big company just do it",
+       "step": "The student's question about unclaimed profit."
+      },
+      {
+       "quote": "the harder you'll have to work to explain why nobody came along to collect it",
+       "step": "It becomes his general requirement."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l_expert_talk_003",
+   "section": "listening",
+   "task_type": "academic_talk",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 420,
+   "title": "The Secret of the Stradivarius",
+   "context": "Listen to part of a discussion in a musicology class.",
+   "audio": [
+    {
+     "speaker": "Professor",
+     "voice": "female",
+     "text": "Every few years a newspaper announces that somebody has found the secret of the Stradivarius violin. It's the varnish. It's a mineral bath they gave the wood. It's slow-grown trees from a run of cold winters. And I'll confess, for years I taught this as a detective story. Three suspects, which one did it? The minerals were my favorite, because there's laboratory work behind them. The old wood really does contain traces that you don't find in modern wood. But look at what that shows. It shows that the wood is different. It doesn't show that the sound is, and, um, hardly anyone had checked. When somebody finally did, they put dark goggles on some very good violinists, in a hotel room, and handed them old Italian violins and new ones. Most of them couldn't say which was which, and the one they liked best was new."
+    },
+    {
+     "speaker": "Student 1",
+     "voice": "male",
+     "text": "In a hotel room, though? With curtains and a carpet? Nobody pays millions for the way it sounds in a bedroom. The whole point is that they fill a hall."
+    },
+    {
+     "speaker": "Professor",
+     "voice": "female",
+     "text": "About that first test, you're right, and a lot of players said the same. A hotel room can't tell you about a hall. So the researchers went to a hall, with soloists this time, and later on with listeners in the seats. And it came out the same way. If anything, the new ones carried better. Getting hold of the old ones was the hard part, incidentally. They belong to collectors, foundations, even banks, and one of them sold for more than fifteen million dollars. That tells you what buyers believe. It doesn't tell you what they hear."
+    },
+    {
+     "speaker": "Student 2",
+     "voice": "female",
+     "text": "But my teacher plays an old Italian violin, and she says it changed the way she plays. Is she just fooling herself?"
+    },
+    {
+     "speaker": "Professor",
+     "voice": "female",
+     "text": "I wouldn't say that, and the tests don't either. They ask whether you can recognize an old violin when you don't know what's in your hands. They don't ask what happens when you do know. If you spend ten years with an instrument you believe has more to give, you go looking for it, and you may well find it. That could be perfectly real. It just wouldn't be in the wood. So, my detective story. What bothers me now isn't that we've been accusing the wrong suspect. It's that nobody established there'd been a crime. Bring me listeners who can pick out the old ones, blind, again and again, and I'll happily go back to the varnish. Until then, there's no secret to find. There's a superb craftsman, and I do mean superb, and a legend that people built on top of him."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "What does the professor say the laboratory work on the wood establishes?",
+     "options": [
+      "A chemical treatment that accounts for the quality of the sound",
+      "A difference in the material that says nothing about how it sounds",
+      "A deliberate recipe that the maker kept from his competitors",
+      "A defect in modern wood that explains why new violins carry less"
+     ],
+     "answer_index": 1,
+     "skill": "detail",
+     "explanation": "Different wood is not the same as different sound.",
+     "traps": [
+      {
+       "trap": "superseded_info",
+       "why": "This was her favorite suspect in the years of the \"detective story\"."
+      },
+      null,
+      {
+       "trap": "outside_knowledge",
+       "why": "She mentions traces, never proof of intention or secrecy."
+      },
+      {
+       "trap": "reversal",
+       "why": "The new violins, if anything, carried better."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "It shows that the wood is different",
+       "step": "This is what the traces prove."
+      },
+      {
+       "quote": "It doesn't show that the sound is",
+       "step": "This is what they leave open."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "What does the professor concede to the man, and what does she not concede?",
+     "options": [
+      "The room was a flaw, and it still leaves the question open.",
+      "The room was acceptable, but the players were not experienced.",
+      "The room was a flaw, and old violins do fill a hall better.",
+      "The room was a flaw, but his belief about halls is mistaken."
+     ],
+     "answer_index": 3,
+     "skill": "inference",
+     "explanation": "She agrees about the first test, then reports tests in a hall with the same outcome.",
+     "traps": [
+      {
+       "trap": "time_shift",
+       "why": "It was open after the first test only; the later ones were held in a hall."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "They were very good violinists, and the room is what she gives up."
+      },
+      {
+       "trap": "wrong_attribution",
+       "why": "That is his claim; she says the new ones carried better."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "About that first test, you're right",
+       "step": "The concession covers the first test."
+      },
+      {
+       "quote": "And it came out the same way. If anything, the new ones carried better",
+       "step": "The hall gave no advantage to the old violins."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "Why does the professor mention a violin that sold for more than fifteen million dollars?",
+     "options": [
+      "To separate what people are convinced of from what they perceive",
+      "To show that experienced buyers are able to perceive real quality",
+      "To explain why the researchers had to begin in a hotel room",
+      "To suggest that some banks and collectors might fear the tests"
+     ],
+     "answer_index": 0,
+     "skill": "rhetorical_function",
+     "explanation": "Price measures belief, not hearing.",
+     "traps": [
+      null,
+      {
+       "trap": "reversal",
+       "why": "She says the price does not tell you what they hear."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "Borrowing the violins was hard, but she does not link this to the room."
+      },
+      {
+       "trap": "outside_knowledge",
+       "why": "She reports who owns the violins, not that they fear anything."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "That tells you what buyers believe",
+       "step": "Price reflects conviction."
+      },
+      {
+       "quote": "It doesn't tell you what they hear",
+       "step": "It is no evidence about sound."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "What is the professor's opinion of the second student's teacher?",
+     "options": [
+      "Her playing has not changed, as the blind tests have shown.",
+      "Her violin might reveal its qualities only after ten years.",
+      "Her playing may have changed because of what she expected.",
+      "Her claim should be checked by having her play in goggles."
+     ],
+     "answer_index": 2,
+     "skill": "attitude",
+     "explanation": "The effect can be genuine while its source is the player's belief.",
+     "traps": [
+      {
+       "trap": "too_extreme",
+       "why": "The professor says the change could be perfectly real."
+      },
+      {
+       "trap": "literal_not_intent",
+       "why": "The ten years are spent looking for more; the cause \"wouldn't be in the wood\"."
+      },
+      null,
+      {
+       "trap": "true_but_irrelevant",
+       "why": "Goggles test recognition, which is not what the teacher claims."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "They don't ask what happens when you do know",
+       "step": "The tests leave her case aside."
+      },
+      {
+       "quote": "If you spend ten years with an instrument you believe has more to give, you go looking for it",
+       "step": "Belief can change the player."
+      },
+      {
+       "quote": "It just wouldn't be in the wood",
+       "step": "The source is not the violin."
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "stem": "What does the professor mean when she says that nobody established there had been a crime?",
+     "options": [
+      "The people who studied the varnish were unfairly criticized.",
+      "The effect that everyone tried to explain was never demonstrated.",
+      "The wrong cause was singled out before the others were examined.",
+      "The maker's talent was never as great as the legend suggests."
+     ],
+     "answer_index": 1,
+     "skill": "speaker_intent",
+     "explanation": "No proven difference in sound, so nothing for a secret to explain.",
+     "traps": [
+      {
+       "trap": "literal_not_intent",
+       "why": "She extends the detective image; no one is being defended."
+      },
+      null,
+      {
+       "trap": "reversal",
+       "why": "She says her problem \"isn't that we've been accusing the wrong suspect\"."
+      },
+      {
+       "trap": "wrong_referent",
+       "why": "She insists that he was superb; the doubt is about a special sound."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "What bothers me now isn't that we've been accusing the wrong suspect",
+       "step": "She excludes one reading."
+      },
+      {
+       "quote": "Until then, there's no secret to find",
+       "step": "There is no established fact in need of a cause."
+      }
+     ]
+    },
+    {
+     "id": "q6",
+     "stem": "Which claim about the violins is compatible with everything the professor accepts?",
+     "options": [
+      "Old violins sound finer, although science cannot yet say why they do.",
+      "Old violins fill a large hall better, even if they disappoint in a small room.",
+      "Old violins are made of different wood, and nobody has been shown to hear it.",
+      "Old violins owe their fame to rich buyers and not to any gift of the maker."
+     ],
+     "answer_index": 2,
+     "skill": "inference",
+     "explanation": "She accepts a difference in the wood but not, so far, a difference that anybody can hear.",
+     "traps": [
+      {
+       "trap": "reversal",
+       "why": "This takes for granted the very effect that she says was never established."
+      },
+      {
+       "trap": "superseded_info",
+       "why": "This was the student's objection, and the later test in a hall went against it."
+      },
+      null,
+      {
+       "trap": "too_extreme",
+       "why": "She calls him a superb craftsman and stresses the word; only the legend is in doubt."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "It shows that the wood is different. It doesn't show that the sound is",
+       "step": "She separates the material from the sound."
+      },
+      {
+       "quote": "And it came out the same way",
+       "step": "The hall did not reveal a difference in favor of the old ones either."
+      },
+      {
+       "quote": "There's a superb craftsman, and I do mean superb",
+       "step": "She keeps the maker's skill out of the dispute."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l_expert_talk_004",
+   "section": "listening",
+   "task_type": "academic_talk",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 420,
+   "title": "What Happened on Rapa Nui",
+   "context": "Listen to part of a discussion in an archaeology class.",
+   "audio": [
+    {
+     "speaker": "Professor",
+     "voice": "male",
+     "text": "You all know this island, even if the name Rapa Nui means nothing to you. Easter Island. The statues, the bare hills. And you know the moral that comes with it. The islanders cut down their forest to move their statues, farming failed, they fought, and the population crashed, all before a European ship ever appeared. And look, parts of it check out. There was a forest, millions of palms, the pollen's still in the lake mud, and by the time the Dutch landed, in seventeen twenty-two, it had practically gone. And all over the hills you find thousands of chipped stone points that look an awful lot like spearheads. No forest, weapons everywhere. You can see why the story stuck."
+    },
+    {
+     "speaker": "Student",
+     "voice": "female",
+     "text": "And, um, if the forest did go, does the rest matter that much? They still destroyed what they lived on."
+    },
+    {
+     "speaker": "Professor",
+     "voice": "male",
+     "text": "That the trees went, and that people had a lot to do with it, yes. The burning's there in the soil. I won't take that back. Rats helped, they came in the canoes and ate the palm nuts. But you've said two things. That they destroyed the forest, and that they lived on it. They lived on fish and sweet potatoes, and they went on growing those, in gardens covered with broken rock to keep the moisture in. As for the spearheads, somebody finally examined the edges. Most of the wear came from scraping plants. Oh, and the statues, since one of you is bound to ask. Some years ago a team stood a copy upright, tied ropes to it, and rocked it along a road. Eighteen people, no logs. So it could have been done that way. Whether it was is another matter, so please, not as a fact in your essays."
+    },
+    {
+     "speaker": "Student",
+     "voice": "female",
+     "text": "But if there wasn't a crash, why did the Europeans find so few people?"
+    },
+    {
+     "speaker": "Professor",
+     "voice": "male",
+     "text": "Few compared with what? The crash needs a peak, fifteen thousand, say. And that figure came partly from the statues themselves. So many statues, so there must have been that many workers. Take away the peak and there's nothing to fall from. The collapse we can document comes in the eighteen sixties. Slave raids, then smallpox. And recently, DNA from early islanders showed no trace of an earlier crash. Now, it's what I'd have hoped for, so I'm being careful. It's fifteen people. Find me a few hundred burials from the sixteen hundreds, all at once, and I'll think again. Until then, if you want a moral, it isn't the one on the poster. These people adapted to a loss they'd helped to cause, and what broke them came by ship."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "Which part of the student's first comment does the professor refuse to accept?",
+     "options": [
+      "That the islanders were largely to blame for the lost trees",
+      "That the rats made it harder for the palms to grow back",
+      "That the islanders' survival depended on the forest",
+      "That the first Europeans found an island almost without trees"
+     ],
+     "answer_index": 2,
+     "skill": "inference",
+     "explanation": "He separates destroying the forest from living on it and rejects only the second.",
+     "traps": [
+      {
+       "trap": "reversal",
+       "why": "This is the half he accepts: people had a lot to do with it."
+      },
+      {
+       "trap": "wrong_attribution",
+       "why": "The rats are his own addition, not her claim."
+      },
+      null,
+      {
+       "trap": "true_but_irrelevant",
+       "why": "He says this himself, and it is not what he disputes."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "But you've said two things. That they destroyed the forest, and that they lived on it",
+       "step": "He splits her sentence in two."
+      },
+      {
+       "quote": "I won't take that back",
+       "step": "He accepts the first half."
+      },
+      {
+       "quote": "They lived on fish and sweet potatoes, and they went on growing those",
+       "step": "He denies the second."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "How does the role of the stone points change in the course of the talk?",
+     "options": [
+      "They first seem to support the story and then stop doing so.",
+      "They first seem to be tools and then prove to be weapons.",
+      "They first seem to be local and then prove to be European.",
+      "They first date the fighting and then turn out to be too recent."
+     ],
+     "answer_index": 0,
+     "skill": "organization",
+     "explanation": "Presented as weapons, they made the story convincing; the wear on them points to plants.",
+     "traps": [
+      null,
+      {
+       "trap": "reversal",
+       "why": "It is the other way round: spearheads at first, plant scrapers later."
+      },
+      {
+       "trap": "outside_knowledge",
+       "why": "Nobody raises the question of where they came from."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "It is the wear on the edges, not the date, that changes the reading."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "No forest, weapons everywhere. You can see why the story stuck",
+       "step": "They begin as support."
+      },
+      {
+       "quote": "Most of the wear came from scraping plants",
+       "step": "They end as something else."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "What can students safely conclude from the experiment with the ropes?",
+     "options": [
+      "Moving the statues was not what used up the island's wood.",
+      "Moving a statue took the islanders about eighteen people.",
+      "Moving the statues upright was the islanders' own method.",
+      "Moving a statue did not necessarily require the use of wood."
+     ],
+     "answer_index": 3,
+     "skill": "inference",
+     "explanation": "It was possible without logs; whether it happened that way is another matter.",
+     "traps": [
+      {
+       "trap": "too_extreme",
+       "why": "The experiment shows a possibility, not what the islanders did."
+      },
+      {
+       "trap": "wrong_referent",
+       "why": "Eighteen people moved the copy, in a modern test."
+      },
+      {
+       "trap": "literal_not_intent",
+       "why": "He asks them not to write this as a fact."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "So it could have been done that way",
+       "step": "The experiment proves a possibility."
+      },
+      {
+       "quote": "Whether it was is another matter",
+       "step": "It does not prove a practice."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "Why does the professor answer the student's second question with \"Few compared with what\"?",
+     "options": [
+      "Because she has not said which other islands she is thinking of",
+      "Because she relies on an earlier total that was never well supported",
+      "Because she forgets that the raids had already emptied the island",
+      "Because she overlooks how few people were needed to move a statue"
+     ],
+     "answer_index": 1,
+     "skill": "speaker_intent",
+     "explanation": "\"Few\" only makes sense against a peak, and the peak was guessed from the statues.",
+     "traps": [
+      {
+       "trap": "literal_not_intent",
+       "why": "He does not want another island; he is questioning the supposed peak."
+      },
+      null,
+      {
+       "trap": "time_shift",
+       "why": "The raids came in the eighteen sixties, long after the first Europeans."
+      },
+      {
+       "trap": "partial_scope",
+       "why": "The number of workers matters only as the source of the doubtful peak."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "The crash needs a peak, fifteen thousand, say",
+       "step": "Her question assumes a former high."
+      },
+      {
+       "quote": "that figure came partly from the statues themselves",
+       "step": "The figure is an inference."
+      },
+      {
+       "quote": "Take away the peak and there's nothing to fall from",
+       "step": "Without it the puzzle disappears."
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "stem": "What is the professor's attitude toward the DNA study?",
+     "options": [
+      "He is wary of it, since it could contradict the burials.",
+      "He is confident in it, as it probably settles the matter.",
+      "He is wary of it, partly because it agrees with him.",
+      "He is confident in it, though it concerns a later period."
+     ],
+     "answer_index": 2,
+     "skill": "attitude",
+     "explanation": "It says what he hoped to hear, from a small sample, so he holds back.",
+     "traps": [
+      {
+       "trap": "distorted_detail",
+       "why": "The burials are imaginary: they are what would change his mind."
+      },
+      {
+       "trap": "too_extreme",
+       "why": "He says he is being careful, with only fifteen people."
+      },
+      null,
+      {
+       "trap": "time_shift",
+       "why": "It comes from islanders who lived before the raids."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "it's what I'd have hoped for, so I'm being careful",
+       "step": "His own preference makes him cautious."
+      },
+      {
+       "quote": "It's fifteen people",
+       "step": "The sample is small."
+      }
+     ]
+    },
+    {
+     "id": "q6",
+     "stem": "Which discovery would make the professor reconsider his view?",
+     "options": [
+      "Signs of heavy burning from well before the raids",
+      "Signs of mass death from well before the raids",
+      "Signs of mass death in the decade of the raids",
+      "Signs that logs were used to move the statues"
+     ],
+     "answer_index": 1,
+     "skill": "inference",
+     "explanation": "A sudden wave of burials in the sixteen hundreds would be evidence of an early crash.",
+     "traps": [
+      {
+       "trap": "true_but_irrelevant",
+       "why": "He already accepts that people burned the forest."
+      },
+      null,
+      {
+       "trap": "time_shift",
+       "why": "That collapse is documented and part of his own account."
+      },
+      {
+       "trap": "wrong_referent",
+       "why": "This concerns the statues; he left that question open."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "The collapse we can document comes in the eighteen sixties",
+       "step": "His account places the collapse late."
+      },
+      {
+       "quote": "Find me a few hundred burials from the sixteen hundreds, all at once, and I'll think again",
+       "step": "An early mass death would challenge it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l_expert_talk_005",
+   "section": "listening",
+   "task_type": "academic_talk",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 420,
+   "title": "Half a Tanker of Iron",
+   "context": "Listen to part of a discussion in an oceanography class.",
+   "audio": [
+    {
+     "speaker": "Professor",
+     "voice": "female",
+     "text": "Here's a line that oceanographers love to quote. Give me half a tanker of iron, and I'll give you an ice age. That was John Martin, in the late eighties, and he was only half joking. The puzzle he started from is this. In something like a third of the ocean, the surface water has plenty of nutrients and hardly anything growing in it. What's missing, he said, is iron. Out there, he thought, iron arrives mostly as dust, and the ice ages were dusty. So, more dust, more plankton, more carbon taken out of the air, a colder planet. And then people tested it. Ships spread iron on the water, a dozen times or so, and nearly every time the sea turned green. So, that was that. Martin was right."
+    },
+    {
+     "speaker": "Student",
+     "voice": "male",
+     "text": "But, um, right about what, exactly? The plankton grew. Then something eats it, doesn't it, and the carbon just goes back into the air."
+    },
+    {
+     "speaker": "Professor",
+     "voice": "female",
+     "text": "Most of it does, and as a comment on the experiments, that's a fair point. Growing is one thing, sinking is another, and only what sinks really counts. In most of those experiments nobody saw much sinking, or nobody stayed long enough to look. One ship did stay, and watched a good part of the bloom go down. One. Where I'd stop you is if you carried that over to the ice ages. An experiment lasts a few weeks. The dust fell for thousands of years. A few weeks can't tell you that it worked back then, and they can't tell you that it didn't."
+    },
+    {
+     "speaker": "Student",
+     "voice": "male",
+     "text": "So what can?"
+    },
+    {
+     "speaker": "Professor",
+     "voice": "female",
+     "text": "Mud and ice. There's a lovely side story with whales, who feed deep down and then, how shall I put it, fertilize the surface with iron. Some people think that hunting them left the southern seas poorer. I could give you an hour on that, and it wouldn't get us any closer to the ice ages. So, ice cores. You can lay the dust and the carbon dioxide side by side. In the second half of the last ice age, they track each other beautifully. But the first big fall in carbon dioxide comes tens of thousands of years before the dust picks up."
+    },
+    {
+     "speaker": "Student",
+     "voice": "male",
+     "text": "Then the dust can't be the cause."
+    },
+    {
+     "speaker": "Professor",
+     "voice": "female",
+     "text": "Of that fall, no. Of the later one, I think it's a good part of the story. So what Martin found was an amplifier, not a switch. And that's why I'm hard to impress when a company offers to do this on purpose and sell the credits. They always bring up the ice ages. Well, in the ice ages it ran for thousands of years, and it was still one contributor among several. If somebody followed a bloom for a year, and showed me that the carbon had stayed down, I'd listen. So far nobody has."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "How does the professor evaluate the student's first objection?",
+     "options": [
+      "It is sound for the ice ages but unfair to the short experiments.",
+      "It is sound for the experiments but settles nothing about the ice ages.",
+      "It is sound in both cases, since most of the plankton gets eaten.",
+      "It is answered by the ship that stayed to watch the bloom sink."
+     ],
+     "answer_index": 1,
+     "skill": "attitude",
+     "explanation": "She accepts it for the experiments and refuses to extend it.",
+     "traps": [
+      {
+       "trap": "reversal",
+       "why": "She calls it a fair point on the experiments and stops him at the ice ages."
+      },
+      null,
+      {
+       "trap": "too_extreme",
+       "why": "She says weeks of data cannot show that it did not work back then."
+      },
+      {
+       "trap": "partial_scope",
+       "why": "One ship is an exception; for the other experiments the objection holds."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "as a comment on the experiments, that's a fair point",
+       "step": "She accepts it there."
+      },
+      {
+       "quote": "Where I'd stop you is if you carried that over to the ice ages",
+       "step": "She sets its limit."
+      },
+      {
+       "quote": "they can't tell you that it didn't",
+       "step": "The experiments cannot refute the ancient effect."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "Why does the professor repeat the word \"One\"?",
+     "options": [
+      "To underline how much a single success can prove",
+      "To correct the number of experiments she gave before",
+      "To praise the only crew that was patient enough",
+      "To underline how little evidence of sinking there is"
+     ],
+     "answer_index": 3,
+     "skill": "speaker_intent",
+     "explanation": "Of a dozen experiments, a single one clearly showed carbon going down.",
+     "traps": [
+      {
+       "trap": "reversal",
+       "why": "The repetition limits the evidence; it does not celebrate it."
+      },
+      {
+       "trap": "wrong_referent",
+       "why": "The dozen experiments stand; \"one\" is the ship that saw sinking."
+      },
+      {
+       "trap": "literal_not_intent",
+       "why": "The ship did stay, but her point is that the result stands alone."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "only what sinks really counts",
+       "step": "Sinking is the decisive evidence."
+      },
+      {
+       "quote": "One ship did stay, and watched a good part of the bloom go down",
+       "step": "Only one experiment provides it."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "What is the role of the whales in the talk?",
+     "options": [
+      "An attractive topic that she declines to pursue",
+      "A rival theory that she considers disproved",
+      "A second source of iron during the ice ages",
+      "An example of how iron is carried into the deep"
+     ],
+     "answer_index": 0,
+     "skill": "rhetorical_function",
+     "explanation": "She would gladly spend an hour on it, but it does not bear on the question.",
+     "traps": [
+      null,
+      {
+       "trap": "too_extreme",
+       "why": "She never says that it is wrong, only that it does not help here."
+      },
+      {
+       "trap": "time_shift",
+       "why": "The story is about modern hunting, not the ice ages."
+      },
+      {
+       "trap": "reversal",
+       "why": "Whales bring iron from the deep to the surface."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "There's a lovely side story with whales",
+       "step": "She presents it as an aside."
+      },
+      {
+       "quote": "it wouldn't get us any closer to the ice ages",
+       "step": "She sets it apart from the argument."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "What does the professor mean by \"an amplifier, not a switch\"?",
+     "options": [
+      "Dust began a change that then deepened without it.",
+      "Dust increased whenever carbon dioxide was falling.",
+      "Dust deepened a change that had begun without it.",
+      "Dust had an effect that was too weak to be detected."
+     ],
+     "answer_index": 2,
+     "skill": "vocabulary",
+     "explanation": "The first fall happened without dust; the later one was strengthened by it.",
+     "traps": [
+      {
+       "trap": "reversal",
+       "why": "The first fall in carbon dioxide came long before the dust."
+      },
+      {
+       "trap": "too_extreme",
+       "why": "They track each other only in the second half of the ice age."
+      },
+      null,
+      {
+       "trap": "distorted_detail",
+       "why": "She thinks it is a good part of the story of the later fall."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "the first big fall in carbon dioxide comes tens of thousands of years before the dust picks up",
+       "step": "Dust did not start the process."
+      },
+      {
+       "quote": "Of the later one, I think it's a good part of the story",
+       "step": "It contributed afterwards."
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "stem": "Why do the ice ages fail to help the companies' case, in the professor's view?",
+     "options": [
+      "Even at that time, most of the carbon returned to the air.",
+      "The timing of the dust proves that iron had no influence.",
+      "The dust of that period cannot be compared with metal iron.",
+      "Even over a vast period, iron was only part of the cause."
+     ],
+     "answer_index": 3,
+     "skill": "inference",
+     "explanation": "The precedent they cite shows a partial effect on an enormous time scale.",
+     "traps": [
+      {
+       "trap": "wrong_referent",
+       "why": "That was said of the experiments, not of the ice ages."
+      },
+      {
+       "trap": "too_extreme",
+       "why": "She credits dust with a good part of the later fall."
+      },
+      {
+       "trap": "outside_knowledge",
+       "why": "She never compares the two forms of iron."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "They always bring up the ice ages",
+       "step": "This is the companies' precedent."
+      },
+      {
+       "quote": "in the ice ages it ran for thousands of years, and it was still one contributor among several",
+       "step": "The precedent shows a limited effect."
+      }
+     ]
+    },
+    {
+     "id": "q6",
+     "stem": "What result would make the professor take the companies more seriously?",
+     "options": [
+      "Evidence that the carbon from a bloom had not come back up",
+      "Evidence that a bloom could be produced nearly every time",
+      "Evidence that a bloom had begun to sink within a few weeks",
+      "Evidence that dust and carbon dioxide move together in the ice"
+     ],
+     "answer_index": 0,
+     "skill": "inference",
+     "explanation": "She wants a year of observation showing that the carbon stayed down.",
+     "traps": [
+      null,
+      {
+       "trap": "true_but_irrelevant",
+       "why": "The experiments have already shown this, and she remains unconvinced."
+      },
+      {
+       "trap": "partial_scope",
+       "why": "One ship has seen this; she wants to know that the carbon stays down."
+      },
+      {
+       "trap": "wrong_referent",
+       "why": "This concerns the ice ages and is partly established already."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "If somebody followed a bloom for a year, and showed me that the carbon had stayed down, I'd listen",
+       "step": "She states the condition."
+      },
+      {
+       "quote": "So far nobody has",
+       "step": "It has not been met."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l_expert_talk_006",
+   "section": "listening",
+   "task_type": "academic_talk",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 420,
+   "title": "Did Trial by Ordeal Work?",
+   "context": "Listen to part of a discussion in a legal history class.",
+   "audio": [
+    {
+     "speaker": "Professor",
+     "voice": "male",
+     "text": "Suppose you're accused of theft, in the year twelve hundred, and there are no witnesses. The court hands you over to a priest. He blesses a bar of hot iron, and you carry it for a few steps. Three days later they unwrap your hand. If it's healing cleanly, God has spared you. If not, you're guilty. Now, I was taught that this was superstition, plain and simple. But some years ago an economist proposed something rather startling, which is that it worked. The reasoning goes like this. Everybody believes that God protects the innocent. So the innocent accept the test, and the guilty confess, or settle, to avoid it. Who's left holding the iron? Innocent people, mostly. And the priest, who knows that, sees to it that the iron isn't too hot. And there are figures. A church in Hungary kept a register, with about two hundred cases of hot iron, and nearly two thirds of the accused were cleared. With hot iron. Somebody was managing something."
+    },
+    {
+     "speaker": "Student 1",
+     "voice": "female",
+     "text": "But doesn't that, um, undermine itself? If most people pass, the guilty are going to notice, and then they'll volunteer too."
+    },
+    {
+     "speaker": "Professor",
+     "voice": "male",
+     "text": "That's the weak spot, yes. It only holds while people go on believing, and while enough of them fail to keep the others nervous. To be fair to him, the economist says so too. So it's fragile. What I wouldn't say is that the register sinks it. A third failed. That may have been plenty. There was an English king, by the way, William Rufus, who had fifty men tried for taking his deer, and all fifty came out with clean hands. He's supposed to have said that from then on he'd do the judging himself. I adore that story. It comes to us from a monk who couldn't stand him, so, handle with care."
+    },
+    {
+     "speaker": "Student 2",
+     "voice": "male",
+     "text": "So is that how it ended? People stopped believing in it?"
+    },
+    {
+     "speaker": "Professor",
+     "voice": "male",
+     "text": "You'd think so. But in twelve fifteen a church council forbade priests to take part, and the complaint behind that came from theologians. You mustn't put God to the test. They'd been arguing about it for decades, on both sides, page after page. And that's what bothers me about the economist's priest. If priests knew they were running a clever sorting machine, you'd expect one of them to say so, if only to defend it. As far as I know, not one does. So I've ended up somewhere between my teachers and the economist. The ordeal may well have sorted people, more or less as he says. But a practice can do a job without anyone having designed it to. What I'd drop is his priest, cooling the iron on purpose. Find me one letter, one manual, one confession, and I'll put him back."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "What do the figures from the Hungarian register show, as the professor first presents them?",
+     "options": [
+      "The accused were for the most part guilty of theft.",
+      "The priests left a written account of what they did.",
+      "The results cannot be explained by hot iron alone.",
+      "The public had already lost its faith in the test."
+     ],
+     "answer_index": 2,
+     "skill": "inference",
+     "explanation": "Real burns should have failed nearly everyone, so something else was influencing the outcome.",
+     "traps": [
+      {
+       "trap": "reversal",
+       "why": "Nearly two thirds were cleared, which fits a group that was mostly innocent."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "The register lists cases; he later says that no priest explained anything."
+      },
+      null,
+      {
+       "trap": "wrong_attribution",
+       "why": "Lost faith is the second student's guess about a later period."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "nearly two thirds of the accused were cleared",
+       "step": "Most passed."
+      },
+      {
+       "quote": "With hot iron. Somebody was managing something",
+       "step": "The outcome is not natural, he implies."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "What does the professor grant to the first student, and what does he refuse?",
+     "options": [
+      "The system was easily upset, but the figures do not refute the theory.",
+      "The figures refute the theory, but its author had foreseen the problem.",
+      "The system was sound, but too few people failed to keep others afraid.",
+      "The guilty did begin to volunteer, but only after the council had met."
+     ],
+     "answer_index": 0,
+     "skill": "inference",
+     "explanation": "Fragile, yes; refuted by the register, no.",
+     "traps": [
+      null,
+      {
+       "trap": "partial_scope",
+       "why": "The author did foresee it, but the professor denies that the register sinks it."
+      },
+      {
+       "trap": "reversal",
+       "why": "He calls it fragile and says that a third may have been plenty."
+      },
+      {
+       "trap": "outside_knowledge",
+       "why": "He never says that this happened, before or after the council."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "That's the weak spot, yes",
+       "step": "He accepts the difficulty."
+      },
+      {
+       "quote": "What I wouldn't say is that the register sinks it",
+       "step": "He rejects the stronger conclusion."
+      },
+      {
+       "quote": "A third failed. That may have been plenty",
+       "step": "Enough failures could sustain belief."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "How does the professor treat the story about William Rufus?",
+     "options": [
+      "He enjoys it and takes it as proof that priests were cheating.",
+      "He doubts it because the monk had been tried for taking deer.",
+      "He offers it as the event that led the church to end the practice.",
+      "He enjoys it but warns that its source was hostile to the king."
+     ],
+     "answer_index": 3,
+     "skill": "attitude",
+     "explanation": "He adores the story and flags the bias of the monk who told it.",
+     "traps": [
+      {
+       "trap": "too_extreme",
+       "why": "He tells students to handle it with care."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "Fifty other men were tried; the monk simply disliked the king."
+      },
+      {
+       "trap": "wrong_referent",
+       "why": "The end came with the council of twelve fifteen and its theologians."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "I adore that story",
+       "step": "He likes it."
+      },
+      {
+       "quote": "It comes to us from a monk who couldn't stand him, so, handle with care",
+       "step": "He warns about its source."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "According to the professor, what brought trials of this kind to an end?",
+     "options": [
+      "A growing doubt among the people who faced them",
+      "A religious argument made by scholars of the church",
+      "A royal decision to take judgment away from priests",
+      "A council's discovery that the iron was not very hot"
+     ],
+     "answer_index": 1,
+     "skill": "detail",
+     "explanation": "The ban of twelve fifteen rested on the theologians' complaint.",
+     "traps": [
+      {
+       "trap": "wrong_attribution",
+       "why": "The second student suggests this; the professor answers \"You'd think so. But\"."
+      },
+      null,
+      {
+       "trap": "wrong_referent",
+       "why": "That is the king's supposed remark in the story."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "The council acted because God must not be tested, not because of cheating."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "in twelve fifteen a church council forbade priests to take part",
+       "step": "The council ended the priests' role."
+      },
+      {
+       "quote": "You mustn't put God to the test",
+       "step": "The reason was theological."
+      }
+     ]
+    },
+    {
+     "id": "q5",
+     "stem": "Why does the professor mention that the theologians argued \"page after page\"?",
+     "options": [
+      "To make the reasons behind the council's decision easier to doubt",
+      "To show that some priests admitted what they had done with the iron",
+      "To make the silence about any deliberate sorting more significant",
+      "To show that the ban had been demanded by both sides for a long time"
+     ],
+     "answer_index": 2,
+     "skill": "rhetorical_function",
+     "explanation": "With so much written, someone should have mentioned the mechanism if anyone knew of it.",
+     "traps": [
+      {
+       "trap": "outside_knowledge",
+       "why": "He does not question the reasons for the ban."
+      },
+      {
+       "trap": "reversal",
+       "why": "He says that, as far as he knows, not one does."
+      },
+      null,
+      {
+       "trap": "literal_not_intent",
+       "why": "The two sides disagreed; the length of the debate serves another point."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "They'd been arguing about it for decades, on both sides, page after page",
+       "step": "There was ample occasion to speak."
+      },
+      {
+       "quote": "you'd expect one of them to say so, if only to defend it",
+       "step": "Someone should have mentioned it."
+      },
+      {
+       "quote": "As far as I know, not one does",
+       "step": "The silence counts against a knowing priest."
+      }
+     ]
+    },
+    {
+     "id": "q6",
+     "stem": "What is the professor's final position on the economist's theory?",
+     "options": [
+      "He accepts what it says about the intention but not about the effect.",
+      "He accepts what it says about the effect but not about the intention.",
+      "He prefers what he was taught, since the theory is probably too clever.",
+      "He rejects it until a letter or a manual confirms that people were sorted."
+     ],
+     "answer_index": 1,
+     "skill": "main_idea",
+     "explanation": "Sorting is plausible; a priest who knowingly arranged it is not established.",
+     "traps": [
+      {
+       "trap": "reversal",
+       "why": "It is the priest \"cooling the iron on purpose\" that he drops."
+      },
+      null,
+      {
+       "trap": "superseded_info",
+       "why": "He has moved away from plain superstition, to somewhere in between."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "The document he asks for would restore the priest, not the sorting."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "The ordeal may well have sorted people, more or less as he says",
+       "step": "He accepts the effect."
+      },
+      {
+       "quote": "a practice can do a job without anyone having designed it to",
+       "step": "Effect and intention are separate."
+      },
+      {
+       "quote": "What I'd drop is his priest, cooling the iron on purpose",
+       "step": "He gives up the intention."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l_expert_conversation_001",
+   "section": "listening",
+   "task_type": "conversation",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 240,
+   "context": "Listen to a conversation between two students about a car for sale.",
+   "audio": [
+    {
+     "speaker": "Theo",
+     "voice": "male",
+     "text": "So, you've had it for the weekend. What do you think?"
+    },
+    {
+     "speaker": "Nadia",
+     "voice": "female",
+     "text": "It drives fine. It really does. I took it up the coast road, so it's had a proper test."
+    },
+    {
+     "speaker": "Theo",
+     "voice": "male",
+     "text": "Great. So, twenty-four hundred, like the ad says?"
+    },
+    {
+     "speaker": "Nadia",
+     "voice": "female",
+     "text": "Well, my cousin had a look at it, he's a mechanic, and he gives the brakes about three months. He'd do them for four hundred."
+    },
+    {
+     "speaker": "Theo",
+     "voice": "male",
+     "text": "Huh. They passed inspection in the fall."
+    },
+    {
+     "speaker": "Nadia",
+     "voice": "female",
+     "text": "In the fall, sure. So I was thinking two thousand, and I take care of the brakes."
+    },
+    {
+     "speaker": "Theo",
+     "voice": "male",
+     "text": "Two thousand's a bit, um. Look, I've had other messages about it."
+    },
+    {
+     "speaker": "Nadia",
+     "voice": "female",
+     "text": "Oh, then I don't want to hold you up. If somebody's offering the full price, you should take it."
+    },
+    {
+     "speaker": "Theo",
+     "voice": "male",
+     "text": "No, no. I mean, they're just messages. How about twenty-two hundred, and I throw in the winter tires?"
+    },
+    {
+     "speaker": "Nadia",
+     "voice": "female",
+     "text": "It's March, Theo. When's your flight, by the way? The twentieth?"
+    },
+    {
+     "speaker": "Theo",
+     "voice": "male",
+     "text": "The eighteenth. Why?"
+    },
+    {
+     "speaker": "Nadia",
+     "voice": "female",
+     "text": "No reason. That's, what, nine days."
+    },
+    {
+     "speaker": "Theo",
+     "voice": "male",
+     "text": "Okay. Two thousand. But by Friday, because I've got to cancel the insurance."
+    },
+    {
+     "speaker": "Nadia",
+     "voice": "female",
+     "text": "Friday I can't. My loan comes in on Monday. I could give you five hundred now, to hold it, and the rest on Monday."
+    },
+    {
+     "speaker": "Theo",
+     "voice": "male",
+     "text": "And if the loan doesn't come?"
+    },
+    {
+     "speaker": "Nadia",
+     "voice": "female",
+     "text": "Then you keep the five hundred. No, hang on, that's a bit steep. Keep a hundred for your trouble, and sell it to one of your, um, messages."
+    },
+    {
+     "speaker": "Theo",
+     "voice": "male",
+     "text": "Ha. Fine. But I need to know by noon on Monday, not Monday night. After noon I'm free to sell it."
+    },
+    {
+     "speaker": "Nadia",
+     "voice": "female",
+     "text": "Noon, then. And leave the winter tires in the trunk, would you? My cousin could use them."
+    },
+    {
+     "speaker": "Theo",
+     "voice": "male",
+     "text": "I said that was for twenty-two hundred."
+    },
+    {
+     "speaker": "Nadia",
+     "voice": "female",
+     "text": "You did. Were you going to take them on the plane?"
+    },
+    {
+     "speaker": "Theo",
+     "voice": "male",
+     "text": "All right, they're yours. One less thing to get rid of."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "What does Theo avoid admitting to Nadia?",
+     "options": [
+      "That he has to leave the country before long",
+      "That nobody else has made him a serious offer",
+      "That the brakes failed when they were inspected",
+      "That another buyer has agreed to the full price"
+     ],
+     "answer_index": 1,
+     "skill": "inference",
+     "explanation": "He mentions messages to put pressure on her, then has to admit they are only messages.",
+     "traps": [
+      {
+       "trap": "true_but_irrelevant",
+       "why": "He gives the date of his flight as soon as she asks."
+      },
+      null,
+      {
+       "trap": "reversal",
+       "why": "He says they passed, and nothing suggests otherwise."
+      },
+      {
+       "trap": "literal_not_intent",
+       "why": "He hints at rivals, but backs down when she tells him to accept."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "Look, I've had other messages about it",
+       "step": "He hints at competition."
+      },
+      {
+       "quote": "No, no. I mean, they're just messages",
+       "step": "He retreats when she invites him to sell to them."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "Why does Nadia ask about the date of Theo's flight?",
+     "options": [
+      "To warn him that his insurance will end before he leaves",
+      "To check whether he will still need the car for a few days",
+      "To suggest that he could sell the car after he comes back",
+      "To let him feel that he has less time than she does"
+     ],
+     "answer_index": 3,
+     "skill": "speaker_intent",
+     "explanation": "Counting the days aloud makes him drop to two thousand at once.",
+     "traps": [
+      {
+       "trap": "distorted_detail",
+       "why": "He brings up the insurance later, as his own reason for a date."
+      },
+      {
+       "trap": "literal_not_intent",
+       "why": "Her \"no reason\" hides a bargaining move, not a practical worry."
+      },
+      {
+       "trap": "outside_knowledge",
+       "why": "Nobody mentions his return."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "No reason. That's, what, nine days",
+       "step": "She counts the days for him."
+      },
+      {
+       "quote": "Okay. Two thousand",
+       "step": "He gives way immediately."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "What will happen if Nadia's loan has not arrived by noon on Monday?",
+     "options": [
+      "Theo may sell the car to another buyer and owes her four hundred dollars.",
+      "Theo may sell the car to another buyer and keeps the five hundred dollars.",
+      "Theo has to hold the car until the evening and keeps a hundred dollars.",
+      "Theo has to hold the car until his flight and owes her the whole deposit."
+     ],
+     "answer_index": 0,
+     "skill": "inference",
+     "explanation": "Of the five hundred paid, he keeps one hundred and is released from the sale.",
+     "traps": [
+      null,
+      {
+       "trap": "superseded_info",
+       "why": "She withdraws that offer and limits his share to a hundred."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "He insists on noon, not Monday night."
+      },
+      {
+       "trap": "reversal",
+       "why": "He is free to sell after noon, and he keeps part of the deposit."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "I could give you five hundred now, to hold it",
+       "step": "She pays a deposit."
+      },
+      {
+       "quote": "Keep a hundred for your trouble",
+       "step": "Only a hundred is his."
+      },
+      {
+       "quote": "After noon I'm free to sell it",
+       "step": "The deadline is noon."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "On what terms do they finally agree?",
+     "options": [
+      "Twenty-two hundred dollars, tires included, with the brakes left to her",
+      "Two thousand dollars, tires excluded, with the brakes left to her",
+      "Two thousand dollars, tires included, with the brakes left to her",
+      "Two thousand dollars, tires included, with the brakes replaced by him"
+     ],
+     "answer_index": 2,
+     "skill": "detail",
+     "explanation": "He accepts her price, she handles the brakes, and he ends by leaving the tires.",
+     "traps": [
+      {
+       "trap": "superseded_info",
+       "why": "That was his offer before she counted the days."
+      },
+      {
+       "trap": "partial_scope",
+       "why": "He resists on the tires, but then gives them up."
+      },
+      null,
+      {
+       "trap": "wrong_attribution",
+       "why": "She is the one who takes care of the brakes."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "So I was thinking two thousand, and I take care of the brakes",
+       "step": "Her offer, which he later accepts."
+      },
+      {
+       "quote": "All right, they're yours",
+       "step": "The tires are added at the end."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l_expert_conversation_002",
+   "section": "listening",
+   "task_type": "conversation",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 240,
+   "context": "Listen to a conversation between two students who are submitting their research to a conference.",
+   "audio": [
+    {
+     "speaker": "Owen",
+     "voice": "male",
+     "text": "So the abstract's ready to go. I just put the names in alphabetical order, if that's okay."
+    },
+    {
+     "speaker": "Priya",
+     "voice": "female",
+     "text": "Alphabetical. Right. So, um, Adler, and then Raman."
+    },
+    {
+     "speaker": "Owen",
+     "voice": "male",
+     "text": "It's what they do in economics."
+    },
+    {
+     "speaker": "Priya",
+     "voice": "female",
+     "text": "It is. We're in psychology, though."
+    },
+    {
+     "speaker": "Owen",
+     "voice": "male",
+     "text": "Sure, it's just simpler. Nobody reads the order anyway."
+    },
+    {
+     "speaker": "Priya",
+     "voice": "female",
+     "text": "Then it won't matter if we switch it."
+    },
+    {
+     "speaker": "Owen",
+     "voice": "male",
+     "text": "Ha. Okay. I mean, I did write most of the text."
+    },
+    {
+     "speaker": "Priya",
+     "voice": "female",
+     "text": "You did, and it reads beautifully. I was only thinking of last spring, all those Saturdays with the participants. Forty-two, was it?"
+    },
+    {
+     "speaker": "Owen",
+     "voice": "male",
+     "text": "Forty-three. No, you're right, the data's yours, I'm not arguing with that. It's just that my applications go out in December, and the committees, they do look at, um."
+    },
+    {
+     "speaker": "Priya",
+     "voice": "female",
+     "text": "At the order."
+    },
+    {
+     "speaker": "Owen",
+     "voice": "male",
+     "text": "Yeah."
+    },
+    {
+     "speaker": "Priya",
+     "voice": "female",
+     "text": "Well, what if I go first on this one, and you go first on the journal article?"
+    },
+    {
+     "speaker": "Owen",
+     "voice": "male",
+     "text": "The article only happens if the second study works. If it doesn't, I've given this up for nothing."
+    },
+    {
+     "speaker": "Priya",
+     "voice": "female",
+     "text": "Fair. Then let's say this. If the second study isn't finished by the end of October, we put a line on the poster saying that both authors contributed equally, and you can quote that in your applications."
+    },
+    {
+     "speaker": "Owen",
+     "voice": "male",
+     "text": "With your name still first."
+    },
+    {
+     "speaker": "Priya",
+     "voice": "female",
+     "text": "With my name still first."
+    },
+    {
+     "speaker": "Owen",
+     "voice": "male",
+     "text": "But the abstract closes tonight. We can't add a line in October."
+    },
+    {
+     "speaker": "Priya",
+     "voice": "female",
+     "text": "To the abstract, no. The poster doesn't get printed until November."
+    },
+    {
+     "speaker": "Owen",
+     "voice": "male",
+     "text": "You've thought about this."
+    },
+    {
+     "speaker": "Priya",
+     "voice": "female",
+     "text": "I had a lot of Saturdays."
+    },
+    {
+     "speaker": "Owen",
+     "voice": "male",
+     "text": "Okay. I'll switch the names and send it off. Actually, though, I'd like that line on the poster either way. Whether the study's finished or not."
+    },
+    {
+     "speaker": "Priya",
+     "voice": "female",
+     "text": "Let's see where we are in October."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "What does Owen give away when he mentions the committees?",
+     "options": [
+      "That he believes her work on the data deserves little credit",
+      "That he has already told them that he is the first author",
+      "That he knew all along that the order of names would be noticed",
+      "That he chose alphabetical order because economists prefer it"
+     ],
+     "answer_index": 2,
+     "skill": "inference",
+     "explanation": "He had claimed that nobody reads the order, then admits that committees do.",
+     "traps": [
+      {
+       "trap": "reversal",
+       "why": "In the same turn he says that the data is hers."
+      },
+      {
+       "trap": "outside_knowledge",
+       "why": "His applications go out in December; nothing has been sent."
+      },
+      null,
+      {
+       "trap": "literal_not_intent",
+       "why": "That was his excuse; the committees reveal the real reason."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "Nobody reads the order anyway",
+       "step": "His first claim."
+      },
+      {
+       "quote": "the committees, they do look at, um",
+       "step": "He contradicts it."
+      },
+      {
+       "quote": "At the order",
+       "step": "Priya completes the admission."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "Why does Priya bring up the Saturdays and the number of participants?",
+     "options": [
+      "To remind him of her share of the work without demanding credit",
+      "To check a figure that he may have got wrong in the abstract",
+      "To explain why she was unable to help him write the text",
+      "To suggest that the first study needs more people than it had"
+     ],
+     "answer_index": 0,
+     "skill": "speaker_intent",
+     "explanation": "She answers \"I wrote most of the text\" with a reminder of who gathered the data.",
+     "traps": [
+      null,
+      {
+       "trap": "literal_not_intent",
+       "why": "The question sounds factual, but it answers his remark about writing the text."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "She praises the text and never excuses herself."
+      },
+      {
+       "trap": "word_echo",
+       "why": "The number recalls her effort; nobody says it was too small."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "I did write most of the text",
+       "step": "He claims credit."
+      },
+      {
+       "quote": "I was only thinking of last spring, all those Saturdays with the participants",
+       "step": "She recalls her own contribution."
+      },
+      {
+       "quote": "the data's yours, I'm not arguing with that",
+       "step": "He understands it as a claim."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "According to their agreement, what happens if the second study is unfinished at the end of October?",
+     "options": [
+      "The poster names him first, since there will be no article.",
+      "The abstract is changed to say that their shares were equal.",
+      "Nothing changes, because she never made the promise he wanted.",
+      "The poster names her first and describes their shares as equal."
+     ],
+     "answer_index": 3,
+     "skill": "inference",
+     "explanation": "The line on equal contribution goes on the poster, and the order does not change.",
+     "traps": [
+      {
+       "trap": "reversal",
+       "why": "Her name stays first in every version of the agreement."
+      },
+      {
+       "trap": "superseded_info",
+       "why": "He points out that this is impossible, and she moves the line to the poster."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "What she did not promise is a line on the poster if the study is finished; the unfinished case was settled."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "we put a line on the poster saying that both authors contributed equally",
+       "step": "The compensation he gets."
+      },
+      {
+       "quote": "With my name still first",
+       "step": "The order stays."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "What does Priya do in her last remark?",
+     "options": [
+      "She agrees to a request, provided that he waits a little.",
+      "She avoids refusing a request that she has not accepted.",
+      "She withdraws the compromise that they reached a moment ago.",
+      "She reminds him that the second study has to come first."
+     ],
+     "answer_index": 1,
+     "skill": "speaker_intent",
+     "explanation": "He asks for the line in all cases; she neither grants nor denies it.",
+     "traps": [
+      {
+       "trap": "literal_not_intent",
+       "why": "She promises a look at the situation, not the line itself."
+      },
+      null,
+      {
+       "trap": "too_extreme",
+       "why": "The conditional line still stands; only his extension is left open."
+      },
+      {
+       "trap": "partial_scope",
+       "why": "October recalls the study, but she is responding to \"either way\"."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "I'd like that line on the poster either way",
+       "step": "He asks for more than was agreed."
+      },
+      {
+       "quote": "Let's see where we are in October",
+       "step": "She postpones the answer."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l_expert_conversation_003",
+   "section": "listening",
+   "task_type": "conversation",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 240,
+   "context": "Listen to a conversation between a choir director and a student singer.",
+   "audio": [
+    {
+     "speaker": "Director",
+     "voice": "female",
+     "text": "Daniel, thanks for staying. How's the throat?"
+    },
+    {
+     "speaker": "Daniel",
+     "voice": "male",
+     "text": "Better. Much better. It's, um, it's mostly the mornings now."
+    },
+    {
+     "speaker": "Director",
+     "voice": "female",
+     "text": "Good. I noticed you took the middle section down an octave tonight."
+    },
+    {
+     "speaker": "Daniel",
+     "voice": "male",
+     "text": "I was saving it for the concerts."
+    },
+    {
+     "speaker": "Director",
+     "voice": "female",
+     "text": "Very sensible. You know that Marcus has learned the solo. I always ask somebody to."
+    },
+    {
+     "speaker": "Daniel",
+     "voice": "male",
+     "text": "Right. I heard him in the corridor. He's good."
+    },
+    {
+     "speaker": "Director",
+     "voice": "female",
+     "text": "He is. And nobody would think any less of a person who, well. The Saturday's a long evening. And it's being recorded."
+    },
+    {
+     "speaker": "Daniel",
+     "voice": "male",
+     "text": "My parents are flying in for the Saturday."
+    },
+    {
+     "speaker": "Director",
+     "voice": "female",
+     "text": "Ah. I didn't know that. So, what if Marcus took the Friday, and you had the extra day?"
+    },
+    {
+     "speaker": "Daniel",
+     "voice": "male",
+     "text": "Isn't Friday when the people from the conservatory come?"
+    },
+    {
+     "speaker": "Director",
+     "voice": "female",
+     "text": "They've moved to the Saturday, as it happens."
+    },
+    {
+     "speaker": "Daniel",
+     "voice": "male",
+     "text": "Oh. So the Saturday's the one that counts."
+    },
+    {
+     "speaker": "Director",
+     "voice": "female",
+     "text": "They all count, Daniel."
+    },
+    {
+     "speaker": "Daniel",
+     "voice": "male",
+     "text": "Okay. So suppose I do the Saturday. How do we decide if I'm well enough?"
+    },
+    {
+     "speaker": "Director",
+     "voice": "female",
+     "text": "Thursday's the dress rehearsal. Sing the middle section as it's written, at pitch, twice, and the Saturday's yours. If you can't, Marcus does both evenings, and you take the short solo in the second half."
+    },
+    {
+     "speaker": "Daniel",
+     "voice": "male",
+     "text": "Twice on Thursday, and then the concert? That's not much rest."
+    },
+    {
+     "speaker": "Director",
+     "voice": "female",
+     "text": "No. That's true. Once, then. But at pitch."
+    },
+    {
+     "speaker": "Daniel",
+     "voice": "male",
+     "text": "I'm seeing the doctor on Thursday morning, actually."
+    },
+    {
+     "speaker": "Director",
+     "voice": "female",
+     "text": "Then I want to hear what she says first. If she tells you to rest, we don't even try it. Marcus does both."
+    },
+    {
+     "speaker": "Daniel",
+     "voice": "male",
+     "text": "She'll probably just say to take it easy."
+    },
+    {
+     "speaker": "Director",
+     "voice": "female",
+     "text": "Daniel."
+    },
+    {
+     "speaker": "Daniel",
+     "voice": "male",
+     "text": "No, okay. If she says rest, I rest."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "What does the director hint at without ever saying it?",
+     "options": [
+      "That she has asked Marcus to prepare the solo as well",
+      "That she would feel safer with Marcus on the Saturday",
+      "That she regrets ever having given the solo to Daniel",
+      "That she would like Daniel to avoid singing on the Friday"
+     ],
+     "answer_index": 1,
+     "skill": "inference",
+     "explanation": "The unfinished sentence, the long evening and the recording all invite him to step down.",
+     "traps": [
+      {
+       "trap": "true_but_irrelevant",
+       "why": "She says this openly."
+      },
+      null,
+      {
+       "trap": "too_extreme",
+       "why": "Her worry is about his throat now, not about the original choice."
+      },
+      {
+       "trap": "reversal",
+       "why": "The Friday goes to Marcus only to give Daniel more rest."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "And nobody would think any less of a person who, well",
+       "step": "She starts to suggest that he withdraw."
+      },
+      {
+       "quote": "The Saturday's a long evening. And it's being recorded",
+       "step": "She lists the risks of that evening."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "Why does Daniel mention his parents?",
+     "options": [
+      "To make it harder for her to take the Saturday from him",
+      "To let her know that he would accept singing on the Friday",
+      "To explain why he has had so little time to rest his voice",
+      "To ask whether two more people could still attend the concert"
+     ],
+     "answer_index": 0,
+     "skill": "speaker_intent",
+     "explanation": "He replies to her hint with a reason to keep the evening, and she changes her proposal.",
+     "traps": [
+      null,
+      {
+       "trap": "reversal",
+       "why": "They are coming on the Saturday, the evening he wants to keep."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "He gives no such reason; they have not even arrived."
+      },
+      {
+       "trap": "literal_not_intent",
+       "why": "It sounds like information about guests, but it answers her hint."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "My parents are flying in for the Saturday",
+       "step": "He counters the hint."
+      },
+      {
+       "quote": "Ah. I didn't know that. So, what if Marcus took the Friday",
+       "step": "She offers him the Saturday after all."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "The doctor raises no objection, but on Thursday Daniel cannot sing the middle section at pitch. What happens?",
+     "options": [
+      "Marcus sings the Friday and Daniel still sings the Saturday.",
+      "Daniel is allowed to try the passage once more before Saturday.",
+      "Marcus sings the main solo and the short one in the second half.",
+      "Marcus sings both evenings and Daniel is given a smaller part."
+     ],
+     "answer_index": 3,
+     "skill": "inference",
+     "explanation": "Failing the test on Thursday triggers the second arrangement.",
+     "traps": [
+      {
+       "trap": "partial_scope",
+       "why": "That arrangement depends on the passage being sung at pitch."
+      },
+      {
+       "trap": "superseded_info",
+       "why": "Two attempts were mentioned as a requirement, then cut to one."
+      },
+      {
+       "trap": "wrong_referent",
+       "why": "The short solo is the one Daniel would take."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "Once, then. But at pitch",
+       "step": "This is the final form of the test."
+      },
+      {
+       "quote": "If you can't, Marcus does both evenings, and you take the short solo in the second half",
+       "step": "This is the result of failing it."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "What does the director convey when she simply says his name near the end?",
+     "options": [
+      "That he has forgotten what the doctor is supposed to check",
+      "That he worries too much about what the doctor will decide",
+      "That he is already looking for a way around the condition",
+      "That he should have mentioned the appointment much sooner"
+     ],
+     "answer_index": 2,
+     "skill": "speaker_intent",
+     "explanation": "He plays down the doctor's advice in advance; one word makes him give in.",
+     "traps": [
+      {
+       "trap": "literal_not_intent",
+       "why": "She is not correcting a fact; she is warning him."
+      },
+      {
+       "trap": "reversal",
+       "why": "He is making light of it, not worrying."
+      },
+      null,
+      {
+       "trap": "outside_knowledge",
+       "why": "She reacts to his forecast, not to the timing of the news."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "She'll probably just say to take it easy",
+       "step": "He prepares a loophole."
+      },
+      {
+       "quote": "No, okay. If she says rest, I rest",
+       "step": "He understands the warning."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l_expert_conversation_004",
+   "section": "listening",
+   "task_type": "conversation",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 240,
+   "context": "Listen to a conversation between a doctoral student and her supervisor.",
+   "audio": [
+    {
+     "speaker": "Supervisor",
+     "voice": "male",
+     "text": "I've read the draft, Ines. The three chapters are in very good shape."
+    },
+    {
+     "speaker": "Ines",
+     "voice": "female",
+     "text": "Thank you. So I was hoping that we could, um, talk about June."
+    },
+    {
+     "speaker": "Supervisor",
+     "voice": "male",
+     "text": "June for the fourth chapter?"
+    },
+    {
+     "speaker": "Ines",
+     "voice": "female",
+     "text": "June for the defense, actually."
+    },
+    {
+     "speaker": "Supervisor",
+     "voice": "male",
+     "text": "Ah. Well, it's possible. I'd just hate to see you leave the survey out. It's the most original thing you've collected."
+    },
+    {
+     "speaker": "Ines",
+     "voice": "female",
+     "text": "I could turn it into an article, afterwards."
+    },
+    {
+     "speaker": "Supervisor",
+     "voice": "male",
+     "text": "Afterwards has a way of not happening. People get jobs."
+    },
+    {
+     "speaker": "Ines",
+     "voice": "female",
+     "text": "They do, yes."
+    },
+    {
+     "speaker": "Supervisor",
+     "voice": "male",
+     "text": "Is there news on that front?"
+    },
+    {
+     "speaker": "Ines",
+     "voice": "female",
+     "text": "It's moving. I'd rather not say more until it's signed."
+    },
+    {
+     "speaker": "Supervisor",
+     "voice": "male",
+     "text": "Of course. You know the foundation looks at our funding again in September. They were very taken with that survey. Not that this should weigh on you."
+    },
+    {
+     "speaker": "Ines",
+     "voice": "female",
+     "text": "No. But it's good to know. Would it help if I wrote it up as a report? Ten pages, just the main results."
+    },
+    {
+     "speaker": "Supervisor",
+     "voice": "male",
+     "text": "Twenty would be more useful. With the tables."
+    },
+    {
+     "speaker": "Ines",
+     "voice": "female",
+     "text": "Fifteen, with the tables. And I defend in June."
+    },
+    {
+     "speaker": "Supervisor",
+     "voice": "male",
+     "text": "The committee needs the thesis six weeks before. That's early May. You can't do both by then."
+    },
+    {
+     "speaker": "Ines",
+     "voice": "female",
+     "text": "Then the thesis in early May, and the report at the end of June, once I've defended."
+    },
+    {
+     "speaker": "Supervisor",
+     "voice": "male",
+     "text": "Once you've defended, I'm, well, I'm relying on your good nature."
+    },
+    {
+     "speaker": "Ines",
+     "voice": "female",
+     "text": "Okay. You get the tables before the defense, and the text after it."
+    },
+    {
+     "speaker": "Supervisor",
+     "voice": "male",
+     "text": "The tables by the middle of May?"
+    },
+    {
+     "speaker": "Ines",
+     "voice": "female",
+     "text": "The first of June. I'll be preparing for the committee in May."
+    },
+    {
+     "speaker": "Supervisor",
+     "voice": "male",
+     "text": "All right. If the tables are here on the first of June, you defend in June. If they're not, we're looking at September."
+    },
+    {
+     "speaker": "Ines",
+     "voice": "female",
+     "text": "And the thesis stays at three chapters?"
+    },
+    {
+     "speaker": "Supervisor",
+     "voice": "male",
+     "text": "With a stronger conclusion. But three, yes."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "What does the supervisor try not to say too plainly?",
+     "options": [
+      "That he finds the survey less than original",
+      "That he hopes she will turn down the job",
+      "That he thinks the thesis is still too weak",
+      "That he needs the survey for his own purposes"
+     ],
+     "answer_index": 3,
+     "skill": "inference",
+     "explanation": "He presents the survey as her interest, then lets slip that the group's funding depends on it.",
+     "traps": [
+      {
+       "trap": "reversal",
+       "why": "He calls it the most original thing she has collected."
+      },
+      {
+       "trap": "outside_knowledge",
+       "why": "He asks for news of it, but expresses no such wish."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "He praises the chapters and asks only for a stronger conclusion."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "You know the foundation looks at our funding again in September",
+       "step": "The survey matters for money."
+      },
+      {
+       "quote": "Not that this should weigh on you",
+       "step": "He plays down what he has just revealed."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "What does the supervisor imply when he says that he is \"relying on your good nature\"?",
+     "options": [
+      "He would be grateful to her for finishing earlier than planned.",
+      "He would have no hold over her once the thesis was approved.",
+      "He would have to ask the foundation to be patient with her.",
+      "He would prefer her to defend as soon as the report was ready."
+     ],
+     "answer_index": 1,
+     "skill": "speaker_intent",
+     "explanation": "After the defense nothing would oblige her to deliver, so she offers the tables first.",
+     "traps": [
+      {
+       "trap": "literal_not_intent",
+       "why": "The polite phrase hides a worry: the report would come later, or never."
+      },
+      null,
+      {
+       "trap": "wrong_referent",
+       "why": "The good nature is hers, and the foundation is not mentioned here."
+      },
+      {
+       "trap": "superseded_info",
+       "why": "The report is not due before the defense in either plan."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "Afterwards has a way of not happening",
+       "step": "He already doubts promises about later."
+      },
+      {
+       "quote": "Once you've defended, I'm, well, I'm relying on your good nature",
+       "step": "He would depend on her goodwill."
+      },
+      {
+       "quote": "You get the tables before the defense, and the text after it",
+       "step": "She answers by giving him a guarantee."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "In what order will things happen, if all goes according to the final plan?",
+     "options": [
+      "Thesis, survey tables, defense, text of the report",
+      "Survey tables, thesis, defense, text of the report",
+      "Thesis, defense, survey tables, text of the report",
+      "Thesis, survey tables, text of the report, defense"
+     ],
+     "answer_index": 0,
+     "skill": "detail",
+     "explanation": "Early May, first of June, later in June, then the text.",
+     "traps": [
+      null,
+      {
+       "trap": "distorted_detail",
+       "why": "The thesis is due in early May, the tables on the first of June."
+      },
+      {
+       "trap": "superseded_info",
+       "why": "That was her offer before he hesitated: the whole report after the defense."
+      },
+      {
+       "trap": "reversal",
+       "why": "The text comes after the defense, not before it."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "Then the thesis in early May",
+       "step": "The thesis comes first."
+      },
+      {
+       "quote": "You get the tables before the defense, and the text after it",
+       "step": "The tables and the text are separated by the defense."
+      },
+      {
+       "quote": "The first of June",
+       "step": "The date of the tables falls after the thesis."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "What follows if Ines is late with the tables?",
+     "options": [
+      "She has to add the survey to the thesis as a chapter.",
+      "She has to write a longer report than the one agreed on.",
+      "She has to wait until after the summer to be examined.",
+      "She has to defend in June with a weaker conclusion."
+     ],
+     "answer_index": 2,
+     "skill": "inference",
+     "explanation": "The June date depends on the tables; otherwise it is September.",
+     "traps": [
+      {
+       "trap": "superseded_info",
+       "why": "The fourth chapter was his first idea; the thesis now stays at three."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "Length was settled at fifteen pages and is not tied to the date."
+      },
+      null,
+      {
+       "trap": "reversal",
+       "why": "June is what she would lose."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "If the tables are here on the first of June, you defend in June",
+       "step": "This is the condition."
+      },
+      {
+       "quote": "If they're not, we're looking at September",
+       "step": "This is the consequence."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l_expert_conversation_005",
+   "section": "listening",
+   "task_type": "conversation",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 240,
+   "context": "Listen to a conversation between the editor of a student magazine and one of its writers.",
+   "audio": [
+    {
+     "speaker": "Tessa",
+     "voice": "female",
+     "text": "Joel, the piece on the new library. I love it. I want it on the cover."
+    },
+    {
+     "speaker": "Joel",
+     "voice": "male",
+     "text": "Seriously?"
+    },
+    {
+     "speaker": "Tessa",
+     "voice": "female",
+     "text": "Seriously. It's a touch long, that's all. I thought it could lose, um, the fifth paragraph."
+    },
+    {
+     "speaker": "Joel",
+     "voice": "male",
+     "text": "The fifth. That's the one about how the Halvorsens picked the architect."
+    },
+    {
+     "speaker": "Tessa",
+     "voice": "female",
+     "text": "Is it? It just slows things down a little."
+    },
+    {
+     "speaker": "Joel",
+     "voice": "male",
+     "text": "It's four lines, Tessa. The history section's a page and a half."
+    },
+    {
+     "speaker": "Tessa",
+     "voice": "female",
+     "text": "People like the history."
+    },
+    {
+     "speaker": "Joel",
+     "voice": "male",
+     "text": "Whose name is that on the plaque, by the way? The one next to our new printer?"
+    },
+    {
+     "speaker": "Tessa",
+     "voice": "female",
+     "text": "That's got nothing to do with it. Look, you have one source for that paragraph."
+    },
+    {
+     "speaker": "Joel",
+     "voice": "male",
+     "text": "One source who was in the room."
+    },
+    {
+     "speaker": "Tessa",
+     "voice": "female",
+     "text": "And who won't be named. Bring me a second one, with a name, and I'll print it word for word."
+    },
+    {
+     "speaker": "Joel",
+     "voice": "male",
+     "text": "By when?"
+    },
+    {
+     "speaker": "Tessa",
+     "voice": "female",
+     "text": "Pages go out on Wednesday night. No, make it Tuesday. I'd have to give the family a chance to reply."
+    },
+    {
+     "speaker": "Joel",
+     "voice": "male",
+     "text": "And if I don't find anyone?"
+    },
+    {
+     "speaker": "Tessa",
+     "voice": "female",
+     "text": "Then it runs without the paragraph. Still on the cover."
+    },
+    {
+     "speaker": "Joel",
+     "voice": "male",
+     "text": "No. In that case I'd rather hold it for the spring issue and do it properly."
+    },
+    {
+     "speaker": "Tessa",
+     "voice": "female",
+     "text": "I don't have another cover, Joel."
+    },
+    {
+     "speaker": "Joel",
+     "voice": "male",
+     "text": "I know."
+    },
+    {
+     "speaker": "Tessa",
+     "voice": "female",
+     "text": "Okay. Okay. If there's no second source by Tuesday, we keep one sentence. It says that the magazine asked the family how the architect was chosen, and that they haven't answered."
+    },
+    {
+     "speaker": "Joel",
+     "voice": "male",
+     "text": "Has the magazine asked?"
+    },
+    {
+     "speaker": "Tessa",
+     "voice": "female",
+     "text": "It will have by tomorrow morning."
+    },
+    {
+     "speaker": "Joel",
+     "voice": "male",
+     "text": "And if they do answer?"
+    },
+    {
+     "speaker": "Tessa",
+     "voice": "female",
+     "text": "Then we print the answer instead."
+    },
+    {
+     "speaker": "Joel",
+     "voice": "male",
+     "text": "I can live with that."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "Why does Joel ask about the plaque next to the printer?",
+     "options": [
+      "To hint that the history section left out a donor",
+      "To find out whether there is money for extra pages",
+      "To hint that the magazine is indebted to the family",
+      "To show that the family interferes with every issue"
+     ],
+     "answer_index": 2,
+     "skill": "speaker_intent",
+     "explanation": "The family that gave the printer is the one in the paragraph she wants to cut.",
+     "traps": [
+      {
+       "trap": "word_echo",
+       "why": "The plaque is in the magazine's office; the history section is about the library."
+      },
+      {
+       "trap": "literal_not_intent",
+       "why": "He is not after information; he suspects a motive."
+      },
+      null,
+      {
+       "trap": "too_extreme",
+       "why": "He suggests one possible influence on one paragraph."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "That's the one about how the Halvorsens picked the architect",
+       "step": "The paragraph concerns the family."
+      },
+      {
+       "quote": "Whose name is that on the plaque, by the way",
+       "step": "He links them to the printer."
+      },
+      {
+       "quote": "That's got nothing to do with it",
+       "step": "She understands the accusation."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "How does Tessa's stated objection to the paragraph change?",
+     "options": [
+      "It moves from the strength of the evidence to the rhythm of the article.",
+      "It moves from the rhythm of the article to the strength of its evidence.",
+      "It moves from the length of the article to the interest of its history.",
+      "It moves from the wishes of the family to the date of publication."
+     ],
+     "answer_index": 1,
+     "skill": "organization",
+     "explanation": "\"It slows things down\" gives way to \"you have one source\" once he mentions the plaque.",
+     "traps": [
+      {
+       "trap": "reversal",
+       "why": "The pace comes first; the single source comes only after his question."
+      },
+      null,
+      {
+       "trap": "distorted_detail",
+       "why": "She defends the history section; it is not an objection."
+      },
+      {
+       "trap": "wrong_attribution",
+       "why": "The family's possible interest is raised by Joel, not by her."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "It just slows things down a little",
+       "step": "Her first reason is pace."
+      },
+      {
+       "quote": "Look, you have one source for that paragraph",
+       "step": "Her second reason is proof."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "What gives Joel the advantage when he threatens to wait for the spring issue?",
+     "options": [
+      "Tessa has nothing else to put on the front of the magazine.",
+      "Tessa has promised him that the cover will be his in any case.",
+      "Tessa has to send the pages to the family on Tuesday night.",
+      "Tessa has found out that his second source is about to speak."
+     ],
+     "answer_index": 0,
+     "skill": "inference",
+     "explanation": "She admits she has no other cover, he already knew it, and she gives way.",
+     "traps": [
+      null,
+      {
+       "trap": "literal_not_intent",
+       "why": "The promise pleases him, but his power comes from her lack of a substitute."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "The pages go out on Wednesday; the family is only to be given time to reply."
+      },
+      {
+       "trap": "outside_knowledge",
+       "why": "No second source exists yet."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "I don't have another cover, Joel",
+       "step": "She reveals her weak point."
+      },
+      {
+       "quote": "I know",
+       "step": "He was counting on it."
+      },
+      {
+       "quote": "we keep one sentence",
+       "step": "She offers a compromise."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "By Tuesday a second person has confirmed the story but refuses to be named, and the family has said nothing. What will readers find in the magazine?",
+     "options": [
+      "The article with its original paragraph, now that two people have confirmed it",
+      "The article on the cover, with no mention of how the architect was selected",
+      "No article on the library, because it will be kept for the spring issue",
+      "The article, with one sentence noting that a question was left unanswered"
+     ],
+     "answer_index": 3,
+     "skill": "inference",
+     "explanation": "An unnamed second source does not meet the condition, so the fallback sentence is used.",
+     "traps": [
+      {
+       "trap": "partial_scope",
+       "why": "The second source must also agree to be named."
+      },
+      {
+       "trap": "superseded_info",
+       "why": "That was her plan before he threatened to withdraw the article."
+      },
+      {
+       "trap": "time_shift",
+       "why": "He gives up that threat when he accepts the compromise."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "Bring me a second one, with a name",
+       "step": "An anonymous source is not enough."
+      },
+      {
+       "quote": "we keep one sentence",
+       "step": "This is the fallback."
+      },
+      {
+       "quote": "I can live with that",
+       "step": "He accepts it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l_expert_conversation_006",
+   "section": "listening",
+   "task_type": "conversation",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 240,
+   "context": "Listen to a conversation between a student and the manager of the campus café where he works.",
+   "audio": [
+    {
+     "speaker": "Manager",
+     "voice": "female",
+     "text": "Sam, have you got a minute? It's about the May schedule."
+    },
+    {
+     "speaker": "Sam",
+     "voice": "male",
+     "text": "I was going to catch you about that, actually. My exams start on the twelfth."
+    },
+    {
+     "speaker": "Manager",
+     "voice": "female",
+     "text": "Of course, exams. So, I'd put you down for Saturdays and Sundays, closing."
+    },
+    {
+     "speaker": "Sam",
+     "voice": "male",
+     "text": "Both? Doesn't Lena close on Sundays?"
+    },
+    {
+     "speaker": "Manager",
+     "voice": "female",
+     "text": "Lena's, um, taking some time. And you're so good with the closing. That's why I thought of you."
+    },
+    {
+     "speaker": "Sam",
+     "voice": "male",
+     "text": "That's kind. I was hoping to go down to one shift a week, to be honest. Just during exams."
+    },
+    {
+     "speaker": "Manager",
+     "voice": "female",
+     "text": "One. Hmm. You did say you wanted full time this summer."
+    },
+    {
+     "speaker": "Sam",
+     "voice": "male",
+     "text": "I did. I do."
+    },
+    {
+     "speaker": "Manager",
+     "voice": "female",
+     "text": "Because I've had quite a few people asking about the summer. I'd love it to go to somebody I can count on."
+    },
+    {
+     "speaker": "Sam",
+     "voice": "male",
+     "text": "Right. Well, what if I do both days until the twelfth, and then only Saturdays until I'm done?"
+    },
+    {
+     "speaker": "Manager",
+     "voice": "female",
+     "text": "The Saturdays are fine. It's the exam Sundays I'm worried about. There are two of them."
+    },
+    {
+     "speaker": "Sam",
+     "voice": "male",
+     "text": "Could Omar do them? He keeps asking for hours."
+    },
+    {
+     "speaker": "Manager",
+     "voice": "female",
+     "text": "Omar's never closed."
+    },
+    {
+     "speaker": "Sam",
+     "voice": "male",
+     "text": "I could show him. We've got the next two Sundays."
+    },
+    {
+     "speaker": "Manager",
+     "voice": "female",
+     "text": "Okay. If he can close by himself by the second one, you're free on the exam Sundays. If he can't, I need you."
+    },
+    {
+     "speaker": "Sam",
+     "voice": "male",
+     "text": "All day?"
+    },
+    {
+     "speaker": "Manager",
+     "voice": "female",
+     "text": "Just for the closing, then. Six to nine. Omar can do the daytime either way."
+    },
+    {
+     "speaker": "Sam",
+     "voice": "male",
+     "text": "Okay. And the summer?"
+    },
+    {
+     "speaker": "Manager",
+     "voice": "female",
+     "text": "Let's get through May first."
+    },
+    {
+     "speaker": "Sam",
+     "voice": "male",
+     "text": "I'd find it easier to get through May if I knew about the summer."
+    },
+    {
+     "speaker": "Manager",
+     "voice": "female",
+     "text": "Ha. All right. It's yours, full time from the first of June. I'll put it in writing once Omar's trained."
+    },
+    {
+     "speaker": "Sam",
+     "voice": "male",
+     "text": "Once he's trained, or once he can close by himself?"
+    },
+    {
+     "speaker": "Manager",
+     "voice": "female",
+     "text": "Once you've done your two Sundays with him. The rest is up to him."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "Why does the manager praise the way Sam closes the café?",
+     "options": [
+      "To thank him for having agreed to work on both days",
+      "To move past his question about a missing colleague",
+      "To let him know that she wants him to train a colleague",
+      "To explain that Lena's work had not been good enough"
+     ],
+     "answer_index": 1,
+     "skill": "speaker_intent",
+     "explanation": "She hesitates about Lena, then switches at once to a compliment.",
+     "traps": [
+      {
+       "trap": "time_shift",
+       "why": "He has agreed to nothing yet; he has just questioned the plan."
+      },
+      null,
+      {
+       "trap": "superseded_info",
+       "why": "Training Omar is Sam's own idea, and it comes later."
+      },
+      {
+       "trap": "outside_knowledge",
+       "why": "She says only that Lena is taking some time."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "Doesn't Lena close on Sundays",
+       "step": "He asks about the gap."
+      },
+      {
+       "quote": "Lena's, um, taking some time. And you're so good with the closing",
+       "step": "She gives a vague answer and changes the subject."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "What does the manager imply when she says that people have been asking about the summer?",
+     "options": [
+      "His summer job has probably been offered to somebody else.",
+      "His summer hours might have to be shared with new employees.",
+      "His friends should apply soon if they want to work there too.",
+      "His summer job could depend on how flexible he is in May."
+     ],
+     "answer_index": 3,
+     "skill": "inference",
+     "explanation": "She answers his request for fewer shifts with a reminder that she can choose somebody she \"can count on\".",
+     "traps": [
+      {
+       "trap": "too_extreme",
+       "why": "She holds the job back as an argument; later she gives it to him."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "Sharing hours is never suggested."
+      },
+      {
+       "trap": "literal_not_intent",
+       "why": "The remark is about him, not about recruiting others."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "You did say you wanted full time this summer",
+       "step": "She links his request to the summer."
+      },
+      {
+       "quote": "I'd love it to go to somebody I can count on",
+       "step": "She suggests a condition."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "After two Sundays of training, Omar still cannot close by himself. When does Sam work during the exam period?",
+     "options": [
+      "On Saturdays and for the last hours of each Sunday",
+      "On Saturdays only, as he had asked from the beginning",
+      "On Saturdays and for the whole of each of the two Sundays",
+      "On Sundays only, until Omar has learned how to close"
+     ],
+     "answer_index": 0,
+     "skill": "inference",
+     "explanation": "Saturdays are fixed, and the failed condition adds six to nine on the exam Sundays.",
+     "traps": [
+      null,
+      {
+       "trap": "reversal",
+       "why": "That holds only if Omar can close by himself."
+      },
+      {
+       "trap": "superseded_info",
+       "why": "He asks \"All day?\" and she limits it to the closing."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "The Saturdays are agreed in every version of the plan."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "The Saturdays are fine",
+       "step": "He works them in any case."
+      },
+      {
+       "quote": "If he can't, I need you",
+       "step": "The condition has failed."
+      },
+      {
+       "quote": "Just for the closing, then. Six to nine",
+       "step": "Only the end of the day is concerned."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "What does Sam obtain by asking his last question?",
+     "options": [
+      "The written promise will be given to him before the training.",
+      "The written promise will be kept even if he misses the training.",
+      "The written promise will not depend on how well Omar learns.",
+      "The written promise will cover the job that Omar had asked for."
+     ],
+     "answer_index": 2,
+     "skill": "inference",
+     "explanation": "The condition becomes something Sam controls: two Sundays of training, whatever the result.",
+     "traps": [
+      {
+       "trap": "time_shift",
+       "why": "It comes once the two Sundays with Omar are done."
+      },
+      {
+       "trap": "too_extreme",
+       "why": "His own two Sundays remain a condition."
+      },
+      null,
+      {
+       "trap": "word_echo",
+       "why": "Omar was asking for more hours, not for the summer job."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "Once he's trained, or once he can close by himself",
+       "step": "He separates the effort from the result."
+      },
+      {
+       "quote": "Once you've done your two Sundays with him. The rest is up to him",
+       "step": "Only his own part counts."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l_expert_announcement_001",
+   "section": "listening",
+   "task_type": "announcement",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 240,
+   "context": "Listen to an announcement made to students who are going abroad.",
+   "audio": [
+    {
+     "speaker": "Coordinator",
+     "voice": "female",
+     "text": "Good afternoon. This is for everyone who's going abroad in the spring. If your host university is in Europe, your insurance form is due on the third of November. Everybody else has until the seventeenth. Now, second-year students, wherever you're going, we also need a letter from your department, and it has to come in with the form, not separately. Um, one thing on the website is out of date. It says that scholarship holders don't need the insurance form. That was last year. This year they do. What they don't need is the letter. And if you're going for the full year, rather than one semester, add a week to whichever date is yours, because the insurer sends you a longer form. The one place where that doesn't work is Ireland. They want everything by the third, full year or not. If you're late, you won't lose your place. But you'll be buying the insurance on your own, and that costs about twice as much. Any questions, come to this office, please, not to your host university."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "A second-year student with a scholarship is going to Japan for one semester. What must she hand in, and when?",
+     "options": [
+      "The form and the letter, by the seventeenth of November",
+      "Neither the form nor the letter, thanks to her scholarship",
+      "The form alone, by the seventeenth of November",
+      "The form alone, by the twenty-fourth of November"
+     ],
+     "answer_index": 2,
+     "skill": "inference",
+     "explanation": "Outside Europe the date is the seventeenth; her scholarship removes the letter, not the form.",
+     "traps": [
+      {
+       "trap": "partial_scope",
+       "why": "This applies the second-year rule but forgets that scholarship holders skip the letter."
+      },
+      {
+       "trap": "superseded_info",
+       "why": "The website says so about the form, but it is out of date."
+      },
+      null,
+      {
+       "trap": "distorted_detail",
+       "why": "The extra week is for a full year, and she is going for one semester."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "Everybody else has until the seventeenth",
+       "step": "Japan is outside Europe."
+      },
+      {
+       "quote": "This year they do. What they don't need is the letter",
+       "step": "Scholarship holders send the form only."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "A third-year student is going to Spain for the full year. By what date must he send his form?",
+     "options": [
+      "The tenth of November",
+      "The third of November",
+      "The seventeenth of November",
+      "The twenty-fourth of November"
+     ],
+     "answer_index": 0,
+     "skill": "inference",
+     "explanation": "The European date plus one week for a full-year stay.",
+     "traps": [
+      null,
+      {
+       "trap": "partial_scope",
+       "why": "This is the European date without the extra week."
+      },
+      {
+       "trap": "wrong_referent",
+       "why": "This is the date for students outside Europe."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "The week must be added to the European date, not to the other one."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "If your host university is in Europe, your insurance form is due on the third of November",
+       "step": "His starting date."
+      },
+      {
+       "quote": "add a week to whichever date is yours",
+       "step": "A full year adds seven days."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "A second-year student without a scholarship will spend the full year in Ireland. What does she have to do?",
+     "options": [
+      "Send the form and the letter together by the tenth of November",
+      "Send the form and the letter together by the third of November",
+      "Send the form by the third of November and the letter a week later",
+      "Send the form by the third of November, without any letter"
+     ],
+     "answer_index": 1,
+     "skill": "inference",
+     "explanation": "As a second-year student she owes both documents, and Ireland cancels the extra week.",
+     "traps": [
+      {
+       "trap": "partial_scope",
+       "why": "The extra week for a full year does not apply to Ireland."
+      },
+      null,
+      {
+       "trap": "distorted_detail",
+       "why": "The letter has to come in with the form."
+      },
+      {
+       "trap": "wrong_referent",
+       "why": "Only scholarship holders are excused from the letter."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "it has to come in with the form, not separately",
+       "step": "The two documents go together."
+      },
+      {
+       "quote": "They want everything by the third, full year or not",
+       "step": "Ireland keeps the early date."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "What happens to students who miss their deadline?",
+     "options": [
+      "They still go, but they have to fill in a longer form.",
+      "They still go, but the host university arranges their cover.",
+      "They lose their place unless they pay for the cover twice.",
+      "They still go, but they have to pay more to be covered."
+     ],
+     "answer_index": 3,
+     "skill": "detail",
+     "explanation": "The place is safe; the insurance costs about double.",
+     "traps": [
+      {
+       "trap": "word_echo",
+       "why": "The longer form is for students who leave for a full year."
+      },
+      {
+       "trap": "wrong_attribution",
+       "why": "They buy it themselves; the host university is not to be contacted."
+      },
+      {
+       "trap": "reversal",
+       "why": "She says that they will not lose their place."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "If you're late, you won't lose your place",
+       "step": "They can still go."
+      },
+      {
+       "quote": "you'll be buying the insurance on your own, and that costs about twice as much",
+       "step": "The penalty is financial."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l_expert_announcement_002",
+   "section": "listening",
+   "task_type": "announcement",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 240,
+   "context": "Listen to an announcement made to students waiting outside a campus theater.",
+   "audio": [
+    {
+     "speaker": "House manager",
+     "voice": "male",
+     "text": "Thanks for your patience, everyone. We're nearly full tonight, so here's how it'll work. If you reserved online, your seat's yours until seven fifteen. Not seven thirty, I know that's what your email says, but we start at seven thirty and we need the margin. At seven fifteen, whatever hasn't been claimed goes to the waiting list, in order of number. No number, no seat. So please, get one from Rosa at the desk, even if you've been standing here for an hour. Drama students, you don't need a number. You can stand at the back for free, once everybody else is in. If you'd rather sit, then you're on the list like anyone else. Now, if you've got a number and you don't get in tonight, hold on to it. It puts you at the front of tomorrow's waiting list. Not ahead of tomorrow's reservations, just ahead of the list. And that's for tomorrow only. Saturday's a private evening, so it's no use to you then. Oh, and once we've started, nobody comes in before the intermission. That includes those of you with a reservation."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "A student who reserved online arrives at seven twenty. What is her situation?",
+     "options": [
+      "Her place will be kept for her until the performance begins.",
+      "Her place could already belong to someone from the waiting list.",
+      "Her place could still be hers, but only after the intermission.",
+      "Her place is lost, but she may stand at the back without paying."
+     ],
+     "answer_index": 1,
+     "skill": "inference",
+     "explanation": "At seven fifteen unclaimed seats are released to the list.",
+     "traps": [
+      {
+       "trap": "superseded_info",
+       "why": "The email said seven thirty, but he moves the limit to seven fifteen."
+      },
+      null,
+      {
+       "trap": "wrong_referent",
+       "why": "That rule is for people who arrive once the performance has started."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "Standing for free is offered to drama students."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "your seat's yours until seven fifteen",
+       "step": "Her right has expired."
+      },
+      {
+       "quote": "whatever hasn't been claimed goes to the waiting list",
+       "step": "The seat may have been given away."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "What must a drama student without a reservation do in order to sit down?",
+     "options": [
+      "Get a number and go in before the rest of the list",
+      "Wait at the back until everybody else has been seated",
+      "Ask for one of the seats that are reserved for the back",
+      "Get a number and hope that a seat is left unclaimed"
+     ],
+     "answer_index": 3,
+     "skill": "inference",
+     "explanation": "For a seat, drama students follow the ordinary rule of the waiting list.",
+     "traps": [
+      {
+       "trap": "distorted_detail",
+       "why": "On the list, drama students have no priority."
+      },
+      {
+       "trap": "literal_not_intent",
+       "why": "That is how to stand for free, not how to sit."
+      },
+      {
+       "trap": "word_echo",
+       "why": "The back is for standing; no seats are reserved there."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "If you'd rather sit, then you're on the list like anyone else",
+       "step": "They join the ordinary list."
+      },
+      {
+       "quote": "No number, no seat",
+       "step": "The list works by number."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "Someone with a number does not get in tonight and returns tomorrow. When will he be admitted?",
+     "options": [
+      "After those with reservations and before others on the list",
+      "Before those with reservations and before others on the list",
+      "After those with reservations and after others on the list",
+      "Before those with reservations and after others on the list"
+     ],
+     "answer_index": 0,
+     "skill": "inference",
+     "explanation": "The old number gives priority over the list only.",
+     "traps": [
+      null,
+      {
+       "trap": "too_extreme",
+       "why": "His number does not put him ahead of tomorrow's reservations."
+      },
+      {
+       "trap": "reversal",
+       "why": "He goes to the front of the list, not to the end."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "Both positions are swapped."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "It puts you at the front of tomorrow's waiting list",
+       "step": "He comes first on the list."
+      },
+      {
+       "quote": "Not ahead of tomorrow's reservations, just ahead of the list",
+       "step": "Reservations still come first."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "What does the speaker imply about people who have been standing in line for an hour?",
+     "options": [
+      "The seats they want were all claimed before they arrived.",
+      "The numbers they need will be handed to them in the line.",
+      "The time they have spent there gives them no priority.",
+      "The wait they have had will be shorter if they come back."
+     ],
+     "answer_index": 2,
+     "skill": "inference",
+     "explanation": "Only the number counts, not the waiting.",
+     "traps": [
+      {
+       "trap": "too_extreme",
+       "why": "Unclaimed seats will be released at seven fifteen."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "They have to get a number from Rosa at the desk."
+      },
+      null,
+      {
+       "trap": "outside_knowledge",
+       "why": "He says nothing about the length of tomorrow's wait."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "No number, no seat",
+       "step": "The number is what matters."
+      },
+      {
+       "quote": "get one from Rosa at the desk, even if you've been standing here for an hour",
+       "step": "Waiting does not replace it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l_expert_announcement_003",
+   "section": "listening",
+   "task_type": "announcement",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 240,
+   "context": "Listen to an announcement made before a language placement test.",
+   "audio": [
+    {
+     "speaker": "Instructor",
+     "voice": "female",
+     "text": "Before we start, there are several groups in this room, so listen for yours. If you've never studied the language, there's no test. Go to room six and sign up for the beginners' class. If you've studied it for up to two years, you do part one only, and you can leave when you've finished. More than two years, you do both parts, and you stay until I collect the papers. Now, if you grew up hearing the language at home, your years of study don't matter. You do part two today, and instead of part one, you'll have a short interview with Professor Osei. That's tomorrow. No, sorry, it's been moved. Thursday, same time. There's one exception. If you finished secondary school in the language, whatever else I've said, don't write anything today. Come and see me at the end. You can probably skip the requirement altogether, and if you take the test, you give that up. The results go up on Monday. If your level feels too high, you can move down just by asking. If it feels too low, you have to attend for two weeks at the level we gave you, and then we'll talk."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "A student grew up hearing the language at home and has studied it for one year. What does he have to do?",
+     "options": [
+      "Take part two today and have an interview on Thursday",
+      "Take part two today and have an interview tomorrow",
+      "Take part one today and go home when he has finished",
+      "Take both parts today and have an interview on Thursday"
+     ],
+     "answer_index": 0,
+     "skill": "inference",
+     "explanation": "The language at home outweighs the year of study, and the interview is on Thursday.",
+     "traps": [
+      null,
+      {
+       "trap": "superseded_info",
+       "why": "The instructor corrects herself: the interview has been moved to Thursday."
+      },
+      {
+       "trap": "partial_scope",
+       "why": "His year of study would mean this, but the home rule overrides it."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "The interview replaces part one; it is not added to it."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "if you grew up hearing the language at home, your years of study don't matter",
+       "step": "The home rule decides."
+      },
+      {
+       "quote": "instead of part one, you'll have a short interview",
+       "step": "The interview replaces part one."
+      },
+      {
+       "quote": "Thursday, same time",
+       "step": "This is the corrected day."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "Another student heard the language at home and completed secondary school in it. What should she do this morning?",
+     "options": [
+      "Write part two and speak to the instructor about the interview",
+      "Go straight to room six and ask to be excused from the course",
+      "Leave her paper blank and speak to the instructor afterwards",
+      "Write both parts and wait until the papers have been collected"
+     ],
+     "answer_index": 2,
+     "skill": "inference",
+     "explanation": "The exception overrides everything else: write nothing and see the instructor.",
+     "traps": [
+      {
+       "trap": "partial_scope",
+       "why": "The home rule gives way to the exception for secondary school."
+      },
+      {
+       "trap": "wrong_referent",
+       "why": "Room six is for people who have never studied the language."
+      },
+      null,
+      {
+       "trap": "distorted_detail",
+       "why": "That is for people with more than two years of study."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "There's one exception. If you finished secondary school in the language, whatever else I've said, don't write anything today",
+       "step": "The exception outranks the other rules."
+      },
+      {
+       "quote": "Come and see me at the end",
+       "step": "This is the next step."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "Which of these students may leave the room as soon as the writing is finished?",
+     "options": [
+      "One with three years of study and no contact at home",
+      "One with no study at all and no contact at home",
+      "One whose secondary schooling was all in the language",
+      "One with eighteen months of study and no contact at home"
+     ],
+     "answer_index": 3,
+     "skill": "inference",
+     "explanation": "Only the group with up to two years is told that it can leave.",
+     "traps": [
+      {
+       "trap": "distorted_detail",
+       "why": "Beyond two years, students stay until the papers are collected."
+      },
+      {
+       "trap": "true_but_irrelevant",
+       "why": "This student goes to room six and writes nothing."
+      },
+      {
+       "trap": "wrong_referent",
+       "why": "This student is told not to write anything and to see the instructor at the end."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "If you've studied it for up to two years, you do part one only, and you can leave when you've finished",
+       "step": "This group is free to go."
+      },
+      {
+       "quote": "More than two years, you do both parts, and you stay until I collect the papers",
+       "step": "The next group is not."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "A student is placed in level three but is sure that he belongs in level four. What can he do?",
+     "options": [
+      "Follow level four for two weeks before a decision is made",
+      "Follow level three for a while before his case is discussed",
+      "Ask to be moved up on Monday when the results are posted",
+      "Ask to take the second part again after two more weeks"
+     ],
+     "answer_index": 1,
+     "skill": "inference",
+     "explanation": "Moving up requires two weeks at the assigned level, and then only a discussion.",
+     "traps": [
+      {
+       "trap": "distorted_detail",
+       "why": "The two weeks are spent at the level that was assigned."
+      },
+      null,
+      {
+       "trap": "reversal",
+       "why": "Asking is enough to move down, not up."
+      },
+      {
+       "trap": "outside_knowledge",
+       "why": "She mentions no second test."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "you have to attend for two weeks at the level we gave you",
+       "step": "He must start in level three."
+      },
+      {
+       "quote": "and then we'll talk",
+       "step": "A change is discussed, not promised."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l_expert_announcement_004",
+   "section": "listening",
+   "task_type": "announcement",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 240,
+   "context": "Listen to an announcement at a graduation rehearsal.",
+   "audio": [
+    {
+     "speaker": "Organizer",
+     "voice": "male",
+     "text": "Can I have your attention? On Saturday, bachelor's students line up on the north side, master's on the south. Doctoral candidates, you don't line up, you'll already be sitting on the stage. Now, each of you gets two guest tickets. And, um, a correction. I told the morning group that extra tickets would be handed out at the door. They won't. They'll go out by email on Thursday, and only to people who fill in the request form by tomorrow night. If you're getting two degrees, you walk once, with the higher one, and we read out the other. Unless one of them's in law. Law has its own dean, so in that case you walk twice. If it rains, we're in the gymnasium, and then everything's tighter. One guest each, no extra tickets, even if you've had the email. And doctoral candidates do line up, behind the master's students. I'll decide by seven on Saturday morning, and you'll only get a message if we're moving inside. If you can't come at all, tell us by Friday. Otherwise your diploma goes to the address we have for you, which for a lot of you is still your parents' house."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "A student is receiving a bachelor's and a master's degree, neither of them in law. What will she do on Saturday?",
+     "options": [
+      "Walk once, starting from the north side",
+      "Walk once, starting from the south side",
+      "Walk twice, once from each of the two sides",
+      "Walk once, and hear only the higher degree read out"
+     ],
+     "answer_index": 1,
+     "skill": "inference",
+     "explanation": "She walks with the higher degree, the master's, which lines up on the south side.",
+     "traps": [
+      {
+       "trap": "distorted_detail",
+       "why": "She walks with the higher degree, and master's students are on the south."
+      },
+      null,
+      {
+       "trap": "wrong_referent",
+       "why": "Only students with a law degree walk twice."
+      },
+      {
+       "trap": "partial_scope",
+       "why": "The other degree is read out as well."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "you walk once, with the higher one, and we read out the other",
+       "step": "One walk, with the master's."
+      },
+      {
+       "quote": "bachelor's students line up on the north side, master's on the south",
+       "step": "This gives the side."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "A student sent in the request form on time and received an extra ticket by email. It rains on Saturday. How many guests can he bring?",
+     "options": [
+      "One",
+      "Two",
+      "Three",
+      "None"
+     ],
+     "answer_index": 0,
+     "skill": "inference",
+     "explanation": "Rain reduces everybody to one guest and cancels the extra tickets.",
+     "traps": [
+      null,
+      {
+       "trap": "partial_scope",
+       "why": "This is the ordinary number, in dry weather."
+      },
+      {
+       "trap": "superseded_info",
+       "why": "This would be his number outside; rain cancels the extra ticket."
+      },
+      {
+       "trap": "too_extreme",
+       "why": "In the gymnasium each student still has one guest."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "If it rains, we're in the gymnasium",
+       "step": "The rain rules apply."
+      },
+      {
+       "quote": "One guest each, no extra tickets, even if you've had the email",
+       "step": "The email no longer counts."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "At eight on Saturday morning a doctoral candidate has received no message. What should she conclude?",
+     "options": [
+      "She will have to line up behind those with a master's degree.",
+      "She will have to wait, since the decision has been delayed.",
+      "She will take her place in the gymnasium with one guest.",
+      "She will take her place on the stage before the others walk."
+     ],
+     "answer_index": 3,
+     "skill": "inference",
+     "explanation": "No message means the ceremony is outside, where doctoral candidates sit on the stage.",
+     "traps": [
+      {
+       "trap": "reversal",
+       "why": "That is for the gymnasium, and no message means outside."
+      },
+      {
+       "trap": "outside_knowledge",
+       "why": "The decision is made by seven, and silence is itself the answer."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "A message is sent if the ceremony moves inside."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "you'll only get a message if we're moving inside",
+       "step": "Silence means outside."
+      },
+      {
+       "quote": "Doctoral candidates, you don't line up, you'll already be sitting on the stage",
+       "step": "This is the rule for outside."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "Why does the organizer mention the students' parents?",
+     "options": [
+      "To let families know where the extra tickets will be sent",
+      "To invite families to pick up the diploma for the student",
+      "To give those who will be absent a reason to contact him",
+      "To complain that no one ever updates the records on time"
+     ],
+     "answer_index": 2,
+     "skill": "speaker_intent",
+     "explanation": "An absent student who stays silent may have the diploma sent to the wrong place.",
+     "traps": [
+      {
+       "trap": "wrong_referent",
+       "why": "The tickets go by email; it is the diploma that is posted."
+      },
+      {
+       "trap": "literal_not_intent",
+       "why": "The diploma would simply arrive there; nobody is invited to collect it."
+      },
+      null,
+      {
+       "trap": "too_extreme",
+       "why": "He says \"a lot of you\", as a warning rather than a complaint."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "if you can't come at all, tell us by Friday",
+       "step": "This is what he wants."
+      },
+      {
+       "quote": "Otherwise your diploma goes to the address we have for you",
+       "step": "This is the risk of silence."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l_expert_response_001",
+   "section": "listening",
+   "task_type": "listen_choose_response",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 45,
+   "audio": [
+    {
+     "speaker": "Speaker",
+     "voice": "female",
+     "text": "I read your draft on the train this morning. The title's excellent. And the bibliography, honestly, is one of the most careful I've seen from a second-year student. So, yes, those two I wouldn't touch."
+    }
+   ],
+   "options": [
+    "Thank you, I spent two whole evenings on that bibliography.",
+    "Then I'll send it off tonight, since you're that happy with it.",
+    "So it's everything in between that still needs work, I take it.",
+    "Which train do you take? I'm usually on the eight fifteen."
+   ],
+   "answer_index": 2,
+   "skill": "pragmatic_response",
+   "explanation": "Praising only the title and the bibliography implies that the text itself is weak.",
+   "traps": [
+    {
+     "trap": "literal_not_intent",
+     "why": "Takes the praise at face value and misses what she leaves out."
+    },
+    {
+     "trap": "reversal",
+     "why": "Hears approval where her silence about the text is a criticism."
+    },
+    null,
+    {
+     "trap": "true_but_irrelevant",
+     "why": "Picks up the setting and ignores the draft."
+    }
+   ],
+   "reasoning": [
+    {
+     "quote": "The title's excellent. And the bibliography, honestly",
+     "step": "She praises only the two ends of the draft."
+    }
+   ]
+  },
+  {
+   "id": "l_expert_response_002",
+   "section": "listening",
+   "task_type": "listen_choose_response",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 45,
+   "audio": [
+    {
+     "speaker": "Speaker",
+     "voice": "male",
+     "text": "I'm stuck in the office until nine tonight, apparently. The cat's been alone since six this morning, and you know how she gets. You've still got my spare key, haven't you?"
+    }
+   ],
+   "options": [
+    "I'll stop by after my seminar, then, and give her some dinner.",
+    "Yes, it's on some hook or other by my front door, don't worry.",
+    "Sorry, I'd forgotten. I'll drop it back to you tomorrow.",
+    "Nine o'clock? Do they always keep you that late over there?"
+   ],
+   "answer_index": 0,
+   "skill": "pragmatic_response",
+   "explanation": "He is asking, without saying so, for someone to look after the cat tonight.",
+   "traps": [
+    null,
+    {
+     "trap": "literal_not_intent",
+     "why": "Answers the question about the key and not the request behind it."
+    },
+    {
+     "trap": "reversal",
+     "why": "Takes the question as a wish to get the key back, just when it should be used."
+    },
+    {
+     "trap": "true_but_irrelevant",
+     "why": "Reacts to the long day and leaves the cat out."
+    }
+   ],
+   "reasoning": [
+    {
+     "quote": "The cat's been alone since six this morning",
+     "step": "This is the problem."
+    },
+    {
+     "quote": "You've still got my spare key, haven't you",
+     "step": "The question is a disguised request."
+    }
+   ]
+  },
+  {
+   "id": "l_expert_response_003",
+   "section": "listening",
+   "task_type": "listen_choose_response",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 45,
+   "audio": [
+    {
+     "speaker": "Speaker",
+     "voice": "female",
+     "text": "Well, the new booking system is a triumph. I reserved a room for six people, it confirmed the booking twice, and we held our meeting in the stairwell."
+    }
+   ],
+   "options": [
+    "That's great, I'll recommend it to the rest of my team, then.",
+    "Six is a good size, any more than that and nobody gets to talk.",
+    "If you've got two rooms, could we use the second one on Friday?",
+    "I'd go back to the paper sign-up sheet in a heartbeat."
+   ],
+   "answer_index": 3,
+   "skill": "pragmatic_response",
+   "explanation": "The stairwell shows that \"triumph\" is ironic: the system failed her.",
+   "traps": [
+    {
+     "trap": "literal_not_intent",
+     "why": "Takes \"triumph\" literally, although the meeting had no room."
+    },
+    {
+     "trap": "true_but_irrelevant",
+     "why": "Comments on the group, not on the failure."
+    },
+    {
+     "trap": "distorted_detail",
+     "why": "Two confirmations are not two rooms; she ended up with none."
+    },
+    null
+   ],
+   "reasoning": [
+    {
+     "quote": "the new booking system is a triumph",
+     "step": "This sounds like praise."
+    },
+    {
+     "quote": "we held our meeting in the stairwell",
+     "step": "The outcome shows the irony."
+    }
+   ]
+  },
+  {
+   "id": "l_expert_response_004",
+   "section": "listening",
+   "task_type": "listen_choose_response",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 45,
+   "audio": [
+    {
+     "speaker": "Speaker",
+     "voice": "male",
+     "text": "Fine, have the party here on Saturday. I'd just point out that my exam's on Sunday at eight, and that these walls were built by somebody who'd never had a neighbor."
+    }
+   ],
+   "options": [
+    "Perfect, I'll tell people it's on and that they can stay late.",
+    "We'll have the music off by ten and everyone out soon after.",
+    "Good point, you can come and join us once your exam's over.",
+    "They do look thin. Was the building put up in the sixties?"
+   ],
+   "answer_index": 1,
+   "skill": "pragmatic_response",
+   "explanation": "His permission depends on a quiet, early end to the party.",
+   "traps": [
+    {
+     "trap": "literal_not_intent",
+     "why": "Takes the permission and ignores the condition attached to it."
+    },
+    null,
+    {
+     "trap": "time_shift",
+     "why": "The exam is on Sunday morning, after the party."
+    },
+    {
+     "trap": "true_but_irrelevant",
+     "why": "Discusses the walls and not the noise."
+    }
+   ],
+   "reasoning": [
+    {
+     "quote": "my exam's on Sunday at eight",
+     "step": "He needs to sleep."
+    },
+    {
+     "quote": "these walls were built by somebody who'd never had a neighbor",
+     "step": "He will hear everything."
+    }
+   ]
+  },
+  {
+   "id": "l_expert_response_005",
+   "section": "listening",
+   "task_type": "listen_choose_response",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 45,
+   "audio": [
+    {
+     "speaker": "Speaker",
+     "voice": "female",
+     "text": "I could give you another week, of course. The last person I did that for is still writing, and that was in two thousand nineteen."
+    }
+   ],
+   "options": [
+    "Thank you, another week would be exactly what I need.",
+    "Point taken. You'll have it on Friday, rough edges and all.",
+    "Do you happen to remember what their paper was about?",
+    "In that case, would two weeks be out of the question?"
+   ],
+   "answer_index": 1,
+   "skill": "pragmatic_response",
+   "explanation": "The example is a warning: extensions do not help people finish.",
+   "traps": [
+    {
+     "trap": "literal_not_intent",
+     "why": "Accepts an offer that she has just advised against."
+    },
+    null,
+    {
+     "trap": "true_but_irrelevant",
+     "why": "Asks about the example and not about its lesson."
+    },
+    {
+     "trap": "reversal",
+     "why": "Asks for more time when she implies that more time does harm."
+    }
+   ],
+   "reasoning": [
+    {
+     "quote": "I could give you another week, of course",
+     "step": "The offer is formal."
+    },
+    {
+     "quote": "The last person I did that for is still writing",
+     "step": "The example argues against taking it."
+    }
+   ]
+  },
+  {
+   "id": "l_expert_response_006",
+   "section": "listening",
+   "task_type": "listen_choose_response",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 45,
+   "audio": [
+    {
+     "speaker": "Speaker",
+     "voice": "male",
+     "text": "Everybody on the committee liked your idea, they really did. A couple of them did wonder aloud who'd be looking after the money. And, well, people remember last year's trip."
+    }
+   ],
+   "options": [
+    "I'm so glad they liked it. When would you like me to start?",
+    "I'm happy to ask for less, if they think it costs too much.",
+    "Would it help if Karim kept the accounts instead of me?",
+    "I remember it too, we could not have had better weather."
+   ],
+   "answer_index": 2,
+   "skill": "pragmatic_response",
+   "explanation": "The committee doubts that this person can be trusted with the budget.",
+   "traps": [
+    {
+     "trap": "literal_not_intent",
+     "why": "Hears only the approval and not the reservation."
+    },
+    {
+     "trap": "distorted_detail",
+     "why": "The doubt is about who handles the money, not about the amount."
+    },
+    null,
+    {
+     "trap": "word_echo",
+     "why": "Takes up \"remember\" as nostalgia, when it is a reproach."
+    }
+   ],
+   "reasoning": [
+    {
+     "quote": "wonder aloud who'd be looking after the money",
+     "step": "The doubt concerns the person in charge."
+    },
+    {
+     "quote": "people remember last year's trip",
+     "step": "It is based on a past failure."
+    }
+   ]
+  },
+  {
+   "id": "l_expert_response_007",
+   "section": "listening",
+   "task_type": "listen_choose_response",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 45,
+   "audio": [
+    {
+     "speaker": "Speaker",
+     "voice": "female",
+     "text": "You know, I admire how relaxed you are about deadlines. I'd be climbing the walls if three people were still waiting for my figures."
+    }
+   ],
+   "options": [
+    "You'll all have them tonight. I should have told you sooner.",
+    "Thanks, I've worked hard at not letting stress get to me.",
+    "Don't panic, just ask the three of them for a few more days.",
+    "Three? I thought there were four of you working on that part."
+   ],
+   "answer_index": 0,
+   "skill": "pragmatic_response",
+   "explanation": "She is one of the people waiting, and the compliment is a reproach.",
+   "traps": [
+    null,
+    {
+     "trap": "literal_not_intent",
+     "why": "Accepts as a compliment what is a complaint."
+    },
+    {
+     "trap": "wrong_referent",
+     "why": "She is not the one who is late; she is one of those waiting."
+    },
+    {
+     "trap": "true_but_irrelevant",
+     "why": "Discusses the number of people and not the delay."
+    }
+   ],
+   "reasoning": [
+    {
+     "quote": "I admire how relaxed you are about deadlines",
+     "step": "The compliment is suspicious."
+    },
+    {
+     "quote": "if three people were still waiting for my figures",
+     "step": "She describes the listener's own situation."
+    }
+   ]
+  },
+  {
+   "id": "l_expert_response_008",
+   "section": "listening",
+   "task_type": "listen_choose_response",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 45,
+   "audio": [
+    {
+     "speaker": "Speaker",
+     "voice": "male",
+     "text": "We'd be delighted to have you on the team. I should mention that everyone here started on the night shift, and that nobody's ever regretted it."
+    }
+   ],
+   "options": [
+    "That's lovely to hear. And the hours are nine to five, right?",
+    "Please tell them that nobody has to change shifts for me.",
+    "It's rare to find a team that people are so happy with.",
+    "Nights are fine by me, as long as it isn't forever."
+   ],
+   "answer_index": 3,
+   "skill": "pragmatic_response",
+   "explanation": "He is announcing, gently, that the newcomer would start on nights.",
+   "traps": [
+    {
+     "trap": "literal_not_intent",
+     "why": "Hears only the welcome and assumes the day hours he has just ruled out."
+    },
+    {
+     "trap": "wrong_referent",
+     "why": "The night shift is meant for the newcomer, not for the others."
+    },
+    {
+     "trap": "true_but_irrelevant",
+     "why": "Comments on the mood of the team only."
+    },
+    null
+   ],
+   "reasoning": [
+    {
+     "quote": "everyone here started on the night shift",
+     "step": "The rule applies to the newcomer too."
+    }
+   ]
+  },
+  {
+   "id": "l_expert_response_009",
+   "section": "listening",
+   "task_type": "listen_choose_response",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 45,
+   "audio": [
+    {
+     "speaker": "Speaker",
+     "voice": "female",
+     "text": "Oh, don't get up. I've only got four boxes left, and the elevator's been out since noon."
+    }
+   ],
+   "options": [
+    "Okay, just shout if you need anything, I'll be right here.",
+    "Give me a second to find my shoes, and I'll take the top one.",
+    "Someone should report that, it's the third time this month.",
+    "Only four? Then you must be glad that you're nearly done."
+   ],
+   "answer_index": 1,
+   "skill": "pragmatic_response",
+   "explanation": "\"Don't get up\" is ironic: she wants help carrying the boxes.",
+   "traps": [
+    {
+     "trap": "literal_not_intent",
+     "why": "Obeys the words, which are a reproach."
+    },
+    null,
+    {
+     "trap": "true_but_irrelevant",
+     "why": "Talks about the elevator and offers no help."
+    },
+    {
+     "trap": "reversal",
+     "why": "Treats the boxes as good news, when she is complaining."
+    }
+   ],
+   "reasoning": [
+    {
+     "quote": "Oh, don't get up",
+     "step": "This sounds like a refusal of help."
+    },
+    {
+     "quote": "the elevator's been out since noon",
+     "step": "The detail shows that she needs it."
+    }
+   ]
+  },
+  {
+   "id": "l_expert_response_010",
+   "section": "listening",
+   "task_type": "listen_choose_response",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 45,
+   "audio": [
+    {
+     "speaker": "Speaker",
+     "voice": "male",
+     "text": "You're free to keep the survey at sixty questions. I sat down and answered it myself last night. Well, I answered the first twenty."
+    }
+   ],
+   "options": [
+    "Thanks for trying it. Is Friday all right for the other forty?",
+    "I've noticed that people answer surveys mostly in the evening.",
+    "I'll cut it down to something that people will finish.",
+    "Then I'll add a few more, if you got through it so quickly."
+   ],
+   "answer_index": 2,
+   "skill": "pragmatic_response",
+   "explanation": "He gave up after twenty questions: the survey is too long.",
+   "traps": [
+    {
+     "trap": "literal_not_intent",
+     "why": "Takes his stopping as a delay, not as a verdict on the length."
+    },
+    {
+     "trap": "true_but_irrelevant",
+     "why": "Picks up the time of day and ignores the length."
+    },
+    null,
+    {
+     "trap": "reversal",
+     "why": "He gave up; he did not finish quickly."
+    }
+   ],
+   "reasoning": [
+    {
+     "quote": "You're free to keep the survey at sixty questions",
+     "step": "This sounds like permission."
+    },
+    {
+     "quote": "Well, I answered the first twenty",
+     "step": "His own failure shows the problem."
+    }
+   ]
+  },
+  {
+   "id": "l_expert_response_011",
+   "section": "listening",
+   "task_type": "listen_choose_response",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 45,
+   "audio": [
+    {
+     "speaker": "Speaker",
+     "voice": "female",
+     "text": "It's been so good to catch up. Goodness, is that really the time? And I've got to be at the airport at five in the morning."
+    }
+   ],
+   "options": [
+    "It's ten past eleven, if the clock on that wall is right.",
+    "The airport's so much nicer since they opened the new terminal.",
+    "If you set off around four, you'll miss the afternoon traffic.",
+    "I'll let you get to bed. Send me a message when you land."
+   ],
+   "answer_index": 3,
+   "skill": "pragmatic_response",
+   "explanation": "She is politely asking her guest to leave.",
+   "traps": [
+    {
+     "trap": "literal_not_intent",
+     "why": "Answers a question that was only a signal."
+    },
+    {
+     "trap": "word_echo",
+     "why": "Follows the word \"airport\" and prolongs the visit."
+    },
+    {
+     "trap": "distorted_detail",
+     "why": "She has to be there at five in the morning."
+    },
+    null
+   ],
+   "reasoning": [
+    {
+     "quote": "Goodness, is that really the time",
+     "step": "This is a signal, not a question."
+    },
+    {
+     "quote": "I've got to be at the airport at five in the morning",
+     "step": "She needs to go to bed."
+    }
+   ]
+  },
+  {
+   "id": "l_expert_response_012",
+   "section": "listening",
+   "task_type": "listen_choose_response",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 45,
+   "audio": [
+    {
+     "speaker": "Speaker",
+     "voice": "male",
+     "text": "I did call that electrician you recommended. Lovely man. He told me about his boat for an hour, and we've had dinner by candlelight every evening since."
+    }
+   ],
+   "options": [
+    "Oh no. Let me give you the number of the one my parents use.",
+    "I knew you'd get along, he's such good company, isn't he?",
+    "That sounds romantic, we should do that more often ourselves.",
+    "I've never been on a boat, to be honest, I'd probably be sick."
+   ],
+   "answer_index": 0,
+   "skill": "pragmatic_response",
+   "explanation": "The candles mean that the lights still do not work: the recommendation was bad.",
+   "traps": [
+    null,
+    {
+     "trap": "literal_not_intent",
+     "why": "Hears a compliment to the man and not the failed repair."
+    },
+    {
+     "trap": "word_echo",
+     "why": "Takes the candles as a choice, when there is no light."
+    },
+    {
+     "trap": "true_but_irrelevant",
+     "why": "Follows the anecdote and forgets the electrician's job."
+    }
+   ],
+   "reasoning": [
+    {
+     "quote": "He told me about his boat for an hour",
+     "step": "He talked instead of working."
+    },
+    {
+     "quote": "we've had dinner by candlelight every evening since",
+     "step": "The power was never repaired."
+    }
+   ]
+  },
+  {
+   "id": "l_expert_response_013",
+   "section": "listening",
+   "task_type": "listen_choose_response",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 45,
+   "audio": [
+    {
+     "speaker": "Speaker",
+     "voice": "female",
+     "text": "I've ended up with two tickets for the alumni dinner on Thursday. And nobody to sit with but the dean, who'll want to talk about parking again."
+    }
+   ],
+   "options": [
+    "You could ask why the south lot's been closed since May.",
+    "I'd love to. What time should I meet you there?",
+    "Two tickets? I hope they didn't make you pay for both.",
+    "Then the dean's lucky to have someone to go with."
+   ],
+   "answer_index": 1,
+   "skill": "pragmatic_response",
+   "explanation": "The spare ticket is an indirect invitation.",
+   "traps": [
+    {
+     "trap": "literal_not_intent",
+     "why": "Prepares her for the conversation she hopes to avoid."
+    },
+    null,
+    {
+     "trap": "true_but_irrelevant",
+     "why": "Asks about the cost and misses the invitation."
+    },
+    {
+     "trap": "wrong_referent",
+     "why": "The spare ticket is not for the dean."
+    }
+   ],
+   "reasoning": [
+    {
+     "quote": "I've ended up with two tickets",
+     "step": "One of them is free."
+    },
+    {
+     "quote": "nobody to sit with but the dean",
+     "step": "She would like other company."
+    }
+   ]
+  },
+  {
+   "id": "l_expert_response_014",
+   "section": "listening",
+   "task_type": "listen_choose_response",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 45,
+   "audio": [
+    {
+     "speaker": "Speaker",
+     "voice": "male",
+     "text": "I'm sure you had your reasons for sending the report straight to the director. I only found out when she thanked me for it, in front of everyone."
+    }
+   ],
+   "options": [
+    "I'm glad it reached her in time. She must have found it useful.",
+    "She should have thanked the whole team, I agree, and not only you.",
+    "I should have come to you with it first. It won't happen again.",
+    "It still needed two more tables, so I'm relieved that she liked it."
+   ],
+   "answer_index": 2,
+   "skill": "pragmatic_response",
+   "explanation": "He is reproaching a colleague for going over his head.",
+   "traps": [
+    {
+     "trap": "literal_not_intent",
+     "why": "Hears good news in what was an embarrassment."
+    },
+    {
+     "trap": "distorted_detail",
+     "why": "He minds not having been told, not who received the thanks."
+    },
+    null,
+    {
+     "trap": "true_but_irrelevant",
+     "why": "Talks about the content of the report and not about the way it was sent."
+    }
+   ],
+   "reasoning": [
+    {
+     "quote": "sending the report straight to the director",
+     "step": "He was bypassed."
+    },
+    {
+     "quote": "I only found out when she thanked me for it, in front of everyone",
+     "step": "He was embarrassed in public."
+    }
+   ]
+  },
+  {
+   "id": "l_expert_response_015",
+   "section": "listening",
+   "task_type": "listen_choose_response",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 45,
+   "audio": [
+    {
+     "speaker": "Speaker",
+     "voice": "female",
+     "text": "If you want to take Professor Adeyemi's seminar, nobody's going to stop you. I'd only say that I took it with one other course, and I didn't see daylight until April."
+    }
+   ],
+   "options": [
+    "Good, so I can sign up without asking for anybody's approval.",
+    "I don't mind that. I work better when it's dark outside.",
+    "April would suit me, since my other deadlines all fall in March.",
+    "In that case I'd better drop one of my other four courses."
+   ],
+   "answer_index": 3,
+   "skill": "pragmatic_response",
+   "explanation": "She warns that the seminar takes up all of a student's time.",
+   "traps": [
+    {
+     "trap": "literal_not_intent",
+     "why": "Takes \"nobody's going to stop you\" as the message."
+    },
+    {
+     "trap": "word_echo",
+     "why": "Takes \"daylight\" literally; she means the amount of work."
+    },
+    {
+     "trap": "true_but_irrelevant",
+     "why": "Uses the month and ignores the warning."
+    },
+    null
+   ],
+   "reasoning": [
+    {
+     "quote": "I took it with one other course",
+     "step": "Her load was light."
+    },
+    {
+     "quote": "I didn't see daylight until April",
+     "step": "Even so, the work was overwhelming."
+    }
+   ]
+  },
+  {
+   "id": "l_expert_response_016",
+   "section": "listening",
+   "task_type": "listen_choose_response",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 45,
+   "audio": [
+    {
+     "speaker": "Speaker",
+     "voice": "male",
+     "text": "All right, we'll go with your design. Let's just agree now on who calls the client if the numbers don't add up a second time."
+    }
+   ],
+   "options": [
+    "I'll check every figure again, and if it comes to that, I'll call.",
+    "Great, I'm glad the design won you over. I'll start on it tonight.",
+    "If the client wants a second design, I could draw one by Monday.",
+    "I've always found that clients prefer a call to a long email."
+   ],
+   "answer_index": 0,
+   "skill": "pragmatic_response",
+   "explanation": "He agrees on condition that the designer takes responsibility for the figures.",
+   "traps": [
+    null,
+    {
+     "trap": "literal_not_intent",
+     "why": "Hears agreement and misses the doubt attached to it."
+    },
+    {
+     "trap": "distorted_detail",
+     "why": "\"A second time\" refers to an error in the numbers, not to another design."
+    },
+    {
+     "trap": "true_but_irrelevant",
+     "why": "Discusses how to contact clients, not who is responsible."
+    }
+   ],
+   "reasoning": [
+    {
+     "quote": "who calls the client if the numbers don't add up a second time",
+     "step": "He recalls an earlier mistake and asks who will answer for the next one."
+    }
+   ]
+  }
+ ]
+}

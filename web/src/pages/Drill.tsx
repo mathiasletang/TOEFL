@@ -133,7 +133,7 @@ export function Drill({ user, exerciseId, embedded }: { user: string; exerciseId
               : "Your answers are saved. You can resume this exercise from Today."
             : undefined
         }
-        onExit={() => navigate(origin === "focus" ? `/u/${user}/focus` : ex ? `/u/${user}/practice/${ex.task_type}` : `/u/${user}/practice`)}
+        onExit={() => navigate(origin === "focus" ? `/u/${user}/focus` : ex ? `/u/${user}/practice/${ex.task_type}${ex.expert ? "?space=expert" : ""}` : `/u/${user}/practice`)}
         right={right}
         progress={<Meter fraction={fraction} label="Answered" />}
       >
@@ -156,7 +156,7 @@ export function Drill({ user, exerciseId, embedded }: { user: string; exerciseId
       <div className="between">
         <div className="kicker line">
           <Icon />
-          {SECTION_LABEL[ex.section]} <span className="tag">{ex.difficulty}</span>
+          {SECTION_LABEL[ex.section]} <span className="tag">{ex.expert ? "Expert" : ex.difficulty}</span>
           {embedded && <span className="tag">{strict ? "timed" : "clock hidden"}</span>}
         </div>
         {embedded && clock}

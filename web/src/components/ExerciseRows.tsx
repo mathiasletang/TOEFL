@@ -15,6 +15,8 @@ export interface ExerciseRow {
   title: string;
   items: number;
   hard: boolean;
+  /** Part of the Expert space. */
+  expert: boolean;
   drill_seconds: number | null;
   attempts: number;
   best: number | null;
@@ -31,7 +33,7 @@ export function ExerciseRows({ list, href, detail, first = 18 }: { list: Exercis
         const Icon = SECTION_ICON[e.section] ?? IconLayers;
         const past = history(e);
         return (
-          <Link key={e.id} to={href(e)} className="row drill" style={{ "--i": Math.min(i % 24, 7) } as CSSProperties} title={`${e.id} · ${e.difficulty}${e.hard ? " · traps annotated" : ""}`}>
+          <Link key={e.id} to={href(e)} className="row drill" style={{ "--i": Math.min(i % 24, 7) } as CSSProperties} title={`${e.id} · ${e.difficulty}${e.hard || e.expert ? " · traps annotated" : ""}`}>
             <span className="glyph">
               <Icon size={19} />
             </span>
@@ -46,7 +48,7 @@ export function ExerciseRows({ list, href, detail, first = 18 }: { list: Exercis
                 )}
               </small>
             </span>
-            <span className="tag">{e.hard ? "Hard" : e.difficulty}</span>
+            <span className="tag">{e.expert ? "Expert" : e.hard ? "Hard" : e.difficulty}</span>
             <span className="drilltime" title={e.drill_seconds ? "Training time limit" : undefined}>
               {e.drill_seconds ? clock(e.drill_seconds) : "Oral"}
             </span>
