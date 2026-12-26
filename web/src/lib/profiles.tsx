@@ -1,4 +1,5 @@
 import { createContext, useContext, type ReactNode } from "react";
+import type { AiProvider } from "../../../shared/aiProviders";
 import type { VocabSelection } from "../../../shared/vocab";
 import { useApi } from "./useApi";
 
@@ -10,6 +11,8 @@ export interface Profile {
   vocab_new_per_day: number;
   /** Selection introduced first in the daily session; null = normal order. */
   vocab_focus: VocabSelection | null;
+  /** AI service that corrects this profile's answers; null = no key in .env. */
+  ai_provider: AiProvider | null;
   attempts: number;
   last_activity: string | null;
 }

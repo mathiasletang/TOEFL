@@ -116,7 +116,7 @@ describe("Progress figures", () => {
 describe("server data of the studio pages", () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "toefl-studio-"));
   const base = loadEnv();
-  const env: Env = { ...base, dataDir: tmp, llm: { ...base.llm, apiKey: "" }, stt: { ...base.stt, provider: "none" }, tts: { ...base.tts, provider: "none" } };
+  const env: Env = { ...base, dataDir: tmp, llm: { ...base.llm, apiKey: "", gemini: { ...base.llm.gemini, apiKey: "" } }, stt: { ...base.stt, provider: "none" }, tts: { ...base.tts, provider: "none" } };
   let app: FastifyInstance;
   let db: DB;
   beforeAll(async () => {

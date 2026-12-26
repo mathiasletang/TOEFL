@@ -2,6 +2,7 @@ import "dotenv/config";
 import path from "node:path";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
+import type { AiProvider } from "../shared/aiProviders";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -13,20 +14,31 @@ function str(name: string, def = ""): string {
 export interface Env {
   port: number;
   dataDir: string;
-  llm: { provider: "anthropic" | "none"; apiKey: string; model: string; effort: "low" | "medium" | "high"; timeoutMs: number; language: "en" | "fr" };
+  /** `provider` is the default service; `apiKey` and `model` are those of Claude. */
+  llm: {
+    provider: AiProvider | "none";
+    apiKey: string;
+    model: string;
+    gemini: { apiKey: string; model: string };
+    effort: "low" | "medium" | "high";
+    timeoutMs: number;
+    language: "en" | "fr";
+  };
   stt: { provider: "openai" | "none"; baseUrl: string; apiKey: string; model: string };
   tts: { provider: "openai" | "none"; baseUrl: string; apiKey: string; model: string; voices: string[] };
 }
 
 export function loadEnv(overrides: Partial<Env> = {}): Env {
+  const provider = str("LLM_PROVIDER", "anthropic");
   const effort = str("LLM_EFFORT", "medium");
   const env: Env = {
     port: Number(str("PORT", "8787")),
     dataDir: path.resolve(ROOT, str("DATA_DIR", "./data")),
     llm: {
-      provider: str("LLM_PROVIDER", "anthropic") === "none" ? "none" : "anthropic",
+      provider: provider === "none" || provider === "gemini" ? provider : "anthropic",
       apiKey: str("ANTHROPIC_API_KEY"),
       model: str("LLM_MODEL", "claude-opus-5-5"),
+      gemini: { apiKey: str("GEMINI_API_KEY"), model: str("GEMINI_MODEL", "gemini-3.8-flash") },
       effort: (["low", "medium", "high"].includes(effort) ? effort : "medium") as Env["llm"]["effort"],
       timeoutMs: Number(str("LLM_TIMEOUT_MS", "120000")),
       language: str("FEEDBACK_LANGUAGE", "en") === "fr" ? "fr" : "en",

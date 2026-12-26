@@ -1,3 +1,4 @@
+import type { AiProvider } from "../../../shared/aiProviders";
 import { useEffect, useRef, useState } from "react";
 import { api } from "../lib/api";
 import { useConfig } from "../lib/config";
@@ -32,7 +33,7 @@ export interface ReviewData {
     error_tags: string[];
   };
   exercise: Exercise;
-  evaluations: Array<{ id: string; item_key: string; status: string; rubric_score: number | null; confidence: number | null; result: Record<string, unknown> | null; error: string | null; model: string | null }>;
+  evaluations: Array<{ id: string; item_key: string; status: string; rubric_score: number | null; confidence: number | null; result: Record<string, unknown> | null; error: string | null; provider: string; model: string | null }>;
   recordings: Array<{ id: string; item_key: string; transcript: string | null; transcript_source: string | null; asr_confidence: number | null; stt_error: string | null; duration_ms: number | null }>;
   ctw?: CtwDerivation;
 }
@@ -468,11 +469,11 @@ function useAutoEvaluate(d: ReviewData, reload: (r: ReviewData) => void) {
   const [state, setState] = useState<"idle" | "running" | "done">("idle");
   const [message, setMessage] = useState<string | null>(null);
   const started = useRef(false);
-  const run = async () => {
+  const run = async (provider?: AiProvider) => {
     setState("running");
     setMessage(null);
     try {
-      const out = await api.post<{ status: string; message?: string; review: ReviewData }>(`/api/attempts/${d.attempt.id}/evaluate`);
+      const out = await api.post<{ status: string; message?: string; review: ReviewData }>(`/api/attempts/${d.attempt.id}/evaluate`, { provider });
       if (out.message) setMessage(out.message);
       reload(out.review);
     } catch (e) {
@@ -490,23 +491,33 @@ function useAutoEvaluate(d: ReviewData, reload: (r: ReviewData) => void) {
   return { cfg, state, message, run };
 }
 
-function AiStatus({ ae, hasOk }: { ae: ReturnType<typeof useAutoEvaluate>; hasOk: boolean }) {
+/** Latest evaluation of each AI service for one answer, newest first: two services can be compared on the same text. */
+function latestByProvider(evaluations: ReviewData["evaluations"], key: string): ReviewData["evaluations"] {
+  const seen = new Set<string>();
+  return [...evaluations].reverse().filter((e) => e.item_key === key && !seen.has(e.provider) && !!seen.add(e.provider));
+}
+
+function AiStatus({ ae, evaluations }: { ae: ReturnType<typeof useAutoEvaluate>; evaluations: ReviewData["evaluations"] }) {
   if (!ae.cfg) return null;
   if (!ae.cfg.providers.llm.configured)
     return (
       <Notice tone="warn">
-        AI evaluation is not configured, so no rubric score is shown. Add <code>ANTHROPIC_API_KEY</code> to <code>.env</code> and restart to enable it. Your response is saved and can be evaluated later from Progress → history.
+        AI evaluation is not configured, so no rubric score is shown. Add <code>GEMINI_API_KEY</code> or <code>ANTHROPIC_API_KEY</code> to <code>.env</code> and restart to enable it. Your response is saved and can be evaluated later from Progress → history.
       </Notice>
     );
+  const ok = new Set(evaluations.filter((e) => e.status === "ok").map((e) => e.provider));
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex flex-wrap items-center gap-3">
       {ae.state === "running" ? (
         <Spinner label="Evaluating with the TOEFL-aligned rubric estimator…" />
       ) : (
-        <button className="btn" onClick={ae.run}>
-          {hasOk ? "Re-evaluate" : "Evaluate with AI"}
-        </button>
+        ae.cfg.providers.llm.options.map((o) => (
+          <button key={o.id} className="btn" onClick={() => void ae.run(o.id)}>
+            {ok.has(o.id) ? "Re-evaluate" : "Evaluate"} with {o.label}
+          </button>
+        ))
       )}
+      {ok.size > 1 && <span className="text-xs text-dim">The most recent evaluation gives the score.</span>}
       {ae.message && <span className="text-xs text-text">{ae.message}</span>}
     </div>
   );
@@ -516,7 +527,6 @@ function WritingReview({ d, reload }: { d: ReviewData; reload: (r: ReviewData) =
   const ex = d.exercise as Extract<Exercise, { task_type: "write_an_email" | "academic_discussion" }>;
   const ae = useAutoEvaluate(d, reload);
   const text = ((d.attempt.response as { text?: string }) ?? {}).text ?? "";
-  const latest = [...d.evaluations].reverse().find((e) => e.item_key === "response");
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <div className="space-y-4">
@@ -536,8 +546,8 @@ function WritingReview({ d, reload }: { d: ReviewData; reload: (r: ReviewData) =
         </details>
       </div>
       <div className="space-y-4">
-        <AiStatus ae={ae} hasOk={!!latest && latest.status === "ok"} />
-        {latest && <EvaluationCard ev={latest} />}
+        <AiStatus ae={ae} evaluations={d.evaluations} />
+        {latestByProvider(d.evaluations, "response").map((ev) => <EvaluationCard key={ev.id} ev={ev} />)}
       </div>
     </div>
   );
@@ -551,12 +561,11 @@ function InterviewReview({ d, reload }: { d: ReviewData; reload: (r: ReviewData)
   const unscored = items.filter((i) => i.score == null && !recs.get(i.key)?.transcript).map((i) => i.key);
   return (
     <div className="space-y-4">
-      <AiStatus ae={ae} hasOk={d.evaluations.some((e) => e.status === "ok")} />
+      <AiStatus ae={ae} evaluations={d.evaluations} />
       <Notice>Interview feedback is based on the transcript and response duration. Pronunciation and prosody cannot be judged from text and are marked n/a.</Notice>
       {ex.questions.map((q) => {
         const key = `q${q.index}`;
         const rec = recs.get(key);
-        const ev = [...d.evaluations].reverse().find((e) => e.item_key === key);
         return (
           <div key={key} className="space-y-3">
             <div className="card space-y-2 p-4">
@@ -575,7 +584,7 @@ function InterviewReview({ d, reload }: { d: ReviewData; reload: (r: ReviewData)
                 <p className="text-xs text-dim">Not recorded.</p>
               )}
             </div>
-            {ev && <EvaluationCard ev={ev} title={`Question ${q.index}`} />}
+            {latestByProvider(d.evaluations, key).map((ev) => <EvaluationCard key={ev.id} ev={ev} title={`Question ${q.index}`} />)}
           </div>
         );
       })}

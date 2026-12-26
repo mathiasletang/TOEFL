@@ -251,7 +251,7 @@ Nothing below is required. Without it, every objective task works fully, and pro
 
 | Feature | Variables | Without it |
 |---|---|---|
-| **AI evaluation** of Email, Academic Discussion and Interview; feedback on the vocabulary production challenge | `ANTHROPIC_API_KEY`, `LLM_MODEL` (default `claude-opus-5-5`), `LLM_EFFORT`, `FEEDBACK_LANGUAGE=en\|fr` | A clear "not configured" notice. The model response is still shown. Interview items can be self-rated. |
+| **AI evaluation** of Email, Academic Discussion and Interview; feedback on the vocabulary production challenge | `GEMINI_API_KEY`, `GEMINI_MODEL` (default `gemini-3.8-flash`) and/or `ANTHROPIC_API_KEY`, `LLM_MODEL` (default `claude-opus-5-5`); `LLM_PROVIDER`, `LLM_EFFORT`, `FEEDBACK_LANGUAGE=en\|fr` | A clear "not configured" notice. The model response is still shown. Interview items can be self-rated. |
 | **Speech-to-text** (Listen and Repeat scoring, Interview transcripts) | `STT_PROVIDER=openai`, `STT_BASE_URL`, `STT_API_KEY`, `STT_MODEL` | Chrome's built-in speech recognition is used, labelled "approximate". If it is unavailable, items can be self-rated against the ETS descriptors. |
 | **Text-to-speech** (listening stimuli, sentences, interview questions) | `TTS_PROVIDER=openai`, `TTS_BASE_URL`, `TTS_API_KEY`, `TTS_MODEL`, `TTS_VOICES` | The browser's speech synthesis is used, labelled as a fallback that does not reproduce ETS audio. |
 
@@ -259,7 +259,9 @@ The STT and TTS variables target any **OpenAI-compatible** endpoint (`/v1/audio/
 
 **Recorded audio:** place files at `content/audio/<exerciseId>/<key>.mp3` (keys: `seg0…` for listening scripts, `item1…item7` for Listen and Repeat, `q1…q4` for Interview). If every key of an exercise has a file, the recordings are used instead of TTS.
 
-AI evaluation calls the Anthropic Messages API with structured JSON output. Every answer is validated against a Zod schema, and invalid output, timeouts and provider errors are stored as failures without a score. Server-side refusal fallbacks (`fallbacks: "default"`) are enabled. Each evaluated response costs one API call; an interview costs four, one per question.
+**Claude or Gemini.** One key is enough. With both keys, each profile chooses its service in Settings, and the review page can run the second one on the same answer to compare them; the most recent evaluation gives the score. `LLM_PROVIDER` (`anthropic`, `gemini` or `none`) sets the default. Create a Gemini key at <https://aistudio.google.com/apikey>. Google reserves it for people aged 18 or older, and its free tier has usage limits.
+
+AI evaluation calls the Anthropic Messages API or the Gemini `generateContent` API with structured JSON output. Every answer is validated against a Zod schema, and invalid output, timeouts and provider errors are stored as failures without a score. For Claude, server-side refusal fallbacks (`fallbacks: "default"`) are enabled. For Gemini, a short usage limit is retried twice. Each evaluated response costs one API call; an interview costs four, one per question.
 
 ---
 

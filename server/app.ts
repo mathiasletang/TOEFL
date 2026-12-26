@@ -44,7 +44,9 @@ import {
   routerConfig,
   InsufficientContentError,
 } from "./simulation";
-import { evaluateAttempt, type LlmCaller } from "./ai/evaluate";
+import { evaluateAttempt } from "./ai/evaluate";
+import { activeProvider, configuredProviders, providerModel, type LlmCaller } from "./ai/providers";
+import { AI_PROVIDERS, AI_PROVIDER_LABEL } from "../shared/aiProviders";
 import { transcribe, sttAvailable, ttsAvailable, ttsFile, recordedAsset, audioDir, pickVoice } from "./speech";
 import { CONFIG } from "../shared/config";
 import { TASK_TYPES, TASK_LABEL, TASK_SECTION, itemCount, isExpert, isHard, trapsOf, type TaskType } from "../shared/schema";
@@ -67,7 +69,7 @@ class HttpError extends Error {
   }
 }
 
-function user(db: DB, id: string) {
+function user(db: DB, env: Env, id: string) {
   if (!UserId.safeParse(id).success) throw new HttpError(404, "Unknown user");
   const row = db.prepare("SELECT id, display_name, target_band, exam_date, created_at FROM users WHERE id = ?").get(id) as {
     id: string;
@@ -75,7 +77,7 @@ function user(db: DB, id: string) {
     target_band: number;
     exam_date: string | null;
   };
-  return { ...row, vocab_new_per_day: newPerDay(db, id), vocab_focus: vocabFocus(db, id) };
+  return { ...row, vocab_new_per_day: newPerDay(db, id), vocab_focus: vocabFocus(db, id), ai_provider: activeProvider(db, env, id) };
 }
 
 function parse<T>(schema: z.ZodType<T>, data: unknown): T {
@@ -137,7 +139,11 @@ export async function buildApp(opts: AppOptions = {}): Promise<{ app: FastifyIns
 
   app.get("/api/config", async () => ({
     providers: {
-      llm: { configured: env.llm.provider === "anthropic" && !!env.llm.apiKey, provider: env.llm.provider, model: env.llm.model, language: env.llm.language },
+      llm: {
+        configured: configuredProviders(env).length > 0,
+        options: configuredProviders(env).map((id) => ({ id, label: AI_PROVIDER_LABEL[id], model: providerModel(env, id) })),
+        language: env.llm.language,
+      },
       stt: { configured: sttAvailable(env), provider: env.stt.provider, model: env.stt.model },
       tts: { configured: ttsAvailable(env), provider: env.tts.provider, model: env.tts.model },
     },
@@ -157,28 +163,29 @@ export async function buildApp(opts: AppOptions = {}): Promise<{ app: FastifyIns
   // ------------------------------------------------------------- users
   app.get("/api/users", async () =>
     USERS.map((u) => {
-      const row = user(db, u.id);
+      const row = user(db, env, u.id);
       const c = db.prepare("SELECT COUNT(*) n, MAX(submitted_at) last FROM attempts WHERE user_id = ?").get(u.id) as { n: number; last: string | null };
       return { ...row, attempts: c.n, last_activity: c.last };
     }),
   );
 
   app.patch<{ Params: { id: string } }>("/api/users/:id", async (req) => {
-    user(db, req.params.id);
+    user(db, env, req.params.id);
     const body = parse(
-      z.object({ target_band: z.number().refine((v) => CONFIG.internal.target_options.includes(v), "unsupported target").optional(), exam_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional(), vocab_new_per_day: z.number().int().min(0).max(100).optional(), vocab_focus: z.enum(VOCAB_SELECTION_IDS).nullable().optional() }),
+      z.object({ target_band: z.number().refine((v) => CONFIG.internal.target_options.includes(v), "unsupported target").optional(), exam_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional(), vocab_new_per_day: z.number().int().min(0).max(100).optional(), vocab_focus: z.enum(VOCAB_SELECTION_IDS).nullable().optional(), ai_provider: z.enum(AI_PROVIDERS).optional() }),
       req.body,
     );
     if (body.target_band != null) db.prepare("UPDATE users SET target_band = ? WHERE id = ?").run(body.target_band, req.params.id);
     if (body.exam_date !== undefined) db.prepare("UPDATE users SET exam_date = ? WHERE id = ?").run(body.exam_date, req.params.id);
     if (body.vocab_focus !== undefined) db.prepare("UPDATE users SET vocab_focus = ? WHERE id = ?").run(body.vocab_focus, req.params.id);
+    if (body.ai_provider) db.prepare("UPDATE users SET ai_provider = ? WHERE id = ?").run(body.ai_provider, req.params.id);
     if (body.vocab_new_per_day != null) db.prepare("UPDATE users SET vocab_new_per_day = ? WHERE id = ?").run(body.vocab_new_per_day, req.params.id);
     snapshot(db, req.params.id, "settings");
-    return user(db, req.params.id);
+    return user(db, env, req.params.id);
   });
 
   app.get<{ Params: { id: string } }>("/api/users/:id/dashboard", async (req) => {
-    const u = user(db, req.params.id);
+    const u = user(db, env, req.params.id);
     const projection = computeProjection(db, u.id);
     const metrics = taskMetrics(db, u.id);
     const recs = recommendations(db, u.id);
@@ -212,11 +219,11 @@ export async function buildApp(opts: AppOptions = {}): Promise<{ app: FastifyIns
   // ------------------------------------------------------------- daily plan
   const PlanDate = z.string().refine(isIsoDate, "date must be YYYY-MM-DD");
   app.get<{ Params: { id: string }; Querystring: { date?: string } }>("/api/users/:id/plan", async (req) => {
-    user(db, req.params.id);
+    user(db, env, req.params.id);
     return dailyPlan(db, req.params.id, req.query.date ? parse(PlanDate, req.query.date) : localDate());
   });
   app.get<{ Params: { id: string }; Querystring: { date?: string } }>("/api/users/:id/shadowing", async (req) => {
-    user(db, req.params.id);
+    user(db, env, req.params.id);
     const session = shadowingSession(db, req.params.id, req.query.date ? parse(PlanDate, req.query.date) : localDate());
     const tts = ttsAvailable(env);
     return { ...session, audio: tts ? "tts" : "browser", segments: session.segments.map((s) => ({ ...s, url: tts ? `/api/shadowing/audio/${encodeURIComponent(s.id)}` : null })) };
@@ -229,7 +236,7 @@ export async function buildApp(opts: AppOptions = {}): Promise<{ app: FastifyIns
     return sendFile(reply, f.path, f.mime);
   });
   app.put<{ Params: { id: string } }>("/api/users/:id/plan/checks", async (req) => {
-    user(db, req.params.id);
+    user(db, env, req.params.id);
     const body = parse(z.object({ date: PlanDate, block: z.enum(PLAN_BLOCKS), done: z.boolean() }), req.body);
     setPlanCheck(db, req.params.id, body.date, body.block, body.done);
     return dailyPlan(db, req.params.id, body.date);
@@ -245,11 +252,11 @@ export async function buildApp(opts: AppOptions = {}): Promise<{ app: FastifyIns
       Parameters<typeof officialView>[0]
     >).map(officialView);
   app.get<{ Params: { id: string } }>("/api/users/:id/official-scores", async (req) => {
-    const u = user(db, req.params.id);
+    const u = user(db, env, req.params.id);
     return { scores: listOfficial(u.id), note: "Scores you entered from an official ETS score report. The overall band is the mean of the four sections rounded to the nearest half band." };
   });
   app.post<{ Params: { id: string } }>("/api/users/:id/official-scores", async (req) => {
-    const u = user(db, req.params.id);
+    const u = user(db, env, req.params.id);
     const Band = z.number().refine(isValidBand, "each section band is between 1 and 6, in half-band steps");
     const body = parse(
       z.object({
@@ -275,14 +282,14 @@ export async function buildApp(opts: AppOptions = {}): Promise<{ app: FastifyIns
     return { scores: listOfficial(u.id) };
   });
   app.delete<{ Params: { id: string; scoreId: string } }>("/api/users/:id/official-scores/:scoreId", async (req) => {
-    const u = user(db, req.params.id);
+    const u = user(db, env, req.params.id);
     const r = db.prepare("DELETE FROM official_scores WHERE id = ? AND user_id = ?").run(req.params.scoreId, u.id);
     if (!r.changes) throw new HttpError(404, "Unknown official score");
     return { scores: listOfficial(u.id) };
   });
 
   app.get<{ Params: { id: string } }>("/api/users/:id/progress", async (req) => {
-    const u = user(db, req.params.id);
+    const u = user(db, env, req.params.id);
     const attempts = db
       .prepare("SELECT id, exercise_id, task_type, section, mode, simulation_id, submitted_at, elapsed_ms, raw_score, max_score, accuracy, pending, timed_out, timing_violation, error_tags_json FROM attempts WHERE user_id = ? ORDER BY submitted_at DESC LIMIT 100")
       .all(u.id)
@@ -311,7 +318,7 @@ export async function buildApp(opts: AppOptions = {}): Promise<{ app: FastifyIns
     if (t && !(TASK_TYPES as readonly string[]).includes(t)) throw new HttpError(400, "Unknown task type");
     const stats = new Map<string, { n: number; best: number | null; last: string }>();
     if (req.query.userId) {
-      user(db, req.query.userId);
+      user(db, env, req.query.userId);
       for (const r of db.prepare("SELECT exercise_id, COUNT(*) n, MAX(accuracy) best, MAX(submitted_at) last FROM attempts WHERE user_id = ? GROUP BY exercise_id").all(req.query.userId) as Array<{ exercise_id: string; n: number; best: number | null; last: string }>)
         stats.set(r.exercise_id, r);
     }
@@ -345,14 +352,14 @@ export async function buildApp(opts: AppOptions = {}): Promise<{ app: FastifyIns
   });
 
   app.get<{ Params: { id: string }; Querystring: { taskType: string; focus?: string; exclude?: string; hard?: string; expert?: string } }>("/api/users/:id/next", async (req) => {
-    user(db, req.params.id);
+    user(db, env, req.params.id);
     if (!(TASK_TYPES as readonly string[]).includes(req.query.taskType)) throw new HttpError(400, "Unknown task type");
     const ex = pickExercise(db, req.params.id, req.query.taskType as TaskType, req.query.focus ?? null, (req.query.exclude ?? "").split(",").filter(Boolean), { hardOnly: req.query.hard === "1", expert: req.query.expert === "1" });
     return { exercise_id: ex?.id ?? null };
   });
 
   app.get<{ Params: { id: string } }>("/api/users/:id/focus", async (req) => {
-    user(db, req.params.id);
+    user(db, env, req.params.id);
     return focusNext(db, req.params.id) ?? { exercise_id: null, reason: "No exercises available." };
   });
 
@@ -362,7 +369,7 @@ export async function buildApp(opts: AppOptions = {}): Promise<{ app: FastifyIns
     return createDrill(db, body.userId, body.exerciseId, body.mode, body.origin ?? null);
   });
   app.get<{ Params: { id: string } }>("/api/users/:id/active-session", async (req) => {
-    user(db, req.params.id);
+    user(db, env, req.params.id);
     return { active: activeDrill(db, req.params.id) };
   });
   app.get<{ Params: { id: string } }>("/api/sessions/:id", async (req) => {
@@ -413,7 +420,8 @@ export async function buildApp(opts: AppOptions = {}): Promise<{ app: FastifyIns
   app.post<{ Params: { id: string } }>("/api/attempts/:id/evaluate", async (req) => {
     const a = getAttempt(db, req.params.id);
     if (!a) throw new HttpError(404, "Unknown attempt");
-    const out = await evaluateAttempt(db, env, a.id, opts.llmCaller);
+    const { provider } = parse(z.object({ provider: z.enum(AI_PROVIDERS).optional() }), req.body ?? {});
+    const out = await evaluateAttempt(db, env, a.id, { caller: opts.llmCaller, provider });
     if (a.simulation_id) refreshResults(db, a.simulation_id);
     return { ...out, review: reviewPayload(db, out.attempt) };
   });
@@ -429,7 +437,7 @@ export async function buildApp(opts: AppOptions = {}): Promise<{ app: FastifyIns
   // ------------------------------------------------------------- recordings
   app.post<{ Querystring: { userId: string; exerciseId: string; itemKey: string; sessionId?: string; durationMs?: string } }>("/api/recordings", async (req) => {
     const q = req.query;
-    user(db, q.userId);
+    user(db, env, q.userId);
     if (!getExercise(db, q.exerciseId)) throw new HttpError(404, "Unknown exercise");
     const buf = req.body as Buffer;
     if (!Buffer.isBuffer(buf) || buf.length === 0) throw new HttpError(400, "Empty audio body");
@@ -532,7 +540,7 @@ export async function buildApp(opts: AppOptions = {}): Promise<{ app: FastifyIns
   });
 
   app.get<{ Params: { id: string } }>("/api/users/:id/simulations", async (req) => {
-    user(db, req.params.id);
+    user(db, env, req.params.id);
     return db.prepare("SELECT id, scope, length, status, started_at, completed_at FROM simulations WHERE user_id = ? ORDER BY started_at DESC LIMIT 50").all(req.params.id);
   });
 
@@ -573,7 +581,7 @@ export async function buildApp(opts: AppOptions = {}): Promise<{ app: FastifyIns
     db,
     env,
     llmCaller: opts.llmCaller,
-    requireUser: (id) => user(db, id),
+    requireUser: (id) => user(db, env, id),
     exerciseTitle: (id) => {
       const ex = getExercise(db, id);
       return ex ? exerciseTitle(ex) : null;

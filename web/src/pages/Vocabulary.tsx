@@ -961,7 +961,7 @@ function Challenge({ user }: { user: string }) {
             </div>
           ) : (
             <div className="space-y-2">
-              {result.feedback_error ? <Notice tone="warn">AI feedback failed ({result.feedback_error}). Nothing was invented. Rate yourself instead.</Notice> : !result.ai_configured ? <p className="text-xs text-dim">AI feedback is not configured (ANTHROPIC_API_KEY). Self-evaluation:</p> : null}
+              {result.feedback_error ? <Notice tone="warn">AI feedback failed ({result.feedback_error}). Nothing was invented. Rate yourself instead.</Notice> : !result.ai_configured ? <p className="text-xs text-dim">AI feedback is not configured (GEMINI_API_KEY or ANTHROPIC_API_KEY). Self-evaluation:</p> : null}
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-muted">How naturally did you use the words?</span>
                 {[1, 2, 3, 4, 5].map((n) => (

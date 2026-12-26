@@ -5,7 +5,8 @@ import type { DB } from "./db";
 import { json } from "./db";
 import type { Env } from "./env";
 import { getExercise } from "./content";
-import { anthropicCaller, apiSchema, ProviderUnavailable, type LlmCaller } from "./ai/evaluate";
+import { apiSchema } from "./ai/evaluate";
+import { activeProvider, configuredProviders, providerCaller, ProviderUnavailable, type LlmCaller } from "./ai/providers";
 import { pickVoice, sttAvailable, transcribe, ttsAvailable, ttsFile } from "./speech";
 import { CONFIG } from "../shared/config";
 import { TASK_LABEL } from "../shared/schema";
@@ -69,7 +70,7 @@ export function registerVocabRoutes(app: FastifyInstance, ctx: VocabRouteContext
     if (!r.success) throw Object.assign(new VocabError(400, "Invalid request"), { details: r.error.issues });
     return r.data;
   };
-  const llmConfigured = () => !!ctx.llmCaller || (env.llm.provider === "anthropic" && !!env.llm.apiKey);
+  const llmConfigured = () => !!ctx.llmCaller || configuredProviders(env).length > 0;
 
   const challengeView = (c: ChallengeRow) => ({
     id: c.id,
@@ -223,7 +224,7 @@ export function registerVocabRoutes(app: FastifyInstance, ctx: VocabRouteContext
       let caller: LlmCaller | null = ctx.llmCaller ?? null;
       if (!caller) {
         try {
-          caller = anthropicCaller(env);
+          caller = providerCaller(env, activeProvider(db, env, req.params.id));
         } catch (e) {
           if (!(e instanceof ProviderUnavailable)) throw e;
         }

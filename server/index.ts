@@ -1,3 +1,5 @@
+import { AI_PROVIDER_LABEL } from "../shared/aiProviders";
+import { configuredProviders, providerModel } from "./ai/providers";
 import { buildApp } from "./app";
 
 const { app, env, content, vocab } = await buildApp({ logger: false });
@@ -21,4 +23,4 @@ try {
   throw e;
 }
 console.log(`TOEFL trainer API on http://127.0.0.1:${env.port}  (${content.exercises.length} exercises, ${vocab.entries.length} vocabulary entries loaded)`);
-console.log(`AI evaluation: ${env.llm.provider === "anthropic" && env.llm.apiKey ? env.llm.model : "not configured"} · STT: ${env.stt.provider} · TTS: ${env.tts.provider}`);
+console.log(`AI evaluation: ${configuredProviders(env).map((p) => `${AI_PROVIDER_LABEL[p]} (${providerModel(env, p)})`).join(", ") || "not configured"} · STT: ${env.stt.provider} · TTS: ${env.tts.provider}`);
