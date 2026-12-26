@@ -11,8 +11,9 @@ import { filterBank, inDeck, NO_FILTER, shuffle, type BankFilter, type BankRow }
 import { Flashcards } from "../components/Flashcards";
 import { Empty, Gauge, More, SearchBox, Tabs } from "../components/studio";
 import { DeckButton, Sound } from "../components/words";
+import { VocabSelections } from "../components/VocabSelections";
 import { useConfig } from "../lib/config";
-import type { VocabEntry } from "../../../shared/vocab";
+import type { VocabEntry, VocabSelection } from "../../../shared/vocab";
 import type { Format } from "../../../shared/vocabSrs";
 import { IconArrowLeft, IconBookmark, IconCheck, IconCircleCheck, IconClock, IconDot, IconSpeaker, IconX } from "../components/icons";
 
@@ -30,6 +31,7 @@ interface Summary {
 interface Meta {
   tiers: Record<string, { label: string; note: string }>;
   categories: Record<string, string>;
+  selections: Record<VocabSelection, { label: string; note: string }>;
   formats: Record<string, string>;
   mature_interval_days: number;
   production_share_min: number;
@@ -209,7 +211,8 @@ export function VocabBank({ user }: { user: string }) {
 
   const update = (id: string, patch: Partial<BankRow>) => setData((d) => d && { ...d, entries: d.entries.map((e) => (e.id === id ? { ...e, ...patch } : e)) });
   // The pack keeps its order while words are sorted from the cards.
-  const launch = () => setOpen({ ids: shuffle(list).map((r) => r.id), at: 0 });
+  const study = (words: BankRow[]) => setOpen({ ids: shuffle(words).map((r) => r.id), at: 0 });
+  const launch = () => study(list);
 
   return (
     <>
@@ -249,6 +252,8 @@ export function VocabBank({ user }: { user: string }) {
         </section>
       </div>
 
+      {meta && data && <VocabSelections user={user} rows={rows} selections={meta.selections} active={f.selection} study={study} show={(selection) => reset({ selection })} />}
+
       <div className="sectionhead between libtitle">
         <div className="line">
           <h2>Word bank</h2>
@@ -263,6 +268,14 @@ export function VocabBank({ user }: { user: string }) {
           {topics.map(([k, label]) => (
             <option key={k} value={k}>
               {label}
+            </option>
+          ))}
+        </select>
+        <select className="field" aria-label="Selection" value={f.selection} onChange={(e) => change({ selection: e.target.value as BankFilter["selection"] })}>
+          <option value="">All selections</option>
+          {Object.entries(meta?.selections ?? {}).map(([k, s]) => (
+            <option key={k} value={k}>
+              {s.label}
             </option>
           ))}
         </select>

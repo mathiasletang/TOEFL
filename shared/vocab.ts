@@ -65,6 +65,14 @@ export const VOCAB_CATEGORY_LABEL: Record<VocabCategory, string> = {
   spelling_traps: "Spelling traps",
 };
 
+/** Selections of the bank a user can study on their own. The id is also the tag of the entries. */
+export const VOCAB_SELECTION_IDS = ["opaque_fr", "ctw_likely"] as const;
+export type VocabSelection = (typeof VOCAB_SELECTION_IDS)[number];
+export const VOCAB_SELECTIONS: Record<VocabSelection, { label: string; note: string }> = {
+  opaque_fr: { label: "Nothing like French", note: "Reading words with no French lookalike, hard to guess even from the sentence: barracks, sewer, dearth, thwart." },
+  ctw_likely: { label: "Fill in the words", note: "Common words that are likely gaps in Complete the Words, with the spelling to watch: strength, throughout, whether." },
+};
+
 /** Communicative functions of the functional-language pack. */
 export const VOCAB_FUNCTIONS = [
   "cause_consequence",
@@ -430,6 +438,7 @@ export function validateVocab(raw: Array<{ data: unknown; file?: string; categor
       }
       if (!e.usage_note) err("batch entries need a usage_note");
     }
+    if (e.tags.includes("opaque_fr") && isTransparent(e, opts.transparencyThreshold ?? 1.1)) err("opaque_fr entries must not look like their French translation");
     if (e.category === "false_friends_fr" && !e.false_friend_fr) err("false_friends_fr entries need `false_friend_fr`");
     if (e.category === "spelling_traps" && !e.spelling_trap) err("spelling_traps entries need `spelling_trap`");
 

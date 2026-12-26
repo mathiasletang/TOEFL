@@ -75,10 +75,10 @@ afterAll(async () => {
 describe("vocabulary bank routes", () => {
   it("lists the bank with filters, search and per-user status", async () => {
     const all = (await get(`/api/users/${A}/vocab/entries`)).json();
-    expect(all.total).toBe(2029);
+    expect(all.total).toBe(2731);
     const cognates = (await get(`/api/users/${A}/vocab/entries?transparent=1`)).json();
     const others = (await get(`/api/users/${A}/vocab/entries?transparent=0`)).json();
-    expect(cognates.total + others.total).toBe(2029);
+    expect(cognates.total + others.total).toBe(2731);
     expect(cognates.entries.every((e: { transparent: boolean; transparent_fr: number }) => e.transparent && e.transparent_fr >= CONFIG.internal.vocabulary.transparency.threshold)).toBe(true);
     expect(others.entries.some((e: { transparent: boolean }) => e.transparent)).toBe(false);
     const core = (await get(`/api/users/${A}/vocab/entries?tier=core`)).json();
@@ -163,6 +163,21 @@ describe("daily session", () => {
     expect(order5.slice(0, nCore).every((e) => e.tier === "core")).toBe(true);
     expect(order5.slice(nCore).map((e) => e.cefr).join("").replace(/(B2)+/, "B").replace(/(C1)+/, "1").replace(/(C2)+/, "2")).toBe("B12");
     expect(order5.some((e) => CONFIG.internal.vocabulary.discipline_categories.includes(e.category))).toBe(true);
+  });
+
+  it("introduces the selection the user put first, then goes back to the normal order", async () => {
+    const patch = (vocab_focus: unknown) => app.inject({ method: "PATCH", url: `/api/users/${B}`, payload: { vocab_focus } });
+    // Other cards already waiting in the deck would come first.
+    db.prepare("DELETE FROM vocab_cards WHERE user_id = ? AND review_count = 0").run(B);
+    const normal = (await next(B)).card!.entry_id!;
+    db.prepare("DELETE FROM vocab_cards WHERE user_id = ? AND review_count = 0").run(B);
+    expect((await patch("opaque_fr")).json().vocab_focus).toBe("opaque_fr");
+    const n = await next(B);
+    expect(bankFor(db).byId.get(n.card!.entry_id!)!.tags).toContain("opaque_fr");
+    db.prepare("DELETE FROM vocab_cards WHERE user_id = ? AND review_count = 0").run(B);
+    expect((await patch("nope")).statusCode).toBe(400);
+    expect((await patch(null)).json().vocab_focus).toBeNull();
+    expect((await next(B)).card!.entry_id).toBe(normal);
   });
 
   it("never sends the answer key, checks answers on the server and schedules the card", async () => {
@@ -251,8 +266,8 @@ describe("daily session", () => {
     const s = (await get(`/api/users/${A}/vocab/stats`)).json();
     expect(s.by_tier.core.total).toBe(500);
     expect(s.by_tier.core.learning + s.by_tier.core.mature).toBe(3);
-    expect(s.by_status.total).toBe(2029);
-    expect(s.by_status.new).toBe(2026);
+    expect(s.by_status.total).toBe(2731);
+    expect(s.by_status.new).toBe(2728);
     expect(s.by_status.known).toBe(0);
     expect(s.window_days).toBe(30);
     expect(s.retention.reviews).toBeGreaterThan(10);

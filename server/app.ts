@@ -8,13 +8,13 @@ import { openDb, USERS, json, nowIso, type DB } from "./db";
 import { loadEnv, ROOT, type Env } from "./env";
 import { syncContent, readContent, getExercise, listExercises, type LoadedContent } from "./content";
 import { syncVocab, readVocab, type LoadedVocab } from "./vocab";
-import { countVocab } from "../shared/vocab";
+import { countVocab, VOCAB_SELECTION_IDS } from "../shared/vocab";
 import { isValidBand, overallBand } from "../shared/bands";
 import { API_VERSION } from "../shared/apiVersion";
 import { registerVocabRoutes } from "./vocabRoutes";
 import { dailyPlan, setPlanCheck, shadowingSession, shadowPool } from "./plan";
 import { PLAN_BLOCKS, isIsoDate, localDate } from "../shared/plan";
-import { deckSummary, newPerDay } from "./vocabDeck";
+import { deckSummary, newPerDay, vocabFocus } from "./vocabDeck";
 import { getAttempt, rescoreAttempt, reviewPayload } from "./attempts";
 import {
   computeProjection,
@@ -75,7 +75,7 @@ function user(db: DB, id: string) {
     target_band: number;
     exam_date: string | null;
   };
-  return { ...row, vocab_new_per_day: newPerDay(db, id) };
+  return { ...row, vocab_new_per_day: newPerDay(db, id), vocab_focus: vocabFocus(db, id) };
 }
 
 function parse<T>(schema: z.ZodType<T>, data: unknown): T {
@@ -166,11 +166,12 @@ export async function buildApp(opts: AppOptions = {}): Promise<{ app: FastifyIns
   app.patch<{ Params: { id: string } }>("/api/users/:id", async (req) => {
     user(db, req.params.id);
     const body = parse(
-      z.object({ target_band: z.number().refine((v) => CONFIG.internal.target_options.includes(v), "unsupported target").optional(), exam_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional(), vocab_new_per_day: z.number().int().min(0).max(100).optional() }),
+      z.object({ target_band: z.number().refine((v) => CONFIG.internal.target_options.includes(v), "unsupported target").optional(), exam_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional(), vocab_new_per_day: z.number().int().min(0).max(100).optional(), vocab_focus: z.enum(VOCAB_SELECTION_IDS).nullable().optional() }),
       req.body,
     );
     if (body.target_band != null) db.prepare("UPDATE users SET target_band = ? WHERE id = ?").run(body.target_band, req.params.id);
     if (body.exam_date !== undefined) db.prepare("UPDATE users SET exam_date = ? WHERE id = ?").run(body.exam_date, req.params.id);
+    if (body.vocab_focus !== undefined) db.prepare("UPDATE users SET vocab_focus = ? WHERE id = ?").run(body.vocab_focus, req.params.id);
     if (body.vocab_new_per_day != null) db.prepare("UPDATE users SET vocab_new_per_day = ? WHERE id = ?").run(body.vocab_new_per_day, req.params.id);
     snapshot(db, req.params.id, "settings");
     return user(db, req.params.id);

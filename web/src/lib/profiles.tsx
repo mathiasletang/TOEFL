@@ -1,4 +1,5 @@
 import { createContext, useContext, type ReactNode } from "react";
+import type { VocabSelection } from "../../../shared/vocab";
 import { useApi } from "./useApi";
 
 export interface Profile {
@@ -7,6 +8,8 @@ export interface Profile {
   target_band: number;
   exam_date: string | null;
   vocab_new_per_day: number;
+  /** Selection introduced first in the daily session; null = normal order. */
+  vocab_focus: VocabSelection | null;
   attempts: number;
   last_activity: string | null;
 }

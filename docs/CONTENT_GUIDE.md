@@ -240,6 +240,8 @@ All entries are original. Do not copy dictionary definitions or import external 
 
 **Productive batches.** Each batch is declared in `internal.vocabulary.productive.batches` with its allowed tiers and its sub-themes. `c2_productive_1` is Mastery / C2, with one of `argument_verbs`, `hedging_stance`, `concession_contrast`, `emphasis`, `precise_collocations`, `spoken_markers`. `c2_productive_2` is Extended or Mastery, with one of `reporting_verbs`, `evaluative_adjectives`, `cause_effect`, `trends_quantity`, `phrasal_verbs`, `campus_idioms`, `email_register`, `speech_connectors`. An entry belongs to one batch only, carries exactly one sub-theme tag of that batch, and needs the three fields above. Write formulas in full in the examples ("I would", not "I'd"): contractions are not expanded when the validator looks for the entry.
 
+**Selections.** Two tags make a selection that can be studied on its own (`VOCAB_SELECTIONS` in `shared/vocab.ts`): `opaque_fr` for words with no French lookalike (the validator rejects a transparent one) and `ctw_likely` for words likely to be gaps in Complete the Words. Give a `ctw_likely` entry a `spelling_trap` when a French speaker is likely to misspell it.
+
 - All four examples must differ: the interview and discussion examples must not repeat the academic or spoken one. A test checks the word overlap.
 - Write expressions in full in the examples ("it is fair to say that", not "it's fair to say that"). The matcher does not expand contractions.
 
@@ -253,7 +255,7 @@ Both examples must contain the headword, one of its inflections, or a form decla
 | `extended` | Extended (C1) | C1, and B2 for common discipline words | Vocabulary by discipline and function |
 | `mastery` | Mastery (C2) | C2 | Nuance, precision and formal register |
 
-Internal targets (in `config/toefl-2026.json` → `internal.vocabulary`): 500 core, 926 extended, 603 mastery; about 21 % B2, 49 % C1, 30 % C2. The validator warns when the CEFR shares drift by more than 5 points.
+Internal targets (in `config/toefl-2026.json` → `internal.vocabulary`): 500 core, 1,387 extended, 844 mastery; about 28 % B2, 41 % C1, 31 % C2. The validator warns when the CEFR shares drift by more than 5 points.
 
 Mastery is meant for **productive C2 language for a French speaker**: nuance verbs, hedging, concession, emphasis, spoken discourse markers and precise collocations. Prefer words whose French translation is not a near-copy. A discipline term that is transparent for a French speaker (`transparent_fr` ≥ the threshold in `internal.vocabulary.transparency`, e.g. subduction/subduction) is not C2. File it as extended / C1. The validator rejects it at C2.
 

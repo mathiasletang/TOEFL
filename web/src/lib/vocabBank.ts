@@ -1,3 +1,4 @@
+import type { VocabSelection } from "../../../shared/vocab";
 import { fold } from "./finder";
 
 /** Row of GET /api/users/:id/vocab/entries. */
@@ -17,6 +18,7 @@ export interface BankRow {
   due: boolean;
   transparent_fr: number | null;
   transparent: boolean;
+  selections: VocabSelection[];
 }
 
 export interface BankFilter {
@@ -27,8 +29,9 @@ export interface BankFilter {
   category: string;
   status: "" | "new" | "learning" | "mature" | "due";
   transparent: "" | "1" | "0";
+  selection: "" | VocabSelection;
 }
-export const NO_FILTER: BankFilter = { scope: "all", q: "", tier: "", cefr: "", category: "", status: "", transparent: "" };
+export const NO_FILTER: BankFilter = { scope: "all", q: "", tier: "", cefr: "", category: "", status: "", transparent: "", selection: "" };
 
 /** A word marked as known in the triage has a card too, but it is not something to study. */
 export const inDeck = (r: Pick<BankRow, "in_deck" | "status">) => r.in_deck && r.status !== "known";
@@ -43,6 +46,7 @@ export function filterBank(rows: BankRow[], f: BankFilter): BankRow[] {
       (!f.category || r.category === f.category) &&
       (!f.status || (f.status === "due" ? r.due : r.status === f.status)) &&
       (!f.transparent || r.transparent === (f.transparent === "1")) &&
+      (!f.selection || r.selections.includes(f.selection)) &&
       (!q || fold(`${r.headword} ${r.translation_fr ?? ""} ${r.definition ?? ""}`).includes(q)),
   );
 }

@@ -194,6 +194,7 @@ export function Flashcards({ user, pack, initial, categories, update, close }: {
             </div>
             <h2 lang="fr">{w.translation_fr ?? "Personal card"}</h2>
             <p>{w.definition ? cap(w.definition) : "No source sentence was saved with this word."}</p>
+            {entry?.spelling_trap && <p>Spelling: {entry.spelling_trap}</p>}
             {entry?.example_academic && <blockquote>{entry.example_academic}</blockquote>}
             <div className="between faceend">
               <button type="button" className="textlink" onClick={() => flip(false)}>
