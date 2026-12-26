@@ -330,6 +330,29 @@ function remainingIntroductions(db: DB, bank: Bank, userId: string): VocabEntry[
   return [...new Set([...first, ...introductionOrder(bank, userTargetBand(db, userId))])].filter((e) => !have.has(e.id));
 }
 
+// ---------------------------------------------------------------- hard words
+
+/** Ids (bank entry, or card for a personal word) the user put in their "hard words" group. */
+export function hardWords(db: DB, userId: string): Set<string> {
+  return new Set((db.prepare("SELECT word_id FROM vocab_hard WHERE user_id = ?").all(userId) as Array<{ word_id: string }>).map((r) => r.word_id));
+}
+
+/** Put a word in the group or take it out. The review schedule does not move; a word marked as known goes back to learning. */
+export function setHard(db: DB, userId: string, wordId: string, hard: boolean): void {
+  if (!hard) {
+    db.prepare("DELETE FROM vocab_hard WHERE user_id = ? AND word_id = ?").run(userId, wordId);
+    return;
+  }
+  if (!bankFor(db).byId.has(wordId)) {
+    const card = getCard(db, wordId);
+    if (!card || card.user_id !== userId || card.entry_id) throw new VocabError(404, "Unknown vocabulary entry");
+  }
+  db.transaction(() => {
+    db.prepare("INSERT OR IGNORE INTO vocab_hard (user_id, word_id, created_at) VALUES (?, ?, ?)").run(userId, wordId, nowIso());
+    db.prepare("UPDATE vocab_cards SET triage = 'learn', verify_due_at = NULL WHERE user_id = ? AND entry_id = ? AND triage = 'known'").run(userId, wordId);
+  })();
+}
+
 export function statusOf(card: Pick<CardRow, "triage" | "review_count" | "interval_days">): CardStatus | "known" {
   return card.triage === "known" && card.review_count === 0 ? "known" : cardStatus(card, P);
 }
@@ -437,7 +460,7 @@ export function nextCard(db: DB, userId: string, opts: { audio: boolean }, now =
   const format = phase === "verify" ? verifyFormat(card, available) : chooseFormat(cardState(card), available, P);
   const q = buildQuestion(e, format, String(card.review_count), bank.entries);
   return {
-    card: { ...cardView(card, now), phase, tier: "tier" in e ? e.tier : "personal", cefr: "cefr" in e ? e.cefr : null },
+    card: { ...cardView(card, now), phase, tier: "tier" in e ? e.tier : "personal", cefr: "cefr" in e ? e.cefr : null, hard: hardWords(db, userId).has(card.entry_id ?? card.id) },
     seed: card.review_count,
     question: publicQuestion(q),
     audio_entry_id: q.format === "dictation" && card.entry_id ? card.entry_id : null,
@@ -531,6 +554,8 @@ export interface BankRow {
   transparent_fr: number | null;
   transparent: boolean;
   selections: VocabSelection[];
+  /** In the user's own group of hard words. */
+  hard: boolean;
 }
 
 export function listBank(db: DB, userId: string, f: { tier?: string; cefr?: string; category?: string; status?: string; q?: string; transparent?: string } = {}, now = new Date()): BankRow[] {
@@ -538,6 +563,7 @@ export function listBank(db: DB, userId: string, f: { tier?: string; cefr?: stri
   const cards = db.prepare("SELECT * FROM vocab_cards WHERE user_id = ?").all(userId) as CardRow[];
   const byEntry = new Map(cards.filter((c) => c.entry_id).map((c) => [c.entry_id!, c]));
   const iso = now.toISOString();
+  const hard = hardWords(db, userId);
   const rows: BankRow[] = bank.entries.map((e) => {
     const c = byEntry.get(e.id);
     return {
@@ -557,10 +583,11 @@ export function listBank(db: DB, userId: string, f: { tier?: string; cefr?: stri
       transparent_fr: bank.transparency.get(e.id) ?? null,
       transparent: bank.transparent.has(e.id),
       selections: VOCAB_SELECTION_IDS.filter((s) => e.tags.includes(s)),
+      hard: hard.has(e.id),
     };
   });
   for (const c of cards.filter((c) => !c.entry_id))
-    rows.push({ id: c.id, card_id: c.id, headword: c.headword, kind: "personal", pos: null, cefr: null, tier: "personal", category: null, definition: c.source_sentence, translation_fr: null, status: statusOf(c), in_deck: true, due: c.review_count > 0 && (c.due_at ?? "") <= iso, transparent_fr: null, transparent: false, selections: [] });
+    rows.push({ id: c.id, card_id: c.id, headword: c.headword, kind: "personal", pos: null, cefr: null, tier: "personal", category: null, definition: c.source_sentence, translation_fr: null, status: statusOf(c), in_deck: true, due: c.review_count > 0 && (c.due_at ?? "") <= iso, transparent_fr: null, transparent: false, selections: [], hard: hard.has(c.id) });
   const q = f.q?.trim().toLowerCase();
   return rows
     .filter((r) => (!f.tier || r.tier === f.tier) && (!f.cefr || r.cefr === f.cefr) && (!f.category || r.category === f.category))
@@ -611,8 +638,9 @@ export function deckStats(db: DB, userId: string, now = new Date()) {
     d.correct += r.correct;
     byDay.set(date, d);
   }
+  const hard = hardWords(db, userId);
   const failing = cards
-    .map((c) => ({ card_id: c.id, entry_id: c.entry_id, headword: c.headword, lapses: c.lapses, recent_fails: fails.get(c.id)?.n ?? 0, last_error_tag: fails.get(c.id)?.tag ?? null, status: cardStatus(c, P) }))
+    .map((c) => ({ card_id: c.id, entry_id: c.entry_id, headword: c.headword, lapses: c.lapses, recent_fails: fails.get(c.id)?.n ?? 0, last_error_tag: fails.get(c.id)?.tag ?? null, status: cardStatus(c, P), hard: hard.has(c.entry_id ?? c.id) }))
     .filter((c) => c.lapses >= P.leech_lapses || c.recent_fails >= P.leech_lapses)
     .sort((a, b) => b.lapses + b.recent_fails - (a.lapses + a.recent_fails) || a.headword.localeCompare(b.headword))
     .slice(0, 30);
@@ -705,6 +733,7 @@ export function createChallenge(db: DB, userId: string, c: { cardIds: string[]; 
 export function triageQueue(db: DB, userId: string, limit = V.triage.batch_size) {
   const bank = bankFor(db);
   const remaining = remainingIntroductions(db, bank, userId);
+  const hard = hardWords(db, userId);
   const order = introductionOrder(bank, userTargetBand(db, userId));
   const counts = db
     .prepare("SELECT COALESCE(SUM(triage = 'known'), 0) known, COALESCE(SUM(triage = 'learn' AND origin = 'triage'), 0) learn, COALESCE(SUM(triage = 'known' AND verify_due_at IS NOT NULL), 0) to_verify FROM vocab_cards WHERE user_id = ?")
@@ -730,6 +759,7 @@ export function triageQueue(db: DB, userId: string, limit = V.triage.batch_size)
       example: e.example_academic,
       transparent_fr: bank.transparency.get(e.id) ?? null,
       transparent: bank.transparent.has(e.id),
+      hard: hard.has(e.id),
     })),
   };
 }
@@ -747,6 +777,7 @@ export function triageDecide(db: DB, userId: string, entryId: string, decision: 
   if (!card) card = insertCard(db, userId, { entryId, headword: entry.headword, origin: "triage" });
   let verifyAt: string | null = null;
   if (decision === "known") {
+    setHard(db, userId, entryId, false);
     const known = (db.prepare("SELECT COUNT(*) n FROM vocab_cards WHERE user_id = ? AND triage = 'known' AND id <> ?").get(userId, card.id) as { n: number }).n + 1;
     if (known % V.triage.verify_every === 0) verifyAt = new Date(now.getTime() + V.triage.verify_after_days * 86400000).toISOString();
   }

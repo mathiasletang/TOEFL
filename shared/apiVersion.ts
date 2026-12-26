@@ -5,6 +5,7 @@
  * · 4 = studio interface (progress.activity, simulation outlines, IPA of the words to triage)
  * · 5 = Expert space (`expert` on exercises, `expert=1` on /next)
  * · 6 = vocabulary selections (`selections` on bank rows and meta, `vocab_focus` on profiles)
- * · 7 = choice of the AI service (`llm.options` in the config, `ai_provider` on profiles, `provider` on /evaluate).
+ * · 7 = choice of the AI service (`llm.options` in the config, `ai_provider` on profiles, `provider` on /evaluate)
+ * · 8 = the user's own group of hard words (`hard` on words, /vocab/hard routes).
  */
-export const API_VERSION = 7;
+export const API_VERSION = 8;
