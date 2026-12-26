@@ -206,7 +206,7 @@ Expert exercises are only opened by hand. They never enter simulations, the dail
 
 The Today page (`/u/:user`) shows, from top to bottom:
 
-- the **header**: the date, the streak, a greeting for the local time, and **Start session** (or **Continue session**, the bonus round, or **Set exam date**, depending on the day);
+- the **cover**: the date, the streak, a greeting for the local time, and **Start session** (or **Continue session**, the bonus round, or **Set exam date**, depending on the day). The silver sculpture is drawn on a canvas and can be paused;
 - **Today's plan:** the day's steps (click a step's marker to mark it done, the row to open it), and the bonus round, locked until the base is done. Without an exam date, it links to the reviews, shadowing and practice instead;
 - **Daily word:** the next new words of your introduction order, with pronunciation, translation and arrows. "I'd use it already" marks a word as known, as in the Triage; the bookmark adds it to your deck;
 - **Exam countdown:** days left, phase and target;
@@ -237,13 +237,13 @@ The Progress page also shows:
 
 ### Appearance
 
-Black and white interface with a light and a dark theme. The switch sits in the header and in Settings; light is the default. **Reduce motion** in Settings switches off the transitions and animations; the same preference of your system does it too. Both choices are remembered per profile in this browser and applied before the first render.
+Black and white interface with a light and a dark theme. The switch sits in the header and in Settings; light is the default. **Reduce motion** in Settings switches off the transitions, the moving sculpture and the buttons that grow near the pointer; the same preference of your system does it too. Both choices are remembered per profile in this browser and applied before the first render.
 
 - **Navigation:** a sticky bar on a computer, a side drawer on a phone or tablet. **Ctrl/Cmd+K** searches the pages, tasks, exercises and words.
 - **Exercises, simulations and the daily session** open full screen, with only a thin bar: Exit, the clock and the progress.
 - **Flashcards** (Vocabulary bank): Space flips the card, ← and → change cards, or swipe. They are for browsing: only the daily session moves the review schedule, and only the bookmark and "I know this" change the state of a word.
 
-One font, Source Sans 3 (it includes the phonetic alphabet), is bundled, so nothing is loaded from the network. No text is smaller than 14px, and labels are written in normal case. Keep the interface plain: no decorative drawing, gradient, pill or uppercase label. Design tokens live in `web/src/styles.css`, the layout and the motion in `web/src/studio.css`. Green and red are used only for corrections, always with an icon or a word.
+One font, Source Sans 3 (it includes the phonetic alphabet), is bundled, so nothing is loaded from the network. No text is smaller than 14px, and labels are written in normal case. Design tokens live in `web/src/styles.css`, the layout and the motion in `web/src/studio.css`. Green and red are used only for corrections, always with an icon or a word.
 
 ## 3. Optional providers (`.env`)
 
@@ -309,8 +309,8 @@ shared/                     isomorphic engine: schemas, CTW rule, scoring, align
                             vocabSrs.ts (vocabulary scheduler, format rotation, question builder)
 server/                     Fastify API, SQLite + migrations, sessions/timing, simulation, analytics, AI, speech,
                             vocabDeck.ts + vocabRoutes.ts (vocabulary deck, session, stats, harvest, challenge)
-web/src/                    React UI: tasks/ (12 interactions + review), pages/, components/ (Shell.tsx: navigation, Runner.tsx: full-screen frame),
-                            studio.css (layout and motion), lib/timer.ts (shared timer state machine)
+web/src/                    React UI: tasks/ (12 interactions + review), pages/, components/ (Shell.tsx: navigation, Runner.tsx: full-screen frame,
+                            Art.tsx: sculpture), studio.css (layout and motion), lib/timer.ts (shared timer state machine)
 scripts/validate-content.ts content validator + simulation sufficiency report
 tests/                      Vitest unit and API integration tests
 docs/                       PRD (source), PRD audit, content guide, implementation plan

@@ -2,7 +2,7 @@ import { useState, type CSSProperties, type ReactNode } from "react";
 import type { TaskType } from "../../../shared/schema";
 import { ago, clock, count, pct } from "../lib/format";
 import { Link } from "../lib/router";
-import { IconChevronRight, IconLayers, SECTION_ICON } from "./icons";
+import { IconArrowUpRight, IconLayers, SECTION_ICON } from "./icons";
 import { More } from "./studio";
 
 /** Row of GET /api/exercises?userId=…: no answers, only what a list needs. */
@@ -53,7 +53,7 @@ export function ExerciseRows({ list, href, detail, first = 18 }: { list: Exercis
               {e.drill_seconds ? clock(e.drill_seconds) : "Oral"}
             </span>
             <span className="launch">
-              <IconChevronRight size={17} />
+              <IconArrowUpRight size={17} />
             </span>
           </Link>
         );

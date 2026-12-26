@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { api } from "../lib/api";
 import { useApi } from "../lib/useApi";
 import { Link, useRouter } from "../lib/router";
@@ -15,7 +15,7 @@ import { VocabSelections } from "../components/VocabSelections";
 import { useConfig } from "../lib/config";
 import type { VocabEntry, VocabSelection } from "../../../shared/vocab";
 import type { Format } from "../../../shared/vocabSrs";
-import { IconArrowLeft, IconBookmark, IconCheck, IconCircleCheck, IconClock, IconDot, IconSpeaker, IconX } from "../components/icons";
+import { IconArrowLeft, IconArrowRight, IconArrowUpRight, IconBookmark, IconCheck, IconCircleCheck, IconClock, IconDot, IconLayers, IconSpeaker, IconX } from "../components/icons";
 
 // ---------------------------------------------------------------- shared bits
 
@@ -222,11 +222,25 @@ export function VocabBank({ user }: { user: string }) {
         right={<VocabNav user={user} active="bank" />}
       />
       <div className="vhero">
-        <section className="panel lead">
-          <h2>Flashcards</h2>
-          <p>Go through the words selected below in random order, English to French.</p>
-          <button type="button" className="start" disabled={!list.length} onClick={launch}>
-            Start practice
+        <section className="ink spotlight">
+          <div>
+            <div className="kicker line">
+              <IconLayers size={17} /> Flashcards
+            </div>
+            <h2>
+              Study your <i>deck.</i>
+            </h2>
+            <button type="button" className="start" disabled={!list.length} onClick={launch}>
+              Start practice <IconArrowRight />
+            </button>
+          </div>
+          <button type="button" className="stack" disabled={!list.length} onClick={launch} aria-label="Shuffle and study the selected words">
+            <span />
+            <span />
+            <span>
+              <i>Aa</i>
+              <small>EN&nbsp; → &nbsp;FR</small>
+            </span>
           </button>
         </section>
         <section className="panel vocabstat" aria-labelledby="collection-title">
@@ -313,7 +327,7 @@ export function VocabBank({ user }: { user: string }) {
       ) : list.length ? (
         <div className="lexicon" key={JSON.stringify(f)}>
           {list.slice(0, shown).map((w, j) => (
-            <article className="lexeme" key={w.id}>
+            <article className="lexeme" key={w.id} style={{ "--i": Math.min(j % 24, 7) } as CSSProperties}>
               <button type="button" className="wordbtn" onClick={() => setOpen({ ids: list.map((r) => r.id), at: j })}>
                 <span className="line">
                   {w.cefr && <span className="tag">{w.cefr}</span>}
@@ -326,6 +340,7 @@ export function VocabBank({ user }: { user: string }) {
                   {w.category ? (meta?.categories[w.category] ?? cap(w.category)) : "Personal card"}
                   {w.due ? " · due" : w.status === "learning" || w.status === "mature" ? ` · ${w.status}` : ""}
                 </small>
+                <IconArrowUpRight size={17} />
               </button>
               {w.tier !== "personal" && w.status !== "known" && <DeckButton user={user} id={w.id} on={inDeck(w)} onChange={(on) => update(w.id, { in_deck: on, status: "new" })} />}
             </article>

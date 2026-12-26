@@ -79,9 +79,9 @@
   --color-ok-soft: var(--ok-soft);
   --color-bad: var(--bad);
   --color-bad-soft: var(--bad-soft);
-  --radius-card: 8px;
-  --radius-tile: 6px;
-  --radius-btn: 6px;
+  --radius-card: 18px;
+  --radius-tile: 13px;
+  --radius-btn: 11px;
 }
 
 html, body { background: var(--bg); color: var(--text); }
@@ -90,14 +90,14 @@ body { font: 17px/1.5 var(--sans); -webkit-font-smoothing: antialiased; font-var
 @layer components {
   .card { @apply rounded-card border border-line bg-bg; }
   .tile { @apply rounded-tile border border-card-edge bg-bg; }
-  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-btn border border-ring bg-transparent px-5 py-2 text-sm font-semibold text-text hover:bg-pill disabled:cursor-not-allowed disabled:border-line disabled:text-locked disabled:hover:bg-transparent; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-ring bg-transparent px-5 py-2 text-sm font-semibold text-text hover:bg-pill disabled:cursor-not-allowed disabled:border-line disabled:text-locked disabled:hover:bg-transparent; }
   .btn-primary { @apply border-accent bg-accent text-on-accent hover:bg-accent hover:opacity-90 disabled:border-line disabled:bg-pill disabled:text-locked disabled:opacity-100; }
   .btn-ghost { @apply border-transparent bg-transparent hover:bg-pill; }
-  .chip { @apply inline-flex whitespace-nowrap items-center gap-1 rounded border border-line bg-pill px-2 py-0.5 text-xs font-semibold text-muted; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full border border-line bg-pill px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap text-muted; }
   .input { @apply min-h-11 rounded-btn border border-ring bg-bg px-3.5 py-2 text-sm text-text placeholder:text-dim focus:border-accent focus:outline-none; }
   .reading { @apply text-[19px] leading-[1.65] text-text; }
   .kbd { @apply rounded-md border border-ring bg-pill px-1 font-sans text-xs text-dim; }
-  .tab { @apply inline-flex min-h-11 items-center whitespace-nowrap rounded-btn px-4 text-sm font-semibold text-dim transition-colors hover:text-text; }
+  .tab { @apply inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-4 text-[15px] font-semibold text-dim transition-colors hover:text-text; }
   .tab-active { @apply bg-pill text-text; }
 }
 

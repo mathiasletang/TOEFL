@@ -1,5 +1,6 @@
 import type { ReactNode, SVGProps } from "react";
 import {
+  ArrowUpRight,
   BookOpen,
   Bookmark,
   CalendarDays,
@@ -10,12 +11,14 @@ import {
   ChevronRight,
   ChevronsUpDown,
   CircleCheck,
+  Flame,
   Grid2x2,
   Headphones,
   Layers,
   LibraryBig,
   Menu,
   Mic,
+  Pause,
   PenLine,
   ScanLine,
   Search,
@@ -155,6 +158,7 @@ const lucide = (Icon: LucideIcon) =>
     return <Icon size={size} strokeWidth={1.75} aria-hidden={title ? undefined : true} aria-label={title} {...rest} ref={undefined} />;
   };
 
+export const IconArrowUpRight = lucide(ArrowUpRight);
 export const IconBook = lucide(BookOpen);
 export const IconBookmark = lucide(Bookmark);
 export const IconCalendar = lucide(CalendarDays);
@@ -165,12 +169,14 @@ export const IconChevronLeft = lucide(ChevronLeft);
 export const IconChevronRight = lucide(ChevronRight);
 export const IconChevrons = lucide(ChevronsUpDown);
 export const IconCircleCheck = lucide(CircleCheck);
+export const IconFlame = lucide(Flame);
 export const IconGrid = lucide(Grid2x2);
 export const IconHeadphones = lucide(Headphones);
 export const IconLayers = lucide(Layers);
 export const IconLibrary = lucide(LibraryBig);
 export const IconMenu = lucide(Menu);
 export const IconMic = lucide(Mic);
+export const IconPause = lucide(Pause);
 export const IconPen = lucide(PenLine);
 export const IconScan = lucide(ScanLine);
 export const IconSearch = lucide(Search);

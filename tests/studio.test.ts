@@ -10,6 +10,7 @@ import { simulationOutline } from "../server/simulation";
 import { localDay, summarize, type ActivityRow } from "../web/src/lib/activity";
 import { answerCount, isIncomplete } from "../web/src/lib/answers";
 import { findItems, type FinderItem } from "../web/src/lib/finder";
+import { magnify } from "../web/src/lib/motion";
 import { toRevisit } from "../web/src/lib/revisit";
 import { filterBank, NO_FILTER, shuffle, swipe, type BankRow } from "../web/src/lib/vocabBank";
 import type { PublicExercise } from "../shared/publicView";
@@ -79,6 +80,18 @@ describe("vocabulary bank and flashcards", () => {
   });
   it("tells a swipe from a tap and from a scroll", () => {
     expect([swipe(-120, 10), swipe(120, 10), swipe(20, 0), swipe(-90, 100)]).toEqual([1, -1, 0, 0]);
+  });
+});
+
+describe("controls that grow near the pointer", () => {
+  const box = { left: 0, top: 0, right: 100, bottom: 40 };
+  it("grows most under the pointer and not at all far away", () => {
+    const under = magnify(box, 100, 40, 50, 20);
+    const near = magnify(box, 100, 40, 130, 20);
+    expect(under).toBeCloseTo(1.11);
+    expect(near).toBeGreaterThan(1);
+    expect(near).toBeLessThan(under);
+    expect(magnify(box, 100, 40, 400, 20)).toBe(1);
   });
 });
 
