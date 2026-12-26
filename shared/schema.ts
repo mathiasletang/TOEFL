@@ -207,8 +207,10 @@ export const TRAP_HINTS: Record<TrapType, string> = {
   reported_speech: "say and tell confused, or the tense not shifted back",
   cleft_emphasis: "What I need is… or It was X that… built wrongly",
 };
-/** Exercises tagged with this are "hard": every option must carry its trap or its reasoning. */
+/** Exercises tagged with this are "hard": C1 or above, and every option must carry its trap or its reasoning. */
 export const HARD_TAG = "hard";
+/** Same annotations as "hard" (traps, reasoning) on an exercise rated below C1. */
+export const ANNOTATED_TAG = "annotated";
 /**
  * Exercises tagged with this form the Expert space of each section: longer and harder than the test on purpose.
  * They are chosen by hand only — never drawn by simulations, the daily plan or Focus, and left out of the projected bands.
@@ -522,6 +524,10 @@ export function exerciseB(ex: Exercise): number {
 /** Exercise tagged "hard" (only multiple-choice tasks and Build a Sentence can be). */
 export function isHard(ex: { tags?: string[] }): boolean {
   return (ex.tags ?? []).includes(HARD_TAG);
+}
+/** Exercise whose every question must carry traps and reasoning. */
+export function isAnnotated(ex: { tags?: string[] }): boolean {
+  return isHard(ex) || isExpert(ex) || (ex.tags ?? []).includes(ANNOTATED_TAG);
 }
 /** Exercise of the Expert space. */
 export function isExpert(ex: { tags?: string[] }): boolean {

@@ -12,10 +12,10 @@ import { validateExercises } from "../shared/validate";
 import { scoreExercise } from "../shared/scoring";
 import { CONFIG } from "../shared/config";
 const OPTS = { repeatProxy: CONFIG.internal.listen_repeat_proxy };
-import { HARD_TAG, MCQ_TASKS, TRAP_TYPES, isHard, mcqQuestionsOf, trapsOf, type Exercise } from "../shared/schema";
+import { HARD_TAG, MCQ_TASKS, TRAP_TYPES, isAnnotated, isExpert, isHard, mcqQuestionsOf, trapsOf, type Exercise } from "../shared/schema";
 
 const bank = readContent().exercises;
-const hard = bank.filter(isHard);
+const hard = bank.filter((e) => isAnnotated(e) && !isExpert(e));
 const byId = (id: string) => structuredClone(bank.find((e) => e.id === id)!) as Exercise;
 const messages = (ex: unknown) => validateExercises([{ data: ex }]).errors.map((e) => e.message).join("\n");
 
@@ -98,8 +98,8 @@ describe("trap validator", () => {
   it("keeps annotations optional on other exercises, and allows the hard tag only on Reading/Listening multiple choice, Complete the Words and Build a Sentence", () => {
     const plain = byId(bank.find((e) => e.task_type === "read_academic_passage" && !isHard(e))!.id);
     expect(messages(plain)).toBe("");
-    const ctw = byId(bank.find((e) => e.task_type === "complete_the_words")!.id);
-    ctw.tags = [...ctw.tags, HARD_TAG];
+    const ctw = byId(bank.find((e) => e.task_type === "complete_the_words" && e.difficulty === "C1" && !isExpert(e))!.id);
+    ctw.tags = [HARD_TAG];
     expect(messages(ctw)).toBe("");
     expect(messages(byId(bank.find((e) => e.task_type === "build_a_sentence" && isHard(e))!.id))).toBe("");
     const email = byId(bank.find((e) => e.task_type === "write_an_email")!.id);
@@ -159,7 +159,7 @@ describe("traps in the API", () => {
 
   it("lists hard exercises and serves only them with hard=1", async () => {
     const list = (await get("/api/exercises?taskType=listen_choose_response")).json() as Array<{ id: string; hard: boolean; traps: string[] }>;
-    expect(list.filter((e) => e.hard).length).toBe(hard.filter((e) => e.task_type === "listen_choose_response").length);
+    expect(list.filter((e) => e.hard).length).toBe(bank.filter((e) => isHard(e) && e.task_type === "listen_choose_response").length);
     expect(list.find((e) => e.hard)!.traps.length).toBe(3);
     for (let i = 0; i < 3; i++) {
       const n = (await get("/api/users/Virgile/next?taskType=read_in_daily_life&hard=1")).json();

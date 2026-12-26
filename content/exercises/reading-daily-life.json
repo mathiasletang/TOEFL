@@ -9,7 +9,7 @@
       "id": "r_daily_001",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "B2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": "PRD_TOEFL_2026.md seed r_daily_001 (explanations added)",
       "tags": [
@@ -66,7 +66,7 @@
       "id": "r_daily_002",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "B2-C1",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "email",
@@ -119,7 +119,7 @@
       "id": "r_daily_003",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C1",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "text_messages",
@@ -198,7 +198,7 @@
       "id": "r_daily_004",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "B2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "schedule",
@@ -262,7 +262,7 @@
       "id": "r_daily_005",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C1",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "webpage",
@@ -316,7 +316,7 @@
       "id": "r_daily_006",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "B2-C1",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "advertisement",
@@ -356,7 +356,7 @@
       "id": "r_daily_007",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "memo",
@@ -419,7 +419,7 @@
       "id": "r_daily_008",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "B2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "menu",
@@ -488,7 +488,7 @@
       "id": "r_daily_009",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C1",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "form",
@@ -541,7 +541,7 @@
       "id": "r_daily_010",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "social_post",
@@ -581,7 +581,7 @@
       "id": "r_daily_011",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "B2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "notice",
@@ -621,7 +621,7 @@
       "id": "r_daily_012",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "B2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "email",
@@ -687,7 +687,7 @@
       "id": "r_daily_013",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "B2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "schedule",
@@ -761,7 +761,7 @@
       "id": "r_daily_014",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "B2-C1",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "text_messages",
@@ -840,7 +840,7 @@
       "id": "r_daily_015",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "B2-C1",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "invoice",
@@ -918,7 +918,7 @@
       "id": "r_daily_016",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "B2-C1",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "webpage",
@@ -972,7 +972,7 @@
       "id": "r_daily_017",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "B2-C1",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "advertisement",
@@ -1012,7 +1012,7 @@
       "id": "r_daily_018",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C1",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "memo",
@@ -1075,7 +1075,7 @@
       "id": "r_daily_019",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C1",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "email",
@@ -1128,7 +1128,7 @@
       "id": "r_daily_020",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C1",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "form",
@@ -1181,7 +1181,7 @@
       "id": "r_daily_021",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C1",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "notice",
@@ -1221,7 +1221,7 @@
       "id": "r_daily_022",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C1",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "text_messages",
@@ -1305,7 +1305,7 @@
       "id": "r_daily_023",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C1",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "webpage",
@@ -1345,7 +1345,7 @@
       "id": "r_daily_024",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C1",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "social_post",
@@ -1398,7 +1398,7 @@
       "id": "r_daily_025",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C1",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "menu",
@@ -1472,7 +1472,7 @@
       "id": "r_daily_026",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C1",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "schedule",
@@ -1564,7 +1564,7 @@
       "id": "r_daily_027",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C1-C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "email",
@@ -1630,7 +1630,7 @@
       "id": "r_daily_028",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "memo",
@@ -1680,7 +1680,7 @@
       "id": "r_daily_029",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C1-C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "webpage",
@@ -1733,7 +1733,7 @@
       "id": "r_daily_030",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C1-C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "notice",
@@ -1773,7 +1773,7 @@
       "id": "r_daily_031",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "advertisement",
@@ -1826,7 +1826,7 @@
       "id": "r_daily_032",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "invoice",
@@ -1915,7 +1915,7 @@
       "id": "r_daily_033",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "email",
@@ -2052,14 +2052,14 @@
         }
       ],
       "tags": [
-        "hard"
+        "annotated"
       ]
     },
     {
       "id": "r_daily_034",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "social_post",
@@ -2145,14 +2145,14 @@
         }
       ],
       "tags": [
-        "hard"
+        "annotated"
       ]
     },
     {
       "id": "r_daily_035",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "text_messages",
@@ -2307,14 +2307,14 @@
         }
       ],
       "tags": [
-        "hard"
+        "annotated"
       ]
     },
     {
       "id": "r_daily_036",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "stimulus": {
         "format": "memo",
@@ -2410,7 +2410,7 @@
         }
       ],
       "tags": [
-        "hard"
+        "annotated"
       ]
     }
   ]

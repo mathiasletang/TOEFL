@@ -63,7 +63,7 @@
    "id": "w_expert_build_002",
    "section": "writing",
    "task_type": "build_a_sentence",
-   "difficulty": "C2",
+   "difficulty": "C1-C2",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -117,7 +117,7 @@
    "id": "w_expert_build_003",
    "section": "writing",
    "task_type": "build_a_sentence",
-   "difficulty": "C2",
+   "difficulty": "C1-C2",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -227,7 +227,7 @@
    "id": "w_expert_build_005",
    "section": "writing",
    "task_type": "build_a_sentence",
-   "difficulty": "C2",
+   "difficulty": "C1-C2",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -390,7 +390,7 @@
    "id": "w_expert_build_008",
    "section": "writing",
    "task_type": "build_a_sentence",
-   "difficulty": "C2",
+   "difficulty": "C1-C2",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -446,7 +446,7 @@
    "id": "w_expert_build_009",
    "section": "writing",
    "task_type": "build_a_sentence",
-   "difficulty": "C2",
+   "difficulty": "C1-C2",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -500,7 +500,7 @@
    "id": "w_expert_build_010",
    "section": "writing",
    "task_type": "build_a_sentence",
-   "difficulty": "C2",
+   "difficulty": "C1-C2",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -608,7 +608,7 @@
    "id": "w_expert_build_012",
    "section": "writing",
    "task_type": "build_a_sentence",
-   "difficulty": "C2",
+   "difficulty": "C1-C2",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -663,7 +663,7 @@
    "id": "w_expert_build_013",
    "section": "writing",
    "task_type": "build_a_sentence",
-   "difficulty": "C2",
+   "difficulty": "C1-C2",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -828,7 +828,7 @@
    "id": "w_expert_build_016",
    "section": "writing",
    "task_type": "build_a_sentence",
-   "difficulty": "C2",
+   "difficulty": "C1-C2",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -883,7 +883,7 @@
    "id": "w_expert_build_017",
    "section": "writing",
    "task_type": "build_a_sentence",
-   "difficulty": "C2",
+   "difficulty": "C1-C2",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -1151,7 +1151,7 @@
    "id": "w_expert_email_003",
    "section": "writing",
    "task_type": "write_an_email",
-   "difficulty": "C2",
+   "difficulty": "C1-C2",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -1367,7 +1367,7 @@
    "id": "w_expert_discussion_005",
    "section": "writing",
    "task_type": "academic_discussion",
-   "difficulty": "C2",
+   "difficulty": "C1-C2",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -1420,6 +1420,456 @@
    ],
    "exemplar_label": "Model response (target: task score 5)",
    "exemplar": "The two questions, as I see them, are whether an act was wrong and how far the person who committed it was to blame. The first concerns what was done to the victims; the second concerns what the agent could have known and could have refused to do. A person may do something terrible and yet deserve less blame than another who did the same thing with better knowledge.\n\nHugo slides from the second to the first. The fact that a family found slavery normal may affect how severely we judge that family, but it has no bearing on whether slavery was wrong. His remark about our descendants fails for the same reason: if they condemn us, they may well be right. Amina moves in the opposite direction. She shows that the wrongness of slavery was visible at the time, and then speaks as though every owner must have seen it equally clearly. That has to be established case by case.\n\nMy answer to the first question is that historians should not hide behind neutrality. \"Cruelty\" is sometimes the accurate word, and avoiding it is a distortion, as Amina says. On the second question I would be much more cautious, like Hugo. Blame depends on evidence about what a particular person had read, heard and been offered as an alternative, so it should come at the end of an inquiry, not at the beginning.\n\nJudgment and explanation are therefore not rivals. To decide whether an owner was to blame, we must first find out which objections had reached him and how he silenced them. That is precisely the disturbing question that Hugo wants us to keep asking."
+  },
+  {
+   "id": "w_expert_plus_build_001",
+   "section": "writing",
+   "task_type": "build_a_sentence",
+   "difficulty": "C1-C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 120,
+   "context": "Did the publisher own up to the error?",
+   "frame": [
+    "Not once",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "."
+   ],
+   "answer": [
+    "did they",
+    "concede",
+    "that the figures,",
+    "on which",
+    "the whole case",
+    "hinged,",
+    "had been",
+    "made up"
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "text": "they did",
+     "trap": "negative_inversion_missing",
+     "why": "Fronted Not once requires the auxiliary before the subject."
+    },
+    {
+     "text": "which",
+     "trap": "relative_pronoun",
+     "why": "Hinge takes on, and the preposition must appear: on which the whole case hinged."
+    }
+   ],
+   "full_response": "Not once did they concede that the figures, on which the whole case hinged, had been made up.",
+   "pattern": "relative_clauses",
+   "explanation": "After a fronted negative expression the auxiliary precedes the subject, and on moves in front of which in a formal relative clause."
+  },
+  {
+   "id": "w_expert_plus_build_002",
+   "section": "writing",
+   "task_type": "build_a_sentence",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 120,
+   "context": "How did the review board leave matters with Dr. Haddad?",
+   "frame": [
+    "It was made clear to him",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "."
+   ],
+   "answer": [
+    "that,",
+    "were he",
+    "to breach",
+    "the rules again,",
+    "no amount",
+    "of",
+    "pleading",
+    "would spare him"
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "text": "would he",
+     "trap": "mixed_conditional_error",
+     "why": "The inverted condition is built with were, never with would."
+    },
+    {
+     "text": "any amount",
+     "trap": "quantifier",
+     "why": "The sense requires a negative subject: no amount of pleading would spare him."
+    },
+    {
+     "text": "to plead",
+     "trap": "gerund_infinitive_meaning",
+     "why": "After the preposition of, use the -ing form."
+    }
+   ],
+   "full_response": "It was made clear to him that, were he to breach the rules again, no amount of pleading would spare him.",
+   "pattern": "conditionals",
+   "explanation": "Were + subject + to-infinitive replaces an if-clause about an unlikely future event."
+  },
+  {
+   "id": "w_expert_plus_build_003",
+   "section": "writing",
+   "task_type": "build_a_sentence",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 120,
+   "context": "Why hadn't anybody raised the alarm sooner?",
+   "frame": [
+    "So gradually",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "."
+   ],
+   "answer": [
+    "had the water",
+    "been creeping up",
+    "that",
+    "by the time",
+    "anyone",
+    "thought to check,",
+    "the cellar",
+    "was awash"
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "text": "the water had",
+     "trap": "negative_inversion_missing",
+     "why": "So + adverb at the front of the sentence calls for inversion: So gradually had the water…"
+    },
+    {
+     "text": "would think to check",
+     "trap": "future_in_time_clause",
+     "why": "A clause introduced by by the time takes a simple past, not would."
+    },
+    {
+     "text": "such as",
+     "trap": "comparative_form",
+     "why": "So + adverb is completed by that, not by such as."
+    }
+   ],
+   "full_response": "So gradually had the water been creeping up that by the time anyone thought to check, the cellar was awash.",
+   "pattern": "coordination_and_subordination",
+   "explanation": "So + adverb in first position triggers inversion and is completed by a that-clause of result."
+  },
+  {
+   "id": "w_expert_plus_build_004",
+   "section": "writing",
+   "task_type": "build_a_sentence",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 120,
+   "context": "What do you make of the minister's apology?",
+   "frame": [
+    "What",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "."
+   ],
+   "answer": [
+    "rankles",
+    "is",
+    "less",
+    "that she misled us",
+    "than",
+    "that she",
+    "should have thought us",
+    "too dim to notice"
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "text": "as",
+     "trap": "comparative_form",
+     "why": "Less is completed by than; as would need not so much."
+    },
+    {
+     "text": "it is",
+     "trap": "cleft_emphasis",
+     "why": "The what-clause is already the subject, so it cannot be repeated by it."
+    },
+    {
+     "text": "enough dim",
+     "trap": "word_order",
+     "why": "Enough follows the adjective it modifies."
+    }
+   ],
+   "full_response": "What rankles is less that she misled us than that she should have thought us too dim to notice.",
+   "pattern": "comparatives",
+   "explanation": "Less X than Y weighs two parallel that-clauses against each other after a what-cleft."
+  },
+  {
+   "id": "w_expert_plus_build_005",
+   "section": "writing",
+   "task_type": "build_a_sentence",
+   "difficulty": "C1-C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 120,
+   "context": "Were the climbers right to turn back?",
+   "frame": [
+    "Had they",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "."
+   ],
+   "answer": [
+    "pressed on",
+    "regardless,",
+    "they",
+    "would in all likelihood",
+    "be lying",
+    "at the foot",
+    "of the crevasse",
+    "to this day"
+   ],
+   "alternatives": [
+    [
+     "pressed on",
+     "regardless,",
+     "they",
+     "would in all likelihood",
+     "be lying",
+     "to this day",
+     "at the foot",
+     "of the crevasse"
+    ]
+   ],
+   "distractors": [
+    {
+     "text": "would have",
+     "trap": "mixed_conditional_error",
+     "why": "To this day calls for a present result: would be lying, not would have."
+    },
+    {
+     "text": "lay",
+     "trap": "verb_complement_calque",
+     "why": "The verb is lie, whose -ing form is lying; lay takes an object."
+    },
+    {
+     "text": "until today",
+     "trap": "preposition_calque",
+     "why": "This copies jusqu'à aujourd'hui; the idiom that fits at the end here is to this day."
+    }
+   ],
+   "full_response": "Had they pressed on regardless, they would in all likelihood be lying at the foot of the crevasse to this day.",
+   "pattern": "conditionals",
+   "explanation": "A mixed conditional links an unreal past condition to an unreal present result."
+  },
+  {
+   "id": "w_expert_plus_build_006",
+   "section": "writing",
+   "task_type": "build_a_sentence",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 120,
+   "context": "Is the new curator going to keep the old catalogue?",
+   "frame": [
+    "She'd just as soon",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "."
+   ],
+   "answer": [
+    "see it",
+    "pulped",
+    "as",
+    "have",
+    "another generation",
+    "of students",
+    "led astray by it"
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "text": "than",
+     "trap": "comparative_form",
+     "why": "Just as soon is completed by as, not by than."
+    },
+    {
+     "text": "to have",
+     "trap": "verb_complement_calque",
+     "why": "Both halves take a base form: see … as have."
+    },
+    {
+     "text": "lead astray by it",
+     "trap": "word_order",
+     "why": "A passive meaning needs the past participle led."
+    }
+   ],
+   "full_response": "She'd just as soon see it pulped as have another generation of students led astray by it.",
+   "pattern": "verb_complement_patterns",
+   "explanation": "Would just as soon + base form is completed by as + base form, and have + object + participle has a passive meaning."
+  },
+  {
+   "id": "w_expert_plus_build_007",
+   "section": "writing",
+   "task_type": "build_a_sentence",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 120,
+   "context": "Did the witness ever explain the missing hour?",
+   "frame": [
+    "He was at pains",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "."
+   ],
+   "answer": [
+    "to stress",
+    "how little",
+    "he remembered,",
+    "as though",
+    "that",
+    "in itself",
+    "put him in the clear"
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "text": "to stressing",
+     "trap": "gerund_infinitive_meaning",
+     "why": "At pains is followed by to + base form."
+    },
+    {
+     "text": "how little did he remember",
+     "trap": "embedded_inversion",
+     "why": "An embedded question keeps statement order: how little he remembered."
+    },
+    {
+     "text": "such as",
+     "trap": "comparative_form",
+     "why": "Such as introduces examples; before a clause describing an unreal impression, English uses as though."
+    }
+   ],
+   "full_response": "He was at pains to stress how little he remembered, as though that in itself put him in the clear.",
+   "pattern": "embedded_questions",
+   "explanation": "An embedded how-clause keeps subject + verb order, and as though introduces an impression the speaker doubts."
+  },
+  {
+   "id": "w_expert_plus_build_008",
+   "section": "writing",
+   "task_type": "build_a_sentence",
+   "difficulty": "C1-C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 120,
+   "context": "How firm is the evidence against the landlord?",
+   "frame": [
+    "There is nothing",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "."
+   ],
+   "answer": [
+    "to suggest",
+    "that he",
+    "so much as",
+    "knew of",
+    "the leak,",
+    "much less",
+    "that he",
+    "hushed it up"
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "text": "to suggesting",
+     "trap": "gerund_infinitive_meaning",
+     "why": "Nothing is followed by to + base form here."
+    },
+    {
+     "text": "much more",
+     "trap": "comparative_form",
+     "why": "After a negative, the stronger item is introduced by much less."
+    },
+    {
+     "text": "hush it up",
+     "trap": "subjunctive_mandative",
+     "why": "Suggest means indicate here, not advise, so the verb is an ordinary past: hushed."
+    }
+   ],
+   "full_response": "There is nothing to suggest that he so much as knew of the leak, much less that he hushed it up.",
+   "pattern": "noun_complement_clauses",
+   "explanation": "After a negative statement, much less introduces a second, even less likely that-clause."
   }
  ]
 }

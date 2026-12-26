@@ -1703,7 +1703,7 @@
    "id": "l_expert_conversation_001",
    "section": "listening",
    "task_type": "conversation",
-   "difficulty": "C2",
+   "difficulty": "C1-C2",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -4128,7 +4128,7 @@
    "id": "l_expert_response_001",
    "section": "listening",
    "task_type": "listen_choose_response",
-   "difficulty": "C2",
+   "difficulty": "C1-C2",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -4177,7 +4177,7 @@
    "id": "l_expert_response_002",
    "section": "listening",
    "task_type": "listen_choose_response",
-   "difficulty": "C2",
+   "difficulty": "C1",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -4230,7 +4230,7 @@
    "id": "l_expert_response_003",
    "section": "listening",
    "task_type": "listen_choose_response",
-   "difficulty": "C2",
+   "difficulty": "C1-C2",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -4283,7 +4283,7 @@
    "id": "l_expert_response_004",
    "section": "listening",
    "task_type": "listen_choose_response",
-   "difficulty": "C2",
+   "difficulty": "C1-C2",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -4336,7 +4336,7 @@
    "id": "l_expert_response_005",
    "section": "listening",
    "task_type": "listen_choose_response",
-   "difficulty": "C2",
+   "difficulty": "C1-C2",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -4389,7 +4389,7 @@
    "id": "l_expert_response_006",
    "section": "listening",
    "task_type": "listen_choose_response",
-   "difficulty": "C2",
+   "difficulty": "C1-C2",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -4442,7 +4442,7 @@
    "id": "l_expert_response_007",
    "section": "listening",
    "task_type": "listen_choose_response",
-   "difficulty": "C2",
+   "difficulty": "C1-C2",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -4495,7 +4495,7 @@
    "id": "l_expert_response_008",
    "section": "listening",
    "task_type": "listen_choose_response",
-   "difficulty": "C2",
+   "difficulty": "C1-C2",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -4544,7 +4544,7 @@
    "id": "l_expert_response_009",
    "section": "listening",
    "task_type": "listen_choose_response",
-   "difficulty": "C2",
+   "difficulty": "C1",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -4597,7 +4597,7 @@
    "id": "l_expert_response_010",
    "section": "listening",
    "task_type": "listen_choose_response",
-   "difficulty": "C2",
+   "difficulty": "C1-C2",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -4650,7 +4650,7 @@
    "id": "l_expert_response_011",
    "section": "listening",
    "task_type": "listen_choose_response",
-   "difficulty": "C2",
+   "difficulty": "C1",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -4703,7 +4703,7 @@
    "id": "l_expert_response_012",
    "section": "listening",
    "task_type": "listen_choose_response",
-   "difficulty": "C2",
+   "difficulty": "C1-C2",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -4756,7 +4756,7 @@
    "id": "l_expert_response_013",
    "section": "listening",
    "task_type": "listen_choose_response",
-   "difficulty": "C2",
+   "difficulty": "C1-C2",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -4809,7 +4809,7 @@
    "id": "l_expert_response_014",
    "section": "listening",
    "task_type": "listen_choose_response",
-   "difficulty": "C2",
+   "difficulty": "C1-C2",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -4862,7 +4862,7 @@
    "id": "l_expert_response_015",
    "section": "listening",
    "task_type": "listen_choose_response",
-   "difficulty": "C2",
+   "difficulty": "C1-C2",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -4915,7 +4915,7 @@
    "id": "l_expert_response_016",
    "section": "listening",
    "task_type": "listen_choose_response",
-   "difficulty": "C2",
+   "difficulty": "C1",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -4957,6 +4957,422 @@
     {
      "quote": "who calls the client if the numbers don't add up a second time",
      "step": "He recalls an earlier mistake and asks who will answer for the next one."
+    }
+   ]
+  },
+  {
+   "id": "l_expert_plus_response_001",
+   "section": "listening",
+   "task_type": "listen_choose_response",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 45,
+   "audio": [
+    {
+     "speaker": "Speaker",
+     "voice": "female",
+     "text": "I've been over your budget, and I'm not going to quibble about the taxis. Everyone rounds up a little. But if the auditors ask me about the dinner, I won't be able to keep a straight face."
+    }
+   ],
+   "options": [
+    "I'm glad it amused you. It was quite an evening.",
+    "All right, I'll take the taxis off and send it back.",
+    "I'd better dig out the receipt for that one, then.",
+    "So you'd rather I withdrew the whole budget."
+   ],
+   "answer_index": 2,
+   "skill": "pragmatic_response",
+   "explanation": "She accepts the taxis but could not defend the cost of the dinner.",
+   "traps": [
+    {
+     "trap": "literal_not_intent",
+     "why": "\"Keep a straight face\" means defend it convincingly; she is not amused."
+    },
+    {
+     "trap": "wrong_referent",
+     "why": "She has let the taxis pass; the dinner is the problem."
+    },
+    null,
+    {
+     "trap": "too_extreme",
+     "why": "She objects to one item only."
+    }
+   ],
+   "reasoning": [
+    {
+     "quote": "I'm not going to quibble about the taxis",
+     "step": "The taxis are not the issue."
+    },
+    {
+     "quote": "I won't be able to keep a straight face",
+     "step": "She could not justify the dinner convincingly."
+    }
+   ]
+  },
+  {
+   "id": "l_expert_plus_response_002",
+   "section": "listening",
+   "task_type": "listen_choose_response",
+   "difficulty": "C1-C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 45,
+   "audio": [
+    {
+     "speaker": "Speaker",
+     "voice": "male",
+     "text": "They've asked me to say a few words at Helen's farewell. Now, you shared an office with her for six years. I met her twice, and once was in a fire drill."
+    }
+   ],
+   "options": [
+    "I'll jot down a couple of stories for you.",
+    "A few words will be plenty. Nobody likes a long speech.",
+    "Six years? It didn't feel as long as that to me.",
+    "Of course, I'd be delighted to share an office with you."
+   ],
+   "answer_index": 0,
+   "skill": "pragmatic_response",
+   "explanation": "He hints that he needs material from someone who knew her well.",
+   "traps": [
+    null,
+    {
+     "trap": "literal_not_intent",
+     "why": "He is worried about having nothing to say, not about the length."
+    },
+    {
+     "trap": "distorted_detail",
+     "why": "It responds to a detail and ignores the hint."
+    },
+    {
+     "trap": "wrong_referent",
+     "why": "The shared office was Helen's, and he asks for no such thing."
+    }
+   ],
+   "reasoning": [
+    {
+     "quote": "you shared an office with her for six years. I met her twice",
+     "step": "The listener knows her, and he does not."
+    }
+   ]
+  },
+  {
+   "id": "l_expert_plus_response_003",
+   "section": "listening",
+   "task_type": "listen_choose_response",
+   "difficulty": "C1-C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 45,
+   "audio": [
+    {
+     "speaker": "Speaker",
+     "voice": "female",
+     "text": "Well, the landlord finally rang back. He says the heating's on his list. It was on his list in October, if you recall, right under the window."
+    }
+   ],
+   "options": [
+    "Great, it's a relief to know that he's dealing with it.",
+    "At least he got the window fixed quickly.",
+    "I can't believe he refused to repair it.",
+    "So we'd better buy a heater and stop waiting."
+   ],
+   "answer_index": 3,
+   "skill": "pragmatic_response",
+   "explanation": "His list is worthless, since it already existed in October.",
+   "traps": [
+    {
+     "trap": "literal_not_intent",
+     "why": "She quotes the promise ironically."
+    },
+    {
+     "trap": "reversal",
+     "why": "The window comes from the same neglected list."
+    },
+    {
+     "trap": "too_extreme",
+     "why": "He has not refused; he keeps promising."
+    },
+    null
+   ],
+   "reasoning": [
+    {
+     "quote": "It was on his list in October, if you recall",
+     "step": "Nothing has been done since then."
+    }
+   ]
+  },
+  {
+   "id": "l_expert_plus_response_004",
+   "section": "listening",
+   "task_type": "listen_choose_response",
+   "difficulty": "C1-C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 45,
+   "audio": [
+    {
+     "speaker": "Speaker",
+     "voice": "male",
+     "text": "I did read the comments, all four pages. She calls the argument \"ambitious\" twice and \"brave\" once. You've had her as a supervisor. Should I be worried?"
+    }
+   ],
+   "options": [
+    "Congratulations! She hardly ever praises anybody.",
+    "From her, I'd count that as a warning, yes.",
+    "Four pages? She must have a new printer.",
+    "Then your argument must have been too cautious."
+   ],
+   "answer_index": 1,
+   "skill": "pragmatic_response",
+   "explanation": "\"Ambitious\" and \"brave\" may be polite ways of calling an argument weak.",
+   "traps": [
+    {
+     "trap": "literal_not_intent",
+     "why": "He suspects that the compliments are not compliments."
+    },
+    null,
+    {
+     "trap": "distorted_detail",
+     "why": "The length is not what troubles him."
+    },
+    {
+     "trap": "reversal",
+     "why": "\"Ambitious\" and \"brave\" suggest that it goes too far."
+    }
+   ],
+   "reasoning": [
+    {
+     "quote": "calls the argument \"ambitious\" twice and \"brave\" once",
+     "step": "Doubtful compliments."
+    },
+    {
+     "quote": "Should I be worried?",
+     "step": "He already suspects criticism."
+    }
+   ]
+  },
+  {
+   "id": "l_expert_plus_response_005",
+   "section": "listening",
+   "task_type": "listen_choose_response",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 45,
+   "audio": [
+    {
+     "speaker": "Speaker",
+     "voice": "female",
+     "text": "I'm not saying that Theo did it on purpose. I'm saying that the one weekend we needed the van, it happened to be in Vermont. With Theo in it."
+    }
+   ],
+   "options": [
+    "Good, I didn't think that he'd done it on purpose either.",
+    "Give him a chance to explain before you make up your mind.",
+    "Then who was driving it, if Theo wasn't?",
+    "Vermont's a long drive at this time of year."
+   ],
+   "answer_index": 1,
+   "skill": "pragmatic_response",
+   "explanation": "She strongly implies that Theo took the van knowing that it was needed.",
+   "traps": [
+    {
+     "trap": "literal_not_intent",
+     "why": "Her words deny the accusation while making it."
+    },
+    null,
+    {
+     "trap": "wrong_referent",
+     "why": "She says that Theo was in the van."
+    },
+    {
+     "trap": "true_but_irrelevant",
+     "why": "The length of the trip is not her concern."
+    }
+   ],
+   "reasoning": [
+    {
+     "quote": "I'm not saying that Theo did it on purpose. I'm saying",
+     "step": "The denial introduces a suspicion."
+    },
+    {
+     "quote": "it happened to be in Vermont. With Theo in it",
+     "step": "The coincidence is too neat."
+    }
+   ]
+  },
+  {
+   "id": "l_expert_plus_response_006",
+   "section": "listening",
+   "task_type": "listen_choose_response",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 45,
+   "audio": [
+    {
+     "speaker": "Speaker",
+     "voice": "male",
+     "text": "Between you and me, the job's as good as yours. Which is precisely why I'd steer clear of the coffee machine until Friday. People ask things there."
+    }
+   ],
+   "options": [
+    "Is it out of order again? I'll bring a flask.",
+    "So I still have to win a few people over by Friday.",
+    "Then I'll hand in my notice this afternoon.",
+    "Don't worry, I won't breathe a word."
+   ],
+   "answer_index": 3,
+   "skill": "pragmatic_response",
+   "explanation": "He warns the listener to keep the news secret until it is announced.",
+   "traps": [
+    {
+     "trap": "literal_not_intent",
+     "why": "The machine works; it is the conversations there that are risky."
+    },
+    {
+     "trap": "reversal",
+     "why": "The decision is nearly made; talking could only do harm."
+    },
+    {
+     "trap": "too_extreme",
+     "why": "\"As good as yours\" is not yet official."
+    },
+    null
+   ],
+   "reasoning": [
+    {
+     "quote": "Between you and me",
+     "step": "The information is confidential."
+    },
+    {
+     "quote": "People ask things there",
+     "step": "The danger is letting it slip."
+    }
+   ]
+  },
+  {
+   "id": "l_expert_plus_response_007",
+   "section": "listening",
+   "task_type": "listen_choose_response",
+   "difficulty": "C1-C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 45,
+   "audio": [
+    {
+     "speaker": "Speaker",
+     "voice": "female",
+     "text": "You know I'd never tell you how to run your own seminar. I did just notice that the people at the back had started playing cards."
+    }
+   ],
+   "options": [
+    "Fair point. I'll break it up with some discussion.",
+    "Thanks. It means a lot that you trust my judgment.",
+    "I'll tell them to do that in their own time.",
+    "The back rows fill up first, for some reason."
+   ],
+   "answer_index": 0,
+   "skill": "pragmatic_response",
+   "explanation": "She implies that the seminar was dull and needs changing.",
+   "traps": [
+    null,
+    {
+     "trap": "literal_not_intent",
+     "why": "The first sentence is a polite preface to criticism."
+    },
+    {
+     "trap": "wrong_referent",
+     "why": "Her remark targets the seminar, not the discipline of the students."
+    },
+    {
+     "trap": "true_but_irrelevant",
+     "why": "Where people sit is beside the point."
+    }
+   ],
+   "reasoning": [
+    {
+     "quote": "I'd never tell you how to run your own seminar",
+     "step": "She is about to do so, tactfully."
+    },
+    {
+     "quote": "had started playing cards",
+     "step": "They were bored."
+    }
+   ]
+  },
+  {
+   "id": "l_expert_plus_response_008",
+   "section": "listening",
+   "task_type": "listen_choose_response",
+   "difficulty": "C1-C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 45,
+   "audio": [
+    {
+     "speaker": "Speaker",
+     "voice": "male",
+     "text": "If the choir's still short of a tenor, I suppose I could be talked into it. I do have Tuesdays free. And Thursdays. I've, um, been practicing the Fauré, as it happens."
+    }
+   ],
+   "options": [
+    "No, no, I wouldn't want to push you into anything.",
+    "What a pity. We only rehearse on Tuesdays.",
+    "Consider yourself talked into it. We start at seven.",
+    "Shame you've no time for it. I'll ask around."
+   ],
+   "answer_index": 2,
+   "skill": "pragmatic_response",
+   "explanation": "He pretends to be reluctant but is eager to join.",
+   "traps": [
+    {
+     "trap": "literal_not_intent",
+     "why": "His reluctance is only a show."
+    },
+    {
+     "trap": "distorted_detail",
+     "why": "He is free on Tuesdays."
+    },
+    null,
+    {
+     "trap": "reversal",
+     "why": "He has listed the evenings when he is free."
+    }
+   ],
+   "reasoning": [
+    {
+     "quote": "I suppose I could be talked into it",
+     "step": "He pretends to need persuading."
+    },
+    {
+     "quote": "I've, um, been practicing the Fauré, as it happens",
+     "step": "He has already prepared."
     }
    ]
   }

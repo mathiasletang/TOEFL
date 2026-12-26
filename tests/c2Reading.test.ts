@@ -10,7 +10,7 @@ const bank = file.exercises as Array<Extract<Exercise, { task_type: "read_academ
 const questions = bank.flatMap((e) => e.questions);
 
 describe("C2 Reading bank", () => {
-  it("has 12 valid academic passages of five questions, hard and C2", () => {
+  it("has 12 valid academic passages of five questions, hard and C1 or above", () => {
     expect(bank).toHaveLength(12);
     const r = validateExercises(bank.map((data) => ({ data })));
     expect(r.errors).toEqual([]);
@@ -19,7 +19,7 @@ describe("C2 Reading bank", () => {
       expect(e.task_type).toBe("read_academic_passage");
       expect(e.questions, e.id).toHaveLength(5);
       expect(isHard(e), e.id).toBe(true);
-      expect(e.difficulty, e.id).toBe("C2");
+      expect(["C1", "C1-C2", "C2"], e.id).toContain(e.difficulty);
     }
   });
 

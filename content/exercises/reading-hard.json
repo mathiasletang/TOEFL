@@ -9,11 +9,11 @@
       "id": "r_hard_academic_001",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C1-C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "title": "The Missing Winters",
       "discipline": "Ecology",
@@ -207,7 +207,7 @@
       "id": "r_hard_academic_002",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C1-C2",
+      "difficulty": "C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
@@ -409,11 +409,11 @@
       "id": "r_hard_academic_003",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C1-C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "title": "What the Sleeping Brain Rehearses",
       "discipline": "Psychology",
@@ -607,7 +607,7 @@
       "id": "r_hard_academic_004",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C1-C2",
+      "difficulty": "C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
@@ -805,11 +805,11 @@
       "id": "r_hard_academic_005",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C1-C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "title": "Whose Water?",
       "discipline": "Astronomy",
@@ -1003,11 +1003,11 @@
       "id": "r_hard_academic_006",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C1-C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "title": "Print and the Reformation",
       "discipline": "History",
@@ -1205,11 +1205,11 @@
       "id": "r_hard_academic_007",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C1-C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "title": "The Minimum Wage Puzzle",
       "discipline": "Economics",
@@ -1403,11 +1403,11 @@
       "id": "r_hard_academic_008",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C1-C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "title": "Feathers Before Flight",
       "discipline": "Paleontology",
@@ -1605,11 +1605,11 @@
       "id": "r_hard_academic_009",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C1-C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "title": "More Lanes, Same Traffic",
       "discipline": "Urban Studies",
@@ -1807,7 +1807,7 @@
       "id": "r_hard_academic_010",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C1-C2",
+      "difficulty": "C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
@@ -2009,11 +2009,11 @@
       "id": "r_hard_academic_011",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C1-C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "title": "Microbes and Weight",
       "discipline": "Biology",
@@ -2207,11 +2207,11 @@
       "id": "r_hard_academic_012",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C1-C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "title": "How Much Did Foragers Work?",
       "discipline": "Anthropology",
@@ -2409,11 +2409,11 @@
       "id": "r_hard_daily_001",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "stimulus": {
         "format": "schedule",
@@ -2531,11 +2531,11 @@
       "id": "r_hard_daily_002",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "stimulus": {
         "format": "webpage",
@@ -2583,7 +2583,7 @@
         },
         {
           "id": "q2",
-          "stem": "A student lost his receipt. He paid $90 for a book that has sold for $72 for most of the past month. What can he expect?",
+          "stem": "A student lost his receipt. He paid $90 for a book whose lowest price in the past month was $72. What can he expect?",
           "options": [
             "A cash refund of $90 if he returns the book within 14 days",
             "Store credit of $72, not a cash refund",
@@ -2659,11 +2659,11 @@
       "id": "r_hard_daily_003",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C1-C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "stimulus": {
         "format": "email",
@@ -2759,11 +2759,11 @@
       "id": "r_hard_daily_004",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "stimulus": {
         "format": "invoice",
@@ -2878,11 +2878,11 @@
       "id": "r_hard_daily_005",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C1-C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "stimulus": {
         "format": "notice",
@@ -3002,11 +3002,11 @@
       "id": "r_hard_daily_006",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "stimulus": {
         "format": "email",
@@ -3102,11 +3102,11 @@
       "id": "r_hard_daily_007",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "stimulus": {
         "format": "form",
@@ -3224,11 +3224,11 @@
       "id": "r_hard_daily_008",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "stimulus": {
         "format": "text_messages",
@@ -3344,11 +3344,11 @@
       "id": "r_hard_daily_009",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "stimulus": {
         "format": "menu",
@@ -3467,11 +3467,11 @@
       "id": "r_hard_daily_010",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "stimulus": {
         "format": "memo",
@@ -3567,11 +3567,11 @@
       "id": "r_hard_daily_011",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "stimulus": {
         "format": "social_post",
@@ -3657,11 +3657,11 @@
       "id": "r_hard_daily_012",
       "section": "reading",
       "task_type": "read_in_daily_life",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "stimulus": {
         "format": "advertisement",
@@ -3748,11 +3748,11 @@
       "id": "r_hard_ctw_001",
       "section": "reading",
       "task_type": "complete_the_words",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "topic": "Urban heat islands",
       "passage": "Cities are often several degrees warmer than the countryside around them. This difference reflects the combined effect of reduced vegetation, intensive human activity and the thermal capacity of construction materials, which absorb radiation during the day and release it gradually after sunset. Consequently, the temperature difference is usually most pronounced at night rather than in the afternoon. Mitigation strategies therefore increasingly emphasize reflective roofing, the restoration of green spaces and a more deliberate orientation of streets."
@@ -3761,11 +3761,11 @@
       "id": "r_hard_ctw_002",
       "section": "reading",
       "task_type": "complete_the_words",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "topic": "Epigenetic inheritance",
       "passage": "Genes are not the only route by which traits pass between generations. Chemical modifications produced by environmental conditions can alter gene expression without any change in sequence, and such alterations are occasionally transmitted to offspring. The durability of these effects remains controversial, since most marks are erased during early development. Nevertheless, the possibility that experience can leave a heritable trace has prompted a careful reconsideration of the boundary between nature and nurture."
@@ -3774,11 +3774,11 @@
       "id": "r_hard_ctw_003",
       "section": "reading",
       "task_type": "complete_the_words",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "topic": "Central bank credibility",
       "passage": "Central banks rarely control inflation through interest rates alone. Their effectiveness depends substantially on credibility, that is, on the expectation that announced targets will actually be defended when circumstances become difficult. If households anticipate that prices will remain stable, they moderate their demands for wages accordingly, which itself reduces inflationary pressure. For this reason, institutional independence is often regarded as a precondition for successful policy rather than a mere administrative convenience."
@@ -3787,11 +3787,11 @@
       "id": "r_hard_ctw_004",
       "section": "reading",
       "task_type": "complete_the_words",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "topic": "Coral symbiosis",
       "passage": "Reef-building corals live in close partnership with microscopic algae. This association is essentially cooperative: the algae contribute nutrition through photosynthesis, while the coral provides protection and essential compounds in return. When water temperatures rise excessively, however, this cooperation breaks down and the coral expels its partners, a process visible as bleaching. Recovery is possible if conditions normalize quickly, but repeated episodes progressively reduce the resilience of the entire reef and the species that depend on it."
@@ -3800,11 +3800,11 @@
       "id": "r_hard_ctw_005",
       "section": "reading",
       "task_type": "complete_the_words",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "topic": "Linguistic relativity",
       "passage": "Whether language shapes thought has been debated for nearly a century. Initial formulations of this hypothesis attributed fundamental cognitive differences to grammatical variation, a position that experimental evidence has largely failed to support. More moderate versions survive, however, and suggest that habitual distinctions in grammar can influence attention and memory in specific, measurable ways. The question has therefore shifted from whether language determines cognition to how, and under which conditions, it biases it."
@@ -3813,11 +3813,11 @@
       "id": "r_hard_ctw_006",
       "section": "reading",
       "task_type": "complete_the_words",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "topic": "Glacial isostasy",
       "passage": "During the last ice age, enormous glaciers covered much of northern Europe. The accumulation of ice caused considerable depression of the crust, and its gradual elevation has continued since the retreat of the glaciers, slowly lifting the land. In parts of Scandinavia, this rebound still amounts to nearly a centimeter each year. Paradoxically, therefore, some coastlines in the region are retreating from the sea even as global sea levels continue to rise."
@@ -3826,11 +3826,11 @@
       "id": "r_hard_ctw_007",
       "section": "reading",
       "task_type": "complete_the_words",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "topic": "The placebo response",
       "passage": "Patients sometimes improve after receiving treatments that contain no active ingredient. The improvement depends substantially on the expectations of patients, the attentiveness of clinicians and the perceived credibility of the treatment itself. Its existence complicates the evaluation of new drugs, which must demonstrate an effect beyond the improvement produced by expectation alone. Researchers increasingly argue, however, that the placebo response deserves study as a genuine physiological phenomenon rather than mere statistical noise."
@@ -3839,11 +3839,11 @@
       "id": "r_hard_ctw_008",
       "section": "reading",
       "task_type": "complete_the_words",
-      "difficulty": "C1-C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "topic": "Microfinance",
       "passage": "Small loans to poor entrepreneurs were once promoted as a powerful remedy for poverty. The initial enthusiasm relied heavily on anecdotal accounts, whereas subsequent randomized evaluations produced considerably more modest conclusions about the effectiveness of lending. Access to credit generally increased investment in existing activities but rarely transformed household income in a sustainable manner. Proponents now emphasize flexibility and financial security rather than dramatic growth, a reformulation that critics regard as a quiet retreat from the original promise."
@@ -3852,24 +3852,24 @@
       "id": "r_hard_ctw_009",
       "section": "reading",
       "task_type": "complete_the_words",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "topic": "Photosynthetic efficiency",
-      "passage": "Plants convert only a small fraction of the sunlight they receive into chemical energy. The theoretical maximum for this conversion is approximately eleven percent, yet most crops in the field achieve less than two percent because of respiration, photorespiration and the saturation of the photosynthetic machinery at high light intensity. Genetic modifications that accelerate recovery from excess light have produced measurable gains in experimental plots, although their reliability across different climates remains to be established."
+      "passage": "Plants convert only a small fraction of the sunlight they receive into chemical energy. The theoretical maximum for this conversion is approximately eleven percent, yet most crops in the field achieve less than half that because of respiration, photorespiration and the saturation of the photosynthetic machinery at high light intensity. Genetic modifications that accelerate recovery from excess light have produced measurable gains in experimental plots, although their reliability across different climates remains to be established."
     },
     {
       "id": "r_hard_ctw_010",
       "section": "reading",
       "task_type": "complete_the_words",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "topic": "Byzantine coinage",
       "passage": "For several centuries the Byzantine gold coin was accepted far beyond the borders of the empire. Its reputation rested on the remarkable stability of its weight and purity, which successive emperors protected despite repeated financial pressure. When the coinage was finally debased in the eleventh century, the consequences were economic as well as symbolic, since the decline of confidence encouraged merchants to favor alternative currencies. Historians therefore treat the debasement as both a cause and a symptom of imperial weakness."
@@ -3878,11 +3878,11 @@
       "id": "r_hard_ctw_011",
       "section": "reading",
       "task_type": "complete_the_words",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "topic": "Neural plasticity",
       "passage": "The adult brain was long thought to be essentially fixed in its structure. This assumption was gradually abandoned as evidence accumulated that connections between neurons are continually strengthened or weakened by experience, and that some regions can even generate new cells. Such plasticity explains the recovery of function that frequently follows a stroke, although improvement typically depends on intensive and repetitive rehabilitation. The capacity for change, in other words, is real but neither unlimited nor automatic."
@@ -3891,11 +3891,11 @@
       "id": "r_hard_ctw_012",
       "section": "reading",
       "task_type": "complete_the_words",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "topic": "Soil carbon",
       "passage": "Soils store more carbon than the atmosphere and all vegetation combined. The quantity retained in a particular field depends on the balance between the addition of organic material and its decomposition by microorganisms, a balance that cultivation tends to disrupt. Practices such as reduced tillage and permanent cover can partially reverse this loss, but their effectiveness is difficult to verify because changes accumulate slowly and vary considerably within a single field."

@@ -552,7 +552,7 @@
     {
       "id": "s_expert_interview_005",
       "section": "speaking",
-      "difficulty": "C2",
+      "difficulty": "C1-C2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
@@ -588,7 +588,7 @@
     {
       "id": "s_expert_interview_006",
       "section": "speaking",
-      "difficulty": "C2",
+      "difficulty": "C1-C2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
@@ -624,7 +624,7 @@
     {
       "id": "s_expert_interview_007",
       "section": "speaking",
-      "difficulty": "C2",
+      "difficulty": "C1-C2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
