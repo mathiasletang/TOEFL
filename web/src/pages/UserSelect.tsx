@@ -1,5 +1,4 @@
 import { cefrForBand } from "../../../shared/bands";
-import { Art } from "../components/Art";
 import { IconArrowRight } from "../components/icons";
 import { Logo } from "../components/studio";
 import { ErrorBox } from "../components/ui";
@@ -19,15 +18,14 @@ export function UserSelect() {
   const { profiles, error, reload } = useProfiles();
   const recent = last();
   return (
-    <main className="shell cover profiles">
-      <div className="frame inside">
-        <Art still={false} />
-        <div className="greet">
+    <main className="shell profiles">
+      <div className="frame">
+        <div className="who">
           <Logo />
           <h1>
-            Who is <i>training?</i>
+            Who is training?
           </h1>
-          <div className="who">
+          <div>
             {error != null && <ErrorBox error={error} onRetry={() => void reload()} />}
             {(profiles ?? ["Virgile", "Mathias"].map((id) => ({ id, display_name: id, target_band: null, attempts: null, last_activity: null }))).map((u) => (
               <Link key={u.id} to={`/u/${u.id}`} className="row" autoFocus={u.id === recent}>
@@ -42,7 +40,7 @@ export function UserSelect() {
               </Link>
             ))}
           </div>
-          <p className="note">Local app · data stays on this computer</p>
+          <p className="note">Local app. Your data stays on this computer.</p>
         </div>
       </div>
     </main>

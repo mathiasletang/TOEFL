@@ -20,7 +20,7 @@ export function BandChart({ points, target }: { points: Array<{ day: string; ove
         {[1, 2, 3, 4, 5, 6].map((b) => (
           <g key={b}>
             <line x1={P.l} x2={W - P.r} y1={y(b)} y2={y(b)} className="stroke-line" />
-            <text x={4} y={y(b) + 4} fontSize="11" className="fill-dim">
+            <text x={4} y={y(b) + 4} fontSize="14" className="fill-dim">
               {b}
             </text>
           </g>
@@ -30,14 +30,14 @@ export function BandChart({ points, target }: { points: Array<{ day: string; ove
           const pts = points.map((p, i) => (p[k] == null ? null : `${x(i)},${y(p[k] as number)}`)).filter(Boolean);
           return pts.length > 1 ? <polyline key={k} points={pts.join(" ")} fill="none" className={cls} strokeDasharray={dash} strokeLinecap="round" strokeWidth={k === "overall" ? 3 : 1.75} /> : null;
         })}
-        <text x={P.l} y={H - 6} fontSize="11" className="fill-dim">
+        <text x={P.l} y={H - 6} fontSize="14" className="fill-dim">
           {points[0]!.day}
         </text>
-        <text x={W - P.r} y={H - 6} fontSize="11" className="fill-dim" textAnchor="end">
+        <text x={W - P.r} y={H - 6} fontSize="14" className="fill-dim" textAnchor="end">
           {points[points.length - 1]!.day}
         </text>
       </svg>
-      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[12px] font-semibold text-dim">
+      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold text-dim">
         {series.map(([k, cls, dash, l]) => (
           <span key={k} className="flex items-center gap-1.5">
             <svg width="22" height="6" aria-hidden>

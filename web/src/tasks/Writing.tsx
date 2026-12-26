@@ -8,7 +8,7 @@ function Editor({ value, onChange, locked, minWords, rows }: { value: string; on
   return (
     <div>
       <textarea
-        className="block w-full resize-y rounded-btn border border-ring bg-bg p-4 text-[15px] leading-relaxed text-text focus:border-accent focus:outline-none"
+        className="block w-full resize-y rounded-btn border border-ring bg-bg p-4 text-lg leading-relaxed text-text focus:border-accent focus:outline-none"
         rows={rows}
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -36,11 +36,11 @@ export function WriteEmail({ ex, value, onChange, ctx }: TaskProps<"write_an_ema
       <div className="space-y-4">
         <div className="card p-6">
           <div className="label mb-1">Situation</div>
-          <p className="text-[15px] leading-relaxed text-text">{ex.scenario}</p>
+          <p className="text-lg leading-relaxed text-text">{ex.scenario}</p>
         </div>
         <div className="card p-6">
           <div className="label mb-2">In your email, do the following</div>
-          <ul className="list-disc space-y-1.5 pl-5 text-[14.5px] text-text">
+          <ul className="list-disc space-y-1.5 pl-5 text-base text-text">
             {ex.requirements.map((r) => (
               <li key={r}>{r}</li>
             ))}
@@ -49,7 +49,7 @@ export function WriteEmail({ ex, value, onChange, ctx }: TaskProps<"write_an_ema
         </div>
       </div>
       <div className="card p-5">
-        <div className="mb-3 space-y-1 border-b border-line pb-3 text-[13.5px]">
+        <div className="mb-3 space-y-1 border-b border-line pb-3 text-lg">
           <div>
             <span className="inline-block w-16 text-dim">To</span>
             {ex.recipient_name} <span className="text-dim">— {ex.recipient_role}</span>
@@ -72,12 +72,12 @@ export function AcademicDiscussion({ ex, value, onChange, ctx }: TaskProps<"acad
         <div className="card p-6">
           <div className="label mb-1">{ex.course}</div>
           <div className="mb-1 text-sm font-semibold text-text">{ex.professor.name}</div>
-          <p className="text-[14.5px] leading-relaxed text-text">{ex.professor.prompt}</p>
+          <p className="text-base leading-relaxed text-text">{ex.professor.prompt}</p>
         </div>
         {ex.students.map((s) => (
           <div key={s.name} className="card ml-6 p-4">
             <div className="mb-1 text-sm font-semibold text-muted">{s.name}</div>
-            <p className="text-[14px] leading-relaxed text-muted">{s.text}</p>
+            <p className="text-base leading-relaxed text-muted">{s.text}</p>
           </div>
         ))}
         <p className="text-xs text-dim">Express and support your opinion and make a contribution to the discussion.</p>

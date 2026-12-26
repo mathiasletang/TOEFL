@@ -12,7 +12,7 @@ import { TASK_LABEL, type TaskType } from "../../../shared/schema";
 import type { PublicExercise } from "../../../shared/publicView";
 import { Confirm, Dock, Meter, Runner } from "../components/Runner";
 import { Gauge, SectionHead, Tabs } from "../components/studio";
-import { IconArrowLeft, IconArrowRight, IconArrowUpRight, IconClock, SECTION_ICON } from "../components/icons";
+import { IconArrowLeft, IconArrowRight, IconChevronRight, IconClock, SECTION_ICON } from "../components/icons";
 
 type Scope = "full" | "reading" | "listening" | "writing" | "speaking";
 
@@ -84,23 +84,16 @@ export function SimulationLauncher({ user }: { user: string }) {
       )}
       <Tabs label="Scope" items={SCOPES} value={scope} set={setScope} names={SCOPE_NAME} />
       <div className="simgrid">
-        <section className="ink watch" aria-label="Selected simulation">
-          <div className="kicker">Total response time</div>
-          <div className="dial">
-            <svg viewBox="0 0 220 220" aria-hidden>
-              {Array.from({ length: 60 }, (_, i) => (
-                <line key={i} x1={110} x2={110} y1={5} y2={i % 5 ? 13 : 19} strokeWidth={i % 5 ? 1.6 : 2.5} stroke={i < seconds / 60 ? "white" : "#63636b"} transform={`rotate(${i * 6} 110 110)`} />
-              ))}
-            </svg>
-            <div key={key} className="fade">
-              <strong>{seconds ? clock(seconds) : "–:–"}</strong>
-              <small>{seconds ? count(steps.length, "part") : "Loading…"}</small>
-            </div>
+        <section className="panel watch" aria-label="Selected simulation">
+          <div className="label">Total response time</div>
+          <div key={key} className="fade">
+            <strong>{seconds ? clock(seconds) : "–:–"}</strong>
+            <small>{seconds ? count(steps.length, "part") : "Loading…"}</small>
           </div>
           <button type="button" className="start" disabled={busy || !!active || (s != null && s.forms === 0)} onClick={() => void start()}>
             {busy ? "Preparing…" : "Start simulation"} <IconArrowRight />
           </button>
-          {s && <small className="text-center !text-[#a1a1aa]">{s.forms === 0 ? `Not enough content: ${s.blocker}` : `The bank supports ${count(s.forms, "distinct form")} of this type.`}</small>}
+          {s && <small className="text-dim">{s.forms === 0 ? `Not enough content: ${s.blocker}` : `The bank supports ${count(s.forms, "distinct form")} of this type.`}</small>}
         </section>
         <section className="panel simpanel" aria-labelledby="outline-title">
           <div className="between flex-wrap">
@@ -167,7 +160,7 @@ export function SimulationLauncher({ user }: { user: string }) {
           return h.status === "completed" || h.status === "active" ? (
             <Link key={h.id} className="row" to={`/u/${user}/sim/${h.id}${h.status === "completed" ? "/results" : ""}`}>
               {inner}
-              <IconArrowUpRight />
+              <IconChevronRight />
             </Link>
           ) : (
             <div key={h.id} className="row">
@@ -345,7 +338,7 @@ export function SimulationRunner({ user, simId, onCompleted, onAbandoned }: { us
       <div className="fade">
         {header}
         <div className="briefing">
-          <div className="kicker line">
+          <div className="label line">
             <Icon /> {SECTION_LABEL[step.section]}
           </div>
           <h1>{step.label}</h1>
@@ -408,7 +401,7 @@ export function SimulationRunner({ user, simId, onCompleted, onAbandoned }: { us
     <div>
       {header}
       <div className="between">
-        <div className="kicker line">
+        <div className="label line">
           <Icon /> {SECTION_LABEL[ex.section]}
           <span className="tag">
             {pos + 1} of {exercises.length}
@@ -515,7 +508,7 @@ export function SimulationResults({ user, simId }: { user: string; simId: string
       {r?.overall && (
         <section className="ink spotlight result">
           <div>
-            <div className="kicker">Internal projected overall</div>
+            <div className="label">Internal projected overall</div>
             <h2>{r.overall.range ? `Range ${band(r.overall.range[0])}–${band(r.overall.range[1])}` : "Your estimate"}</h2>
             <p>{r.overall.confidence === "insufficient" ? "Not enough data for a reliable estimate" : `${r.overall.confidence} confidence`}</p>
           </div>
@@ -574,7 +567,7 @@ export function SimulationResults({ user, simId }: { user: string; simId: string
               </span>
             )}
             <span className="tabular-nums">{a.raw_score == null ? "Pending" : `${+a.raw_score.toFixed(2)}/${a.max_score}`}</span>
-            <IconArrowUpRight />
+            <IconChevronRight />
           </Link>
         ))}
       </section>

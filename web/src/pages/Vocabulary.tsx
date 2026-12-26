@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { api } from "../lib/api";
 import { useApi } from "../lib/useApi";
 import { Link, useRouter } from "../lib/router";
@@ -14,7 +14,7 @@ import { DeckButton, Sound } from "../components/words";
 import { useConfig } from "../lib/config";
 import type { VocabEntry } from "../../../shared/vocab";
 import type { Format } from "../../../shared/vocabSrs";
-import { IconArrowLeft, IconArrowRight, IconArrowUpRight, IconBookmark, IconCheck, IconCircleCheck, IconClock, IconDot, IconLayers, IconSpeaker, IconX } from "../components/icons";
+import { IconArrowLeft, IconBookmark, IconCheck, IconCircleCheck, IconClock, IconDot, IconSpeaker, IconX } from "../components/icons";
 
 // ---------------------------------------------------------------- shared bits
 
@@ -113,7 +113,7 @@ function EntryCard({ entry, audio, compact }: { entry: VocabEntry; audio?: strin
     <div className="space-y-3 text-sm">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <span className="headword">{entry.headword}</span>
-        <span className="font-mono text-[13px] text-dim">{entry.ipa}</span>
+        <span className="font-mono text-lg text-dim">{entry.ipa}</span>
         <SpeakButton text={entry.headword} url={url("headword")} />
       </div>
       <div className="flex flex-wrap gap-1.5">
@@ -136,25 +136,25 @@ function EntryCard({ entry, audio, compact }: { entry: VocabEntry; audio?: strin
       <div className="space-y-1.5">
         <div className="flex items-start gap-2">
           <span className="label mt-1 w-20 shrink-0">Academic</span>
-          <span className="reading text-[15px]">{entry.example_academic}</span>
+          <span className="reading text-lg">{entry.example_academic}</span>
           {!compact && <SpeakButton text={entry.example_academic} url={url("academic")} label="" />}
         </div>
         <div className="flex items-start gap-2">
           <span className="label mt-1 w-20 shrink-0">Spoken</span>
-          <span className="reading text-[15px]">{entry.example_spoken}</span>
+          <span className="reading text-lg">{entry.example_spoken}</span>
           {!compact && <SpeakButton text={entry.example_spoken} url={url("spoken")} label="" />}
         </div>
       </div>
       {entry.example_interview && (
         <div className="flex items-start gap-2">
           <span className="label mt-1 w-20 shrink-0">Interview</span>
-          <span className="reading text-[15px]">{entry.example_interview}</span>
+          <span className="reading text-lg">{entry.example_interview}</span>
         </div>
       )}
       {entry.example_discussion && (
         <div className="flex items-start gap-2">
           <span className="label mt-1 w-20 shrink-0">Discussion</span>
-          <span className="reading text-[15px]">{entry.example_discussion}</span>
+          <span className="reading text-lg">{entry.example_discussion}</span>
         </div>
       )}
       {entry.usage_note && <Notice>{entry.usage_note}</Notice>}
@@ -219,25 +219,11 @@ export function VocabBank({ user }: { user: string }) {
         right={<VocabNav user={user} active="bank" />}
       />
       <div className="vhero">
-        <section className="ink spotlight">
-          <div>
-            <div className="kicker line">
-              <IconLayers size={17} /> Flashcards
-            </div>
-            <h2>
-              Study your <i>deck.</i>
-            </h2>
-            <button type="button" className="start" disabled={!list.length} onClick={launch}>
-              Start practice <IconArrowRight />
-            </button>
-          </div>
-          <button type="button" className="stack" disabled={!list.length} onClick={launch} aria-label="Shuffle and study the selected words">
-            <span />
-            <span />
-            <span>
-              <i>Aa</i>
-              <small>EN&nbsp; → &nbsp;FR</small>
-            </span>
+        <section className="panel lead">
+          <h2>Flashcards</h2>
+          <p>Go through the words selected below in random order, English to French.</p>
+          <button type="button" className="start" disabled={!list.length} onClick={launch}>
+            Start practice
           </button>
         </section>
         <section className="panel vocabstat" aria-labelledby="collection-title">
@@ -314,7 +300,7 @@ export function VocabBank({ user }: { user: string }) {
       ) : list.length ? (
         <div className="lexicon" key={JSON.stringify(f)}>
           {list.slice(0, shown).map((w, j) => (
-            <article className="lexeme" key={w.id} style={{ "--i": Math.min(j % 24, 7) } as CSSProperties}>
+            <article className="lexeme" key={w.id}>
               <button type="button" className="wordbtn" onClick={() => setOpen({ ids: list.map((r) => r.id), at: j })}>
                 <span className="line">
                   {w.cefr && <span className="tag">{w.cefr}</span>}
@@ -327,7 +313,6 @@ export function VocabBank({ user }: { user: string }) {
                   {w.category ? (meta?.categories[w.category] ?? cap(w.category)) : "Personal card"}
                   {w.due ? " · due" : w.status === "learning" || w.status === "mature" ? ` · ${w.status}` : ""}
                 </small>
-                <IconArrowUpRight size={17} />
               </button>
               {w.tier !== "personal" && w.status !== "known" && <DeckButton user={user} id={w.id} on={inDeck(w)} onChange={(on) => update(w.id, { in_deck: on, status: "new" })} />}
             </article>
@@ -387,13 +372,13 @@ export function VocabEntryPage({ user, entryId }: { user: string; entryId: strin
                 <span className="headword">{data.personal!.headword}</span>
                 <SpeakButton text={data.personal!.headword} />
               </div>
-              <span className="chip">Personal card — not in the bank</span>
-              {data.personal!.source_sentence ? <p className="reading text-[15px]">{data.personal!.source_sentence}</p> : <p className="text-dim">No source sentence was saved with this word.</p>}
+              <span className="chip">Personal card, not in the bank</span>
+              {data.personal!.source_sentence ? <p className="reading text-lg">{data.personal!.source_sentence}</p> : <p className="text-dim">No source sentence was saved with this word.</p>}
             </div>
           )}
         </div>
         <div className="space-y-4">
-          <div className="card space-y-2 p-4 text-[13px]">
+          <div className="card space-y-2 p-4 text-lg">
             <div className="label">My progress</div>
             {c ? (
               <>
@@ -417,7 +402,7 @@ export function VocabEntryPage({ user, entryId }: { user: string; entryId: strin
               Today's session
             </Link>
           </div>
-          <div className="card space-y-2 p-4 text-[13px]">
+          <div className="card space-y-2 p-4 text-lg">
             <div className="label">In the exercise bank</div>
             {data.exercises.length === 0 ? (
               <p className="text-dim">This word does not appear in any exercise yet.</p>
@@ -609,12 +594,12 @@ export function VocabSession({ user, onFinished }: { user: string; onFinished?: 
                       <Kbd>{i + 1}</Kbd>
                       <span className="min-w-0 flex-1">{o}</span>
                       {isAnswer && (
-                        <span className="flex items-center gap-1 text-[12px] font-semibold text-ok">
+                        <span className="flex items-center gap-1 text-xs font-semibold text-ok">
                           <IconCheck size={15} /> answer
                         </span>
                       )}
                       {picked && !isAnswer && (
-                        <span className="flex items-center gap-1 text-[12px] font-semibold text-bad">
+                        <span className="flex items-center gap-1 text-xs font-semibold text-bad">
                           <IconX size={15} /> your choice
                         </span>
                       )}
@@ -654,7 +639,7 @@ export function VocabSession({ user, onFinished }: { user: string; onFinished?: 
             )}
             {q.input === "none" && !result && (
               <button className="btn btn-primary mt-4" disabled={busy} onClick={() => submit({})}>
-                Got it — continue
+                Got it, continue
               </button>
             )}
             {q.input === "typed" && !result && (
@@ -669,15 +654,15 @@ export function VocabSession({ user, onFinished }: { user: string; onFinished?: 
               <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
                 <div className={`text-sm font-semibold ${result.correct ? "text-ok" : "text-bad"}`}>
                   {result.verification === "passed"
-                    ? "Confirmed — this word stays out of your deck"
+                    ? "Confirmed: this word stays out of your deck"
                     : result.verification === "failed"
-                      ? "Not quite — this word goes back into your deck"
+                      ? "Not quite: this word goes back into your deck"
                       : q.input === "none"
                         ? "Saved to your rotation"
                         : result.correct
                           ? "Correct"
                           : result.near_miss
-                            ? "Almost — check the spelling"
+                            ? "Almost: check the spelling"
                             : "Not quite"}
                   {!result.correct && result.error_label && <span className="ml-2 font-normal text-dim">({result.error_label})</span>}
                 </div>
@@ -701,7 +686,7 @@ export function VocabSession({ user, onFinished }: { user: string; onFinished?: 
               ) : (
                 <div className="text-sm">
                   <span className="text-lg font-semibold">{result.headword}</span> <span className="chip ml-2">personal card</span>
-                  {result.card.source_sentence && <p className="reading mt-2 text-[15px]">{result.card.source_sentence}</p>}
+                  {result.card.source_sentence && <p className="reading mt-2 text-lg">{result.card.source_sentence}</p>}
                 </div>
               )}
             </div>
@@ -868,7 +853,7 @@ function Challenge({ user }: { user: string }) {
           return (
             <li key={w.card_id} className="flex items-baseline gap-2">
               {result && (
-                <span className={`flex items-center gap-1 self-center text-[11px] font-semibold ${r?.present ? "text-ok" : r?.present === false ? "text-bad" : "text-dim"}`}>
+                <span className={`flex items-center gap-1 self-center text-xs font-semibold ${r?.present ? "text-ok" : r?.present === false ? "text-bad" : "text-dim"}`}>
                   {r?.present ? <IconCheck size={15} /> : r?.present === false ? <IconX size={15} /> : <IconDot size={15} />}
                   {r?.present ? "used" : r?.present === false ? "missing" : "unchecked"}
                 </span>
@@ -900,10 +885,10 @@ function Challenge({ user }: { user: string }) {
           ) : (
             <>
               {!canVerifySpeech && <Notice tone="warn">No speech-to-text is available (server or browser): the words cannot be verified automatically, so you will self-evaluate.</Notice>}
-              {!data.stt_configured && canVerifySpeech && <p className="mb-2 text-xs text-dim">Transcript from this browser's speech recognition — approximate.</p>}
+              {!data.stt_configured && canVerifySpeech && <p className="mb-2 text-xs text-dim">Transcript from this browser's speech recognition (approximate).</p>}
               {rec ? (
                 <button className="btn mt-2" onClick={stop}>
-                  <IconDot filled size={14} /> Recording… {left} s — stop
+                  <IconDot filled size={14} /> Recording… {left} s, stop
                 </button>
               ) : (
                 <button className="btn btn-primary mt-2" onClick={start} disabled={!!busy}>
@@ -920,7 +905,7 @@ function Challenge({ user }: { user: string }) {
           {result.text ? (
             <div>
               <div className="label mb-1">{result.mode === "spoken" ? `Transcript (${result.text_source === "server_stt" ? "server speech-to-text" : "browser recognition, approximate"})` : "Your text"}</div>
-              <p className="reading text-[15px]">{result.text}</p>
+              <p className="reading text-lg">{result.text}</p>
             </div>
           ) : (
             <Notice tone="warn">No transcript was produced, so the words could not be verified. Rate yourself below.</Notice>
@@ -932,23 +917,23 @@ function Challenge({ user }: { user: string }) {
           )}
           {result.feedback ? (
             <div className="space-y-2 rounded-btn border border-line bg-pill p-3">
-              <div className="label">AI feedback — training comment, not a score</div>
+              <div className="label">AI feedback: training comment, not a score</div>
               {result.feedback.words.map((w) => (
                 <div key={w.headword}>
                   <span className="font-semibold">{w.headword}</span>{" "}
                   <span className={w.used && w.meaning_correct && w.natural ? "text-ok" : "text-text"}>{!w.used ? "not used" : !w.meaning_correct ? "meaning off" : !w.natural ? "unnatural use" : "good"}</span>
-                  <span className="text-muted"> — {w.comment}</span>
+                  <span className="text-muted">: {w.comment}</span>
                 </div>
               ))}
               <p>{result.feedback.overall_comment}</p>
               <div>
                 <div className="label mb-1">Improved version</div>
-                <p className="reading text-[15px]">{result.feedback.improved_version}</p>
+                <p className="reading text-lg">{result.feedback.improved_version}</p>
               </div>
             </div>
           ) : (
             <div className="space-y-2">
-              {result.feedback_error ? <Notice tone="warn">AI feedback failed ({result.feedback_error}). Nothing was invented — rate yourself instead.</Notice> : !result.ai_configured ? <p className="text-xs text-dim">AI feedback is not configured (ANTHROPIC_API_KEY). Self-evaluation:</p> : null}
+              {result.feedback_error ? <Notice tone="warn">AI feedback failed ({result.feedback_error}). Nothing was invented. Rate yourself instead.</Notice> : !result.ai_configured ? <p className="text-xs text-dim">AI feedback is not configured (ANTHROPIC_API_KEY). Self-evaluation:</p> : null}
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-muted">How naturally did you use the words?</span>
                 {[1, 2, 3, 4, 5].map((n) => (
@@ -1225,7 +1210,7 @@ export function VocabTriage({ user }: { user: string }) {
                 <Sound word={cur.headword} />
               </div>
               <div className="mt-1 text-sm text-dim">{cur.pos}</div>
-              <p className="reading mt-4 text-[15px]">{cur.example}</p>
+              <p className="reading mt-4 text-lg">{cur.example}</p>
               {reveal ? (
                 <div className="mt-4 rounded-btn bg-pill p-3 text-sm">
                   <div>{cur.definition}</div>
@@ -1242,7 +1227,7 @@ export function VocabTriage({ user }: { user: string }) {
                   Yes, I would <Kbd>J</Kbd>
                 </button>
                 <button className="btn btn-primary justify-center py-3" disabled={busy} onClick={() => decide("learn")}>
-                  No — learn it <Kbd>K</Kbd>
+                  No, learn it <Kbd>K</Kbd>
                 </button>
               </div>
               <p className="mt-3 text-xs text-dim">

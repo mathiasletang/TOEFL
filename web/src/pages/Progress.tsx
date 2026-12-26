@@ -11,7 +11,7 @@ import { dayLabel, localToday, type OfficialScore, type ProjectionView } from ".
 import { api } from "../lib/api";
 import { useState, type CSSProperties } from "react";
 import { OfficialScoreForm } from "../components/OfficialScoreForm";
-import { IconArrowRight, IconArrowUpRight, IconCalendar, IconCheck, IconClock, IconDot, IconLayers, IconTarget, IconX, SECTION_ICON } from "../components/icons";
+import { IconArrowRight, IconChevronRight, IconCalendar, IconCheck, IconClock, IconDot, IconLayers, IconTarget, IconX, SECTION_ICON } from "../components/icons";
 
 interface ProgressData {
   /** Absent from servers older than the studio interface. */
@@ -110,12 +110,12 @@ export function Progress({ user }: { user: string }) {
 
       <div className="card p-6">
         <div className="mb-3 flex items-center justify-between">
-          <h3>Readiness gate — target {band(g.target)}</h3>
+          <h3>Readiness gate: target {band(g.target)}</h3>
           <span className={`chip ${g.ready ? "border-accent bg-accent text-on-accent" : ""}`}>{g.ready ? <IconCheck size={13} /> : <IconX size={13} />}{g.ready ? "READY" : "NOT READY"}</span>
         </div>
         <div className="grid gap-x-8 gap-y-1.5 md:grid-cols-2">
           {g.checks.map((c) => (
-            <div key={c.id} className="flex items-start gap-2 text-[13px]">
+            <div key={c.id} className="flex items-start gap-2 text-lg">
               <span className={`mt-0.5 ${c.status === "insufficient" ? "text-dim" : "text-text"}`}>
                 {c.status === "pass" ? <IconCheck size={16} title="passed" /> : c.status === "fail" ? <IconX size={16} title="not passed" /> : <IconDot size={16} title="no data yet" />}
               </span>
@@ -126,7 +126,7 @@ export function Progress({ user }: { user: string }) {
             </div>
           ))}
         </div>
-        <p className="mt-3 text-[11px] text-dim">{g.note}</p>
+        <p className="mt-3 text-xs text-dim">{g.note}</p>
       </div>
 
       <div className="grid gap-4 md:grid-cols-4">
@@ -137,7 +137,7 @@ export function Progress({ user }: { user: string }) {
               <div className="label">{SECTION_LABEL[s]}</div>
               <div className="text-2xl font-semibold tabular-nums">{band(e.band)}</div>
               <ConfidenceTag c={e.confidence} />
-              <p className="mt-1 text-[11px] text-dim">{e.evidence}</p>
+              <p className="mt-1 text-xs text-dim">{e.evidence}</p>
             </div>
           );
         })}
@@ -150,7 +150,7 @@ export function Progress({ user }: { user: string }) {
 
       <div className="card overflow-x-auto p-5">
         <h3 className="mb-3">Task metrics</h3>
-        <table className="w-full min-w-[720px] text-[13px]">
+        <table className="w-full min-w-[720px] text-lg">
           <thead>
             <tr className="text-left text-xs text-dim">
               <th className="py-1">Task</th>
@@ -191,10 +191,10 @@ export function Progress({ user }: { user: string }) {
 
       <div className="grid gap-4 md:grid-cols-2">
         <div className="card p-6">
-          <h3 className="mb-3">Critical path — where the next hour should go</h3>
+          <h3 className="mb-3">Critical path: where the next hour should go</h3>
           <div className="space-y-2">
             {data.recommendations.slice(0, 6).map((r, i) => (
-              <div key={r.task_type} className="text-[13px]">
+              <div key={r.task_type} className="text-lg">
                 <div className="flex justify-between">
                   <span className="font-medium">
                     {i + 1}. {r.label}
@@ -205,11 +205,11 @@ export function Progress({ user }: { user: string }) {
               </div>
             ))}
           </div>
-          <p className="mt-3 text-[11px] text-dim">priority = 0.40·error frequency + 0.25·recency + 0.20·band impact + 0.15·speed deficit (internal heuristic, not a calibrated probability)</p>
+          <p className="mt-3 text-xs text-dim">priority = 0.40·error frequency + 0.25·recency + 0.20·band impact + 0.15·speed deficit (internal heuristic, not a calibrated probability)</p>
         </div>
         <div className="card p-6">
           <h3 className="mb-3">Recent 14 days vs before</h3>
-          <table className="w-full text-[13px]">
+          <table className="w-full text-lg">
             <tbody>
               {data.recent_vs_historical
                 .filter((r) => r.recent_n + r.earlier_n > 0)
@@ -267,7 +267,7 @@ function History({ user, attempts, day, clear }: { user: string; attempts: Progr
             {a.error_tags.length > 0 && <small>{a.error_tags.slice(0, 3).map((t) => ERROR_TAG_LABELS[t] ?? t).join(", ")}</small>}
           </span>
           <span className="tabular-nums">{a.raw_score == null ? "Pending" : `${+a.raw_score.toFixed(2)}/${a.max_score}`}</span>
-          <IconArrowUpRight />
+          <IconChevronRight />
         </Link>
       ))}
       <More shown={shown} set={setShown} total={list.length} />
@@ -289,7 +289,7 @@ function OfficialAnchor({ user, projection }: { user: string; projection: Projec
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3>Official ETS anchor</h3>
-          <p className="mt-1 text-[13px] text-muted">{latest ? `Test of ${latest.taken_on}, entered from your ETS score report.` : "No official score entered. If you have taken the real test, its four section bands give the projections an anchor."}</p>
+          <p className="mt-1 text-lg text-muted">{latest ? `Test of ${latest.taken_on}, entered from your ETS score report.` : "No official score entered. If you have taken the real test, its four section bands give the projections an anchor."}</p>
         </div>
         <button className="btn" aria-expanded={adding} onClick={() => setAdding(!adding)}>
           {adding ? "Close" : "Add official scores"}
@@ -305,7 +305,7 @@ function OfficialAnchor({ user, projection }: { user: string; projection: Projec
         />
       )}
       {latest && (
-        <table className="mt-4 w-full text-[13px]">
+        <table className="mt-4 w-full text-lg">
           <thead className="text-left text-dim">
             <tr>
               <th className="py-1 font-semibold"></th>

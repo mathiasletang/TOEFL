@@ -162,7 +162,7 @@ function McqSetReview({ d }: { d: ReviewData }) {
           </div>
         )}
         {ex.task_type === "read_in_daily_life" && (
-          <div className="card p-6 text-[14.5px] leading-relaxed text-text">
+          <div className="card p-6 text-base leading-relaxed text-text">
             {ex.stimulus.title && <h3 className="mb-2 font-semibold">{ex.stimulus.title}</h3>}
             {ex.stimulus.body && <p className="whitespace-pre-line">{ex.stimulus.body}</p>}
             {ex.stimulus.messages?.map((m, i) => (
@@ -171,7 +171,7 @@ function McqSetReview({ d }: { d: ReviewData }) {
               </p>
             ))}
             {ex.stimulus.table && (
-              <table className="mt-2 w-full text-[13px]">
+              <table className="mt-2 w-full text-lg">
                 <tbody>
                   {[ex.stimulus.table.columns, ...ex.stimulus.table.rows].map((r, i) => (
                     <tr key={i} className={i === 0 ? "font-semibold" : ""}>
@@ -191,7 +191,7 @@ function McqSetReview({ d }: { d: ReviewData }) {
         {tr.length > 0 && (
           <div className="card p-6">
             <div className="label mb-2">Transcript</div>
-            <div className="space-y-1.5 text-[14px] leading-relaxed text-text">
+            <div className="space-y-1.5 text-base leading-relaxed text-text">
               {tr.map((s, i) => (
                 <p key={i}>
                   {tr.length > 1 && <b className="text-dim">{s.speaker}: </b>}
@@ -218,7 +218,7 @@ function ChoiceReview({ d }: { d: ReviewData }) {
     <div className="mx-auto max-w-2xl space-y-4">
       <div className="card p-5">
         <div className="label mb-1">You heard</div>
-        <p className="text-[15px]">“{ex.audio[0]!.text}”</p>
+        <p className="text-lg">“{ex.audio[0]!.text}”</p>
       </div>
       <McqQuestion q={{ id: "q1", stem: "Best response", options: ex.options }} value={a} onChange={() => {}} review={{ answer: ex.answer_index, explanation: ex.explanation, skill: ex.skill, traps: ex.traps, reasoning: ex.reasoning }} />
     </div>
@@ -239,12 +239,12 @@ function BuildReview({ d }: { d: ReviewData }) {
         <p className="text-sm text-dim">A: {ex.context}</p>
         <div>
           <div className="label">Your sentence</div>
-          <p className={`flex items-center gap-1.5 text-[16px] font-semibold ${it.correct ? "text-ok" : "text-bad"}`}>{it.correct ? <IconCheck title="correct" /> : <IconX title="incorrect" />}{it.response}</p>
+          <p className={`flex items-center gap-1.5 text-lg font-semibold ${it.correct ? "text-ok" : "text-bad"}`}>{it.correct ? <IconCheck title="correct" /> : <IconX title="incorrect" />}{it.response}</p>
         </div>
         {!it.correct && (
           <div>
             <div className="label">Correct</div>
-            <p className="text-[16px] text-ok">{ex.full_response}</p>
+            <p className="text-lg text-ok">{ex.full_response}</p>
           </div>
         )}
         {fell?.trap && fell.why && <TrapCallout trap={fell.trap} why={fell.why} chunk={fell.text} />}
@@ -260,7 +260,7 @@ function BuildReview({ d }: { d: ReviewData }) {
 
 function Diff({ ops }: { ops: AlignOp[] }) {
   return (
-    <p className="flex flex-wrap gap-x-1.5 gap-y-1 text-[15px]">
+    <p className="flex flex-wrap gap-x-1.5 gap-y-1 text-lg">
       {ops.map((o, i) =>
         o.op === "match" ? (
           <span key={i}>{o.ref}</span>
@@ -337,7 +337,7 @@ function RepeatReview({ d, reload }: { d: ReviewData; reload: (r: ReviewData) =>
               </span>
               <span className="text-sm font-semibold tabular-nums">{it.score == null ? "unscored" : `${it.score}/5`}</span>
             </div>
-            <p className="text-[15px] text-text">{ref.text}</p>
+            <p className="text-lg text-text">{ref.text}</p>
             {det.metrics ? (
               <>
                 <Diff ops={det.metrics.ops} />
@@ -351,7 +351,7 @@ function RepeatReview({ d, reload }: { d: ReviewData; reload: (r: ReviewData) =>
                 </div>
               </>
             ) : (
-              <p className="text-xs text-dim">{det.source === "self_rating" ? "Self-rated." : det.interrupted ? "Interrupted (page reload) — not recorded." : rec?.stt_error ? `Transcription failed: ${rec.stt_error}` : "No transcript."}</p>
+              <p className="text-xs text-dim">{det.source === "self_rating" ? "Self-rated." : det.interrupted ? "Interrupted (page reload), not recorded." : rec?.stt_error ? `Transcription failed: ${rec.stt_error}` : "No transcript."}</p>
             )}
             {rec && <audio controls preload="none" src={`/api/recordings/${rec.id}/audio`} className="h-8 w-full" />}
           </div>
@@ -368,7 +368,7 @@ function Criteria({ scores }: { scores: Record<string, number | null> }) {
   return (
     <div className="grid grid-cols-2 gap-x-6 gap-y-1.5 sm:grid-cols-3">
       {Object.entries(scores).map(([k, v]) => (
-        <div key={k} className="flex items-center justify-between gap-2 text-[13px]">
+        <div key={k} className="flex items-center justify-between gap-2 text-lg">
           <span className="text-muted">{k.replace(/_/g, " ")}</span>
           <span className="font-semibold tabular-nums">{v == null ? "n/a" : `${v}/5`}</span>
         </div>
@@ -411,32 +411,32 @@ function EvaluationCard({ ev, title }: { ev: ReviewData["evaluations"][number]; 
         <div className="text-xs text-dim">task-level rubric (0–5), not a 1–6 section band</div>
       </div>
       <Criteria scores={r.criterion_scores} />
-      <div className="rounded-btn border border-ring bg-pill p-3 text-[14px] text-text">
+      <div className="rounded-btn border border-ring bg-pill p-3 text-base text-text">
         <div className="label mb-1 text-text">Highest-impact fix</div>
         {r.highest_impact_fix}
       </div>
       {!!r.missing_requirements?.length && (
         <div>
           <div className="label mb-1 text-bad">Missed requirements</div>
-          <ul className="list-disc pl-5 text-[14px]">{r.missing_requirements.map((m) => <li key={m}>{m}</li>)}</ul>
+          <ul className="list-disc pl-5 text-base">{r.missing_requirements.map((m) => <li key={m}>{m}</li>)}</ul>
         </div>
       )}
       {!!r.underdeveloped_claims?.length && (
         <div>
           <div className="label mb-1">Underdeveloped claims</div>
-          <ul className="list-disc pl-5 text-[14px]">{r.underdeveloped_claims.map((m) => <li key={m}>{m}</li>)}</ul>
+          <ul className="list-disc pl-5 text-base">{r.underdeveloped_claims.map((m) => <li key={m}>{m}</li>)}</ul>
         </div>
       )}
       {!!r.content_gaps?.length && (
         <div>
           <div className="label mb-1">Content gaps</div>
-          <ul className="list-disc pl-5 text-[14px]">{r.content_gaps.map((m) => <li key={m}>{m}</li>)}</ul>
+          <ul className="list-disc pl-5 text-base">{r.content_gaps.map((m) => <li key={m}>{m}</li>)}</ul>
         </div>
       )}
       {r.errors.length > 0 && (
         <div>
           <div className="label mb-1">Language errors</div>
-          <table className="w-full text-[13.5px]">
+          <table className="w-full text-lg">
             <tbody>
               {r.errors.map((e, i) => (
                 <tr key={i} className="border-t border-line align-top">
@@ -455,7 +455,7 @@ function EvaluationCard({ ev, title }: { ev: ReviewData["evaluations"][number]; 
       {(r.target_rewrite || r.target_model_answer) && (
         <details className="rounded-btn border border-line p-3" open>
           <summary className="cursor-pointer text-sm font-medium">Improved model response (your target level)</summary>
-          <p className="mt-2 whitespace-pre-line text-[14.5px] leading-relaxed text-text">{r.target_rewrite ?? r.target_model_answer}</p>
+          <p className="mt-2 whitespace-pre-line text-base leading-relaxed text-text">{r.target_rewrite ?? r.target_model_answer}</p>
           {!!r.rewrite_notes?.length && <ul className="mt-2 list-disc pl-5 text-xs text-muted">{r.rewrite_notes.map((n) => <li key={n}>{n}</li>)}</ul>}
         </details>
       )}
@@ -522,17 +522,17 @@ function WritingReview({ d, reload }: { d: ReviewData; reload: (r: ReviewData) =
       <div className="space-y-4">
         <div className="card p-6">
           <div className="label mb-2">Your response</div>
-          <p className="whitespace-pre-line text-[14.5px] leading-relaxed">{text || <i className="text-dim">(empty)</i>}</p>
+          <p className="whitespace-pre-line text-base leading-relaxed">{text || <i className="text-dim">(empty)</i>}</p>
         </div>
         {ex.task_type === "write_an_email" && (
           <div className="card p-6">
             <div className="label mb-1">Requirements</div>
-            <ul className="list-disc pl-5 text-[14px]">{ex.requirements.map((r) => <li key={r}>{r}</li>)}</ul>
+            <ul className="list-disc pl-5 text-base">{ex.requirements.map((r) => <li key={r}>{r}</li>)}</ul>
           </div>
         )}
         <details className="card p-6">
           <summary className="cursor-pointer text-sm font-medium">{ex.exemplar_label}</summary>
-          <p className="mt-2 whitespace-pre-line text-[14px] leading-relaxed text-muted">{ex.exemplar}</p>
+          <p className="mt-2 whitespace-pre-line text-base leading-relaxed text-muted">{ex.exemplar}</p>
         </details>
       </div>
       <div className="space-y-4">
@@ -563,10 +563,10 @@ function InterviewReview({ d, reload }: { d: ReviewData; reload: (r: ReviewData)
               <div className="label">
                 Question {q.index} · {q.level.replace(/_/g, " ")}
               </div>
-              <p className="text-[15px] font-medium">{q.prompt}</p>
+              <p className="text-lg font-medium">{q.prompt}</p>
               {rec ? (
                 <>
-                  <p className="text-[14px] text-muted">
+                  <p className="text-base text-muted">
                     {rec.transcript ? `“${rec.transcript}”` : <i className="text-dim">{rec.stt_error ? `Transcription failed: ${rec.stt_error}` : "No transcript"}</i>}
                   </p>
                   <audio controls preload="none" src={`/api/recordings/${rec.id}/audio`} className="h-8 w-full" />

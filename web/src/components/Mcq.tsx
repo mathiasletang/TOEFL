@@ -51,7 +51,7 @@ export function McqQuestion({
 
   return (
     <fieldset key={key} ref={box} tabIndex={-1} className="space-y-3" disabled={disabled}>
-      <legend className="mb-1 text-[15px] font-semibold leading-snug text-text">
+      <legend className="mb-1 text-lg font-semibold leading-snug text-text">
         {number != null && <span className="mr-2 text-dim">{number}{total ? `/${total}` : ""}</span>}
         {q.stem}
       </legend>
@@ -75,19 +75,19 @@ export function McqQuestion({
               role="radio"
               aria-checked={chosen}
               onClick={() => !review && onChange(i)}
-              className={`flex min-h-11 w-full items-start gap-3 rounded-btn border px-4 py-3 text-left text-[14.5px] leading-snug text-text transition-colors ${cls}`}
+              className={`flex min-h-11 w-full items-start gap-3 rounded-btn border px-4 py-3 text-left text-base leading-snug text-text transition-colors ${cls}`}
             >
-              <span className={`mt-px flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[11px] font-semibold ${chosen ? "border-accent bg-accent text-on-accent" : "border-ring text-dim"}`}>
+              <span className={`mt-px flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-semibold ${chosen ? "border-accent bg-accent text-on-accent" : "border-ring text-dim"}`}>
                 {"ABCD"[i]}
               </span>
               <span className="min-w-0 flex-1">{o}</span>
               {review && isAnswer && (
-                <span className="flex items-center gap-1 text-[12px] font-semibold text-ok">
+                <span className="flex items-center gap-1 text-xs font-semibold text-ok">
                   <IconCheck size={16} /> Correct answer
                 </span>
               )}
               {review && chosen && !isAnswer && (
-                <span className="flex items-center gap-1 text-[12px] font-semibold text-bad">
+                <span className="flex items-center gap-1 text-xs font-semibold text-bad">
                   <IconX size={16} /> Your answer
                 </span>
               )}
@@ -97,7 +97,7 @@ export function McqQuestion({
       </div>
       {review && <TrapOrReasoning review={review} chosen={value ?? null} />}
       {review?.explanation && (
-        <p className="rounded-tile bg-pill px-4 py-3 text-[13px] leading-relaxed text-muted">
+        <p className="rounded-tile bg-pill px-4 py-3 text-lg leading-relaxed text-muted">
           {review.skill && <span className="chip mr-2">{review.skill.replace(/_/g, " ")}</span>}
           {review.explanation}
         </p>
@@ -109,10 +109,10 @@ export function McqQuestion({
 /** "Trap: <label>" with the trap's short definition and why the option or chunk chosen is wrong. */
 export function TrapCallout({ trap, why, chunk }: { trap: TrapType; why: string; chunk?: string }) {
   return (
-    <div className="rounded-tile border border-bad/40 bg-bad-soft px-4 py-3 text-[13px] leading-relaxed text-text" role="note">
+    <div className="rounded-tile border border-bad/40 bg-bad-soft px-4 py-3 text-lg leading-relaxed text-text" role="note">
       <div className="flex flex-wrap items-baseline gap-x-2 font-semibold text-bad">
         <IconX size={15} className="self-center" /> Trap: {TRAP_LABELS[trap]}
-        <span className="text-[12px] font-semibold text-muted">— {TRAP_HINTS[trap]}</span>
+        <span className="text-xs font-semibold text-muted">— {TRAP_HINTS[trap]}</span>
       </div>
       <p className="mt-1">
         {chunk && <q className="font-semibold">{chunk}</q>} {why}
@@ -131,7 +131,7 @@ function TrapOrReasoning({ review, chosen }: { review: { answer: number; traps?:
   if (trap) return <TrapCallout trap={trap.trap} why={trap.why} />;
   if (!wrong && chosen != null && review.reasoning?.length)
     return (
-      <div className="rounded-tile border border-ok/40 bg-ok-soft px-4 py-3 text-[13px] leading-relaxed text-text" role="note">
+      <div className="rounded-tile border border-ok/40 bg-ok-soft px-4 py-3 text-lg leading-relaxed text-text" role="note">
         <div className="flex items-center gap-1.5 font-semibold text-ok">
           <IconCheck size={15} /> Reasoning
         </div>

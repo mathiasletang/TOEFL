@@ -44,7 +44,7 @@ function QuestionTabs({ n, q, answers, go, locked }: { n: number; q: number; ans
 
 function DailyStimulus({ s }: { s: PublicOf<"read_in_daily_life">["stimulus"] }) {
   const header: ReactNode = s.meta.length ? (
-    <div className="mb-3 space-y-0.5 border-b border-line pb-3 text-[13px]">
+    <div className="mb-3 space-y-0.5 border-b border-line pb-3 text-lg">
       {s.meta.map((m) => (
         <div key={m.label}>
           <span className="inline-block w-16 text-dim">{m.label}</span>
@@ -56,24 +56,24 @@ function DailyStimulus({ s }: { s: PublicOf<"read_in_daily_life">["stimulus"] })
   return (
     <div className={`card p-6 ${s.format === "notice" || s.format === "advertisement" ? "border-dashed border-ring bg-bg" : ""}`}>
       <div className="label mb-2">{s.format.replace(/_/g, " ")}</div>
-      {s.title && <h2 className="mb-3 text-[15px] font-semibold text-text">{s.title}</h2>}
+      {s.title && <h2 className="mb-3 text-lg font-semibold text-text">{s.title}</h2>}
       {header}
-      {s.body && <div className="whitespace-pre-line text-[15px] leading-relaxed text-text">{s.body}</div>}
+      {s.body && <div className="whitespace-pre-line text-lg leading-relaxed text-text">{s.body}</div>}
       {s.messages && (
         <div className="space-y-2">
           {s.messages.map((m, i) => (
             <div key={i} className="rounded-tile bg-pill px-3 py-2">
-              <div className="mb-0.5 text-[11px] text-dim">
+              <div className="mb-0.5 text-xs text-dim">
                 <b className="text-muted">{m.sender}</b> {m.time && <span>· {m.time}</span>}
               </div>
-              <div className="text-[14.5px] text-text">{m.text}</div>
+              <div className="text-base text-text">{m.text}</div>
             </div>
           ))}
         </div>
       )}
       {s.table && (
         <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-[13.5px]">
+          <table className="w-full border-collapse text-lg">
             <thead>
               <tr>
                 {s.table.columns.map((c) => (
@@ -97,7 +97,7 @@ function DailyStimulus({ s }: { s: PublicOf<"read_in_daily_life">["stimulus"] })
           </table>
         </div>
       )}
-      {s.footer && <p className="mt-3 text-[13px] italic text-muted">{s.footer}</p>}
+      {s.footer && <p className="mt-3 text-lg italic text-muted">{s.footer}</p>}
     </div>
   );
 }

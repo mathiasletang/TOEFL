@@ -195,10 +195,10 @@ function UpNext({ plan, step, onStart }: { plan: Plan; step: PlanBlock; onStart:
   return (
     <Centered>
       <div className="label">Up next · {stepNumber(plan, step)}</div>
-      <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">{step.label}</h1>
+      <h1 className="mt-3 text-4xl font-semibold sm:text-5xl">{step.label}</h1>
       <p className="mt-2 text-sm text-muted">{stepMeta(step)}</p>
       {clock && <span className="chip mt-3">{clock}</span>}
-      {step.diagnostic && <p className="mt-3 max-w-md text-[13px] text-muted">{step.diagnostic.note}</p>}
+      {step.diagnostic && <p className="mt-3 max-w-md text-lg text-muted">{step.diagnostic.note}</p>}
       <div className="relative mt-8 h-24 w-24" aria-live="polite">
         <svg width="96" height="96" viewBox="0 0 96 96" className="-rotate-90" aria-hidden>
           <circle cx="48" cy="48" r={r} fill="none" strokeWidth="6" className="stroke-line" />
@@ -351,8 +351,8 @@ function EndScreen({ plan, celebrate, onBonus, onDone }: { plan: Plan; celebrate
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-accent text-on-accent">
           <IconCheck size={30} />
         </div>
-        <h1 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">{plan.optional?.done ? "Bonus round done" : "Today's base is done"}</h1>
-        <p className="mt-2 text-[15px] font-semibold text-muted">
+        <h1 className="mt-5 text-4xl font-semibold sm:text-5xl">{plan.optional?.done ? "Bonus round done" : "Today's base is done"}</h1>
+        <p className="mt-2 text-lg font-semibold text-muted">
           <span className="text-2xl font-semibold text-text tabular-nums">{plan.streak}</span> {plan.streak === 1 ? "day" : "days"} in a row
         </p>
       </div>

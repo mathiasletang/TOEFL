@@ -31,7 +31,7 @@ export function Notice({ tone = "info", children }: { tone?: "info" | "warn" | "
   const cls = tone === "info" ? "border-line bg-pill text-muted" : "border-ring bg-pill text-text font-semibold";
   const Icon = tone === "warn" ? IconAlert : tone === "ok" ? IconCheck : IconInfo;
   return (
-    <div className={`flex gap-2.5 rounded-tile border px-4 py-3 text-[13px] leading-relaxed ${cls}`}>
+    <div className={`flex gap-2.5 rounded-tile border px-4 py-3 text-lg leading-relaxed ${cls}`}>
       <Icon size={16} className="mt-0.5 shrink-0" />
       <div className="min-w-0 flex-1">{children}</div>
     </div>
@@ -59,7 +59,7 @@ export function TimerBadge({ remaining, total, label }: { remaining: number | nu
 
 export function ConfidenceTag({ c }: { c: string }) {
   const map: Record<string, string> = { insufficient: "text-dim", low: "text-text", medium: "text-muted" };
-  return <span className={`text-[11px] font-semibold ${map[c] ?? ""}`}>{c === "insufficient" ? "not enough data" : `${c} confidence`}</span>;
+  return <span className={`text-xs font-semibold ${map[c] ?? ""}`}>{c === "insufficient" ? "not enough data" : `${c} confidence`}</span>;
 }
 
 /** The value is always printed next to the bar. */

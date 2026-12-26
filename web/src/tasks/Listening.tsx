@@ -64,14 +64,14 @@ export function AudioPanel({ s, total, context }: { s: ReturnType<typeof useStim
         )}
       </div>
       <div className="min-w-0 flex-1">
-        {context && <div className="text-[14px] text-text">{context}</div>}
+        {context && <div className="text-base text-text">{context}</div>}
         <div className="text-xs text-dim">
           {s.phase === "ready" && "Press Play when you are ready. The audio plays once in strict mode."}
           {s.phase === "playing" && `Playing${total > 1 ? ` · part ${s.seg + 1}/${total}` : ""}…`}
           {s.phase === "done" && "Audio finished."}
           {s.phase === "error" && <span className="font-semibold text-text">Audio unavailable: {s.error}</span>}
         </div>
-        {s.mode && <div className="mt-0.5 text-[11px] text-dim">{AUDIO_MODE_LABEL[s.mode]}</div>}
+        {s.mode && <div className="mt-0.5 text-xs text-dim">{AUDIO_MODE_LABEL[s.mode]}</div>}
       </div>
       {(s.phase === "ready" || s.canReplay) && (
         <button className="btn" onClick={s.play}>
@@ -114,7 +114,7 @@ export function ListeningSet({ ex, value, onChange, ctx }: TaskProps<"conversati
   const show = s.phase === "done" || s.phase === "error";
   return (
     <div className="mx-auto max-w-2xl space-y-5">
-      <AudioPanel s={s} total={ex.audio.length} context={`${ex.context}${"title" in ex && ex.title ? ` — ${ex.title}` : ""}`} />
+      <AudioPanel s={s} total={ex.audio.length} context={`${ex.context}${"title" in ex && ex.title ? `: ${ex.title}` : ""}`} />
       {show ? (
         <div className="card p-6">
           <McqQuestion
