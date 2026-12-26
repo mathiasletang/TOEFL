@@ -16,7 +16,7 @@ import { dailyPlan, setPlanCheck, shadowingSession, shadowPool } from "./plan";
 import { PLAN_BLOCKS, isIsoDate, localDate } from "../shared/plan";
 import { deckSummary, newPerDay, vocabFocus } from "./vocabDeck";
 import { getAttempt, rescoreAttempt, reviewPayload } from "./attempts";
-import {
+import { hardestFirst,
   computeProjection,
   taskMetrics,
   weaknesses,
@@ -322,7 +322,9 @@ export async function buildApp(opts: AppOptions = {}): Promise<{ app: FastifyIns
       for (const r of db.prepare("SELECT exercise_id, COUNT(*) n, MAX(accuracy) best, MAX(submitted_at) last FROM attempts WHERE user_id = ? GROUP BY exercise_id").all(req.query.userId) as Array<{ exercise_id: string; n: number; best: number | null; last: string }>)
         stats.set(r.exercise_id, r);
     }
-    return listExercises(db, { taskType: t }).map((e) => ({
+    const list = listExercises(db, { taskType: t });
+    if (req.query.userId) list.sort(hardestFirst(db, req.query.userId)); // stable: same difficulty stays in id order
+    return list.map((e) => ({
       id: e.id,
       task_type: e.task_type,
       label: TASK_LABEL[e.task_type],

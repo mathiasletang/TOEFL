@@ -9,7 +9,7 @@
       "id": "r_c2_academic_001",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C2",
+      "difficulty": "C1-C2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
@@ -213,7 +213,7 @@
       "id": "r_c2_academic_002",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C2",
+      "difficulty": "C1-C2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
@@ -409,7 +409,7 @@
       "id": "r_c2_academic_003",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C2",
+      "difficulty": "C1-C2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
@@ -608,7 +608,7 @@
       "id": "r_c2_academic_004",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C2",
+      "difficulty": "C1-C2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
@@ -803,7 +803,7 @@
       "id": "r_c2_academic_005",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C2",
+      "difficulty": "C1-C2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
@@ -1003,7 +1003,7 @@
       "id": "r_c2_academic_006",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C2",
+      "difficulty": "C1-C2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
@@ -1194,7 +1194,7 @@
       "id": "r_c2_academic_007",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C2",
+      "difficulty": "C1-C2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
@@ -1394,7 +1394,7 @@
       "id": "r_c2_academic_008",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C2",
+      "difficulty": "C1-C2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
@@ -1597,7 +1597,7 @@
       "id": "r_c2_academic_009",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C2",
+      "difficulty": "C1-C2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
@@ -1797,7 +1797,7 @@
       "id": "r_c2_academic_010",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C2",
+      "difficulty": "C1-C2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
@@ -1996,7 +1996,7 @@
       "id": "r_c2_academic_011",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C2",
+      "difficulty": "C1-C2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
@@ -2195,7 +2195,7 @@
       "id": "r_c2_academic_012",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C2",
+      "difficulty": "C1-C2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [

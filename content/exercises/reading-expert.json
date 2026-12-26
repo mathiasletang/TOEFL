@@ -1976,7 +1976,7 @@
    "id": "r_expert_daily_001",
    "section": "reading",
    "task_type": "read_in_daily_life",
-   "difficulty": "C2",
+   "difficulty": "C1-C2",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -2148,7 +2148,7 @@
    "id": "r_expert_daily_002",
    "section": "reading",
    "task_type": "read_in_daily_life",
-   "difficulty": "C2",
+   "difficulty": "C1-C2",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -2360,7 +2360,7 @@
    "id": "r_expert_daily_003",
    "section": "reading",
    "task_type": "read_in_daily_life",
-   "difficulty": "C2",
+   "difficulty": "C1-C2",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -2760,7 +2760,7 @@
    "id": "r_expert_daily_005",
    "section": "reading",
    "task_type": "read_in_daily_life",
-   "difficulty": "C2",
+   "difficulty": "C1-C2",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -3156,7 +3156,7 @@
    "id": "r_expert_ctw_001",
    "section": "reading",
    "task_type": "complete_the_words",
-   "difficulty": "C2",
+   "difficulty": "C1",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -3171,7 +3171,7 @@
    "id": "r_expert_ctw_002",
    "section": "reading",
    "task_type": "complete_the_words",
-   "difficulty": "C2",
+   "difficulty": "C1-C2",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -3186,7 +3186,7 @@
    "id": "r_expert_ctw_003",
    "section": "reading",
    "task_type": "complete_the_words",
-   "difficulty": "C2",
+   "difficulty": "C1",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -3201,7 +3201,7 @@
    "id": "r_expert_ctw_004",
    "section": "reading",
    "task_type": "complete_the_words",
-   "difficulty": "C2",
+   "difficulty": "C1",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -3216,7 +3216,7 @@
    "id": "r_expert_ctw_005",
    "section": "reading",
    "task_type": "complete_the_words",
-   "difficulty": "C2",
+   "difficulty": "C1",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -3231,7 +3231,7 @@
    "id": "r_expert_ctw_006",
    "section": "reading",
    "task_type": "complete_the_words",
-   "difficulty": "C2",
+   "difficulty": "C1-C2",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -3246,7 +3246,7 @@
    "id": "r_expert_ctw_007",
    "section": "reading",
    "task_type": "complete_the_words",
-   "difficulty": "C2",
+   "difficulty": "C1",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -3261,7 +3261,7 @@
    "id": "r_expert_ctw_008",
    "section": "reading",
    "task_type": "complete_the_words",
-   "difficulty": "C2",
+   "difficulty": "B2-C1",
    "source_type": "ets_format_synthetic",
    "source_reference": null,
    "tags": [
@@ -3271,6 +3271,590 @@
    "gap_count": 20,
    "topic": "Statistical significance",
    "passage": "A result that is statistically significant is not thereby important. The phrase conveys only that chance alone would seldom yield comparable data; it is entirely silent regarding the magnitude of whatever effect may exist. Given sufficiently numerous participants, even the most trivial difference will eventually attain significance, regardless of whether anybody would benefit from knowing about it. Conversely, a treatment of real value may fail the test simply because too few patients were enrolled. Neither error would matter much if readers asked how large an effect was before asking whether it was significant, but the order of the questions is, in most reports, the reverse."
+  },
+  {
+   "id": "r_expert_ctw_plus_001",
+   "section": "reading",
+   "task_type": "complete_the_words",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 420,
+   "gap_count": 20,
+   "topic": "The whale-oil trade",
+   "passage": "Before petroleum lit the world's lamps, that task fell largely to the whale. Crews recruited in shabby harbor taverns endured voyages lasting upwards of three years, subsisting on salted beef crawling with maggots. Once harpooned, a carcass was lashed alongside, stripped of blubber and boiled down aboard ship. Dwindling herds gradually drove vessels into ever more remote waters, so that by the time kerosene came on the market the trade was already losing money. Historians still disagree about whether the new fuel rescued the whales or merely arrived in time to take the credit for a decline that was well under way."
+  },
+  {
+   "id": "r_expert_ctw_plus_002",
+   "section": "reading",
+   "task_type": "complete_the_words",
+   "difficulty": "C1-C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 420,
+   "gap_count": 20,
+   "topic": "Accents and prestige",
+   "passage": "No accent is inherently clearer or more logical than another. What listeners deem refined merely mirrors the prestige its speakers enjoy. Schoolchildren nevertheless learn early which vowels invite ridicule. Ambitious newcomers painstakingly shed telltale sounds, whereas others defiantly exaggerate rural features signaling loyalty toward their hometown. Either strategy betrays awareness of a hierarchy that nobody voted for and few would openly defend. Employers who would never admit to judging a candidate by class will cheerfully confess that a voice did not sound professional, as if the two remarks had nothing to do with each other, and the candidate is left to guess what went wrong."
+  },
+  {
+   "id": "r_expert_ctw_plus_003",
+   "section": "reading",
+   "task_type": "complete_the_words",
+   "difficulty": "C1-C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 420,
+   "gap_count": 20,
+   "topic": "How avalanches start",
+   "passage": "An avalanche seldom results from heavy snowfall alone. Beneath seemingly solid slopes lurk brittle layers formed during bitterly cold, cloudless nights. Fresh powder piles additional weight onto fragile crystals until a careless skier triggers a fracture that races across entire mountainsides. Rescuers dig frantically, since buried victims suffocate within minutes. Forecasters can test the snow at one point and find it sound, yet the slope may be ready to fail a short distance away. For this reason experienced guides rely less on any single measurement than on the habit of turning back when several small warnings, none of them decisive, begin to add up."
+  },
+  {
+   "id": "r_expert_ctw_plus_004",
+   "section": "reading",
+   "task_type": "complete_the_words",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 420,
+   "gap_count": 20,
+   "topic": "Enclosing the commons",
+   "passage": "For centuries, English villagers shared the right to graze animals on common land. Wealthy landlords, coveting fertile pastures, fenced off vast tracts, evicting tenants whose customary entitlements had never been written down. Dispossessed laborers drifted toward squalid towns, where mills craved cheap hands. Defenders boasted of bumper harvests; opponents countered bitterly that plenty for some had been purchased with the misery of many. Recent research suggests that both sides exaggerated, for output had begun to rise before most of the fences went up, and the exodus from the countryside had several causes besides the loss of the commons, some of which are harder to trace."
+  },
+  {
+   "id": "r_expert_ctw_plus_005",
+   "section": "reading",
+   "task_type": "complete_the_words",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 420,
+   "gap_count": 20,
+   "topic": "The mind of the octopus",
+   "passage": "The octopus has intrigued naturalists since antiquity. Captive specimens reportedly unscrew jars, squirt water, dismantle pumps, recognize individual keepers and slither into neighboring tanks overnight. Most neurons curiously reside within sprawling arms, enabling each limb to grope through narrow crevices unsupervised. Whether scattered wits resembling these deserve to be called a mind remains disputed. Part of the difficulty is that every test of intelligence was designed with creatures like ourselves in view, and an animal that lives alone, dies young, and has never needed to please a companion may simply have no reason to show us what it can do."
+  },
+  {
+   "id": "r_expert_plus_daily_001",
+   "section": "reading",
+   "task_type": "read_in_daily_life",
+   "difficulty": "C1-C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 480,
+   "stimulus": {
+    "format": "email",
+    "title": "Re: Reference for Daniel Voss",
+    "meta": [
+     {
+      "label": "From",
+      "value": "Ruth Ellery"
+     },
+     {
+      "label": "To",
+      "value": "Graduate Admissions, Kestrel College"
+     }
+    ],
+    "body": "Dear Colleagues,\n\nYou ask whether I can recommend Daniel Voss without reservation. I have never met the student of whom that could be said, and I distrust the letters that say it.\n\nDaniel took two of my courses. In the first he was, by his own cheerful admission, coasting, and the grade he received flattered him. Something then lit a fire under him; I should like to think that it was my comments, but his roommate assures me it was a bet. Whatever the cause, the essay he wrote for the second course on harbor tolls is one that I have since quoted in print, with his permission and, I hope, sufficient thanks.\n\nHe is not a finisher by temperament. Left to his own devices he will chase a footnote into the next county, and he twice needed an extension that a better-organized student would not have. Give him a supervisor who sets dates and means them, and you will get remarkable work. Give him one who is content to wait, and you will wait.\n\nYour form invites me to rank him among the students I have taught. I decline, not because the answer would embarrass him, but because the question assumes they were all running the same race.\n\nShould you want someone tidy, look elsewhere. Should you want someone who will find out something, I would not let this one slip through your fingers.\n\nYours faithfully,\nRuth Ellery"
+   },
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "What does Ellery's letter amount to?",
+     "options": [
+      "A polite refusal to support the candidate",
+      "An unqualified endorsement of the candidate",
+      "A strong recommendation, on one condition",
+      "A complaint about the questions on the form"
+     ],
+     "answer_index": 2,
+     "skill": "main_idea",
+     "explanation": "She wants him admitted, provided that a firm supervisor is found.",
+     "traps": [
+      {
+       "trap": "reversal",
+       "why": "She ends by urging the college not to lose him."
+      },
+      {
+       "trap": "too_extreme",
+       "why": "She names real weaknesses and rejects praise without reservation."
+      },
+      null,
+      {
+       "trap": "partial_scope",
+       "why": "The form is criticized in passing."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "Give him a supervisor who sets dates and means them, and you will get remarkable work",
+       "step": "The condition."
+      },
+      {
+       "quote": "I would not let this one slip through your fingers",
+       "step": "The recommendation."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "What does Ellery suggest about Daniel's grade in the first course?",
+     "options": [
+      "It was better than his work deserved.",
+      "It was raised because he had praised her teaching.",
+      "It was low enough to make him change his ways.",
+      "It was one that he considered to be unfair."
+     ],
+     "answer_index": 0,
+     "skill": "inference",
+     "explanation": "A grade that flatters is higher than the reality.",
+     "traps": [
+      null,
+      {
+       "trap": "word_echo",
+       "why": "The grade \"flattered him\"; he did not flatter her."
+      },
+      {
+       "trap": "reversal",
+       "why": "The grade was generous, and the change came from a bet."
+      },
+      {
+       "trap": "wrong_attribution",
+       "why": "He cheerfully admitted that he was coasting."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "coasting, and the grade he received flattered him",
+       "step": "Little effort, generous grade."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "What warning is contained in the words \"and you will wait\"?",
+     "options": [
+      "His best work will need several years to be recognized.",
+      "Good supervisors are always slow to accept new students.",
+      "A patient supervisor would bring out the best in him.",
+      "Without deadlines, his work will not arrive."
+     ],
+     "answer_index": 3,
+     "skill": "inference",
+     "explanation": "The verb is repeated with nothing after it: the waiting is all that such a supervisor would get.",
+     "traps": [
+      {
+       "trap": "word_echo",
+       "why": "It concerns delivery, not recognition."
+      },
+      {
+       "trap": "true_but_irrelevant",
+       "why": "The waiting is for Daniel's work."
+      },
+      {
+       "trap": "reversal",
+       "why": "A patient supervisor is precisely the wrong choice."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "He is not a finisher by temperament",
+       "step": "He does not complete things unprompted."
+      },
+      {
+       "quote": "Give him one who is content to wait, and you will wait",
+       "step": "Patience would bring nothing."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "Why does Ellery refuse to rank Daniel?",
+     "options": [
+      "She fears that the result would count against him.",
+      "She thinks students too different to compare.",
+      "She is bound by a rule against comparing students.",
+      "She has taught him too briefly to form an opinion."
+     ],
+     "answer_index": 1,
+     "skill": "rhetorical_function",
+     "explanation": "\"They were all running the same race\" is the assumption that she rejects.",
+     "traps": [
+      {
+       "trap": "reversal",
+       "why": "She says that the answer would not embarrass him."
+      },
+      null,
+      {
+       "trap": "outside_knowledge",
+       "why": "No rule is mentioned."
+      },
+      {
+       "trap": "distorted_detail",
+       "why": "She taught him twice and has a clear opinion."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "the question assumes they were all running the same race",
+       "step": "Students differ too much to be placed on one scale."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r_expert_plus_daily_002",
+   "section": "reading",
+   "task_type": "read_in_daily_life",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 480,
+   "stimulus": {
+    "format": "social_post",
+    "title": "Harbor Lane Residents: a word about the oak",
+    "body": "Before anyone else chains a bicycle to it in protest, here is where things stand.\n\nThe council does not want to fell the oak. Nor, whatever the leaflet says, has it promised to spare it. What it has done is commission a second survey, the first having been carried out by a firm that turns out to share a director with the developer. I would not call that a scandal; I would call it a coincidence nobody troubled to mention.\n\nIf the roots prove sound, the tree stays and the new path bends around it. If they don't, it comes down whether or not a single flat is ever built, because a branch the size of a canoe has already come through the Mertons' greenhouse. So the oak and the flats are separate quarrels, and we do ourselves no favors by running them together. Half of those who signed the petition are, I suspect, less fond of the tree than they are wary of the neighbors it might be replaced by. They are entitled to that view, but they ought to put their own name to it instead of the oak's.\n\nThe survey is due on the 9th. Until then, by all means write to the council, and keep it civil: Ms. Adeyemi, who reads the letters, was the one who spotted the shared director in the first place.\n\nAs for me, I have sat under that tree for forty years and shall be sorry if it goes. I would be sorrier still to see it kept by a fib.",
+    "footer": "Posted by G. Tull, no. 14"
+   },
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "What does the writer imply about the first survey?",
+     "options": [
+      "It was a fraud arranged by the council.",
+      "Its independence was open to doubt.",
+      "It showed that the roots were perfectly sound.",
+      "It was made before the branch fell on the greenhouse."
+     ],
+     "answer_index": 1,
+     "skill": "inference",
+     "explanation": "The firm and the developer had a director in common, which nobody had disclosed.",
+     "traps": [
+      {
+       "trap": "too_extreme",
+       "why": "The council had it redone, and the writer avoids the word \"scandal\"."
+      },
+      null,
+      {
+       "trap": "reversal",
+       "why": "Its result is not reported."
+      },
+      {
+       "trap": "true_but_irrelevant",
+       "why": "The order of these events is not given, nor does it explain the second survey."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "a firm that turns out to share a director with the developer",
+       "step": "A conflict of interest."
+      },
+      {
+       "quote": "a coincidence nobody troubled to mention",
+       "step": "The irony suggests that it should have been disclosed."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "Under what circumstances will the oak certainly be removed?",
+     "options": [
+      "If the council decides to approve the flats",
+      "If the Mertons demand payment for their greenhouse",
+      "If the path cannot be bent around the trunk",
+      "If the new survey finds that its roots are failing"
+     ],
+     "answer_index": 3,
+     "skill": "inference",
+     "explanation": "Unsound roots mean felling, \"whether or not a single flat is ever built\".",
+     "traps": [
+      {
+       "trap": "reversal",
+       "why": "The fate of the tree does not depend on the flats."
+      },
+      {
+       "trap": "wrong_attribution",
+       "why": "No demand of theirs is mentioned."
+      },
+      {
+       "trap": "word_echo",
+       "why": "The path bends if the tree stays; nothing suggests that it might not."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "If the roots prove sound, the tree stays",
+       "step": "The first case."
+      },
+      {
+       "quote": "If they don't, it comes down whether or not a single flat is ever built",
+       "step": "The second case."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "What does the writer reproach some of the petitioners with?",
+     "options": [
+      "Using the tree to hide their real motive",
+      "Chaining their bicycles to the oak in protest",
+      "Caring more for the oak than for their neighbors",
+      "Holding an opinion to which they have no right"
+     ],
+     "answer_index": 0,
+     "skill": "inference",
+     "explanation": "They dislike the future neighbors but argue in the name of the oak.",
+     "traps": [
+      null,
+      {
+       "trap": "word_echo",
+       "why": "The bicycles are a passing joke, not a charge against signers of the petition."
+      },
+      {
+       "trap": "reversal",
+       "why": "The writer suspects the opposite: they are less fond of the tree than they claim."
+      },
+      {
+       "trap": "too_extreme",
+       "why": "\"They are entitled to that view.\""
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "less fond of the tree than they are wary of the neighbors",
+       "step": "Their true concern."
+      },
+      {
+       "quote": "they ought to put their own name to it instead of the oak's",
+       "step": "They should admit it."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "Why does the writer mention that Ms. Adeyemi spotted the shared director?",
+     "options": [
+      "To explain why the developer's director had to resign",
+      "To warn residents that their letters may be ignored",
+      "To show why rudeness would be misplaced",
+      "To show that the council employs qualified people"
+     ],
+     "answer_index": 2,
+     "skill": "rhetorical_function",
+     "explanation": "She uncovered the problem, so abuse would be both unjust and unwise.",
+     "traps": [
+      {
+       "trap": "wrong_referent",
+       "why": "No resignation is mentioned."
+      },
+      {
+       "trap": "reversal",
+       "why": "She reads the letters, which is a reason for writing them well."
+      },
+      null,
+      {
+       "trap": "partial_scope",
+       "why": "Her competence matters here only because it helped the residents."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "keep it civil: Ms. Adeyemi, who reads the letters, was the one who spotted",
+       "step": "The colon gives the reason for civility."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r_expert_plus_daily_003",
+   "section": "reading",
+   "task_type": "read_in_daily_life",
+   "difficulty": "C2",
+   "source_type": "ets_format_synthetic",
+   "source_reference": null,
+   "tags": [
+    "expert"
+   ],
+   "drill_seconds": 480,
+   "stimulus": {
+    "format": "webpage",
+    "title": "Lending Our Instruments: What You Are Agreeing To",
+    "body": "The collection was left to us by a violin maker who could not bear the thought of his work gathering dust. Every instrument in it is therefore lent, never sold, and lent to be played.\n\nPlayed, not nursed. We take a dim view of scratches, but a dimmer one of cellos that come back in the condition in which they left because they spent the year in a cupboard. Borrowers perform in public at least twice a year; a recording will not serve, however polished.\n\nRepairs. Strings and bow hair are your affair. Anything that involves glue is ours, and we would sooner be called out for nothing than discover some well-meant handiwork later on. Borrowers who have had an instrument mended elsewhere, even beautifully, have found that their loan was not extended.\n\nInsurance is on us while the instrument is in your hands, your home or your teacher's studio. It is not on us in the hold of an airplane. If you are obliged to fly, buy it a seat or leave it behind; we will find you something to play at the other end, provided we hear from you three weeks ahead.\n\nLoans run for two years and are extended at our discretion, which is a polite way of saying that we come and listen. We are not looking for perfection. We have turned down flawless players who had plainly stopped enjoying themselves, and kept on a few whose intonation would make you wince."
+   },
+   "questions": [
+    {
+     "id": "q1",
+     "stem": "Which borrower would the collection regard least favorably?",
+     "options": [
+      "One whose cello came back a little scratched after some thirty concerts in village halls",
+      "One who paid for new strings three times in one year without informing the collection",
+      "One who returned a cello in perfect condition, never having taken it out",
+      "One who called for a repair that turned out, once examined, to be unnecessary"
+     ],
+     "answer_index": 2,
+     "skill": "inference",
+     "explanation": "The view taken of unused instruments is \"dimmer\" than that taken of scratches.",
+     "traps": [
+      {
+       "trap": "reversal",
+       "why": "Scratches are disliked, but less than disuse."
+      },
+      {
+       "trap": "true_but_irrelevant",
+       "why": "Strings are the borrower's affair."
+      },
+      null,
+      {
+       "trap": "word_echo",
+       "why": "They would rather be called out for nothing."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "a dimmer one of cellos that come back in the condition in which they left because they spent the year in a cupboard",
+       "step": "Disuse is the worse fault."
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": "A borrower has a loose seam reglued by an excellent local craftsman. What is likely to follow?",
+     "options": [
+      "The borrower will have to give up the instrument when the two years are over.",
+      "The collection will reimburse the borrower, as anything with glue is its affair.",
+      "The borrower will be told to hand the instrument back at once.",
+      "Nothing will come of it, provided that the repair has been well done."
+     ],
+     "answer_index": 0,
+     "skill": "inference",
+     "explanation": "Outside repairs, however good, have cost borrowers their extension.",
+     "traps": [
+      null,
+      {
+       "trap": "reversal",
+       "why": "It wants to do such work itself, not to pay for it."
+      },
+      {
+       "trap": "too_extreme",
+       "why": "The consequence described is that the loan is not extended."
+      },
+      {
+       "trap": "partial_scope",
+       "why": "\"Even beautifully\" rules this out."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "Anything that involves glue is ours",
+       "step": "The repair was not the borrower's to arrange."
+      },
+      {
+       "quote": "even beautifully, have found that their loan was not extended",
+       "step": "The usual consequence."
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "stem": "What must a borrower do who wants to travel by air and take no risk with the instrument's insurance?",
+     "options": [
+      "Give three weeks' notice that it will be in the hold",
+      "Take out extra insurance from the airline",
+      "Leave it at home and play a recording at the concert",
+      "Reserve a place in the cabin for it, or go without it"
+     ],
+     "answer_index": 3,
+     "skill": "inference",
+     "explanation": "The hold is not covered, so the instrument needs a seat or must stay behind.",
+     "traps": [
+      {
+       "trap": "distorted_detail",
+       "why": "The notice is for borrowing another instrument on arrival."
+      },
+      {
+       "trap": "outside_knowledge",
+       "why": "No such option is mentioned."
+      },
+      {
+       "trap": "word_echo",
+       "why": "A recording does not count as a performance."
+      },
+      null
+     ],
+     "reasoning": [
+      {
+       "quote": "It is not on us in the hold of an airplane",
+       "step": "No cover in the hold."
+      },
+      {
+       "quote": "buy it a seat or leave it behind",
+       "step": "The two choices."
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "stem": "What does the writer mean by \"which is a polite way of saying that we come and listen\"?",
+     "options": [
+      "Borrowers must be polite whenever the collection calls on them.",
+      "Whether a loan goes on depends on hearing the borrower play.",
+      "Only players who make no mistakes can keep their instrument.",
+      "Borrowers may argue their case before a decision is made."
+     ],
+     "answer_index": 1,
+     "skill": "vocabulary",
+     "explanation": "\"At our discretion\" is translated into plain words: they judge by ear.",
+     "highlight": "at our discretion",
+     "traps": [
+      {
+       "trap": "word_echo",
+       "why": "\"Polite\" describes the wording, not the behavior expected of borrowers."
+      },
+      null,
+      {
+       "trap": "too_extreme",
+       "why": "\"We are not looking for perfection.\""
+      },
+      {
+       "trap": "reversal",
+       "why": "It is the collection that listens to the playing, not to arguments."
+      }
+     ],
+     "reasoning": [
+      {
+       "quote": "extended at our discretion",
+       "step": "The formal wording."
+      },
+      {
+       "quote": "kept on a few whose intonation would make you wince",
+       "step": "They judge the pleasure of playing, not the accuracy."
+      }
+     ]
+    }
+   ]
   }
  ]
 }

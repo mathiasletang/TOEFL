@@ -1,0 +1,409 @@
+{
+  "pack": {
+    "id": "speaking_top_v1",
+    "description": "Hardest Speaking bank in the test's format: idiomatic, syntactically dense sentences to repeat and interview questions that call for a nuanced position.",
+    "copyright_policy": "Original synthetic content. No operational ETS item copied."
+  },
+  "exercises": [
+    {
+      "id": "s_top_repeat_001",
+      "section": "speaking",
+      "task_type": "listen_and_repeat",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "scenario": "You are training as a guide in a lighthouse museum. Listen to the curator and repeat exactly what you hear.",
+      "speaker_voice": "female",
+      "items": [
+        {
+          "index": 1,
+          "text": "Mind the third step; it's loose.",
+          "response_seconds": 8
+        },
+        {
+          "index": 2,
+          "text": "The lens was hauled up by hand, piece by piece.",
+          "response_seconds": 8
+        },
+        {
+          "index": 3,
+          "text": "Few keepers lasted longer than a couple of winters here.",
+          "response_seconds": 9
+        },
+        {
+          "index": 4,
+          "text": "Were the lamp to go out, the keeper would forfeit a month's wages.",
+          "response_seconds": 10
+        },
+        {
+          "index": 5,
+          "text": "What visitors seldom grasp is how deafening the foghorn was at close quarters.",
+          "response_seconds": 11
+        },
+        {
+          "index": 6,
+          "text": "Not until the cable was laid could the crew so much as send word of a wreck.",
+          "response_seconds": 12
+        },
+        {
+          "index": 7,
+          "text": "Had the shipping lanes not shifted farther south, the tower would in all likelihood still be staffed today.",
+          "response_seconds": 12
+        }
+      ]
+    },
+    {
+      "id": "s_top_repeat_002",
+      "section": "speaking",
+      "task_type": "listen_and_repeat",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "scenario": "You are helping out in a pottery workshop. Listen to the potter and repeat exactly what you hear.",
+      "speaker_voice": "male",
+      "items": [
+        {
+          "index": 1,
+          "text": "Wedge the clay thoroughly first.",
+          "response_seconds": 8
+        },
+        {
+          "index": 2,
+          "text": "Any trapped air is bound to crack the pot.",
+          "response_seconds": 8
+        },
+        {
+          "index": 3,
+          "text": "Thinner walls dry faster, but they're apt to warp.",
+          "response_seconds": 9
+        },
+        {
+          "index": 4,
+          "text": "The glaze looks dull now, though it'll turn a deep blue once fired.",
+          "response_seconds": 10
+        },
+        {
+          "index": 5,
+          "text": "Whatever you do, don't open the kiln until the gauge has dropped below ninety.",
+          "response_seconds": 11
+        },
+        {
+          "index": 6,
+          "text": "The bowls we threw last Thursday really ought to have been trimmed before they had a chance to stiffen.",
+          "response_seconds": 12
+        },
+        {
+          "index": 7,
+          "text": "Seldom does a batch come through unscathed, which is why we always throw a few more than were ordered.",
+          "response_seconds": 12
+        }
+      ]
+    },
+    {
+      "id": "s_top_repeat_003",
+      "section": "speaking",
+      "task_type": "listen_and_repeat",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "scenario": "You are joining a team that studies seabirds on an island. Listen to the team leader and repeat exactly what you hear.",
+      "speaker_voice": "female",
+      "items": [
+        {
+          "index": 1,
+          "text": "Keep low and tread lightly.",
+          "response_seconds": 8
+        },
+        {
+          "index": 2,
+          "text": "Gulls will swoop at anything that moves.",
+          "response_seconds": 8
+        },
+        {
+          "index": 3,
+          "text": "Most of the burrows lie hidden beneath the heather.",
+          "response_seconds": 9
+        },
+        {
+          "index": 4,
+          "text": "Should a chick stray from its nest, leave it exactly where it is.",
+          "response_seconds": 10
+        },
+        {
+          "index": 5,
+          "text": "The birds we ringed as fledglings are only now returning to breed themselves.",
+          "response_seconds": 11
+        },
+        {
+          "index": 6,
+          "text": "It was the rats, rather than the weather, that all but wiped out the colony.",
+          "response_seconds": 12
+        },
+        {
+          "index": 7,
+          "text": "No sooner had the last rat been trapped than the puffins began to reclaim the cliffs they'd abandoned decades earlier.",
+          "response_seconds": 12
+        }
+      ]
+    },
+    {
+      "id": "s_top_repeat_004",
+      "section": "speaking",
+      "task_type": "listen_and_repeat",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "scenario": "You are starting an internship at a law clinic. Listen to the supervisor and repeat exactly what you hear.",
+      "speaker_voice": "male",
+      "items": [
+        {
+          "index": 1,
+          "text": "Never sign on a client's behalf.",
+          "response_seconds": 8
+        },
+        {
+          "index": 2,
+          "text": "Jot down the gist, not every single word.",
+          "response_seconds": 8
+        },
+        {
+          "index": 3,
+          "text": "Tenants often withhold what they're most ashamed of.",
+          "response_seconds": 9
+        },
+        {
+          "index": 4,
+          "text": "Had she kept the receipts, we'd have a far stronger case.",
+          "response_seconds": 10
+        },
+        {
+          "index": 5,
+          "text": "The landlord is alleged to have changed the locks while the family was away.",
+          "response_seconds": 11
+        },
+        {
+          "index": 6,
+          "text": "Under no circumstances should you promise an outcome that isn't ours to deliver.",
+          "response_seconds": 12
+        },
+        {
+          "index": 7,
+          "text": "However straightforward a dispute may seem at the outset, there's nearly always a wrinkle that nobody thought to mention.",
+          "response_seconds": 12
+        }
+      ]
+    },
+    {
+      "id": "s_top_repeat_005",
+      "section": "speaking",
+      "task_type": "listen_and_repeat",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "scenario": "You are volunteering backstage at a theater. Listen to the stage manager and repeat exactly what you hear.",
+      "speaker_voice": "female",
+      "items": [
+        {
+          "index": 1,
+          "text": "Hush, the curtain's about to rise.",
+          "response_seconds": 8
+        },
+        {
+          "index": 2,
+          "text": "These ropes mustn't be left slack overnight.",
+          "response_seconds": 8
+        },
+        {
+          "index": 3,
+          "text": "Whoever borrowed the sword had better bring it back.",
+          "response_seconds": 9
+        },
+        {
+          "index": 4,
+          "text": "The trapdoor squeaks unless you ease it open with both hands.",
+          "response_seconds": 10
+        },
+        {
+          "index": 5,
+          "text": "If the leading man hadn't lost his voice, we wouldn't be scrambling for an understudy.",
+          "response_seconds": 11
+        },
+        {
+          "index": 6,
+          "text": "So thoroughly did she rehearse the quarrel that the neighbors came round to complain.",
+          "response_seconds": 12
+        },
+        {
+          "index": 7,
+          "text": "Rather than have the whole set rebuilt from scratch, they've draped the worst of the damage in secondhand velvet.",
+          "response_seconds": 12
+        }
+      ]
+    },
+    {
+      "id": "s_top_interview_001",
+      "section": "speaking",
+      "task_type": "take_an_interview",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "scenario": "A researcher is interviewing students about changing one's mind.",
+      "interviewer_voice": "female",
+      "response_seconds": 45,
+      "questions": [
+        {
+          "index": 1,
+          "prompt": "Tell me about a belief you held firmly and later gave up. What tipped the balance: an argument, a person or an event?",
+          "level": "personal_experience"
+        },
+        {
+          "index": 2,
+          "prompt": "When someone points out a flaw in your reasoning, would you rather hear it at once, in front of others, or later, in private? What does your choice cost you?",
+          "level": "preference"
+        },
+        {
+          "index": 3,
+          "prompt": "Politicians who change their position are often accused of weakness, whereas scientists who do so are praised. Is that a fair double standard?",
+          "level": "general_opinion"
+        },
+        {
+          "index": 4,
+          "prompt": "Suppose that schools were required to teach students how to argue against their own opinions. What might such a course achieve, and how could it backfire?",
+          "level": "policy_opinion"
+        }
+      ]
+    },
+    {
+      "id": "s_top_interview_002",
+      "section": "speaking",
+      "task_type": "take_an_interview",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "scenario": "A journalist is interviewing students about work and idleness.",
+      "interviewer_voice": "male",
+      "response_seconds": 45,
+      "questions": [
+        {
+          "index": 1,
+          "prompt": "Describe a time when doing nothing turned out to be more useful than working. How did you feel about it while it was happening?",
+          "level": "personal_experience"
+        },
+        {
+          "index": 2,
+          "prompt": "Would you sooner have a dull job that ends at five or an absorbing one that never quite lets go of you? Explain what you would be giving up.",
+          "level": "preference"
+        },
+        {
+          "index": 3,
+          "prompt": "It is sometimes said that being busy has become a way of showing off. To what extent do you agree, and whom does this habit harm?",
+          "level": "general_opinion"
+        },
+        {
+          "index": 4,
+          "prompt": "Some countries give employees a legal right to ignore messages after hours. Should this right apply to everybody, including doctors and managers, or would the exceptions defeat its purpose?",
+          "level": "policy_opinion"
+        }
+      ]
+    },
+    {
+      "id": "s_top_interview_003",
+      "section": "speaking",
+      "task_type": "take_an_interview",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "scenario": "An urban planner is interviewing residents about shared spaces.",
+      "interviewer_voice": "female",
+      "response_seconds": 45,
+      "questions": [
+        {
+          "index": 1,
+          "prompt": "Think of a public place that you avoid. What exactly puts you off, and has it always been that way?",
+          "level": "personal_experience"
+        },
+        {
+          "index": 2,
+          "prompt": "If your street could have either a small park or twenty parking spaces, which would you back, and how would you win over a neighbor who wanted the opposite?",
+          "level": "preference"
+        },
+        {
+          "index": 3,
+          "prompt": "Benches with armrests in the middle prevent people from lying down on them. Is it legitimate to design public objects so as to discourage certain people?",
+          "level": "general_opinion"
+        },
+        {
+          "index": 4,
+          "prompt": "Should residents be able to veto building projects in their own neighborhood? Consider what would happen to those who do not live there yet.",
+          "level": "policy_opinion"
+        }
+      ]
+    },
+    {
+      "id": "s_top_interview_004",
+      "section": "speaking",
+      "task_type": "take_an_interview",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "scenario": "A librarian is interviewing students about memory and technology.",
+      "interviewer_voice": "male",
+      "response_seconds": 45,
+      "questions": [
+        {
+          "index": 1,
+          "prompt": "Tell me about something you once knew by heart and have since forgotten. Do you regret losing it?",
+          "level": "personal_experience"
+        },
+        {
+          "index": 2,
+          "prompt": "Do you prefer to keep a record of important moments or simply to live them? Give an example in which your preference let you down.",
+          "level": "preference"
+        },
+        {
+          "index": 3,
+          "prompt": "Since nearly any fact can be looked up in seconds, some people regard memorizing as a waste of time. What, if anything, does this view overlook?",
+          "level": "general_opinion"
+        },
+        {
+          "index": 4,
+          "prompt": "Should people have the right to have embarrassing information about their past removed from the internet? Where would you draw the line between privacy and the public interest?",
+          "level": "policy_opinion"
+        }
+      ]
+    },
+    {
+      "id": "s_top_interview_005",
+      "section": "speaking",
+      "task_type": "take_an_interview",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "scenario": "A sociologist is interviewing students about fairness.",
+      "interviewer_voice": "female",
+      "response_seconds": 45,
+      "questions": [
+        {
+          "index": 1,
+          "prompt": "Describe an occasion on which you benefited from a rule that you considered unfair. What, if anything, did you do about it?",
+          "level": "personal_experience"
+        },
+        {
+          "index": 2,
+          "prompt": "In a group project, would you prefer that everyone receive the same grade or that each person be graded separately? What problem would your choice leave unsolved?",
+          "level": "preference"
+        },
+        {
+          "index": 3,
+          "prompt": "Some argue that luck plays a larger part in success than talented people care to admit. How far would you go along with that?",
+          "level": "general_opinion"
+        },
+        {
+          "index": 4,
+          "prompt": "Several universities have used a lottery to choose among equally qualified applicants. Would you support this method, and how would you defend it to someone who lost?",
+          "level": "policy_opinion"
+        }
+      ]
+    }
+  ]
+}

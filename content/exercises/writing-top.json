@@ -1,0 +1,746 @@
+{
+  "pack": {
+    "id": "writing_top_v1",
+    "description": "Hardest Writing bank in the test's format: advanced syntax in Build a Sentence, delicate emails and discussions that call for a qualified position.",
+    "copyright_policy": "Original synthetic content. No operational ETS item copied."
+  },
+  "exercises": [
+    {
+      "id": "w_top_build_001",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Did the author ever hear about the forged letters?",
+      "frame": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "Not until",
+        "the estate",
+        "was auctioned off",
+        "did",
+        "anyone",
+        "so much as suspect",
+        "a forgery"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "anyone suspected",
+          "trap": "negative_inversion_missing",
+          "why": "After a fronted Not until clause, the main clause needs did before the subject."
+        },
+        {
+          "text": "would be auctioned off",
+          "trap": "future_in_time_clause",
+          "why": "The until clause reports a past event in the past simple."
+        }
+      ],
+      "full_response": "Not until the estate was auctioned off did anyone so much as suspect a forgery.",
+      "pattern": "coordination_and_subordination",
+      "explanation": "A sentence that opens with Not until + clause inverts subject and auxiliary in the main clause."
+    },
+    {
+      "id": "w_top_build_002",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Was the bridge ever in real danger?",
+      "frame": [
+        "Had",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "it not been",
+        "for",
+        "a passing cyclist,",
+        "the crack",
+        "might well have gone",
+        "unnoticed"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "it had not been",
+          "trap": "negative_inversion_missing",
+          "why": "Had already stands at the front, so it cannot be repeated after the subject."
+        },
+        {
+          "text": "might well go",
+          "trap": "mixed_conditional_error",
+          "why": "The danger is past, so the result clause needs might have + participle."
+        }
+      ],
+      "full_response": "Had it not been for a passing cyclist, the crack might well have gone unnoticed.",
+      "pattern": "conditionals",
+      "explanation": "Had it not been for + noun replaces If it had not been for in formal conditionals."
+    },
+    {
+      "id": "w_top_build_003",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Why was the clause added to the contract?",
+      "frame": [
+        "The donors insisted that",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "no part",
+        "of the collection",
+        "be sold",
+        "without their",
+        "prior consent"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "to be sold",
+          "trap": "verb_complement_calque",
+          "why": "Insist that is followed by a clause with a base form, not by to: be sold."
+        },
+        {
+          "text": "not be sold",
+          "trap": "quantifier",
+          "why": "No part is already negative; a second negative would reverse the demand."
+        }
+      ],
+      "full_response": "The donors insisted that no part of the collection be sold without their prior consent.",
+      "pattern": "noun_complement_clauses",
+      "explanation": "A demand introduced by insist that takes the bare subjunctive, passive be + participle included."
+    },
+    {
+      "id": "w_top_build_004",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "How did the critics receive the second edition?",
+      "frame": [
+        "The more",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "closely",
+        "they compared it",
+        "with the first,",
+        "the less",
+        "they found",
+        "to admire"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "the least",
+          "trap": "comparative_form",
+          "why": "The parallel structure needs a comparative, never a superlative."
+        },
+        {
+          "text": "to admire it",
+          "trap": "relative_pronoun",
+          "why": "The object of admire is already expressed by the less, so it cannot be repeated."
+        }
+      ],
+      "full_response": "The more closely they compared it with the first, the less they found to admire.",
+      "pattern": "comparatives",
+      "explanation": "In the more …, the less …, each half opens with a comparative and keeps subject + verb order."
+    },
+    {
+      "id": "w_top_build_005",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "What surprised the inspectors most?",
+      "frame": [
+        "What",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "took them aback",
+        "was",
+        "not so much",
+        "the damage itself",
+        "as",
+        "how long it had been concealed"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "than",
+          "trap": "comparative_form",
+          "why": "Not so much is completed by as, never by than."
+        },
+        {
+          "text": "how long had it been concealed",
+          "trap": "embedded_inversion",
+          "why": "An embedded question keeps the subject before the auxiliary."
+        }
+      ],
+      "full_response": "What took them aback was not so much the damage itself as how long it had been concealed.",
+      "pattern": "comparatives",
+      "explanation": "Not so much X as Y contrasts two elements of the same sentence, here inside a what-cleft."
+    },
+    {
+      "id": "w_top_build_006",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Why does the museum keep the room so dark?",
+      "frame": [
+        "The dyes are",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "so",
+        "prone to fading",
+        "that",
+        "even a flashbulb",
+        "is thought",
+        "to do lasting harm"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "such",
+          "trap": "quantifier",
+          "why": "Such needs a noun phrase; before an adjective the intensifier is so."
+        },
+        {
+          "text": "to be fading",
+          "trap": "gerund_infinitive_meaning",
+          "why": "The adjective prone takes to + noun or -ing, and it is already complete here."
+        }
+      ],
+      "full_response": "The dyes are so prone to fading that even a flashbulb is thought to do lasting harm.",
+      "pattern": "coordination_and_subordination",
+      "explanation": "So + adjective + that introduces a result, and is thought to + verb reports a general belief."
+    },
+    {
+      "id": "w_top_build_007",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "B2-C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "annotated"
+      ],
+      "context": "Is the treasurer going to step down?",
+      "frame": [
+        "Little",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "does she realize",
+        "that the board",
+        "has already",
+        "drawn up",
+        "a list of",
+        "people to replace her"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "she realizes",
+          "trap": "negative_inversion_missing",
+          "why": "Fronted Little, with its negative sense, requires does before the subject."
+        },
+        {
+          "text": "informations about",
+          "trap": "uncountable_plural",
+          "why": "Information is uncountable and never takes a plural -s."
+        }
+      ],
+      "full_response": "Little does she realize that the board has already drawn up a list of people to replace her.",
+      "pattern": "noun_complement_clauses",
+      "explanation": "When the negative adverb Little opens a sentence, the auxiliary comes before the subject."
+    },
+    {
+      "id": "w_top_build_008",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Why was the witness recalled?",
+      "frame": [
+        "She denied",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "ever having",
+        "set foot in",
+        "the warehouse,",
+        "let alone",
+        "tampering with the locks"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "to have ever",
+          "trap": "verb_complement_calque",
+          "why": "Deny is followed by an -ing form, not by an infinitive."
+        },
+        {
+          "text": "the less",
+          "trap": "comparative_form",
+          "why": "A stronger second negative is introduced by let alone or much less, not by the less."
+        }
+      ],
+      "full_response": "She denied ever having set foot in the warehouse, let alone tampering with the locks.",
+      "pattern": "verb_complement_patterns",
+      "explanation": "Deny takes the -ing form, and let alone adds a second item of the same form that is even less likely."
+    },
+    {
+      "id": "w_top_build_009",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Which of the two reports did the panel rely on?",
+      "frame": [
+        "They leaned on the earlier one,",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "the findings",
+        "of which",
+        "had since",
+        "been called",
+        "into question"
+      ],
+      "alternatives": [
+        [
+          "of which",
+          "the findings",
+          "had since",
+          "been called",
+          "into question"
+        ]
+      ],
+      "distractors": [
+        {
+          "text": "of what",
+          "trap": "relative_pronoun",
+          "why": "A relative clause about a thing uses of which, never of what."
+        },
+        {
+          "text": "been asked",
+          "trap": "verb_complement_calque",
+          "why": "The idiom is call something into question, never ask."
+        }
+      ],
+      "full_response": "They leaned on the earlier one, the findings of which had since been called into question.",
+      "pattern": "relative_clauses",
+      "explanation": "A formal relative clause can open with noun + of which when the antecedent is a thing."
+    },
+    {
+      "id": "w_top_build_010",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Did the new manager draw up a schedule herself?",
+      "frame": [
+        "She",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "would sooner",
+        "have the staff",
+        "work it out",
+        "among themselves",
+        "than",
+        "impose one"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "to work it out",
+          "trap": "verb_complement_calque",
+          "why": "Causative have + person takes the base form without to."
+        },
+        {
+          "text": "rather that",
+          "trap": "comparative_form",
+          "why": "Would sooner is completed by than, not by that."
+        }
+      ],
+      "full_response": "She would sooner have the staff work it out among themselves than impose one.",
+      "pattern": "verb_complement_patterns",
+      "explanation": "Would sooner + base form is completed by than + base form, and causative have + person also takes a base form."
+    },
+    {
+      "id": "w_top_build_011",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Why did the expedition turn back?",
+      "frame": [
+        "Scarcely",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "had they",
+        "pitched camp",
+        "when",
+        "the wind",
+        "got up and",
+        "tore the tents to shreds"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "they had",
+          "trap": "negative_inversion_missing",
+          "why": "Fronted Scarcely requires the auxiliary before the subject."
+        },
+        {
+          "text": "that",
+          "trap": "relative_pronoun",
+          "why": "Scarcely is completed by when; than goes with No sooner."
+        }
+      ],
+      "full_response": "Scarcely had they pitched camp when the wind got up and tore the tents to shreds.",
+      "pattern": "modals_and_tense",
+      "explanation": "Scarcely + had + subject + participle is completed by when and a past simple clause."
+    },
+    {
+      "id": "w_top_build_012",
+      "section": "writing",
+      "task_type": "build_a_sentence",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Were the residents consulted about the tower?",
+      "frame": [
+        "It was",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "answer": [
+        "only when",
+        "the cranes went up",
+        "that it dawned",
+        "on them",
+        "what had been approved"
+      ],
+      "alternatives": [],
+      "distractors": [
+        {
+          "text": "which dawned",
+          "trap": "cleft_emphasis",
+          "why": "The second part of an it-cleft of time is introduced by that."
+        },
+        {
+          "text": "what had they approved",
+          "trap": "embedded_inversion",
+          "why": "An embedded question does not invert the subject and the auxiliary."
+        }
+      ],
+      "full_response": "It was only when the cranes went up that it dawned on them what had been approved.",
+      "pattern": "embedded_questions",
+      "explanation": "An it-cleft built on only when is continued by that, and the embedded question keeps statement order."
+    },
+    {
+      "id": "w_top_email_001",
+      "section": "writing",
+      "task_type": "write_an_email",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "time_limit_seconds": 420,
+      "scenario": "You asked Dr. Lindqvist for a recommendation letter, and she kindly agreed. You have just learned that the scholarship accepts only one letter, and that your thesis supervisor has already submitted one. Dr. Lindqvist told you yesterday that she had spent her evening on yours. Write to her.",
+      "recipient_name": "Dr. Lindqvist",
+      "recipient_role": "A professor who taught you last year",
+      "subject": "Your recommendation letter",
+      "requirements": [
+        "Tell her that the letter can no longer be used for this scholarship, and take responsibility for the mix-up.",
+        "Show that her effort has not been wasted, without inventing a false reason.",
+        "Ask, tactfully, whether she would let the letter be used for another application."
+      ],
+      "exemplar_label": "Model response (target: task score 5)",
+      "exemplar": "Dear Dr. Lindqvist,\n\nI am writing with some embarrassment. I have just discovered that the Halden Scholarship considers a single letter per candidate, and that my thesis supervisor had already sent one before I approached you. The rule was in the guidelines all along; I simply overlooked it, and I am sorry that my carelessness cost you an evening.\n\nI should hate for your work to go unread. In March I will be applying for the Orsted exchange, which requires two letters, at least one of them from someone who has taught me in class. Your seminar is the one I would most want the committee to hear about.\n\nWould you be willing to let me submit your letter there, with whatever changes you see fit? If you would rather not, I will understand entirely, and I remain grateful that you agreed in the first place.\n\nYours sincerely,\nNadia Karim"
+    },
+    {
+      "id": "w_top_email_002",
+      "section": "writing",
+      "task_type": "write_an_email",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "time_limit_seconds": 420,
+      "scenario": "Your neighbor Mr. Abbott, who is elderly and has often helped you, has started practicing the trumpet late at night. Your exams begin next week. Another neighbor has suggested complaining to the building manager, which you would rather avoid. Write to Mr. Abbott.",
+      "recipient_name": "Mr. Abbott",
+      "recipient_role": "Your neighbor",
+      "subject": "A small favor",
+      "requirements": [
+        "Raise the problem without making him feel accused.",
+        "Propose an arrangement that would still allow him to play.",
+        "Let him know, without sounding threatening, that settling this between you would be best."
+      ],
+      "exemplar_label": "Model response (target: task score 5)",
+      "exemplar": "Dear Mr. Abbott,\n\nI have been meaning to say how pleased I am that you have taken up the trumpet again. The slow piece you were working on last Sunday was lovely, even through the wall.\n\nThe wall, I am afraid, is rather thin, and my exams start on Monday. I have been trying to turn in by ten, and on several nights this week I have found myself listening instead of sleeping. You could not possibly have known, so please do not think of this as a reproach.\n\nWould you consider playing before nine until the 20th? I am out most afternoons, so you could make as much noise as you liked then. I would much rather sort this out over a cup of tea than have anyone else feel they ought to step in on our behalf.\n\nThank you, as ever, for being such a good neighbor.\n\nWarmly,\nLena"
+    },
+    {
+      "id": "w_top_email_003",
+      "section": "writing",
+      "task_type": "write_an_email",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "time_limit_seconds": 420,
+      "scenario": "You organized a student trip and paid a $300 deposit to a hostel. The hostel canceled your booking two days before arrival because of a burst pipe. It has offered a voucher, although its own terms promise a cash refund when the hostel cancels. You may want to stay there next year. Write to the manager.",
+      "recipient_name": "Ms. Duarte",
+      "recipient_role": "Manager of the Harbor Hostel",
+      "subject": "Booking 5521: refund of deposit",
+      "requirements": [
+        "Acknowledge the hostel's difficulty while making clear what the cancellation cost your group.",
+        "Decline the voucher and justify your claim by referring to the hostel's terms.",
+        "Set a reasonable deadline while keeping the relationship cordial."
+      ],
+      "exemplar_label": "Model response (target: task score 5)",
+      "exemplar": "Dear Ms. Duarte,\n\nThank you for your message of May 3, and I was sorry to hear about the damage. A burst pipe is nobody's fault, and I appreciate that your staff called us at once.\n\nThe short notice nevertheless left eighteen students without beds, and we ended up paying considerably more elsewhere. In the circumstances, a voucher would be of little help to us, since most of the group graduate this summer. I would also draw your attention to section 4 of your booking terms, which states that deposits are returned in full, to the original card, whenever the hostel itself cancels.\n\nCould you therefore arrange for the $300 to be refunded by May 20? If you need anything further from me, I will gladly send it the same day.\n\nWe had heard nothing but good things about the hostel, and I very much hope to bring next year's group to you.\n\nKind regards,\nTomas Berg"
+    },
+    {
+      "id": "w_top_email_004",
+      "section": "writing",
+      "task_type": "write_an_email",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "time_limit_seconds": 420,
+      "scenario": "You are the editor of a student magazine. Ravi, a talented first-year student, has sent you an article that is lively but relies on two claims for which he gives no source. The issue goes to print in four days, and a co-editor wants to reject the piece outright. Write to Ravi.",
+      "recipient_name": "Ravi",
+      "recipient_role": "A first-year student and contributor",
+      "subject": "Your article on the canteen contract",
+      "requirements": [
+        "Give praise that is specific enough to be believed.",
+        "Explain why the article cannot be printed as it stands.",
+        "Tell him exactly what to do and by when, and what will happen if he cannot."
+      ],
+      "exemplar_label": "Model response (target: task score 5)",
+      "exemplar": "Hi Ravi,\n\nI read your piece on the canteen contract twice, the second time for pleasure. The scene in the kitchen at five in the morning does more than any table of figures could, and I would very much like to open the issue with it.\n\nI cannot do so yet, though. You write that the company was fined last year and that two bids were ignored. Both may well be true, but we give no source for either, and if we turned out to be wrong, it would be the magazine, and you, that had to answer for it.\n\nCould you send me a document or a named source for each claim by Wednesday noon? If one of them proves impossible to back up, cut it; the article is strong enough to stand without it. Should neither hold up in time, we will keep the piece for the March issue rather than rush it.\n\nCall me if you get stuck.\n\nBest,\nImogen"
+    },
+    {
+      "id": "w_top_discussion_001",
+      "section": "writing",
+      "task_type": "academic_discussion",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "time_limit_seconds": 600,
+      "course": "Ethics",
+      "professor": {
+        "name": "Dr. Okonjo",
+        "prompt": "Museums hold many objects acquired in circumstances that we would now condemn, even though they were legal at the time. Some argue that legality settles the question; others hold that such objects should go back whatever the law once said. Is the way in which an object was acquired what matters most in deciding where it belongs, or should something else carry more weight?"
+      },
+      "students": [
+        {
+          "name": "Elif",
+          "text": "If we judge every purchase by present standards, no collection in the world is safe. The law of the time is imperfect, but at least it is a line that everyone can see."
+        },
+        {
+          "name": "Marcus",
+          "text": "A law written by the people who were taking the objects is hardly a neutral line. What counts is whether the original owners were free to refuse."
+        }
+      ],
+      "exemplar_label": "Model response (target: task score 5)",
+      "exemplar": "Marcus is right that a rule drafted by one party cannot be treated as neutral, but his test, whether the owners were free to refuse, is one that we can seldom apply: the records that might tell us were usually kept by the buyers. I would therefore give more weight to a question that can be answered today, namely what the object still does for the people it came from. A mask that is needed for a ceremony and a coin that nobody has missed may have been acquired in the same shabby way, yet the loss is not the same. This does not make history irrelevant. Evidence of coercion should shift the burden onto the museum to show why it ought to keep the piece. Elif fears that no collection would be safe; in practice, most claims concern a handful of objects, and a principle that weighs present need would protect the rest better than a legal line that few people outside the museum still respect."
+    },
+    {
+      "id": "w_top_discussion_002",
+      "section": "writing",
+      "task_type": "academic_discussion",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "time_limit_seconds": 600,
+      "course": "Economics",
+      "professor": {
+        "name": "Dr. Varga",
+        "prompt": "Several cities have made public transportation free. Supporters expect fewer cars; critics reply that most new passengers used to walk or cycle, and that the money would do more good if it were spent on more frequent service. If a city could afford only one of the two, free rides or better service, which should it choose, and what evidence would change your mind?"
+      },
+      "students": [
+        {
+          "name": "Hanna",
+          "text": "Free rides remove a real barrier for people who count every coin. Frequency is a luxury if you cannot pay for the ticket in the first place."
+        },
+        {
+          "name": "Diego",
+          "text": "People with cars do not leave them at home to save two dollars. They leave them when the bus comes every five minutes."
+        }
+      ],
+      "exemplar_label": "Model response (target: task score 5)",
+      "exemplar": "I would put the money into service, though not for quite the reason that Diego gives. His point concerns drivers; mine concerns the very passengers Hanna has in mind. Someone who cleans offices at five in the morning gains little from a free bus that does not run until six. For such a worker, an unreliable timetable is the more expensive barrier, because a missed connection can cost an hour's wages or the job itself. Hanna's concern can be met far more cheaply by giving free passes to those who need them, instead of waiving the fare for everyone, including tourists and well-paid commuters. What would change my mind is evidence that such targeted passes fail to reach people. If, say, half of those entitled to one never applied, out of shame or because of the paperwork, then a universal system might be worth its price after all, and I would have to side with Hanna."
+    },
+    {
+      "id": "w_top_discussion_003",
+      "section": "writing",
+      "task_type": "academic_discussion",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "time_limit_seconds": 600,
+      "course": "Education",
+      "professor": {
+        "name": "Dr. Whitcombe",
+        "prompt": "Some universities now let students see, before they enroll, the average grade awarded in each course. The intention is transparency, yet one effect may be that students drift toward generous graders. Should such information be published, and if so, in what form? Consider who would gain and who would lose."
+      },
+      "students": [
+        {
+          "name": "Priyanka",
+          "text": "We publish the price of everything else. Hiding the figures only helps those who have older friends to ask."
+        },
+        {
+          "name": "Owen",
+          "text": "Once the averages are public, demanding professors will either lose their students or lower their standards. Neither helps anyone learn."
+        }
+      ],
+      "exemplar_label": "Model response (target: task score 5)",
+      "exemplar": "Priyanka's strongest point is one that Owen does not answer: the information already circulates, only unequally, so that keeping it back protects well-connected students and not academic standards. I would nevertheless hesitate to publish the bare average, because it invites exactly the misreading that Owen fears. A course may have high marks because the grading is lax or because only the most motivated students dare to take it, and a single figure cannot tell the two apart. The remedy, it seems to me, is to publish more, not less: alongside the average, show how the same students performed in their other courses, and what former students did next. A demanding course whose graduates go on to do well would then look attractive instead of merely risky. The losers would be instructors who are generous without being good, and I find it hard to feel sorry for them. If the university is unwilling to supply that context, however, I would side with Owen, since a misleading number can be worse than none."
+    },
+    {
+      "id": "w_top_discussion_004",
+      "section": "writing",
+      "task_type": "academic_discussion",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "time_limit_seconds": 600,
+      "course": "Science and Society",
+      "professor": {
+        "name": "Dr. Achebe",
+        "prompt": "Researchers sometimes discover findings that could be misused, for example a way to make a virus spread more easily. Some journals have asked authors to leave out key details. Is withholding part of a published result compatible with the spirit of science? If you think it is ever justified, who should decide?"
+      },
+      "students": [
+        {
+          "name": "Lucia",
+          "text": "Science corrects itself because others can repeat the work. A result that cannot be checked is just a rumor with footnotes."
+        },
+        {
+          "name": "Kwame",
+          "text": "We do not print instructions for picking locks on the front page. A few omitted lines are a small price to pay for safety."
+        }
+      ],
+      "exemplar_label": "Model response (target: task score 5)",
+      "exemplar": "Lucia's description of science is accurate, but it does not follow that everyone must be able to repeat the work, only that enough competent people can. A result whose sensitive steps are available on request to vetted laboratories can still be checked, and so it is not a rumor. Kwame's comparison, on the other hand, makes the matter look simpler than it is. The danger of a lock-picking guide is obvious, whereas the same detail about a virus may be what allows a hospital to recognize an outbreak in time. For this reason I would accept withholding as a rare exception, and I would not leave the decision to the authors, who wish to publish, or to a government, which has reasons of its own to keep secrets. A standing panel that included virologists, public health officials, and scientists from the countries most exposed would be slower, but it could be made to explain its decisions and to review them after a year. Secrecy that nobody is obliged to revisit is what I would really call contrary to the spirit of science."
+    }
+  ]
+}
