@@ -11,7 +11,7 @@ import { dayLabel, localToday, type OfficialScore, type ProjectionView } from ".
 import { api } from "../lib/api";
 import { useState, type CSSProperties } from "react";
 import { OfficialScoreForm } from "../components/OfficialScoreForm";
-import { IconArrowRight, IconChevronRight, IconCalendar, IconCheck, IconClock, IconDot, IconLayers, IconTarget, IconX, SECTION_ICON } from "../components/icons";
+import { IconArrowRight, IconArrowUpRight, IconCalendar, IconCheck, IconClock, IconDot, IconLayers, IconTarget, IconX, SECTION_ICON } from "../components/icons";
 
 interface ProgressData {
   /** Absent from servers older than the studio interface. */
@@ -267,7 +267,7 @@ function History({ user, attempts, day, clear }: { user: string; attempts: Progr
             {a.error_tags.length > 0 && <small>{a.error_tags.slice(0, 3).map((t) => ERROR_TAG_LABELS[t] ?? t).join(", ")}</small>}
           </span>
           <span className="tabular-nums">{a.raw_score == null ? "Pending" : `${+a.raw_score.toFixed(2)}/${a.max_score}`}</span>
-          <IconChevronRight />
+          <IconArrowUpRight />
         </Link>
       ))}
       <More shown={shown} set={setShown} total={list.length} />

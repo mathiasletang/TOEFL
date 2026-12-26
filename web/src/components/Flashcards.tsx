@@ -4,7 +4,7 @@ import { api } from "../lib/api";
 import { cap } from "../lib/format";
 import { Link } from "../lib/router";
 import { inDeck, swipe, type BankRow } from "../lib/vocabBank";
-import { IconArrowRight, IconCheckAll, IconChevronLeft, IconChevronRight, IconReplay } from "./icons";
+import { IconArrowRight, IconArrowUpRight, IconCheckAll, IconChevronLeft, IconChevronRight, IconReplay } from "./icons";
 import { IconBtn, Modal, useToast } from "./studio";
 import { DeckButton, Sound } from "./words";
 
@@ -174,14 +174,14 @@ export function Flashcards({ user, pack, initial, categories, update, close }: {
               {bookmark}
             </div>
             <div className="wordface">
-              <strong>{w.headword}</strong>
+              <i>{w.headword}</i>
               <div className="line">
                 {[entry?.ipa, w.pos].filter(Boolean).join(" · ")}
                 <Sound word={w.headword} />
               </div>
             </div>
             <button type="button" className="primary" onClick={() => flip(true)}>
-              Reveal meaning
+              Reveal meaning <IconReplay />
             </button>
           </div>
           <div className="face reverse" inert={!turned} aria-live="polite">
@@ -201,7 +201,7 @@ export function Flashcards({ user, pack, initial, categories, update, close }: {
                 <IconReplay size={15} /> See word
               </button>
               <Link to={`/u/${user}/vocab/entry/${w.id}`} className="textlink">
-                Full entry
+                Full entry <IconArrowUpRight size={15} />
               </Link>
             </div>
           </div>

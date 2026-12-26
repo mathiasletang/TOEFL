@@ -3,26 +3,29 @@ import { useApi } from "../lib/useApi";
 import { api } from "../lib/api";
 import { Link, useRouter } from "../lib/router";
 import { band, cap, count, SECTION_ORDER, SECTION_LABEL } from "../lib/format";
+import { useStill } from "../lib/motion";
 import { Spinner, ErrorBox, Notice, ConfidenceTag } from "../components/ui";
 import {
+  IconArrowUpRight,
   IconBook,
   IconCalendar,
   IconChart,
   IconCheck,
   IconChevronLeft,
   IconChevronRight,
+  IconFlame,
   IconLayers,
   IconLibrary,
   IconLock,
   IconMic,
   IconPlay,
   IconPlus,
-  IconSettings,
   IconTarget,
   IconTimer,
   SECTION_ICON,
   type IconComponent,
 } from "../components/icons";
+import { Art } from "../components/Art";
 import { IconBtn, MoreLink, SectionHead, SectionTiles, useToast } from "../components/studio";
 import { DeckButton, Sound } from "../components/words";
 import { cefrForBand } from "../../../shared/bands";
@@ -165,30 +168,44 @@ function nextAction(user: string, plan: Plan | null): { label: string; to: strin
 }
 
 function Cover({ user, plan }: { user: string; plan: Plan | null }) {
+  const [still] = useStill(user);
   const now = new Date();
   const next = nextAction(user, plan);
+  const Icon = next?.icon;
   return (
-    <section className="frame dayhead">
-      <p className="stamp">
-        {now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}
-        <Link to={`/u/${user}/progress`} title="Days in a row with the base of the session done">
-          {plan ? `${plan.streak ?? 0} day streak` : "Streak"}
-        </Link>
-      </p>
-      <h1>
-        {greeting(now.getHours())}, {user}
-      </h1>
-      {next && (
-        <div className="call">
-          <Link to={next.to} className="start">
-            {next.label}
-          </Link>
-          <div>
-            <strong>{next.title}</strong>
-            <small>{next.sub}</small>
+    <section className="cover">
+      <div className="frame inside">
+        <Art still={still} />
+        <div className="greet">
+          <div className="stamp">
+            <IconCalendar size={15} />
+            {now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}
+            <span />
+            <Link to={`/u/${user}/progress`} title="Days in a row with the base of the session done">
+              <IconFlame size={16} />
+              {plan ? `${plan.streak ?? 0} day streak` : "Streak"}
+            </Link>
+          </div>
+          <h1>
+            {greeting(now.getHours())},<br />
+            <i>{user}.</i>
+          </h1>
+          <div className="call">
+            {next && Icon && (
+              <>
+                <Link to={next.to} className="start">
+                  <Icon size={15} fill={Icon === IconPlay ? "currentColor" : "none"} />
+                  {next.label}
+                </Link>
+                <div>
+                  <strong>{next.title}</strong>
+                  <small>{next.sub}</small>
+                </div>
+              </>
+            )}
           </div>
         </div>
-      )}
+      </div>
     </section>
   );
 }
@@ -380,7 +397,7 @@ function DailyWord({ user }: { user: string }) {
           <div className="fade wordcontent" key={w.id}>
             <div className="line">
               <Link to={`/u/${user}/vocab/entry/${w.id}`} title="Open the entry">
-                <b>{w.headword}</b>
+                <i>{w.headword}</i>
               </Link>
               <Sound word={w.headword} />
             </div>
@@ -417,7 +434,7 @@ function DailyWord({ user }: { user: string }) {
               <IconCheck size={15} /> {sorted[w.id] === "known" ? "Known: undo" : "I’d use it already"}
             </button>
             <Link to={`/u/${user}/vocab/triage`} className="textlink" title={`${data.remaining} new words left in your introduction order, an internal selection`}>
-              Triage
+              Triage <IconArrowUpRight size={15} />
             </Link>
           </div>
         </>
@@ -440,7 +457,7 @@ function ExamGoal({ user, plan }: { user: string; plan: Plan | null }) {
       <div className="between">
         <h2 id="goal-title">Exam countdown</h2>
         <Link to={settings} className="iconbtn" title="Edit exam goal" aria-label="Edit exam goal">
-          <IconSettings />
+          <IconArrowUpRight />
         </Link>
       </div>
       {!plan ? (
@@ -450,11 +467,11 @@ function ExamGoal({ user, plan }: { user: string; plan: Plan | null }) {
           <Link to={settings} className="countface">
             {left == null ? (
               <h3>
-                Set your {plan.status === "past" ? "next date" : "date"}
+                Set your <i>{plan.status === "past" ? "next date." : "date."}</i>
               </h3>
             ) : left === 0 ? (
               <h3>
-                Exam day
+                Exam <i>day.</i>
               </h3>
             ) : (
               <div>
@@ -671,7 +688,7 @@ export function Road({ plan, road, celebrate }: { plan: Plan; road: NonNullable<
                 <div
                   key={ph.id}
                   style={{ flexGrow: span(ph.from, ph.to) + (lastPhase ? 1 : 0), flexBasis: 0 }}
-                  className={`min-w-0 rounded px-3 py-1.5 text-xs font-semibold ${current ? "bg-accent text-on-accent" : "bg-pill text-muted"}`}
+                  className={`min-w-0 rounded-full px-3 py-1.5 text-xs font-semibold ${current ? "bg-accent text-on-accent" : "bg-pill text-muted"}`}
                   title={`${ph.label}: ${dayLabel(ph.from, { day: "numeric", month: "short" })} – ${dayLabel(ph.to, { day: "numeric", month: "short" })}`}
                 >
                   <span className="block truncate">
@@ -692,7 +709,7 @@ export function Road({ plan, road, celebrate }: { plan: Plan; road: NonNullable<
         <Legend dot="h-3 w-3 border-2 border-ring">Upcoming</Legend>
         <Legend dot="h-4 w-4 bg-accent ring-2 ring-accent ring-offset-2 ring-offset-card">Exam</Legend>
         <li className="flex items-center gap-2">
-          <span className="inline-block h-3 w-6 rounded bg-accent" /> Current phase
+          <span className="inline-block h-3 w-6 rounded-full bg-accent" /> Current phase
         </li>
       </ul>
     </section>

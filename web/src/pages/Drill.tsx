@@ -154,7 +154,7 @@ export function Drill({ user, exerciseId, embedded }: { user: string; exerciseId
   return frame(
     <div className="fade">
       <div className="between">
-        <div className="label line">
+        <div className="kicker line">
           <Icon />
           {SECTION_LABEL[ex.section]} <span className="tag">{ex.expert ? "Expert" : ex.difficulty}</span>
           {embedded && <span className="tag">{strict ? "timed" : "clock hidden"}</span>}

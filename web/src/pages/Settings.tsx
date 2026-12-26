@@ -130,7 +130,7 @@ export function Settings({ user }: { user: string }) {
             <span>Reduce motion</span>
             <Toggle value={still} change={setStill} label="Reduce motion" />
           </div>
-          <p className="note">Switches off transitions and animations. The “reduce motion” preference of your system does the same.</p>
+          <p className="note">Switches off transitions, the moving sculpture and the magnetic buttons. The “reduce motion” preference of your system does the same.</p>
         </section>
       </div>
       <div className="analytics">
