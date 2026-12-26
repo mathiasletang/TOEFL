@@ -10,7 +10,7 @@ import { pickVoice, sttAvailable, transcribe, ttsAvailable, ttsFile } from "./sp
 import { CONFIG } from "../shared/config";
 import { TASK_LABEL } from "../shared/schema";
 import { ERROR_TAG_LABELS } from "../shared/errors";
-import { VOCAB_CATEGORY_LABEL } from "../shared/vocab";
+import { VOCAB_CATEGORY_LABEL, VOCAB_SELECTIONS } from "../shared/vocab";
 import { FORMAT_LABEL } from "../shared/vocabSrs";
 import {
   VocabError,
@@ -89,6 +89,7 @@ export function registerVocabRoutes(app: FastifyInstance, ctx: VocabRouteContext
     transparency_threshold: CONFIG.internal.vocabulary.transparency.threshold,
     triage: CONFIG.internal.vocabulary.triage,
     categories: VOCAB_CATEGORY_LABEL,
+    selections: VOCAB_SELECTIONS,
     formats: FORMAT_LABEL,
     new_per_day_default: P.new_per_day_default,
     new_per_day_options: P.new_per_day_options,

@@ -62,7 +62,7 @@ describe("exercises to review", () => {
 });
 
 describe("vocabulary bank and flashcards", () => {
-  const row = (o: Partial<BankRow>): BankRow => ({ id: "w", card_id: null, headword: "abolish", kind: "word", pos: "verb", cefr: "C1", tier: "extended", category: "history", definition: "to end", translation_fr: "abolir", status: "new", in_deck: false, due: false, transparent_fr: 1, transparent: true, ...o });
+  const row = (o: Partial<BankRow>): BankRow => ({ id: "w", card_id: null, headword: "abolish", kind: "word", pos: "verb", cefr: "C1", tier: "extended", category: "history", definition: "to end", translation_fr: "abolir", status: "new", in_deck: false, due: false, transparent_fr: 1, transparent: true, selections: [], ...o });
   const rows = [row({ id: "a" }), row({ id: "b", headword: "defer", translation_fr: "différer", in_deck: true, status: "learning", due: true, transparent: false }), row({ id: "c", headword: "concur", in_deck: true, status: "known" })];
   const ids = (f: Partial<typeof NO_FILTER>) => filterBank(rows, { ...NO_FILTER, ...f }).map((r) => r.id);
   it("filters by deck, state, search and resemblance to French", () => {

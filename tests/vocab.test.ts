@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readVocab, syncVocab, listVocab, getVocabEntry } from "../server/vocab";
 import { openDb } from "../server/db";
 import { CONFIG } from "../shared/config";
-import { VOCAB_CATEGORIES, containsPhrase, countVocab, definitionIsCircular, exampleUsesEntry, frTransparency, inflectionsOf, isTransparent, validateVocab } from "../shared/vocab";
+import { VOCAB_CATEGORIES, VOCAB_SELECTION_IDS, containsPhrase, countVocab, definitionIsCircular, exampleUsesEntry, frTransparency, inflectionsOf, isTransparent, validateVocab } from "../shared/vocab";
 
 const base = {
   id: "v_test_analyze",
@@ -91,7 +91,7 @@ describe("vocabulary bank (content/vocab)", () => {
   it("matches the internal targets for tiers and CEFR shares", () => {
     const T = CONFIG.internal.vocabulary.targets;
     expect(counts.total).toBe(T.tier.core + T.tier.extended + T.tier.mastery);
-    expect(counts.total).toBe(2029);
+    expect(counts.total).toBe(2731);
     expect(counts.by_tier).toMatchObject(T.tier);
     for (const [level, share] of Object.entries(T.cefr_share)) expect(Math.abs((counts.by_cefr[level] ?? 0) / counts.total - share)).toBeLessThanOrEqual(T.share_tolerance);
     expect(CONFIG.internal.vocabulary.tiers.core.note).toMatch(/Not an official list/);
@@ -109,14 +109,14 @@ describe("vocabulary bank (content/vocab)", () => {
     const db = openDb(":memory:");
     syncVocab(db, v);
     const n = () => (db.prepare("SELECT COUNT(*) c FROM vocab_entries WHERE active = 1").get() as { c: number }).c;
-    expect(n()).toBe(2029);
+    expect(n()).toBe(2731);
     expect(listVocab(db, { tier: "core" })).toHaveLength(500);
     expect((db.prepare("SELECT transparent_fr t FROM vocab_entries WHERE id = 'v_acad_analyze'").get() as { t: number }).t).toBe(1);
     expect(getVocabEntry(db, "v_acad_analyze")?.translation_fr).toBe("analyser");
     syncVocab(db, { ...v, entries: v.entries.slice(1) });
-    expect(n()).toBe(2028);
+    expect(n()).toBe(2730);
     syncVocab(db, v);
-    expect(n()).toBe(2029);
+    expect(n()).toBe(2731);
     db.close();
   });
 });
@@ -143,7 +143,7 @@ describe("recalibration for French speakers", () => {
     expect(isTransparent(by("subduction"), th)).toBe(true);
     const transparent = v.entries.filter((e) => isTransparent(e, th));
     expect(transparent.length).toBeGreaterThan(450);
-    expect(transparent.length).toBeLessThan(600);
+    expect(transparent.length).toBeLessThan(750);
   });
 
   it("has no transparent discipline term at C2, and rejects one", () => {
@@ -166,8 +166,8 @@ describe("recalibration for French speakers", () => {
     expect(fn("emphasis")).toBeGreaterThanOrEqual(25);
     expect(fn("speech_structuring")).toBeGreaterThanOrEqual(30);
     for (const h of ["belie", "bolster", "it would appear that", "admittedly", "let alone", "the thing is", "draw attention to", "at odds with"]) expect(by(h), h).toMatchObject({ tier: "mastery", cefr: "C2" });
-    // Discipline terms now make up a small part of Mastery.
-    expect(mastery.filter((e) => V.discipline_categories.includes(e.category)).length).toBeLessThan(60);
+    // Discipline terms make up a small part of Mastery, apart from the "nothing like French" Reading words.
+    expect(mastery.filter((e) => V.discipline_categories.includes(e.category) && !e.tags.includes("opaque_fr")).length).toBeLessThan(60);
   });
 });
 
@@ -283,5 +283,28 @@ describe("Reading and Listening batch", () => {
     expect(batch).toHaveLength(500);
     expect(new Set(batch.map((e) => e.headword)).size).toBe(500);
     expect(batch.every((e) => e.kind === "word")).toBe(true);
+  });
+});
+
+describe("targeted selections", () => {
+  const v = readVocab();
+  const tagged = (t: string) => v.entries.filter((e) => e.tags.includes(t));
+
+  it("has two separate selections of more than 300 entries", () => {
+    const [opaque, ctw] = VOCAB_SELECTION_IDS.map(tagged);
+    expect(opaque!.length).toBeGreaterThan(300);
+    expect(ctw!.length).toBeGreaterThan(300);
+    expect(opaque!.filter((e) => ctw!.includes(e))).toEqual([]);
+    for (const h of ["muster roll", "barracks", "cross-section", "sewer"]) expect(opaque!.some((e) => e.headword === h), h).toBe(true);
+  });
+
+  it("keeps French lookalikes out of the words with nothing like French", () => {
+    const th = CONFIG.internal.vocabulary.transparency.threshold;
+    const bad = { ...base, tags: ["opaque_fr"] };
+    expect(validateVocab([{ data: bad }], { transparencyThreshold: th }).errors.map((e) => e.message).join()).toMatch(/must not look like/);
+  });
+
+  it("only selects single words that can be a gap in Complete the Words", () => {
+    for (const e of tagged("ctw_likely")) expect(e.headword, e.id).toMatch(/^[a-z]{2,}$/);
   });
 });

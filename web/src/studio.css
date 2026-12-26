@@ -411,6 +411,11 @@
   .spotlight .sculpture { height: 154%; top: -27%; right: 2%; opacity: .92; animation: rotate 65s linear infinite; stroke-width: .45; }
   .vhero, .simgrid, .analytics { display: grid; gap: 20px; }
   .vhero { grid-template-columns: minmax(0, 1.76fr) minmax(310px, 1fr); }
+  .selections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 20px; }
+  .selections .panel { display: flex; flex-direction: column; gap: 15px; font-size: 14px; }
+  .selections p { color: var(--muted); flex: 1; }
+  .selections .tag, .selections button { font-size: 14px; }
+  .selections .first { border-top: 1px solid var(--line); padding-top: 15px; }
   .vocabstat { display: flex; flex-direction: column; justify-content: center; gap: 22px; }
   .vocabstat>.line { gap: 20px; }
   .vocabstat>.line>div:last-child { flex: 1; }

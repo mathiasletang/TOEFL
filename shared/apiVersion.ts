@@ -3,6 +3,7 @@
  * route or field, so a page served by an older server process says so instead of breaking.
  * 1 = before the Today page · 2 = Today page (week_days, road, official scores) · 3 = session mode progress
  * · 4 = studio interface (progress.activity, simulation outlines, IPA of the words to triage)
- * · 5 = Expert space (`expert` on exercises, `expert=1` on /next).
+ * · 5 = Expert space (`expert` on exercises, `expert=1` on /next)
+ * · 6 = vocabulary selections (`selections` on bank rows and meta, `vocab_focus` on profiles).
  */
-export const API_VERSION = 5;
+export const API_VERSION = 6;

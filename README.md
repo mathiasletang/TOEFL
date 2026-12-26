@@ -63,7 +63,7 @@ npm install
 | **Quick Drill** | Practice | Choose any of the 12 task types and start immediately. You get a correction screen after every item. |
 | **Focus Weaknesses** | Focus weaknesses | Picks exercises that target your most costly recurring error patterns, plus spaced retries of failed items. Exercises containing the traps you fall into most come first. |
 | **TOEFL Simulation** | Simulation | Strict, timed sections or a full test. Reading and Listening use Module 1 → Module 2 routing. |
-| **Vocabulary** | Vocabulary | Spaced-repetition practice on the 2,029-entry bank: triage, daily session, bank browser, statistics (see below). |
+| **Vocabulary** | Vocabulary | Spaced-repetition practice on the 2,731-entry bank: triage, daily session, bank browser, statistics (see below). |
 
 **Strict vs Practice** (toggle on Practice / Focus):
 
@@ -89,7 +89,7 @@ npm install
 
 The **Vocabulary** tab has four views.
 
-- **Bank:** browse and search the 2,029 entries, filtered by tier, CEFR level, category, status, and French cognates. The "Essentials" tab comes first. A word's page shows its full content, plays it (server TTS when configured, otherwise the browser voice) and lists the exercises of the bank in which the word appears. That list is built automatically by matching word forms in the exercise texts.
+- **Bank:** browse and search the 2,731 entries, filtered by tier, CEFR level, category, status, and French cognates. The "Essentials" tab comes first. A word's page shows its full content, plays it (server TTS when configured, otherwise the browser voice) and lists the exercises of the bank in which the word appears. That list is built automatically by matching word forms in the exercise texts.
 - **Triage:** sort the words that come next, in your introduction order. The question is **"Would you use it spontaneously when speaking?"**, not "Do you understand it?".
   - **J** = yes: the word is marked known and never introduced. **K** = no: it joins the learning queue, ahead of scheduled words.
   - **Space** shows the meaning and **U** undoes the last decision.
@@ -145,6 +145,13 @@ Besides the usual fields, each of these entries has an answer as it could be sai
 | Connectors to structure 45 seconds of speech | 25 |
 
 **Reading and Listening batch.** 500 single words are tagged `receptive_1`: common academic verbs, nouns and adjectives, words of campus conversations, a few discipline terms, and harder C2 words. Candidates were chosen for this app, then checked against general English word frequencies (the open `wordfreq` data). No frequency was measured on real TOEFL tests. They have the usual fields only, not the Interview and Discussion examples of the productive batches.
+
+**Targeted selections.** Two selections can be studied on their own, from the cards at the top of the Vocabulary page or with the "Selection" filter:
+
+- **Nothing like French** (361 words and expressions, tag `opaque_fr`): Reading vocabulary with no French lookalike, hard to guess from the sentence (*barracks*, *sewer*, *dearth*, *thwart*).
+- **Fill in the words** (341 words, tag `ctw_likely`): common words that are likely gaps in Complete the Words, most with a note on the spelling to watch (*strength*, *throughout*, *whether*).
+
+"First in the daily session" makes new words come from that selection before the normal order, discipline words included. It can be switched off at any time. Both selections were chosen by judgement, using the passages of this app and general English; they are not based on real TOEFL tests. The bank has no level below B2, so "Fill in the words" entries are labelled B2 even when the word is easier: the difficulty there is the spelling.
 
 These are an internal selection, not an official or frequency-based list. `npm run vocab:stock` also proposes the size of the next batch (400 entries if fewer than 400 useful entries are left, 300 up to 600, 200 above; rules in `internal.vocabulary.productive.next_batch`) and lists, per category, the words marked known or to learn in the triage and the failing cards, so the next batch can lean towards the categories with the most gaps.
 
@@ -260,7 +267,7 @@ AI evaluation calls the Anthropic Messages API with structured JSON output. Ever
 
 Drop a JSON file into `content/exercises/`, run `npm run validate:content`, then restart. The format, the rules and examples for every task type are in **`docs/CONTENT_GUIDE.md`**.
 
-The same applies to the **vocabulary bank** in `content/vocab/` (2,029 original entries in 20 packs), which the Vocabulary tab uses. Its "Essentials" tier is an internal high-yield selection, not an official list. Entries removed from the files are deactivated; your review history is kept.
+The same applies to the **vocabulary bank** in `content/vocab/` (2,731 original entries in 20 packs), which the Vocabulary tab uses. Its "Essentials" tier is an internal high-yield selection, not an official list. Entries removed from the files are deactivated; your review history is kept.
 
 Invalid exercises and vocabulary entries are never imported. The server logs them and the validator fails. The current bank holds 460 original exercises:
 

@@ -10,7 +10,7 @@ import { listVocab } from "./vocab";
 import { listExercises } from "./content";
 import { CONFIG } from "../shared/config";
 import { FUNCTION_WORDS } from "../shared/align";
-import { containsPhrase, frTransparency, inflectionsOf, isTransparent, tokenize, type VocabEntry } from "../shared/vocab";
+import { containsPhrase, frTransparency, inflectionsOf, isTransparent, tokenize, VOCAB_SELECTION_IDS, type VocabEntry, type VocabSelection } from "../shared/vocab";
 import type { Exercise } from "../shared/schema";
 import type { ScoreResult } from "../shared/scoring";
 import {
@@ -283,6 +283,12 @@ export function newPerDay(db: DB, userId: string): number {
   return r?.n ?? P.new_per_day_default;
 }
 
+/** Selection whose words the user wants first in the daily session, or null for the normal order. */
+export function vocabFocus(db: DB, userId: string): VocabSelection | null {
+  const f = (db.prepare("SELECT vocab_focus f FROM users WHERE id = ?").get(userId) as { f: string | null } | undefined)?.f;
+  return VOCAB_SELECTION_IDS.find((s) => s === f) ?? null;
+}
+
 function userTargetBand(db: DB, userId: string): number {
   return (db.prepare("SELECT target_band t FROM users WHERE id = ?").get(userId) as { t: number } | undefined)?.t ?? CONFIG.internal.default_target_band;
 }
@@ -311,10 +317,17 @@ export function introductionOrder(bank: Bank, target: number): VocabEntry[] {
   return order;
 }
 
-/** Not yet in the deck and next in the introduction order. */
+/** Entries of a selection in the order the daily session introduces them: B2, C1, C2, mixed inside a level. */
+export function selectionOrder(bank: Bank, selection: VocabSelection): VocabEntry[] {
+  return bank.entries.filter((e) => e.tags.includes(selection)).sort((a, b) => a.cefr.localeCompare(b.cefr) || hash(a.id) - hash(b.id) || a.id.localeCompare(b.id));
+}
+
+/** Not yet in the deck, in introduction order. The selection the user put first leads, excluded categories included. */
 function remainingIntroductions(db: DB, bank: Bank, userId: string): VocabEntry[] {
   const have = new Set((db.prepare("SELECT entry_id FROM vocab_cards WHERE user_id = ? AND entry_id IS NOT NULL").all(userId) as Array<{ entry_id: string }>).map((r) => r.entry_id));
-  return introductionOrder(bank, userTargetBand(db, userId)).filter((e) => !have.has(e.id));
+  const focus = vocabFocus(db, userId);
+  const first = focus ? selectionOrder(bank, focus) : [];
+  return [...new Set([...first, ...introductionOrder(bank, userTargetBand(db, userId))])].filter((e) => !have.has(e.id));
 }
 
 export function statusOf(card: Pick<CardRow, "triage" | "review_count" | "interval_days">): CardStatus | "known" {
@@ -517,6 +530,7 @@ export interface BankRow {
   due: boolean;
   transparent_fr: number | null;
   transparent: boolean;
+  selections: VocabSelection[];
 }
 
 export function listBank(db: DB, userId: string, f: { tier?: string; cefr?: string; category?: string; status?: string; q?: string; transparent?: string } = {}, now = new Date()): BankRow[] {
@@ -542,10 +556,11 @@ export function listBank(db: DB, userId: string, f: { tier?: string; cefr?: stri
       due: !!c && c.review_count > 0 && (c.due_at ?? "") <= iso,
       transparent_fr: bank.transparency.get(e.id) ?? null,
       transparent: bank.transparent.has(e.id),
+      selections: VOCAB_SELECTION_IDS.filter((s) => e.tags.includes(s)),
     };
   });
   for (const c of cards.filter((c) => !c.entry_id))
-    rows.push({ id: c.id, card_id: c.id, headword: c.headword, kind: "personal", pos: null, cefr: null, tier: "personal", category: null, definition: c.source_sentence, translation_fr: null, status: statusOf(c), in_deck: true, due: c.review_count > 0 && (c.due_at ?? "") <= iso, transparent_fr: null, transparent: false });
+    rows.push({ id: c.id, card_id: c.id, headword: c.headword, kind: "personal", pos: null, cefr: null, tier: "personal", category: null, definition: c.source_sentence, translation_fr: null, status: statusOf(c), in_deck: true, due: c.review_count > 0 && (c.due_at ?? "") <= iso, transparent_fr: null, transparent: false, selections: [] });
   const q = f.q?.trim().toLowerCase();
   return rows
     .filter((r) => (!f.tier || r.tier === f.tier) && (!f.cefr || r.cefr === f.cefr) && (!f.category || r.category === f.category))
