@@ -11,6 +11,7 @@ import {
   ChevronRight,
   ChevronsUpDown,
   CircleCheck,
+  Flag,
   Flame,
   Grid2x2,
   Headphones,
@@ -160,6 +161,7 @@ const lucide = (Icon: LucideIcon) =>
 
 export const IconArrowUpRight = lucide(ArrowUpRight);
 export const IconBook = lucide(BookOpen);
+export const IconFlag = lucide(Flag);
 export const IconBookmark = lucide(Bookmark);
 export const IconCalendar = lucide(CalendarDays);
 export const IconChart = lucide(ChartNoAxesColumn);

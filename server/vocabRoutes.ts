@@ -24,8 +24,10 @@ import {
   deckSummary,
   exerciseIndex,
   getCard,
+  hardWords,
   listBank,
   nextCard,
+  setHard,
   submitReview,
   triageDecide,
   triageQueue,
@@ -118,7 +120,7 @@ export function registerVocabRoutes(app: FastifyInstance, ctx: VocabRouteContext
         const ex = getExercise(db, id);
         return ex ? [{ id, task_type: ex.task_type, task_label: TASK_LABEL[ex.task_type], title: ctx.exerciseTitle(id) ?? id }] : [];
       });
-      return { entry, personal: null, card: card ? cardView(getCard(db, card.id)!) : null, exercises, audio: ttsAvailable(env) ? "tts" : "browser" };
+      return { entry, personal: null, card: card ? cardView(getCard(db, card.id)!) : null, hard: hardWords(db, req.params.id).has(entry.id), exercises, audio: ttsAvailable(env) ? "tts" : "browser" };
     }
     const card = getCard(db, req.params.entryId);
     if (!card || card.user_id !== req.params.id || card.entry_id) throw new VocabError(404, "Unknown vocabulary entry");
@@ -127,6 +129,7 @@ export function registerVocabRoutes(app: FastifyInstance, ctx: VocabRouteContext
       entry: null,
       personal: { headword: card.headword, source_sentence: card.source_sentence },
       card: cardView(card),
+      hard: hardWords(db, req.params.id).has(card.id),
       exercises: src ? [{ id: src.id, task_type: src.task_type, task_label: TASK_LABEL[src.task_type], title: ctx.exerciseTitle(src.id) ?? src.id }] : [],
       audio: "browser",
     };
@@ -151,6 +154,18 @@ export function registerVocabRoutes(app: FastifyInstance, ctx: VocabRouteContext
     if (!added) throw new VocabError(400, "Nothing to add: select a word.");
     return { created: added.created, matched: added.matched, headword: added.card.headword, card: cardView(added.card), summary: deckSummary(db, req.params.id) };
   });
+
+  // ------------------------------------------------------------- hard words
+  for (const [method, hard] of [["PUT", true], ["DELETE", false]] as const)
+    app.route<{ Params: { id: string; wordId: string } }>({
+      method,
+      url: "/api/users/:id/vocab/hard/:wordId",
+      handler: async (req) => {
+        ctx.requireUser(req.params.id);
+        setHard(db, req.params.id, req.params.wordId, hard);
+        return { hard };
+      },
+    });
 
   // ------------------------------------------------------------- triage
   app.get<{ Params: { id: string }; Querystring: { limit?: string } }>("/api/users/:id/vocab/triage", async (req) => {

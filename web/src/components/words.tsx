@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { api } from "../lib/api";
 import { speakText, type Playback } from "../lib/audio";
-import { IconBookmark, IconSpeaker } from "./icons";
+import { IconBookmark, IconFlag, IconSpeaker } from "./icons";
 import { IconBtn, useToast } from "./studio";
 
 /** Reads a word aloud with the voice of the browser. */
@@ -43,6 +43,30 @@ export function DeckButton({ user, id, on, onChange }: { user: string; id: strin
   return (
     <IconBtn label={on ? "Remove from my deck" : "Add to my deck"} aria-pressed={on} disabled={busy} onClick={() => void toggle()}>
       <IconBookmark size={19} fill={on ? "currentColor" : "none"} />
+    </IconBtn>
+  );
+}
+
+/** Flag of a word = its place in "My hard words". It does not touch the review schedule. */
+export function HardButton({ user, id, word, on, onChange }: { user: string; id: string; word: string; on: boolean; onChange: (on: boolean) => void }) {
+  const toast = useToast();
+  const [busy, setBusy] = useState(false);
+  const toggle = async () => {
+    setBusy(true);
+    try {
+      const url = `/api/users/${user}/vocab/hard/${id}`;
+      await (on ? api.del(url) : api.put(url));
+      onChange(!on);
+      toast(on ? `“${word}” is out of your hard words` : `“${word}” is in your hard words`);
+    } catch (e) {
+      toast(e instanceof Error ? e.message : "Could not save");
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <IconBtn label={on ? `Remove ${word} from my hard words` : `Add ${word} to my hard words`} aria-pressed={on} disabled={busy} onClick={() => void toggle()}>
+      <IconFlag size={19} fill={on ? "currentColor" : "none"} />
     </IconBtn>
   );
 }

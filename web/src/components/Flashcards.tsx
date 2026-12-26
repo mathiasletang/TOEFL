@@ -3,10 +3,10 @@ import type { VocabEntry } from "../../../shared/vocab";
 import { api } from "../lib/api";
 import { cap } from "../lib/format";
 import { Link } from "../lib/router";
-import { inDeck, swipe, type BankRow } from "../lib/vocabBank";
+import { inDeck, markHard, swipe, type BankRow } from "../lib/vocabBank";
 import { IconArrowRight, IconArrowUpRight, IconCheckAll, IconChevronLeft, IconChevronRight, IconReplay } from "./icons";
 import { IconBtn, Modal, useToast } from "./studio";
-import { DeckButton, Sound } from "./words";
+import { DeckButton, HardButton, Sound } from "./words";
 
 /** Pronunciation and examples are only in the full entry: loaded card by card. */
 const details = new Map<string, Promise<VocabEntry | null>>();
@@ -108,7 +108,7 @@ export function Flashcards({ user, pack, initial, categories, update, close }: {
       if (!known) {
         await api.post(`/api/users/${user}/vocab/triage`, { entryId: w.id, decision: "known" });
         hadCard.current.set(w.id, inDeck(w));
-        update(w.id, { status: "known", in_deck: true });
+        update(w.id, { status: "known", in_deck: true, hard: false });
       } else if (hadCard.current.get(w.id)) {
         await api.post(`/api/users/${user}/vocab/triage`, { entryId: w.id, decision: "learn" });
         update(w.id, { status: "new", in_deck: true });
@@ -123,7 +123,13 @@ export function Flashcards({ user, pack, initial, categories, update, close }: {
     }
   };
   const sortable = w.tier !== "personal" && (w.status === "new" || w.status === "known");
-  const bookmark = w.tier !== "personal" && !known && <DeckButton key={w.id} user={user} id={w.id} on={inDeck(w)} onChange={(on) => update(w.id, { in_deck: on, status: "new" })} />;
+  const deckButton = w.tier !== "personal" && !known && <DeckButton key={w.id} user={user} id={w.id} on={inDeck(w)} onChange={(on) => update(w.id, { in_deck: on, status: "new" })} />;
+  const marks = (
+    <div className="line marks">
+      <HardButton key={w.id} user={user} id={w.id} word={w.headword} on={w.hard} onChange={(on) => update(w.id, markHard(w, on))} />
+      {deckButton}
+    </div>
+  );
 
   return (
     <Modal title="Flashcards" close={close} className="flash">
@@ -171,7 +177,7 @@ export function Flashcards({ user, pack, initial, categories, update, close }: {
                 {w.cefr && <span className="tag">{w.cefr}</span>}
                 {w.category ? (categories[w.category] ?? cap(w.category)) : "Personal card"}
               </div>
-              {bookmark}
+              {marks}
             </div>
             <div className="wordface">
               <i>{w.headword}</i>
@@ -190,7 +196,7 @@ export function Flashcards({ user, pack, initial, categories, update, close }: {
                 <b>{w.headword}</b>
                 <Sound word={w.headword} />
               </div>
-              {bookmark}
+              {marks}
             </div>
             <h2 lang="fr">{w.translation_fr ?? "Personal card"}</h2>
             <p>{w.definition ? cap(w.definition) : "No source sentence was saved with this word."}</p>

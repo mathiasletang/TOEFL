@@ -155,6 +155,8 @@ Besides the usual fields, each of these entries has an answer as it could be sai
 
 These are an internal selection, not an official or frequency-based list. `npm run vocab:stock` also proposes the size of the next batch (400 entries if fewer than 400 useful entries are left, 300 up to 600, 200 above; rules in `internal.vocabulary.productive.next_batch`) and lists, per category, the words marked known or to learn in the triage and the failing cards, so the next batch can lean towards the categories with the most gaps.
 
+**My hard words.** Press the flag on a word you really don't know (word bank, flashcards, triage, correction of the daily session, word page, "Words that keep failing") to put it in your own group. The "My hard words" card at the top of the Vocabulary page studies that group alone as flashcards, and the "Hard words" tab of the bank lists it. Pressing the flag again takes the word out. The group is separate for each profile and does not move the review schedule; a word marked as known leaves it, and flagging a known word sends it back to learning.
+
 **Your own words.** A missed Complete the Words gap or a missed vocabulary question adds the word to your deck automatically (function words are ignored). On any correction screen, "Add words to vocabulary" lets you click a word to add it. A word that is not in the bank becomes a personal card with the sentence it came from. Added words are studied before the scheduled introductions.
 
 **Production challenge.** At the end of a session you get three of the day's words to use in a 45-second spoken answer or in two written sentences. The app checks that the words are present (in the text, or in the transcript from server speech-to-text or the browser's approximate recognition). With an AI key you also get feedback on how each word was used; without one, or when no transcript exists, you rate yourself.
@@ -241,7 +243,7 @@ Black and white interface with a light and a dark theme. The switch sits in the 
 
 - **Navigation:** a sticky bar on a computer, a side drawer on a phone or tablet. **Ctrl/Cmd+K** searches the pages, tasks, exercises and words.
 - **Exercises, simulations and the daily session** open full screen, with only a thin bar: Exit, the clock and the progress.
-- **Flashcards** (Vocabulary bank): Space flips the card, ← and → change cards, or swipe. They are for browsing: only the daily session moves the review schedule, and only the bookmark and "I know this" change the state of a word.
+- **Flashcards** (Vocabulary bank): Space flips the card, ← and → change cards, or swipe. They are for browsing: only the daily session moves the review schedule, and only the bookmark, the flag and "I know this" change the state of a word.
 
 One font, Source Sans 3 (it includes the phonetic alphabet), is bundled, so nothing is loaded from the network. No text is smaller than 14px, and labels are written in normal case. Design tokens live in `web/src/styles.css`, the layout and the motion in `web/src/studio.css`. Green and red are used only for corrections, always with an icon or a word.
 

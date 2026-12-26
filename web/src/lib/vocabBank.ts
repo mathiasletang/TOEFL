@@ -19,10 +19,11 @@ export interface BankRow {
   transparent_fr: number | null;
   transparent: boolean;
   selections: VocabSelection[];
+  hard: boolean;
 }
 
 export interface BankFilter {
-  scope: "all" | "deck" | "known";
+  scope: "all" | "deck" | "known" | "hard";
   q: string;
   tier: string;
   cefr: string;
@@ -36,11 +37,14 @@ export const NO_FILTER: BankFilter = { scope: "all", q: "", tier: "", cefr: "", 
 /** A word marked as known in the triage has a card too, but it is not something to study. */
 export const inDeck = (r: Pick<BankRow, "in_deck" | "status">) => r.in_deck && r.status !== "known";
 
+/** Change of a row when its flag is set or removed: a hard word is no longer a known one. */
+export const markHard = (r: Pick<BankRow, "status">, on: boolean): Partial<BankRow> => (on && r.status === "known" ? { hard: on, status: "new" } : { hard: on });
+
 export function filterBank(rows: BankRow[], f: BankFilter): BankRow[] {
   const q = fold(f.q);
   return rows.filter(
     (r) =>
-      (f.scope === "all" || (f.scope === "known" ? r.status === "known" : inDeck(r))) &&
+      (f.scope === "all" || (f.scope === "known" ? r.status === "known" : f.scope === "hard" ? r.hard : inDeck(r))) &&
       (!f.tier || r.tier === f.tier) &&
       (!f.cefr || r.cefr === f.cefr) &&
       (!f.category || r.category === f.category) &&

@@ -500,3 +500,40 @@ describe("discipline terms through harvest", () => {
     expect(after.every((c) => disc.has(c.category))).toBe(true);
   });
 });
+
+describe("hard words", () => {
+  const flag = (id: string, method: "PUT" | "DELETE" = "PUT", u: string = A) => app.inject({ method, url: `/api/users/${u}/vocab/hard/${id}` });
+  const row = async (id: string, u: string = A) => (await get(`/api/users/${u}/vocab/entries`)).json().entries.find((e: { id: string }) => e.id === id);
+  const fresh = () => bankFor(db).entries.find((e) => !db.prepare("SELECT 1 FROM vocab_cards WHERE entry_id = ?").get(e.id))!.id;
+
+  it("groups words per profile without touching the deck or the schedule", async () => {
+    const id = fresh();
+    const before = (await get(`/api/users/${A}/vocab/summary`)).json();
+    expect((await flag(id)).json()).toEqual({ hard: true });
+    expect((await flag(id)).statusCode).toBe(200);
+    expect(await row(id)).toMatchObject({ hard: true, in_deck: false, status: "new" });
+    expect((await row(id, B)).hard).toBe(false);
+    expect((await get(`/api/users/${A}/vocab/entries/${id}`)).json().hard).toBe(true);
+    expect((await get(`/api/users/${A}/vocab/summary`)).json()).toEqual(before);
+    await flag(id, "DELETE");
+    expect((await row(id)).hard).toBe(false);
+  });
+
+  it("keeps hard and known apart", async () => {
+    const id = fresh();
+    const known = () => post(`/api/users/${A}/vocab/triage`, { entryId: id, decision: "known" });
+    await known();
+    await flag(id);
+    expect(await row(id)).toMatchObject({ hard: true, status: "new", in_deck: true });
+    await known();
+    expect(await row(id)).toMatchObject({ hard: false, status: "known" });
+  });
+
+  it("accepts personal cards of the same profile only", async () => {
+    const { card } = (await post(`/api/users/${A}/vocab/cards`, { word: "flibbertigibbet" })).json();
+    expect((await flag(card.id, "PUT", B)).statusCode).toBe(404);
+    expect((await flag("nope")).statusCode).toBe(404);
+    await flag(card.id);
+    expect((await row(card.id)).hard).toBe(true);
+  });
+});

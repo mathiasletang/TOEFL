@@ -62,16 +62,17 @@ describe("exercises to review", () => {
 });
 
 describe("vocabulary bank and flashcards", () => {
-  const row = (o: Partial<BankRow>): BankRow => ({ id: "w", card_id: null, headword: "abolish", kind: "word", pos: "verb", cefr: "C1", tier: "extended", category: "history", definition: "to end", translation_fr: "abolir", status: "new", in_deck: false, due: false, transparent_fr: 1, transparent: true, selections: [], ...o });
-  const rows = [row({ id: "a" }), row({ id: "b", headword: "defer", translation_fr: "différer", in_deck: true, status: "learning", due: true, transparent: false }), row({ id: "c", headword: "concur", in_deck: true, status: "known" })];
+  const row = (o: Partial<BankRow>): BankRow => ({ id: "w", card_id: null, headword: "abolish", kind: "word", pos: "verb", cefr: "C1", tier: "extended", category: "history", definition: "to end", translation_fr: "abolir", status: "new", in_deck: false, due: false, transparent_fr: 1, transparent: true, selections: [], hard: false, ...o });
+  const rows = [row({ id: "a" }), row({ id: "b", headword: "defer", translation_fr: "différer", in_deck: true, status: "learning", due: true, transparent: false }), row({ id: "c", headword: "concur", in_deck: true, status: "known" }), row({ id: "d", headword: "sewer", transparent: false, hard: true })];
   const ids = (f: Partial<typeof NO_FILTER>) => filterBank(rows, { ...NO_FILTER, ...f }).map((r) => r.id);
   it("filters by deck, state, search and resemblance to French", () => {
-    expect(ids({})).toEqual(["a", "b", "c"]);
+    expect(ids({})).toEqual(["a", "b", "c", "d"]);
+    expect(ids({ scope: "hard" })).toEqual(["d"]);
     expect(ids({ scope: "deck" })).toEqual(["b"]);
     expect(ids({ scope: "known" })).toEqual(["c"]);
     expect(ids({ status: "due" })).toEqual(["b"]);
     expect(ids({ q: "differer" })).toEqual(["b"]);
-    expect(ids({ transparent: "0" })).toEqual(["b"]);
+    expect(ids({ transparent: "0" })).toEqual(["b", "d"]);
   });
   it("shuffles without losing a card or touching the source", () => {
     const src = [1, 2, 3, 4];

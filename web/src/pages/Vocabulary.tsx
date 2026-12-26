@@ -7,10 +7,10 @@ import { speakText, browserSpeechAvailable, type Playback } from "../lib/audio";
 import { Recording, recordingSupported, browserRecognitionSupported, releaseMicrophone } from "../lib/recorder";
 import { cap, pct } from "../lib/format";
 import { useIndicator } from "../lib/motion";
-import { filterBank, inDeck, NO_FILTER, shuffle, type BankFilter, type BankRow } from "../lib/vocabBank";
+import { filterBank, inDeck, markHard, NO_FILTER, shuffle, type BankFilter, type BankRow } from "../lib/vocabBank";
 import { Flashcards } from "../components/Flashcards";
 import { Empty, Gauge, More, SearchBox, Tabs } from "../components/studio";
-import { DeckButton, Sound } from "../components/words";
+import { DeckButton, HardButton, Sound } from "../components/words";
 import { VocabSelections } from "../components/VocabSelections";
 import { useConfig } from "../lib/config";
 import type { VocabEntry, VocabSelection } from "../../../shared/vocab";
@@ -184,7 +184,7 @@ function EntryCard({ entry, audio, compact }: { entry: VocabEntry; audio?: strin
 
 // ---------------------------------------------------------------- bank
 
-const SCOPES = ["all", "deck", "known"] as const;
+const SCOPES = ["all", "deck", "hard", "known"] as const;
 
 export function VocabBank({ user }: { user: string }) {
   const meta = useMeta();
@@ -266,14 +266,14 @@ export function VocabBank({ user }: { user: string }) {
         </section>
       </div>
 
-      {meta && data && <VocabSelections user={user} rows={rows} selections={meta.selections} active={f.selection} study={study} show={(selection) => reset({ selection })} />}
+      {meta && data && <VocabSelections user={user} rows={rows} selections={meta.selections} active={f.selection} hardShown={f.scope === "hard"} study={study} show={(selection) => reset({ selection })} showHard={(on) => reset({ scope: on ? "hard" : "all" })} />}
 
       <div className="sectionhead between libtitle">
         <div className="line">
           <h2>Word bank</h2>
           {data && <span className="tag">{list.length.toLocaleString("en-US")}</span>}
         </div>
-        <Tabs label="Words shown" items={SCOPES} value={f.scope} set={(scope) => change({ scope })} names={{ deck: "In deck" }} />
+        <Tabs label="Words shown" items={SCOPES} value={f.scope} set={(scope) => change({ scope })} names={{ deck: "In deck", hard: "Hard words" }} />
       </div>
       <div className="filterbar">
         <SearchBox label="Search in English or French" value={f.q} set={(q) => change({ q })} />
@@ -342,13 +342,16 @@ export function VocabBank({ user }: { user: string }) {
                 </small>
                 <IconArrowUpRight size={17} />
               </button>
-              {w.tier !== "personal" && w.status !== "known" && <DeckButton user={user} id={w.id} on={inDeck(w)} onChange={(on) => update(w.id, { in_deck: on, status: "new" })} />}
+              <div className="marks">
+                <HardButton user={user} id={w.id} word={w.headword} on={w.hard} onChange={(on) => update(w.id, markHard(w, on))} />
+                {w.tier !== "personal" && w.status !== "known" && <DeckButton user={user} id={w.id} on={inDeck(w)} onChange={(on) => update(w.id, { in_deck: on, status: "new" })} />}
+              </div>
             </article>
           ))}
         </div>
       ) : (
         <Empty reset={() => reset()}>
-          {f.scope === "deck" && !deck ? "Bookmark words to build your deck." : f.scope === "known" && !known ? "Mark a word as known from its flashcard or in the triage." : f.tier === "personal" ? "No personal cards yet. Words you miss or click on correction screens appear here." : "No words in this selection"}
+          {f.scope === "deck" && !deck ? "Bookmark words to build your deck." : f.scope === "hard" && !rows.some((r) => r.hard) ? "Press the flag on a word you really don't know to put it here." : f.scope === "known" && !known ? "Mark a word as known from its flashcard or in the triage." : f.tier === "personal" ? "No personal cards yet. Words you miss or click on correction screens appear here." : "No words in this selection"}
         </Empty>
       )}
       <More shown={shown} set={setShown} total={list.length} />
@@ -362,13 +365,14 @@ interface EntryDetail {
   entry: VocabEntry | null;
   personal: { headword: string; source_sentence: string | null } | null;
   card: CardView | null;
+  hard: boolean;
   exercises: Array<{ id: string; task_type: string; task_label: string; title: string }>;
   audio: string;
 }
 
 export function VocabEntryPage({ user, entryId }: { user: string; entryId: string }) {
   const meta = useMeta();
-  const { data, error, loading, reload } = useApi<EntryDetail>(`/api/users/${user}/vocab/entries/${entryId}`);
+  const { data, error, loading, reload, setData } = useApi<EntryDetail>(`/api/users/${user}/vocab/entries/${entryId}`);
   if (loading && !data) return <Spinner />;
   if (error) return <ErrorBox error={error} />;
   if (!data) return null;
@@ -407,7 +411,10 @@ export function VocabEntryPage({ user, entryId }: { user: string; entryId: strin
         </div>
         <div className="space-y-4">
           <div className="card space-y-2 p-4 text-lg">
-            <div className="label">My progress</div>
+            <div className="between">
+              <div className="label">My progress</div>
+              <HardButton user={user} id={entryId} word={data.entry?.headword ?? data.personal!.headword} on={data.hard} onChange={(hard) => (setData({ ...data, hard }), void reload())} />
+            </div>
             {c ? (
               <>
                 <div>
@@ -457,7 +464,7 @@ export function VocabEntryPage({ user, entryId }: { user: string; entryId: strin
 // ---------------------------------------------------------------- daily session
 
 interface NextCard {
-  card: (CardView & { phase: "review" | "new" | "verify"; tier: string; cefr: string | null }) | null;
+  card: (CardView & { phase: "review" | "new" | "verify"; tier: string; cefr: string | null; hard: boolean }) | null;
   seed: number;
   question: { format: Format; input: "choice" | "typed" | "none"; instruction: string; prompt: string; detail?: string; options?: string[]; speak?: string; firstLetter?: string } | null;
   audio_url: string | null;
@@ -694,9 +701,12 @@ export function VocabSession({ user, onFinished }: { user: string; onFinished?: 
                             : "Not quite"}
                   {!result.correct && result.error_label && <span className="ml-2 font-normal text-dim">({result.error_label})</span>}
                 </div>
-                <button ref={nextRef} className="btn btn-primary" onClick={load} disabled={busy}>
-                  Next <Kbd>Enter</Kbd>
-                </button>
+                <div className="line">
+                  <HardButton key={cur.card.id} user={user} id={cur.card.entry_id ?? cur.card.id} word={result.headword} on={cur.card.hard} onChange={(hard) => (setCur((c) => c && { ...c, card: c.card && { ...c.card, hard } }), nextRef.current?.focus())} />
+                  <button ref={nextRef} className="btn btn-primary" onClick={load} disabled={busy}>
+                    Next <Kbd>Enter</Kbd>
+                  </button>
+                </div>
               </div>
               {!result.correct && (
                 <p className="mb-3 text-sm">
@@ -988,7 +998,7 @@ interface Stats {
   retention: { reviews: number; correct: number; rate: number | null };
   production_share: number | null;
   reviews_by_day: Array<{ date: string; reviews: number; correct: number }>;
-  failing: Array<{ card_id: string; entry_id: string | null; headword: string; lapses: number; recent_fails: number; last_error_label: string | null; status: string }>;
+  failing: Array<{ card_id: string; entry_id: string | null; headword: string; lapses: number; recent_fails: number; last_error_label: string | null; status: string; hard: boolean }>;
   leech_threshold: number;
   challenges: number;
   summary: Summary;
@@ -1006,7 +1016,7 @@ function Stat({ label, value, sub }: { label: string; value: ReactNode; sub?: Re
 
 export function VocabStats({ user }: { user: string }) {
   const meta = useMeta();
-  const { data, error, loading } = useApi<Stats>(`/api/users/${user}/vocab/stats`);
+  const { data, error, loading, setData } = useApi<Stats>(`/api/users/${user}/vocab/stats`);
   const max = Math.max(1, ...(data?.reviews_by_day.map((d) => d.reviews) ?? [1]));
   return (
     <div>
@@ -1088,7 +1098,7 @@ export function VocabStats({ user }: { user: string }) {
               ) : (
                 <ul className="space-y-1.5 text-sm">
                   {data.failing.map((f) => (
-                    <li key={f.card_id} className="flex items-baseline justify-between gap-3">
+                    <li key={f.card_id} className="flex items-center justify-between gap-3">
                       <Link to={`/u/${user}/vocab/entry/${f.entry_id ?? f.card_id}`} className="font-medium hover:text-text hover:underline">
                         {f.headword}
                       </Link>
@@ -1096,6 +1106,7 @@ export function VocabStats({ user }: { user: string }) {
                         {f.lapses} lapse{f.lapses === 1 ? "" : "s"} · {f.recent_fails} recent miss{f.recent_fails === 1 ? "" : "es"}
                         {f.last_error_label ? ` · ${f.last_error_label}` : ""}
                       </span>
+                      <HardButton user={user} id={f.entry_id ?? f.card_id} word={f.headword} on={f.hard} onChange={(hard) => setData((d) => d && { ...d, failing: d.failing.map((x) => (x.card_id === f.card_id ? { ...x, hard } : x)) })} />
                     </li>
                   ))}
                 </ul>
@@ -1127,6 +1138,7 @@ interface TriageEntry {
   example: string;
   transparent_fr: number | null;
   transparent: boolean;
+  hard: boolean;
 }
 interface TriageBatch {
   remaining: number;
@@ -1236,6 +1248,7 @@ export function VocabTriage({ user }: { user: string }) {
               <div className="line">
                 <span className="headword">{cur.headword}</span>
                 <Sound word={cur.headword} />
+                <HardButton key={cur.id} user={user} id={cur.id} word={cur.headword} on={cur.hard} onChange={(hard) => setData((d) => d && { ...d, entries: d.entries.map((x) => (x.id === cur.id ? { ...x, hard } : x)) })} />
               </div>
               <div className="mt-1 text-sm text-dim">{cur.pos}</div>
               <p className="reading mt-4 text-lg">{cur.example}</p>
