@@ -29,7 +29,7 @@ export function Settings({ user }: { user: string }) {
 
   if (error) return <ErrorBox error={error} onRetry={() => void reload()} />;
   if (!me || !cfg) return <Spinner />;
-  const save = async (patch: Partial<Pick<Profile, "target_band" | "exam_date" | "vocab_new_per_day">>, done: string) => {
+  const save = async (patch: Partial<Pick<Profile, "target_band" | "exam_date" | "vocab_new_per_day" | "ai_provider">>, done: string) => {
     setBusy(true);
     try {
       await api.patch(`/api/users/${user}`, patch);
@@ -136,8 +136,21 @@ export function Settings({ user }: { user: string }) {
       <div className="analytics">
       <div className="panel space-y-3">
         <h2>Providers</h2>
+        {cfg.providers.llm.options.length > 1 && (
+          <>
+            <p className="note !mt-0">AI that corrects your answers</p>
+            <div className="options !mb-3" role="group" aria-label="AI that corrects your answers">
+              {cfg.providers.llm.options.map((o) => (
+                <button key={o.id} type="button" className="min-w-0" aria-pressed={me.ai_provider === o.id} disabled={busy} onClick={() => me.ai_provider !== o.id && void save({ ai_provider: o.id }, `Corrections by ${o.label}`)}>
+                  <b>{o.label}</b>
+                  <span>{o.model}</span>
+                </button>
+              ))}
+            </div>
+          </>
+        )}
         <p className="note !mt-0">Configured in .env on the local server.</p>
-        {provider(cfg.providers.llm.configured, "AI evaluation (Writing, Interview)", cfg.providers.llm.configured ? `${cfg.providers.llm.model} · feedback in ${cfg.providers.llm.language}` : "Not configured: set ANTHROPIC_API_KEY. No AI scores are ever invented without it.")}
+        {provider(cfg.providers.llm.configured, "AI evaluation (Writing, Interview)", cfg.providers.llm.configured ? `${cfg.providers.llm.options.map((o) => `${o.label} (${o.model})`).join(", ")} · feedback in ${cfg.providers.llm.language}. Your text is sent to the service that corrects it.` : "Not configured: set GEMINI_API_KEY or ANTHROPIC_API_KEY. No AI scores are ever invented without it.")}
         {provider(cfg.providers.stt.configured, "Speech-to-text (server)", cfg.providers.stt.configured ? cfg.providers.stt.model : browserRecognitionSupported() ? "Not configured: this browser's speech recognition is used as an approximate fallback." : "Not configured: and this browser has no speech recognition; speaking items can be self-rated.")}
         {provider(cfg.providers.tts.configured, "Text-to-speech (server)", cfg.providers.tts.configured ? cfg.providers.tts.model : "Not configured: the browser's speech synthesis is used (clearly labelled fallback).")}
         {provider(recordingSupported(), "Microphone recording", recordingSupported() ? "MediaRecorder available in this browser." : "Unavailable in this browser.")}

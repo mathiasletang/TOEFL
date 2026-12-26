@@ -11,7 +11,7 @@ import { API_VERSION } from "../shared/apiVersion";
 /** Everything the Today page reads, for a profile with an exam date (Mathias) and one without (Virgile). */
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "toefl-today-"));
 const baseEnv = loadEnv();
-const env: Env = { ...baseEnv, dataDir: tmp, llm: { ...baseEnv.llm, apiKey: "" }, stt: { ...baseEnv.stt, provider: "none" }, tts: { ...baseEnv.tts, provider: "none" } };
+const env: Env = { ...baseEnv, dataDir: tmp, llm: { ...baseEnv.llm, apiKey: "", gemini: { ...baseEnv.llm.gemini, apiKey: "" } }, stt: { ...baseEnv.stt, provider: "none" }, tts: { ...baseEnv.tts, provider: "none" } };
 let app: FastifyInstance;
 let db: DB;
 const get = (url: string) => app.inject({ method: "GET", url });

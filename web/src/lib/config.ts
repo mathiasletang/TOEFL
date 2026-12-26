@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
+import type { AiProvider } from "../../../shared/aiProviders";
 import { api } from "./api";
 
 export interface AppConfigView {
   providers: {
-    llm: { configured: boolean; provider: string; model: string; language: string };
+    llm: { configured: boolean; options: Array<{ id: AiProvider; label: string; model: string }>; language: string };
     stt: { configured: boolean; provider: string; model: string };
     tts: { configured: boolean; provider: string; model: string };
   };

@@ -553,7 +553,7 @@ export function SimulationResults({ user, simId }: { user: string; simId: string
               {evalState ?? "Evaluate now"}
             </button>
           ) : (
-            "Configure ANTHROPIC_API_KEY to evaluate them, or self-rate speaking items from their review pages."
+            "Configure GEMINI_API_KEY or ANTHROPIC_API_KEY to evaluate them, or self-rate speaking items from their review pages."
           )}
         </Notice>
       )}

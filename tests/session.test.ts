@@ -73,7 +73,7 @@ describe("session flow (pure)", () => {
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "toefl-session-"));
 const baseEnv = loadEnv();
-const env: Env = { ...baseEnv, dataDir: tmp, llm: { ...baseEnv.llm, apiKey: "" }, stt: { ...baseEnv.stt, provider: "none" }, tts: { ...baseEnv.tts, provider: "none" } };
+const env: Env = { ...baseEnv, dataDir: tmp, llm: { ...baseEnv.llm, apiKey: "", gemini: { ...baseEnv.llm.gemini, apiKey: "" } }, stt: { ...baseEnv.stt, provider: "none" }, tts: { ...baseEnv.tts, provider: "none" } };
 let app: FastifyInstance;
 let db: DB;
 

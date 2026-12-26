@@ -11,12 +11,12 @@ import { bankFor, exerciseIndex, introductionOrder } from "../server/vocabDeck";
 import { buildQuestion, isProduction, type Format } from "../shared/vocabSrs";
 import { CONFIG } from "../shared/config";
 import { deriveCtw } from "../shared/ctw";
-import type { LlmCaller } from "../server/ai/evaluate";
+import type { LlmCaller } from "../server/ai/providers";
 
 const P = CONFIG.internal.vocabulary.srs;
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "toefl-vocab-"));
 const baseEnv = loadEnv();
-const env: Env = { ...baseEnv, dataDir: tmp, llm: { ...baseEnv.llm, provider: "anthropic", apiKey: "" }, stt: { ...baseEnv.stt, provider: "none" }, tts: { ...baseEnv.tts, provider: "none" } };
+const env: Env = { ...baseEnv, dataDir: tmp, llm: { ...baseEnv.llm, provider: "anthropic", apiKey: "", gemini: { ...baseEnv.llm.gemini, apiKey: "" } }, stt: { ...baseEnv.stt, provider: "none" }, tts: { ...baseEnv.tts, provider: "none" } };
 // The tests never depend on the profile names.
 const [A, B] = [USERS[0].id, USERS[1].id];
 

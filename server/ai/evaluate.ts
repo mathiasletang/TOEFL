@@ -9,6 +9,8 @@ import { getExercise } from "../content";
 import { userTarget, snapshot } from "../analytics";
 import { countWords } from "../../shared/ctw";
 import type { InterviewResponse, TextResponse } from "../../shared/scoring";
+import type { AiProvider } from "../../shared/aiProviders";
+import { activeProvider, providerCaller, providerModel, ProviderUnavailable, type LlmCaller } from "./providers";
 import { emailSystemPrompt, discussionSystemPrompt, interviewSystemPrompt } from "./prompts";
 
 const score = z.number().int().min(0).max(5);
@@ -91,32 +93,6 @@ export function apiSchema(schema: z.ZodType): Record<string, unknown> {
     return node;
   };
   return strip(z.toJSONSchema(schema)) as Record<string, unknown>;
-}
-
-export interface LlmCaller {
-  (args: { system: string; user: string; schema: Record<string, unknown> }): Promise<string>;
-}
-
-export class ProviderUnavailable extends Error {}
-
-export function anthropicCaller(env: Env): LlmCaller {
-  if (env.llm.provider !== "anthropic" || !env.llm.apiKey) throw new ProviderUnavailable("No LLM provider configured (set ANTHROPIC_API_KEY in .env).");
-  const client = new Anthropic({ apiKey: env.llm.apiKey, timeout: env.llm.timeoutMs, maxRetries: 2 });
-  return async ({ system, user, schema }) => {
-    const res = await client.beta.messages.create({
-      model: env.llm.model,
-      max_tokens: 16000,
-      system,
-      messages: [{ role: "user", content: user }],
-      output_config: { effort: env.llm.effort, format: { type: "json_schema", schema } },
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
-    });
-    if (res.stop_reason === "refusal") throw new Error("The model declined to evaluate this response.");
-    if (res.stop_reason === "max_tokens") throw new Error("Evaluation output was truncated (max_tokens).");
-    const text = res.content.map((b) => (b.type === "text" ? b.text : "")).join("");
-    return text;
-  };
 }
 
 function extractJson(text: string): unknown {
@@ -210,12 +186,14 @@ export interface EvaluateOutcome {
   attempt: AttemptRecord;
 }
 
-export async function evaluateAttempt(db: DB, env: Env, attemptId: string, caller?: LlmCaller): Promise<EvaluateOutcome> {
+export async function evaluateAttempt(db: DB, env: Env, attemptId: string, opts: { caller?: LlmCaller; provider?: AiProvider } = {}): Promise<EvaluateOutcome> {
   const attempt = getAttempt(db, attemptId);
   if (!attempt) throw new Error("attempt not found");
+  const { caller } = opts;
+  const chosen = opts.provider ?? activeProvider(db, env, attempt.user_id);
   let call: LlmCaller;
   try {
-    call = caller ?? anthropicCaller(env);
+    call = caller ?? providerCaller(env, chosen);
   } catch (e) {
     if (e instanceof ProviderUnavailable) return { status: "unavailable", message: e.message, evaluations: [], attempt };
     throw e;
@@ -228,7 +206,8 @@ export async function evaluateAttempt(db: DB, env: Env, attemptId: string, calle
   const ins = db.prepare(
     "INSERT INTO ai_evaluations (id, user_id, attempt_id, item_key, task_type, provider, model, status, rubric_score, confidence, result_json, error, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
   );
-  const provider = caller ? "custom" : env.llm.provider;
+  const provider = caller ? "custom" : chosen;
+  const model = chosen ? providerModel(env, chosen) : env.llm.model;
   const outcomes = await Promise.all(
     jobs.map(async (job) => {
       let status = "ok";
@@ -253,7 +232,7 @@ export async function evaluateAttempt(db: DB, env: Env, attemptId: string, calle
         job.itemKey,
         attempt.task_type,
         provider,
-        env.llm.model,
+        model,
         status,
         parsed?.rubric_score_0_5 ?? null,
         parsed?.confidence_0_1 ?? null,

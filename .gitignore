@@ -4,6 +4,7 @@ data/*.db
 data/*.db-*
 data/audio/
 data/test-*
-.env
+.env*
+!.env.example
 *.log
 .DS_Store

@@ -9,12 +9,12 @@ import type { DB } from "../server/db";
 import type { FastifyInstance } from "fastify";
 import type { Exercise } from "../shared/schema";
 import { deriveCtw } from "../shared/ctw";
-import type { LlmCaller } from "../server/ai/evaluate";
+import type { LlmCaller } from "../server/ai/providers";
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "toefl-test-"));
 const dbFile = path.join(tmp, "test.db");
 const baseEnv = loadEnv();
-const env: Env = { ...baseEnv, dataDir: tmp, llm: { ...baseEnv.llm, provider: "anthropic", apiKey: "" }, stt: { ...baseEnv.stt, provider: "none" }, tts: { ...baseEnv.tts, provider: "none" } };
+const env: Env = { ...baseEnv, dataDir: tmp, llm: { ...baseEnv.llm, provider: "anthropic", apiKey: "", gemini: { ...baseEnv.llm.gemini, apiKey: "" } }, stt: { ...baseEnv.stt, provider: "none" }, tts: { ...baseEnv.tts, provider: "none" } };
 
 let mode: "valid" | "invalid" | "throw" = "valid";
 const fakeLlm: LlmCaller = async ({ system }) => {
