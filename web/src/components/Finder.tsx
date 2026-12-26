@@ -4,7 +4,7 @@ import { useRouter } from "../lib/router";
 import { findItems, type FinderItem } from "../lib/finder";
 import { TASK_ORDER } from "../lib/format";
 import { TASK_LABEL } from "../../../shared/schema";
-import { IconArrowUpRight, IconBook, IconLayers, IconLibrary, IconGrid, type IconComponent } from "./icons";
+import { IconChevronRight, IconBook, IconLayers, IconLibrary, IconGrid, type IconComponent } from "./icons";
 import { Modal } from "./studio";
 
 const ICON: Record<FinderItem["group"], IconComponent> = { page: IconGrid, task: IconLayers, exercise: IconBook, word: IconLibrary };
@@ -70,7 +70,7 @@ export function Finder({ user, pages, close }: { user: string; pages: FinderItem
                 {m.label}
                 {m.group !== "page" && <small>{m.detail}</small>}
               </span>
-              <IconArrowUpRight />
+              <IconChevronRight />
             </button>
           );
         })}

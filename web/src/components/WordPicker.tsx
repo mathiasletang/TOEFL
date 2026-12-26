@@ -69,7 +69,7 @@ export function WordPicker({ user, exerciseId, enabled, children }: { user: stri
       {enabled && picked && (
         <div
           data-word-popup
-          className="fixed z-30 w-72 cursor-default rounded-tile border border-ring bg-bg p-3 text-[13px] shadow-lg"
+          className="fixed z-30 w-72 cursor-default rounded-tile border border-ring bg-bg p-3 text-lg shadow-lg"
           style={{ left: Math.max(8, Math.min(picked.x - 20, window.innerWidth - 300)), top: Math.min(picked.y + 14, window.innerHeight - 150) }}
         >
           {message ? (

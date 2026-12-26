@@ -581,7 +581,7 @@ export function focusNext(db: DB, userId: string) {
     }
   }
   const rec = recommendations(db, userId)[0];
-  if (rec?.exercise_id) return { exercise_id: rec.exercise_id, task_type: rec.task_type, weakness: null, reason: `No recurring error pattern yet — highest-priority task: ${rec.label} (${rec.reason}).` };
+  if (rec?.exercise_id) return { exercise_id: rec.exercise_id, task_type: rec.task_type, weakness: null, reason: `No recurring error pattern yet. Highest-priority task: ${rec.label} (${rec.reason}).` };
   return null;
 }
 

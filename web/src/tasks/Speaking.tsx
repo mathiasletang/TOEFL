@@ -222,7 +222,7 @@ export function ListenAndRepeat({ ex, value, onChange, ctx }: TaskProps<"listen_
     <div className="mx-auto max-w-2xl space-y-5">
       <div className="card p-6">
         <div className="label mb-1">Scenario</div>
-        <p className="text-[15px] text-text">{ex.scenario}</p>
+        <p className="text-lg text-text">{ex.scenario}</p>
       </div>
       <div className="flex justify-center gap-1.5" aria-label="Progress">
         {items.map((it, i) => (
@@ -235,7 +235,7 @@ export function ListenAndRepeat({ ex, value, onChange, ctx }: TaskProps<"listen_
             You will hear {items.length} sentences, one at a time, <b>once each</b>. Recording starts automatically after each sentence. Repeat it exactly. Response windows: {items.map((i) => i.seconds).join(", ")} s. No preparation time.
           </p>
           <button className="btn btn-primary" onClick={r.begin}>
-            {r.cursor > 0 ? `Resume at sentence ${r.cursor + 1}` : "Start — allow microphone"}
+            {r.cursor > 0 ? `Resume at sentence ${r.cursor + 1}` : "Start and allow the microphone"}
           </button>
         </div>
       )}
@@ -258,7 +258,7 @@ export function TakeAnInterview({ ex, value, onChange, ctx }: TaskProps<"take_an
     <div className="mx-auto max-w-2xl space-y-5">
       <div className="card p-6">
         <div className="label mb-1">Interview</div>
-        <p className="text-[15px] text-text">{ex.scenario}</p>
+        <p className="text-lg text-text">{ex.scenario}</p>
       </div>
       {r.stage === "intro" && (
         <div className="card space-y-3 p-6 text-center">
@@ -266,14 +266,14 @@ export function TakeAnInterview({ ex, value, onChange, ctx }: TaskProps<"take_an
             The interviewer asks {items.length} questions. Recording starts <b>immediately</b> after each question; you have {ex.response_seconds} seconds per answer. No preparation time.
           </p>
           <button className="btn btn-primary" onClick={r.begin}>
-            {r.cursor > 0 ? `Resume at question ${r.cursor + 1}` : "Start — allow microphone"}
+            {r.cursor > 0 ? `Resume at question ${r.cursor + 1}` : "Start and allow the microphone"}
           </button>
         </div>
       )}
       {["listening", "gap", "recording"].includes(r.stage) && (
         <>
           <RecordingPanel stage={r.stage} remaining={r.remaining} seconds={cur.seconds} label={`Question ${cur.index} of ${items.length}`} onStop={r.stopEarly} allowStop={!ctx.strict} />
-          {!ctx.strict && r.stage === "recording" && qText && <Notice>Practice mode — question text: {qText}</Notice>}
+          {!ctx.strict && r.stage === "recording" && qText && <Notice>Practice mode, question text: {qText}</Notice>}
         </>
       )}
       {r.stage === "saving" && <Notice>Saving recordings and transcripts…</Notice>}

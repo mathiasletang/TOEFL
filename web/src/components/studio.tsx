@@ -1,9 +1,9 @@
-/** Building blocks of the studio interface, shared by every page. Styles: web/src/studio.css. */
-import { createContext, memo, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from "react";
+/** Building blocks of the interface, shared by every page. Styles: web/src/studio.css. */
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from "react";
 import { useIndicator } from "../lib/motion";
 import { Link } from "../lib/router";
 import { cap, count, SECTION_LABEL, SECTION_ORDER } from "../lib/format";
-import { IconArrowUpRight, IconChevronDown, IconSearch, IconTextSearch, IconX, SECTION_ICON } from "./icons";
+import { IconChevronDown, IconSearch, IconTextSearch, IconX, SECTION_ICON } from "./icons";
 
 export function IconBtn({ label, className = "", children, ...props }: { label: string } & ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
@@ -167,24 +167,6 @@ export function More({ shown, set, total, step = 24 }: { shown: number; set: (n:
   );
 }
 
-const LINES = 38;
-/** Line drawing of a skill (or of the review queue): one shape repeated along a turn. */
-export const Sculpture = memo(function Sculpture({ type }: { type: string }) {
-  return (
-    <svg className={`sculpture ${type}`} viewBox="-78 -78 156 156" aria-hidden fill="none" stroke="currentColor">
-      {Array.from({ length: LINES }, (_, i) => {
-        const t = i / (LINES - 1);
-        const a = t * 2 * Math.PI;
-        if (type === "reading") return <rect key={i} x="-37" y="-46" width="74" height="92" rx="6" transform={`translate(${(t - 0.5) * 47} ${9 * Math.cos(a / 2)}) rotate(${t * 55 - 36})`} />;
-        if (type === "listening") return <ellipse key={i} cx={(t - 0.5) * 96} cy={Math.sin(a) * 16} rx={15 + 7 * Math.sin(a)} ry={37 + 13 * Math.cos(a * 2)} transform="rotate(-20)" />;
-        if (type === "writing") return <rect key={i} x="-46" y="-46" width="92" height="92" rx="17" transform={`rotate(${t * 115}) scale(${1 - 0.71 * t})`} />;
-        if (type === "speaking") return <ellipse key={i} cx="39" cy="0" rx="24" ry="38" transform={`rotate(${t * 360})`} />;
-        return <ellipse key={i} rx={60 - t * 42} ry={60 - t * 42} cy={Math.sin(a) * 12} cx={14 * Math.cos(a)} transform={`rotate(${t * 160})`} />;
-      })}
-    </svg>
-  );
-});
-
 /** The four skill cards: links on Today, a filter on Practice. */
 export function SectionTiles({ counts, selected, choose, href }: { counts: Record<string, number> | null; selected?: string | null; choose?: (s: string) => void; href?: (s: string) => string }) {
   return (
@@ -193,8 +175,7 @@ export function SectionTiles({ counts, selected, choose, href }: { counts: Recor
         const Icon = SECTION_ICON[s]!;
         const inner = (
           <>
-            <Sculpture type={s} />
-            <Icon size={21} />
+            <Icon size={20} />
             <strong>{SECTION_LABEL[s]}</strong>
             <small>{counts ? count(counts[s] ?? 0, "exercise") : "…"}</small>
           </>
@@ -213,16 +194,12 @@ export function SectionTiles({ counts, selected, choose, href }: { counts: Recor
   );
 }
 
-/** Dark panel with a title, a call to action and a drawing on the right. */
-export function Spotlight({ kicker, title, children, art }: { kicker: ReactNode; title: ReactNode; children?: ReactNode; art?: ReactNode }) {
+/** Panel with one thing to do: a title, a sentence and a button. */
+export function Lead({ title, children }: { title: ReactNode; children?: ReactNode }) {
   return (
-    <section className="ink spotlight">
-      <div>
-        <div className="kicker line">{kicker}</div>
-        <h2>{title}</h2>
-        {children}
-      </div>
-      {art}
+    <section className="panel lead">
+      <h2>{title}</h2>
+      {children}
     </section>
   );
 }
@@ -241,6 +218,6 @@ export function SectionHead({ title, tag, children }: { title: ReactNode; tag?: 
 
 export const MoreLink = ({ to, children }: { to: string; children: ReactNode }) => (
   <Link to={to} className="textlink">
-    {children} <IconArrowUpRight size={16} />
+    {children}
   </Link>
 );

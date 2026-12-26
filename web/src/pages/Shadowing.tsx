@@ -84,7 +84,7 @@ export function Shadowing({ user, onFinished }: { user: string; onFinished?: () 
       />}
       <div className="mx-auto max-w-3xl">
       <Notice>{data.instruction}</Notice>
-      {data.audio === "browser" && <p className="mt-2 text-xs text-dim">Audio: browser speech synthesis (no TTS key configured) — a fallback, not ETS-like audio.</p>}
+      {data.audio === "browser" && <p className="mt-2 text-xs text-dim">Audio: browser speech synthesis (no TTS key configured). This is a fallback, not ETS-like audio.</p>}
       {data.repeats > 0 && (
         <p className="mt-2 text-xs text-text">
           The pool ({data.pool} segments) is too small for {data.no_repeat_days} days without repetition: {data.repeats} segment(s) seen recently are reused today.
@@ -96,7 +96,7 @@ export function Shadowing({ user, onFinished }: { user: string; onFinished?: () 
           <li key={s.id} className="card flex flex-wrap items-start gap-3 p-4 sm:flex-nowrap">
             <span className="mt-1 w-5 text-right text-xs tabular-nums text-dim">{i + 1}</span>
             <div className="min-w-0 flex-1 basis-[75%] sm:basis-0">
-              <p className={`reading text-[16px] ${hidden[s.id] ? "select-none blur-sm" : ""}`}>{s.text}</p>
+              <p className={`reading text-lg ${hidden[s.id] ? "select-none blur-sm" : ""}`}>{s.text}</p>
               <div className="mt-1 text-xs text-dim">
                 {s.source} · {s.words} words · played {plays[s.id] ?? 0}×
               </div>
@@ -114,7 +114,7 @@ export function Shadowing({ user, onFinished }: { user: string; onFinished?: () 
       </ol>
       <div className="mt-4 flex justify-end">
         <button className="primary" onClick={finish}>
-          {onFinished ? "Done — continue" : "Mark shadowing as done"}
+          {onFinished ? "Done, continue" : "Mark shadowing as done"}
         </button>
       </div>
       </div>

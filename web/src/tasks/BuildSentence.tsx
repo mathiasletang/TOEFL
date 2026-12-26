@@ -36,11 +36,11 @@ export function BuildSentence({ ex, value, onChange, ctx }: TaskProps<"build_a_s
       <div className="card space-y-5 p-6">
         <div className="flex gap-3">
           <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-line text-xs font-semibold text-muted">A</span>
-          <p className="rounded-tile bg-pill px-3 py-2 text-[15px] text-text">{ex.context}</p>
+          <p className="rounded-tile bg-pill px-3 py-2 text-lg text-text">{ex.context}</p>
         </div>
         <div className="flex gap-3">
           <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-semibold text-on-accent">B</span>
-          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-2 text-[15px]">
+          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-2 text-lg">
             {ex.frame.map((f, fi) => {
               if (f !== null) return <span key={fi} className="text-text">{f}</span>;
               const i = k++;
@@ -83,7 +83,7 @@ export function BuildSentence({ ex, value, onChange, ctx }: TaskProps<"build_a_s
             onDragStart={() => setDrag({ from: "bank", chunk: c })}
             onClick={() => place(c)}
             disabled={ctx.locked}
-            className="min-h-11 rounded-btn border border-ring bg-pill px-3.5 py-1.5 text-[15px] font-semibold text-text hover:border-accent"
+            className="min-h-11 rounded-btn border border-ring bg-pill px-3.5 py-1.5 text-lg font-semibold text-text hover:border-accent"
           >
             {c}
           </button>

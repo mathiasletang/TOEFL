@@ -154,7 +154,7 @@ export function Drill({ user, exerciseId, embedded }: { user: string; exerciseId
   return frame(
     <div className="fade">
       <div className="between">
-        <div className="kicker line">
+        <div className="label line">
           <Icon />
           {SECTION_LABEL[ex.section]} <span className="tag">{ex.expert ? "Expert" : ex.difficulty}</span>
           {embedded && <span className="tag">{strict ? "timed" : "clock hidden"}</span>}
@@ -164,7 +164,7 @@ export function Drill({ user, exerciseId, embedded }: { user: string; exerciseId
       <h1 className="tasktitle">{TASK_LABEL[ex.task_type]}</h1>
       {overtime && !strict && !embedded?.hideClock && (
         <div className="mb-5">
-          <Notice tone="warn">Time is up (practice mode — no auto-submit). In the real test your answer would have been submitted now.</Notice>
+          <Notice tone="warn">Time is up (practice mode, no auto-submit). In the real test your answer would have been submitted now.</Notice>
         </div>
       )}
       <div className="taskstage">

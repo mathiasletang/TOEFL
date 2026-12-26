@@ -43,7 +43,7 @@ export function Settings({ user }: { user: string }) {
   };
   const target = me.target_band;
   const provider = (ok: boolean, label: string, detail: string) => (
-    <div className="flex items-start gap-2 text-[13px]">
+    <div className="flex items-start gap-2 text-lg">
       <span className={`mt-0.5 ${ok ? "text-text" : "text-dim"}`}>{ok ? <IconCheck size={16} title="available" /> : <IconDot size={16} title="not available" />}</span>
       <div>
         <div className="font-medium">{label}</div>
@@ -130,19 +130,19 @@ export function Settings({ user }: { user: string }) {
             <span>Reduce motion</span>
             <Toggle value={still} change={setStill} label="Reduce motion" />
           </div>
-          <p className="note">Switches off transitions, the moving sculpture and the magnetic buttons. The “reduce motion” preference of your system does the same.</p>
+          <p className="note">Switches off transitions and animations. The “reduce motion” preference of your system does the same.</p>
         </section>
       </div>
       <div className="analytics">
       <div className="panel space-y-3">
         <h2>Providers</h2>
         <p className="note !mt-0">Configured in .env on the local server.</p>
-        {provider(cfg.providers.llm.configured, "AI evaluation (Writing, Interview)", cfg.providers.llm.configured ? `${cfg.providers.llm.model} · feedback in ${cfg.providers.llm.language}` : "Not configured — set ANTHROPIC_API_KEY. No AI scores are ever invented without it.")}
-        {provider(cfg.providers.stt.configured, "Speech-to-text (server)", cfg.providers.stt.configured ? cfg.providers.stt.model : browserRecognitionSupported() ? "Not configured — this browser's speech recognition is used as an approximate fallback." : "Not configured — and this browser has no speech recognition; speaking items can be self-rated.")}
-        {provider(cfg.providers.tts.configured, "Text-to-speech (server)", cfg.providers.tts.configured ? cfg.providers.tts.model : "Not configured — the browser's speech synthesis is used (clearly labelled fallback).")}
+        {provider(cfg.providers.llm.configured, "AI evaluation (Writing, Interview)", cfg.providers.llm.configured ? `${cfg.providers.llm.model} · feedback in ${cfg.providers.llm.language}` : "Not configured: set ANTHROPIC_API_KEY. No AI scores are ever invented without it.")}
+        {provider(cfg.providers.stt.configured, "Speech-to-text (server)", cfg.providers.stt.configured ? cfg.providers.stt.model : browserRecognitionSupported() ? "Not configured: this browser's speech recognition is used as an approximate fallback." : "Not configured: and this browser has no speech recognition; speaking items can be self-rated.")}
+        {provider(cfg.providers.tts.configured, "Text-to-speech (server)", cfg.providers.tts.configured ? cfg.providers.tts.model : "Not configured: the browser's speech synthesis is used (clearly labelled fallback).")}
         {provider(recordingSupported(), "Microphone recording", recordingSupported() ? "MediaRecorder available in this browser." : "Unavailable in this browser.")}
       </div>
-      <div className="panel space-y-2 text-[13px]">
+      <div className="panel space-y-2 text-lg">
         <h2>Content bank</h2>
         <p>
           {cfg.content.exercises} validated exercises · {cfg.content.invalid} rejected · {cfg.content.warnings} warnings
@@ -150,7 +150,7 @@ export function Settings({ user }: { user: string }) {
         {cfg.content.file_errors.length > 0 && <Notice tone="warn">{cfg.content.file_errors.join(" · ")}</Notice>}
         <p className="text-xs text-dim">Add exercises by dropping JSON files into content/exercises/ and restarting; run npm run validate:content first.</p>
       </div>
-      <div className="panel space-y-2 text-[13px]">
+      <div className="panel space-y-2 text-lg">
         <h2>Adaptive routing</h2>
         <p>
           Internal training threshold: {(cfg.routing.training_threshold * 100).toFixed(0)}% of Module 1 correct ({cfg.routing.model}).

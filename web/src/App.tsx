@@ -13,7 +13,7 @@ import { Settings } from "./pages/Settings";
 import { Shadowing } from "./pages/Shadowing";
 import { VocabBank, VocabEntryPage, VocabSession, VocabStats, VocabTriage } from "./pages/Vocabulary";
 import { applyTheme, readTheme } from "./lib/theme";
-import { applyStill, readStill, useMagnify } from "./lib/motion";
+import { applyStill, readStill } from "./lib/motion";
 import { ProfilesProvider } from "./lib/profiles";
 import { Shell } from "./components/Shell";
 import { ToastProvider } from "./components/studio";
@@ -85,7 +85,6 @@ function Page({ user, path }: { user: string; path: string }) {
 }
 
 export function App() {
-  useMagnify();
   return (
     <RouterProvider>
       <ProfilesProvider>

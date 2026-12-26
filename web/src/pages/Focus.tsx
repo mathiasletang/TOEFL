@@ -2,8 +2,8 @@ import { useMemo } from "react";
 import { useApi } from "../lib/useApi";
 import { Link } from "../lib/router";
 import { ExerciseRows, type ExerciseRow } from "../components/ExerciseRows";
-import { IconArrowRight, IconReplay, IconScan } from "../components/icons";
-import { MoreLink, Sculpture, SectionHead, Spotlight } from "../components/studio";
+import { IconArrowRight, IconReplay, } from "../components/icons";
+import { MoreLink, Lead, SectionHead } from "../components/studio";
 import { Spinner, ErrorBox, PageTitle, Bar } from "../components/ui";
 import { toRevisit } from "../lib/revisit";
 import { pct, ago, count } from "../lib/format";
@@ -52,14 +52,8 @@ export function Focus({ user }: { user: string }) {
       {f.error ? (
         <ErrorBox error={f.error} onRetry={f.reload} />
       ) : (
-        <Spotlight
-          kicker={
-            <>
-              <IconScan size={17} /> Next targeted exercise
-            </>
-          }
-          title={!next ? "…" : next.exercise_id && next.task_type ? TASK_LABEL[next.task_type] : "All clear."}
-          art={<Sculpture type="target" />}
+        <Lead
+          title={!next ? "Next exercise" : next.exercise_id && next.task_type ? `Next: ${TASK_LABEL[next.task_type]}` : "Nothing to review"}
         >
           <p>{next?.reason ?? "Choosing from your error profile."}</p>
           <div className="line flex-wrap">
@@ -78,7 +72,7 @@ export function Focus({ user }: { user: string }) {
               <IconReplay size={15} /> Refresh
             </button>
           </div>
-        </Spotlight>
+        </Lead>
       )}
 
       <SectionHead title="For review" tag={loaded ? rows.length : undefined}>
