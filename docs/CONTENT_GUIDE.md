@@ -96,6 +96,14 @@ Multiple-choice questions (all reading and listening sets) use this shape:
 **academic_discussion**
 - Fields: `time_limit_seconds: 600`, `course`, `professor {name, prompt}`, exactly 2 `students {name, text}`, `exemplar` (at least 100 words), `exemplar_label`.
 
+## Rating difficulty
+
+`difficulty` is the level needed for full marks, not the level of the topic. The tag `"hard"` is refused below C1; use `"annotated"` for an exercise with full trap annotations at a lower level.
+
+**Complete the Words:** rate the gaps. Gaps on *the, of, from, is, that* are B2 at most, however learned the subject. The six ETS practice tests checked in December 2026 put about 40 % of their gaps on such words. For a C2 paragraph, write sentence 2 onward so that the short grammatical words fall on the odd positions and rare content words on the even ones (the gaps): "A **handful**, however, **lurch** forward **abruptly** after **lying** dormant…". Check that no other word of the same length fits. `tests/topBank.test.ts` allows one very common word per 10 gaps.
+
+**Everything else:** have someone rate it without seeing the label.
+
 ## Traps and reasoning (multiple-choice Reading and Listening)
 
 Optional on any multiple-choice question; **required on every question of an exercise tagged `"hard"`** (only multiple-choice Reading and Listening tasks, Complete the Words, which has no traps, and Build a Sentence — see below — can carry this tag). For Listen and Choose a Response the two fields sit at the top level, next to `options`.
@@ -130,7 +138,7 @@ Scripts are read once by TTS, so write them as speech: hesitations (um, well), r
 
 ## Grammar traps (hard Build a Sentence)
 
-Build a Sentence items can also carry the `"hard"` tag (bank: `content/exercises/writing-build-hard.json`, 80 items, C1-C2 or C2). On a hard item:
+Build a Sentence items can also carry the `"hard"` tag (bank: `content/exercises/writing-build-hard.json`, 80 items), or `"annotated"` when they are below C1. On such an item:
 
 - every distractor is an object with `trap` and `why`, at least one distractor is required (the bank uses two), and two distractors never share a trap;
 - `explanation` states the rule in one sentence;
@@ -161,7 +169,7 @@ An exercise tagged `"expert"` belongs to the Expert space of its section (files 
 | write_an_email | `time_limit_seconds: 900`, up to 5 requirements |
 | academic_discussion | `time_limit_seconds: 1200`, exemplar of at least 200 words |
 
-Rules: `difficulty` is `C2`; never combine the tag with `"hard"`; traps and reasoning are required as on a hard exercise; set `drill_seconds` for a realistic limit. Hard means holding several positions or conditions at once, not obscure words or ambiguity: every distractor fails on one precise point, and the key must be provable from the text. Before committing, have someone who has not seen the keys answer every question. `tests/expert.test.ts` checks the volumes, the key length and that the space stays out of simulations, the plan and the projections.
+Rules: never combine the tag with `"hard"`; traps and reasoning are required as on a hard exercise; set `drill_seconds` for a realistic limit. Hard means holding several positions or conditions at once, not obscure words or ambiguity: every distractor fails on one precise point, and the key must be provable from the text. Before committing, have someone who has not seen the keys answer every question. `tests/expert.test.ts` checks the volumes, the key length and that the space stays out of simulations, the plan and the projections.
 
 ## Recorded audio (optional)
 

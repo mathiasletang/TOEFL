@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { deriveCtw } from "../shared/ctw";
 import { validateExercises } from "../shared/validate";
-import { isHard, type Exercise } from "../shared/schema";
+import { isAnnotated, type Exercise } from "../shared/schema";
 
 /** The hard Reading bank, read from its file (author order, before the load-time shuffle). */
 const file = JSON.parse(fs.readFileSync(path.join(__dirname, "../content/exercises/reading-hard.json"), "utf8")) as { exercises: Exercise[] };
@@ -13,14 +13,13 @@ const mcqs = [...of("read_academic_passage"), ...of("read_in_daily_life")].flatM
 const HEDGE = /\b(may|might|could|probably|likely|perhaps|possibly|some|often|usually|partly|largely|mostly|tends?|seems?|suggests?)\b/i;
 
 describe("hard Reading bank", () => {
-  it("has 12 academic passages, 12 daily-life documents and 12 Complete the Words, all valid, hard and C1-C2 or C2", () => {
+  it("has 12 academic passages, 12 daily-life documents and 12 Complete the Words, all valid and annotated", () => {
     expect(of("read_academic_passage")).toHaveLength(12);
     expect(of("read_in_daily_life")).toHaveLength(12);
     expect(of("complete_the_words")).toHaveLength(12);
     expect(validateExercises(bank.map((data) => ({ data }))).errors).toEqual([]);
     for (const e of bank) {
-      expect(isHard(e), e.id).toBe(true);
-      expect(["C1-C2", "C2"], e.id).toContain(e.difficulty);
+      expect(isAnnotated(e), e.id).toBe(true);
     }
   });
 

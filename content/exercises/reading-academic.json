@@ -9,7 +9,7 @@
       "id": "r_academic_001",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C1",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": "PRD_TOEFL_2026.md seed r_academic_001 (skills, explanations, highlight added)",
       "tags": [
@@ -91,7 +91,7 @@
       "id": "r_academic_002",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C1-C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "title": "The Puzzle of Bird Navigation",
       "discipline": "Biology",
@@ -169,7 +169,7 @@
       "id": "r_academic_003",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C1",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "title": "Roman Concrete",
       "discipline": "History and engineering",
@@ -247,7 +247,7 @@
       "id": "r_academic_004",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "title": "The Replication Problem in Psychology",
       "discipline": "Psychology",
@@ -438,14 +438,14 @@
         }
       ],
       "tags": [
-        "hard"
+        "annotated"
       ]
     },
     {
       "id": "r_academic_005",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C1",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "title": "Photography and the Status of Painting",
       "discipline": "Art history",
@@ -523,7 +523,7 @@
       "id": "r_academic_006",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C1-C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "title": "Why Cities Grow Where They Do",
       "discipline": "Economic geography",
@@ -718,14 +718,14 @@
         }
       ],
       "tags": [
-        "hard"
+        "annotated"
       ]
     },
     {
       "id": "r_academic_007",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "B2-C1",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "title": "How Plants Defend Themselves",
       "discipline": "Biology",
@@ -881,7 +881,7 @@
       "id": "r_academic_009",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "B2-C1",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "title": "Why the Moon Shows Only One Face",
       "discipline": "Astronomy",
@@ -959,7 +959,7 @@
       "id": "r_academic_010",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "B2-C1",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "title": "The Box That Changed Trade",
       "discipline": "Technology",
@@ -1036,7 +1036,7 @@
       "id": "r_academic_011",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C1",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "title": "Islands as Natural Experiments",
       "discipline": "Ecology",
@@ -1114,7 +1114,7 @@
       "id": "r_academic_012",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C1",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "title": "The Spacing Effect",
       "discipline": "Psychology",
@@ -1192,7 +1192,7 @@
       "id": "r_academic_013",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C1",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "title": "Relative Deprivation",
       "discipline": "Sociology",
@@ -1269,7 +1269,7 @@
       "id": "r_academic_014",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C1",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "title": "Cooking and the Human Body",
       "discipline": "Anthropology",
@@ -1347,7 +1347,7 @@
       "id": "r_academic_015",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C1",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "title": "How New Languages Are Born",
       "discipline": "Linguistics",
@@ -1425,7 +1425,7 @@
       "id": "r_academic_016",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C1",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "title": "Urban Heat Islands",
       "discipline": "Environmental science",
@@ -1503,7 +1503,7 @@
       "id": "r_academic_017",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "title": "The Market for Lemons",
       "discipline": "Economics",
@@ -1581,7 +1581,7 @@
       "id": "r_academic_018",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "title": "After the Black Death",
       "discipline": "History",
@@ -1659,7 +1659,7 @@
       "id": "r_academic_019",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C1-C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "title": "The Rise of Linear Perspective",
       "discipline": "Art history",
@@ -1737,7 +1737,7 @@
       "id": "r_academic_020",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "title": "Measuring the Distance to the Stars",
       "discipline": "Astronomy",
@@ -1815,7 +1815,7 @@
       "id": "r_academic_021",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "title": "Why Do We Age?",
       "discipline": "Biology",
@@ -2010,14 +2010,14 @@
         }
       ],
       "tags": [
-        "hard"
+        "annotated"
       ]
     },
     {
       "id": "r_academic_022",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "title": "Wolves, Elk and the Limits of a Good Story",
       "discipline": "Ecology",
@@ -2211,14 +2211,14 @@
         }
       ],
       "tags": [
-        "hard"
+        "annotated"
       ]
     },
     {
       "id": "r_academic_023",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C1-C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "title": "Gradual Change and Sudden Catastrophe",
       "discipline": "Geology",
@@ -2296,7 +2296,7 @@
       "id": "r_academic_024",
       "section": "reading",
       "task_type": "read_academic_passage",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "title": "The Productivity Paradox",
       "discipline": "Technology",

@@ -8,7 +8,7 @@ import { json, nowIso } from "./db";
 import { CONFIG, thetaToBand, proportionToBand } from "../shared/config";
 import { estimateTheta } from "../shared/irt";
 import { roundHalf, minimumSumFor, cefrForBand, overallBand, type SectionBands } from "../shared/bands";
-import { SECTIONS, TASK_TYPES, TASK_SECTION, TASK_LABEL, TRAP_HINTS, TRAP_LABELS, TRAP_TYPES, EXPERT_TAG, TRAP_TASKS, isExpert, isHard, trapsOf, type Section, type TaskType, type TrapType } from "../shared/schema";
+import { SECTIONS, TASK_TYPES, TASK_SECTION, TASK_LABEL, TRAP_HINTS, TRAP_LABELS, TRAP_TYPES, EXPERT_TAG, TRAP_TASKS, exerciseB, isExpert, isHard, trapsOf, type Exercise, type Section, type TaskType, type TrapType } from "../shared/schema";
 import { ERROR_TAG_LABELS } from "../shared/errors";
 import { listExercises } from "./content";
 
@@ -495,10 +495,16 @@ export function recommendations(db: DB, userId: string): Recommendation[] {
   return recs;
 }
 
+/** Sort order by decreasing difficulty for a user who aims at 6.0; neutral for a lower target. */
+export function hardestFirst(db: DB, userId: string): (a: Exercise, b: Exercise) => number {
+  return userTarget(db, userId).target >= 6 ? (a, b) => exerciseB(b) - exerciseB(a) : () => 0;
+}
+
 /**
  * Choose the next exercise of a task type: unseen first, then exercises with
  * previously failed items (older than 1 day), then least recently attempted.
  * Expert exercises are returned only when asked for (`expert`), and then nothing else.
+ * At equal score, a user who aims at 6.0 gets the most difficult exercise first.
  * For Build a Sentence / MCQ sets, a focus tag biases selection toward that pattern/skill.
  */
 export function pickExercise(db: DB, userId: string, taskType: TaskType, focusTag: string | null = null, exclude: string[] = [], opts: { trapBias?: TrapType[]; hardOnly?: boolean; expert?: boolean; requireTrap?: TrapType } = {}) {
@@ -537,7 +543,8 @@ export function pickExercise(db: DB, userId: string, taskType: TaskType, focusTa
     }
     return v;
   };
-  return [...all].sort((a, b) => score(b) - score(a) || a.id.localeCompare(b.id))[0]!;
+  const byDifficulty = hardestFirst(db, userId);
+  return [...all].sort((a, b) => score(b) - score(a) || byDifficulty(a, b) || a.id.localeCompare(b.id))[0]!;
 }
 
 export function focusNext(db: DB, userId: string) {

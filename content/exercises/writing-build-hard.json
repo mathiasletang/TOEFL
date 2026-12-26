@@ -9,11 +9,11 @@
       "id": "w_build_hard_001",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Did the interviewer ask anything unexpected?",
       "frame": [
@@ -55,11 +55,11 @@
       "id": "w_build_hard_002",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Why did you email the registrar's office?",
       "frame": [
@@ -99,11 +99,11 @@
       "id": "w_build_hard_003",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "What did the funding committee want to find out?",
       "frame": [
@@ -143,11 +143,11 @@
       "id": "w_build_hard_004",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Have you heard back from the scholarship office?",
       "frame": [
@@ -189,11 +189,11 @@
       "id": "w_build_hard_005",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Is the new lab manager settling in?",
       "frame": [
@@ -233,11 +233,11 @@
       "id": "w_build_hard_006",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "The reviewers seem puzzled by your figures.",
       "frame": [
@@ -277,11 +277,11 @@
       "id": "w_build_hard_007",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Why is everyone talking about the new dean?",
       "frame": [
@@ -321,11 +321,11 @@
       "id": "w_build_hard_008",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Has the department said anything about the new building?",
       "frame": [
@@ -365,11 +365,11 @@
       "id": "w_build_hard_009",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "What did the advisor say at the thesis meeting?",
       "frame": [
@@ -423,11 +423,11 @@
       "id": "w_build_hard_010",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Why was the chemistry lab closed on Monday?",
       "frame": [
@@ -467,11 +467,11 @@
       "id": "w_build_hard_011",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Did Tom say whether he'd be at the review session?",
       "frame": [
@@ -513,11 +513,11 @@
       "id": "w_build_hard_012",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Why did the dean postpone the vote?",
       "frame": [
@@ -557,11 +557,11 @@
       "id": "w_build_hard_013",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Why did you change your thesis topic?",
       "frame": [
@@ -603,7 +603,7 @@
       "id": "w_build_hard_014",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
@@ -647,11 +647,11 @@
       "id": "w_build_hard_015",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Has Sam replied to the group email?",
       "frame": [
@@ -702,11 +702,11 @@
       "id": "w_build_hard_016",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Is it true the library will stay open all night during finals?",
       "frame": [
@@ -748,11 +748,11 @@
       "id": "w_build_hard_017",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "What was your sociology essay about?",
       "frame": [
@@ -792,11 +792,11 @@
       "id": "w_build_hard_018",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "What do you still need for your project?",
       "frame": [
@@ -836,11 +836,11 @@
       "id": "w_build_hard_019",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Is your roommate still thinking about dropping chemistry?",
       "frame": [
@@ -880,11 +880,11 @@
       "id": "w_build_hard_020",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Why did you rush back to the lab?",
       "frame": [
@@ -935,11 +935,11 @@
       "id": "w_build_hard_021",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Are you coming to the alumni dinner?",
       "frame": [
@@ -987,11 +987,11 @@
       "id": "w_build_hard_022",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Did your landlord agree to fix the heating?",
       "frame": [
@@ -1031,11 +1031,11 @@
       "id": "w_build_hard_023",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "How did the professor react when you questioned her estimate?",
       "frame": [
@@ -1075,11 +1075,11 @@
       "id": "w_build_hard_024",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Why is the reading list so short this term?",
       "frame": [
@@ -1119,11 +1119,11 @@
       "id": "w_build_hard_025",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Why did you start biking to campus?",
       "frame": [
@@ -1163,11 +1163,11 @@
       "id": "w_build_hard_026",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Is your sister still working at the bank?",
       "frame": [
@@ -1207,11 +1207,11 @@
       "id": "w_build_hard_027",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Who's going to supervise your project?",
       "frame": [
@@ -1253,11 +1253,11 @@
       "id": "w_build_hard_028",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Did you enjoy the conference?",
       "frame": [
@@ -1305,11 +1305,11 @@
       "id": "w_build_hard_029",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Who are you going to interview for your project?",
       "frame": [
@@ -1349,11 +1349,11 @@
       "id": "w_build_hard_030",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Why do you trust that statistics website?",
       "frame": [
@@ -1404,11 +1404,11 @@
       "id": "w_build_hard_031",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "What did you think of the guest lecture?",
       "frame": [
@@ -1456,11 +1456,11 @@
       "id": "w_build_hard_032",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "How was the tour of the new chemistry building?",
       "frame": [
@@ -1502,11 +1502,11 @@
       "id": "w_build_hard_033",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Which apartment did you finally choose?",
       "frame": [
@@ -1546,11 +1546,11 @@
       "id": "w_build_hard_034",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Why did you choose this university?",
       "frame": [
@@ -1598,11 +1598,11 @@
       "id": "w_build_hard_035",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Is the reading list the hardest part of the course?",
       "frame": [
@@ -1642,11 +1642,11 @@
       "id": "w_build_hard_036",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "You seem to know everyone in the chess club.",
       "frame": [
@@ -1686,11 +1686,11 @@
       "id": "w_build_hard_037",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Did the lab results come back?",
       "frame": [
@@ -1730,11 +1730,11 @@
       "id": "w_build_hard_038",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Can you lend me your notes for the midterm?",
       "frame": [
@@ -1774,7 +1774,7 @@
       "id": "w_build_hard_039",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
@@ -1820,11 +1820,11 @@
       "id": "w_build_hard_040",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Was the career fair worth going to?",
       "frame": [
@@ -1864,11 +1864,11 @@
       "id": "w_build_hard_041",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Is your hometown still a good place to live?",
       "frame": [
@@ -1909,7 +1909,7 @@
       "id": "w_build_hard_042",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
@@ -1954,11 +1954,11 @@
       "id": "w_build_hard_043",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Does the library often close early during exams?",
       "frame": [
@@ -1999,7 +1999,7 @@
       "id": "w_build_hard_044",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
@@ -2047,11 +2047,11 @@
       "id": "w_build_hard_045",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Are you going to apply for the summer program?",
       "frame": [
@@ -2091,11 +2091,11 @@
       "id": "w_build_hard_046",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Why didn't you apply for the internship in Berlin?",
       "frame": [
@@ -2135,11 +2135,11 @@
       "id": "w_build_hard_047",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Do you think Mia will join the debate team?",
       "frame": [
@@ -2179,11 +2179,11 @@
       "id": "w_build_hard_048",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Was the field trip cancelled because of the storm?",
       "frame": [
@@ -2225,11 +2225,11 @@
       "id": "w_build_hard_049",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Should I email Professor Hale about my grade?",
       "frame": [
@@ -2271,11 +2271,11 @@
       "id": "w_build_hard_050",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Is the scholarship guaranteed for next year?",
       "frame": [
@@ -2319,11 +2319,11 @@
       "id": "w_build_hard_051",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Is the course on urban history worth taking?",
       "frame": [
@@ -2367,11 +2367,11 @@
       "id": "w_build_hard_052",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Why did the experiment fail?",
       "frame": [
@@ -2413,11 +2413,11 @@
       "id": "w_build_hard_053",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "What happens if the printer breaks again before the poster session?",
       "frame": [
@@ -2457,11 +2457,11 @@
       "id": "w_build_hard_054",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Is the conference room free tomorrow afternoon?",
       "frame": [
@@ -2509,11 +2509,11 @@
       "id": "w_build_hard_055",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Why does the campus map look so different?",
       "frame": [
@@ -2553,11 +2553,11 @@
       "id": "w_build_hard_056",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Why can't we use the old survey data?",
       "frame": [
@@ -2597,11 +2597,11 @@
       "id": "w_build_hard_057",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Why are you using the library computers this week?",
       "frame": [
@@ -2641,11 +2641,11 @@
       "id": "w_build_hard_058",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Is the old science building going to be renovated?",
       "frame": [
@@ -2685,11 +2685,11 @@
       "id": "w_build_hard_059",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "What's the main argument of the reading for Thursday?",
       "frame": [
@@ -2737,11 +2737,11 @@
       "id": "w_build_hard_060",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Why is the east entrance closed?",
       "frame": [
@@ -2792,11 +2792,11 @@
       "id": "w_build_hard_061",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Has anyone fixed the heating in the dorms?",
       "frame": [
@@ -2838,11 +2838,11 @@
       "id": "w_build_hard_062",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Why are the exam rooms being checked so carefully?",
       "frame": [
@@ -2882,11 +2882,11 @@
       "id": "w_build_hard_063",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Will the forest recover after the fire?",
       "frame": [
@@ -2926,11 +2926,11 @@
       "id": "w_build_hard_064",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Do you still enjoy the night shifts?",
       "frame": [
@@ -2970,11 +2970,11 @@
       "id": "w_build_hard_065",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Is the new library app any good?",
       "frame": [
@@ -3014,11 +3014,11 @@
       "id": "w_build_hard_066",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Why did you pick that apartment?",
       "frame": [
@@ -3058,11 +3058,11 @@
       "id": "w_build_hard_067",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "How did your second essay go?",
       "frame": [
@@ -3102,11 +3102,11 @@
       "id": "w_build_hard_068",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Did the professor say anything about the final?",
       "frame": [
@@ -3148,11 +3148,11 @@
       "id": "w_build_hard_069",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Why are you switching to the morning section?",
       "frame": [
@@ -3192,11 +3192,11 @@
       "id": "w_build_hard_070",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "How does this year's cohort compare with last year's?",
       "frame": [
@@ -3236,11 +3236,11 @@
       "id": "w_build_hard_071",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Should I buy the textbook or borrow it?",
       "frame": [
@@ -3280,11 +3280,11 @@
       "id": "w_build_hard_072",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Did the workshop help you prepare for your interview?",
       "frame": [
@@ -3326,11 +3326,11 @@
       "id": "w_build_hard_073",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "What happened at the lab meeting?",
       "frame": [
@@ -3370,11 +3370,11 @@
       "id": "w_build_hard_074",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Did you make it to the exam on time?",
       "frame": [
@@ -3414,7 +3414,7 @@
       "id": "w_build_hard_075",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
@@ -3462,11 +3462,11 @@
       "id": "w_build_hard_076",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Are you coming to the concert tonight?",
       "frame": [
@@ -3514,11 +3514,11 @@
       "id": "w_build_hard_077",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C1-C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Do students pick their major for the salary?",
       "frame": [
@@ -3560,11 +3560,11 @@
       "id": "w_build_hard_078",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "How did you get the internship?",
       "frame": [
@@ -3604,11 +3604,11 @@
       "id": "w_build_hard_079",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "What's the hardest part of your job at the help desk?",
       "frame": [
@@ -3648,11 +3648,11 @@
       "id": "w_build_hard_080",
       "section": "writing",
       "task_type": "build_a_sentence",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Why did the project finally get funded?",
       "frame": [

@@ -6,7 +6,7 @@
   },
   "exercises": [
     {
-      "id": "l_talk_001", "section": "listening", "task_type": "academic_talk", "difficulty": "C1", "source_type": "ets_format_synthetic",
+      "id": "l_talk_001", "section": "listening", "task_type": "academic_talk", "difficulty": "B2", "source_type": "ets_format_synthetic",
       "source_reference": "PRD_TOEFL_2026.md seed l_talk_001", "tags": ["prd_seed"],
       "title": "Framing Effects", "context": "Listen to part of a talk in a behavioral economics class.",
       "audio": [{ "speaker": "Professor", "voice": "male", "text": "Economists traditionally assumed that people evaluate choices mainly by comparing final outcomes. Behavioral research, however, shows that the way an outcome is described can influence decisions. Consider a medical treatment. If patients are told that ninety percent of people survive the procedure, they may react more positively than if they are told that ten percent die, even though the statistical information is identical. This phenomenon is known as a framing effect. Framing matters because people often use mental shortcuts when making complicated decisions. These shortcuts save time but can make logically equivalent options feel different. Importantly, framing effects do not imply that people are irrational in every situation. Experience, expertise, and careful deliberation can reduce their influence. Researchers therefore study not only whether framing occurs but also the circumstances under which individuals become less susceptible to it." }],
@@ -21,7 +21,7 @@
       "id": "l_talk_002",
       "section": "listening",
       "task_type": "academic_talk",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "title": "Keystone Species",
       "context": "Listen to part of a talk in an ecology class.",
@@ -183,11 +183,11 @@
         }
       ],
       "tags": [
-        "hard"
+        "annotated"
       ]
     },
     {
-      "id": "l_talk_003", "section": "listening", "task_type": "academic_talk", "difficulty": "C1", "source_type": "ets_format_synthetic",
+      "id": "l_talk_003", "section": "listening", "task_type": "academic_talk", "difficulty": "B2", "source_type": "ets_format_synthetic",
       "title": "Oral Tradition and Memory", "context": "Listen to part of a talk in a literature class.",
       "audio": [{ "speaker": "Professor", "voice": "male", "text": "How did long epic poems survive for centuries before they were written down? For a long time, scholars assumed that performers simply memorized them word for word. But in the twentieth century, researchers who recorded traditional singers in the Balkans noticed something surprising. When the same singer performed the same story twice, the two versions were never identical. Lines changed, scenes expanded or shrank. Yet the singers insisted they were performing the song exactly as before. The explanation is that these performers didn't memorize a fixed text. They had mastered a large stock of formulas, ready-made phrases that fit the rhythm of the verse, along with typical scenes like an arrival or a battle. With these building blocks, they could recompose the story during each performance. This finding changed how scholars read ancient epics. Repeated phrases that once looked like lazy writing turned out to be traces of this compositional technique." }],
       "questions": [
@@ -201,7 +201,7 @@
       "id": "l_talk_004",
       "section": "listening",
       "task_type": "academic_talk",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "title": "The Hawthorne Studies Revisited",
       "context": "Listen to part of a talk in a management class.",
@@ -363,11 +363,11 @@
         }
       ],
       "tags": [
-        "hard"
+        "annotated"
       ]
     },
     {
-      "id": "l_talk_005", "section": "listening", "task_type": "academic_talk", "difficulty": "B2-C1", "source_type": "ets_format_synthetic",
+      "id": "l_talk_005", "section": "listening", "task_type": "academic_talk", "difficulty": "B2", "source_type": "ets_format_synthetic",
       "title": "Why Leaves Change Color", "context": "Listen to part of a talk in a botany class.",
       "audio": [{ "speaker": "Professor", "voice": "male", "text": "Why do leaves turn yellow and orange in autumn? It's tempting to think the tree produces these colors as the weather cools, but for the most part, the colors were there all along. During the growing season, leaves are full of chlorophyll, the green pigment used in photosynthesis. Chlorophyll is so abundant that it hides the yellow and orange pigments that are also present. As days shorten, the tree stops producing chlorophyll and breaks down what remains, recovering valuable nutrients like nitrogen before the leaf falls. Once the green fades, the yellow and orange become visible. Red is different, though. Many trees actively produce red pigments in autumn. One hypothesis is that these pigments act like sunscreen, protecting the leaf while the tree is still recovering nutrients from it." }],
       "questions": [
@@ -381,7 +381,7 @@
       "id": "l_talk_006",
       "section": "listening",
       "task_type": "academic_talk",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "title": "The Bystander Effect",
       "context": "Listen to part of a talk in a social psychology class.",
@@ -539,11 +539,11 @@
         }
       ],
       "tags": [
-        "hard"
+        "annotated"
       ]
     },
     {
-      "id": "l_talk_007", "section": "listening", "task_type": "academic_talk", "difficulty": "C1", "source_type": "ets_format_synthetic",
+      "id": "l_talk_007", "section": "listening", "task_type": "academic_talk", "difficulty": "B2", "source_type": "ets_format_synthetic",
       "title": "Dating with Tree Rings", "context": "Listen to part of a talk in an archaeology class.",
       "audio": [{ "speaker": "Professor", "voice": "male", "text": "Let's talk about dendrochronology, or tree-ring dating. Every year, a tree in a temperate climate adds a new ring, and the width of that ring depends on growing conditions. A wet year produces a wide ring; a dry year, a narrow one. Because all the trees in a region experience roughly the same weather, they share the same pattern of wide and narrow rings. Researchers have linked these patterns from living trees to older timbers, overlapping them like pieces of a puzzle, to build continuous sequences going back thousands of years. So if an archaeologist finds a wooden beam in an old building, they can match its ring pattern to the master sequence and identify the year the tree was cut, sometimes down to the season. The method has one important limitation, though. It tells you when the tree died, not when the wood was used. Builders sometimes reused old beams, so the date has to be interpreted with care." }],
       "questions": [

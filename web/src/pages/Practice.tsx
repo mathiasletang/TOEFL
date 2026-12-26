@@ -60,7 +60,7 @@ export function ModeToggle({ mode, setMode }: { mode: Mode; setMode: (m: Mode) =
 
 function HardToggle({ on, set }: { on: boolean; set: (v: boolean) => void }) {
   return (
-    <div className="line" title="Only exercises tagged hard (multiple choice and Build a Sentence), with every trap annotated">
+    <div className="line" title="Only exercises rated C1 or above, with every trap annotated">
       Hard only <Toggle value={on} change={set} label="Hard only" />
     </div>
   );
@@ -183,7 +183,7 @@ export function Practice({ user }: { user: string }) {
       ) : (
         <Empty reset={reset}>No matching exercises</Empty>
       )}
-      {hard && <p className="note">Hard only: multiple-choice and Build a Sentence exercises whose traps are all annotated, plus dense Complete the Words paragraphs. The correction names the trap you fell into.</p>}
+      {hard && <p className="note">Hard only: Reading, Listening and Build a Sentence exercises rated C1 or above. In the ones with options, every trap is annotated. The correction names the trap you fell into.</p>}
     </>
   );
 }

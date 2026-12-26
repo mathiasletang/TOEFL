@@ -6,7 +6,7 @@
   },
   "exercises": [
     {
-      "id": "l_announcement_001", "section": "listening", "task_type": "announcement", "difficulty": "B2", "source_type": "ets_format_synthetic",
+      "id": "l_announcement_001", "section": "listening", "task_type": "announcement", "difficulty": "B1", "source_type": "ets_format_synthetic",
       "source_reference": "PRD_TOEFL_2026.md seed l_announcement_001", "tags": ["prd_seed"],
       "context": "Listen to an announcement made to students.",
       "audio": [{ "speaker": "Announcer", "voice": "female", "text": "Attention students registered for tomorrow's career workshop. Because the Student Center auditorium is being repaired, the workshop has been moved to Room 204 of the Business Building. The starting time remains ten o'clock. Please bring your student identification card for check-in, and arrive fifteen minutes early if you would like an individual résumé review." }],
@@ -16,7 +16,7 @@
       ]
     },
     {
-      "id": "l_announcement_002", "section": "listening", "task_type": "announcement", "difficulty": "B2-C1", "source_type": "ets_format_synthetic",
+      "id": "l_announcement_002", "section": "listening", "task_type": "announcement", "difficulty": "B2", "source_type": "ets_format_synthetic",
       "context": "Listen to an announcement at the beginning of a class.",
       "audio": [{ "speaker": "Professor", "voice": "male", "text": "Before we start, a quick note about the midterm. Several of you asked whether calculators are allowed. They are, but only the basic models listed on the course page, not graphing calculators. Also, the exam will now cover chapters one through six rather than seven, since we didn't finish chapter seven in time. Review sessions are on Monday evening." }],
       "questions": [
@@ -25,7 +25,7 @@
       ]
     },
     {
-      "id": "l_announcement_003", "section": "listening", "task_type": "announcement", "difficulty": "C1", "source_type": "ets_format_synthetic",
+      "id": "l_announcement_003", "section": "listening", "task_type": "announcement", "difficulty": "B1", "source_type": "ets_format_synthetic",
       "context": "Listen to an announcement on the university radio station.",
       "audio": [{ "speaker": "Announcer", "voice": "female", "text": "Congratulations to the university debate team, which won the regional championship last weekend after defeating twelve other universities. The team will represent the region at the national finals in April. To help cover travel costs, team members will be selling coffee and pastries outside the main library every morning next week. All proceeds go directly to the trip." }],
       "questions": [
@@ -34,7 +34,7 @@
       ]
     },
     {
-      "id": "l_announcement_004", "section": "listening", "task_type": "announcement", "difficulty": "B2", "source_type": "ets_format_synthetic",
+      "id": "l_announcement_004", "section": "listening", "task_type": "announcement", "difficulty": "B1", "source_type": "ets_format_synthetic",
       "context": "Listen to an announcement in a university library.",
       "audio": [{ "speaker": "Announcer", "voice": "male", "text": "Good evening. The library will close in thirty minutes. Please begin gathering your belongings and bring any books you wish to borrow to the front desk within the next fifteen minutes, as the checkout system shuts down before closing. Group study rooms must be vacated now so that they can be cleaned. Thank you, and good night." }],
       "questions": [
@@ -46,7 +46,7 @@
       "id": "l_announcement_005",
       "section": "listening",
       "task_type": "announcement",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "context": "Listen to an announcement made by a department administrator.",
       "audio": [
@@ -131,11 +131,11 @@
         }
       ],
       "tags": [
-        "hard"
+        "annotated"
       ]
     },
     {
-      "id": "l_announcement_006", "section": "listening", "task_type": "announcement", "difficulty": "B2-C1", "source_type": "ets_format_synthetic",
+      "id": "l_announcement_006", "section": "listening", "task_type": "announcement", "difficulty": "B2", "source_type": "ets_format_synthetic",
       "context": "Listen to an announcement made in a residence hall.",
       "audio": [{ "speaker": "Resident advisor", "voice": "male", "text": "Hi everyone. The fire alarm system will be tested on Thursday between ten and noon. The alarm may sound several times, but you do not need to leave the building unless you hear the alarm together with a message telling you to evacuate. Please make sure nothing is blocking the hallway exits before Thursday." }],
       "questions": [
@@ -144,7 +144,7 @@
       ]
     },
     {
-      "id": "l_announcement_007", "section": "listening", "task_type": "announcement", "difficulty": "C1", "source_type": "ets_format_synthetic",
+      "id": "l_announcement_007", "section": "listening", "task_type": "announcement", "difficulty": "B1", "source_type": "ets_format_synthetic",
       "context": "Listen to an announcement at the start of a science lecture.",
       "audio": [{ "speaker": "Professor", "voice": "female", "text": "Before we begin today, I want to recognize Daniel Kim, a student in this course, whose research on soil bacteria has just been accepted for publication. That is a rare achievement for an undergraduate. Daniel has agreed to give a short talk about the project in our last session, so start thinking about questions you might ask him." }],
       "questions": [
@@ -153,7 +153,7 @@
       ]
     },
     {
-      "id": "l_announcement_008", "section": "listening", "task_type": "announcement", "difficulty": "B2", "source_type": "ets_format_synthetic",
+      "id": "l_announcement_008", "section": "listening", "task_type": "announcement", "difficulty": "B1", "source_type": "ets_format_synthetic",
       "context": "Listen to an announcement on a campus bus.",
       "audio": [{ "speaker": "Driver", "voice": "male", "text": "Attention passengers. Due to road construction on Main Street, this bus will not stop at the Science Center today. Passengers for the Science Center should get off at the next stop, the Arts Building, and walk about five minutes east. Regular service will resume tomorrow morning. We apologize for the inconvenience." }],
       "questions": [
@@ -165,7 +165,7 @@
       "id": "l_announcement_009",
       "section": "listening",
       "task_type": "announcement",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "context": "Listen to an announcement made by a course instructor.",
       "audio": [
@@ -250,7 +250,7 @@
         }
       ],
       "tags": [
-        "hard"
+        "annotated"
       ]
     }
   ]

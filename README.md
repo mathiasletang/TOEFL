@@ -181,7 +181,9 @@ Everything is configured in `config/toefl-2026.json` → `internal.plan`: phases
 
 ### Traps in multiple-choice questions
 
-152 Reading and Listening exercises are tagged `hard`: 26 Reading and Listening sets annotated in the existing packs, plus a dedicated hard Reading bank (`content/exercises/reading-hard.json`: 12 academic passages with at least three deduction questions each, 12 rule-based daily-life documents, 12 dense Complete the Words paragraphs), 12 denser C2 academic passages (`content/exercises/reading-c2.json`, ids `r_c2_academic_…`) and a hard Listening bank (78 sets, below). In every hard multiple-choice set every distractor names its trap (word echo, too extreme, reversal, partial scope, wrong attribution… 12 types, an internal taxonomy) with one line saying why it is wrong, and every answer has a 1–3 step reasoning quoting the text or script.
+Difficulty labels were reviewed on 26 December 2026: an AI assessor rated every exercise without seeing its label, and most labels went down by one to three levels. They remain estimates. `hard` now means **rated C1 or above** (91 exercises); 212 exercises that carry the same trap annotations but were rated lower are tagged `annotated` instead. The hardest exercises in the test's format are in `content/exercises/*-top.json` (89, all 12 tasks). A user who aims at 6.0 is served, and sees listed, the most difficult unseen exercise first.
+
+The annotated banks: 26 Reading and Listening sets annotated in the existing packs, plus a dedicated hard Reading bank (`content/exercises/reading-hard.json`: 12 academic passages with at least three deduction questions each, 12 rule-based daily-life documents, 12 dense Complete the Words paragraphs), 12 denser C2 academic passages (`content/exercises/reading-c2.json`, ids `r_c2_academic_…`) and a hard Listening bank (78 sets, below). In every annotated multiple-choice set every distractor names its trap (word echo, too extreme, reversal, partial scope, wrong attribution… 12 types, an internal taxonomy) with one line saying why it is wrong, and every answer has a 1–3 step reasoning quoting the text or script.
 
 - **Correction:** a wrong answer shows "Trap: <type>" and why that option is wrong; a right answer shows the reasoning chain.
 - **Trap profile:** Focus weaknesses shows the fall rate per trap over 30 days (falls out of the questions that offered that trap), and the traps join the error profile. Focus picks exercises that contain the traps you fall into most.
@@ -189,11 +191,11 @@ Everything is configured in `config/toefl-2026.json` → `internal.plan`: phases
 - **Simulation:** the upper Module 2 draws hard exercises first (unseen ones before seen ones); Module 1 and the lower Module 2 take them last.
 - **Hard Listening bank:** `content/exercises/listening-hard.json` adds 78 hard sets (140 questions): 40 Listen and Choose a Response whose answer is always indirect (implicit refusal, answer by a question, irony, nuanced agreement), each with one literal-reading, one sound-alike and one true-but-irrelevant distractor; 16 conversations and 10 announcements where a speaker corrects himself, a plan or a number changes, or the decisive point comes after "but" or "actually"; 12 academic talks (theory, nuance, objection, digression) with questions on who thinks what, the professor's attitude and the function of an example.
 
-**Grammar traps in Build a Sentence:** 80 more items are tagged `hard` (C1-C2 or C2, 39 at C2): each has two distractor chunks built on errors typical of French speakers (missing inversion after a negative adverb, indirect questions, since/for, mandative subjunctive, clefts, uncountable nouns… 18 types, an internal selection, not an ETS list), each with its trap and why, and a one-sentence rule. Placing such a chunk counts as a fall in the same trap profile and error profile, the correction shows "Trap: <type>", and Focus can pick a Build a Sentence item for a grammar trap. "Hard only" applies to Build a Sentence too. The writing simulation still takes the regular items first.
+**Grammar traps in Build a Sentence:** 80 items of `writing-build-hard.json` are annotated: each has two distractor chunks built on errors typical of French speakers (missing inversion after a negative adverb, indirect questions, since/for, mandative subjunctive, clefts, uncountable nouns… 18 types, an internal selection, not an ETS list), each with its trap and why, and a one-sentence rule. Placing such a chunk counts as a fall in the same trap profile and error profile, the correction shows "Trap: <type>", and Focus can pick a Build a Sentence item for a grammar trap. "Hard only" applies to Build a Sentence too. The writing simulation still takes the regular items first.
 
 ### Expert space
 
-Each section has a second space, **Expert** (Practice → Regular / Expert), with 104 exercises that are longer and harder than the test on purpose: 22 Reading, 32 Listening, 32 Writing, 18 Speaking. They come on top of the regular bank, which is unchanged.
+Each section has a second space, **Expert** (Practice → Regular / Expert), with 128 exercises that are longer and harder than the test on purpose: 30 Reading, 40 Listening, 40 Writing, 18 Speaking. They come on top of the regular bank, which keeps the test's format.
 
 | Section | What is different from the test's format |
 |---|---|
@@ -273,16 +275,16 @@ Drop a JSON file into `content/exercises/`, run `npm run validate:content`, then
 
 The same applies to the **vocabulary bank** in `content/vocab/` (2,731 original entries in 20 packs), which the Vocabulary tab uses. Its "Essentials" tier is an internal high-yield selection, not an official list. Entries removed from the files are deactivated; your review history is kept.
 
-Invalid exercises and vocabulary entries are never imported. The server logs them and the validator fails. The current bank holds 460 original exercises:
+Invalid exercises and vocabulary entries are never imported. The server logs them and the validator fails. The current bank holds 549 original exercises in the test's format, plus 128 in the Expert space:
 
 | Section | Exercises | Detail |
 |---|---|---|
-| Reading | 148 | 52 Complete the Words, 48 Daily Life sets, 48 academic passages |
-| Listening | 147 | 80 Choose a Response, 29 conversations, 19 announcements, 19 academic talks |
-| Speaking | 42 | 24 Listen and Repeat sets, 18 interviews |
-| Writing | 123 | 111 Build a Sentence (80 of them `hard`), 6 emails, 6 academic discussions |
+| Reading | 180 | 72 Complete the Words, 54 Daily Life sets, 54 academic passages |
+| Listening | 174 | 92 Choose a Response, 35 conversations, 24 announcements, 23 academic talks |
+| Speaking | 52 | 29 Listen and Repeat sets, 23 interviews |
+| Writing | 143 | 123 Build a Sentence, 10 emails, 10 academic discussions |
 
-No exercise is reused inside or across forms. Reading alone can supply 10 official-format forms, but complete full tests are limited to **4** by the Listening bank (`npm run validate:content` prints the exact counts).
+No exercise is reused inside or across forms. Reading alone can supply 13 official-format forms, but complete full tests are limited to **5** by the Listening bank (`npm run validate:content` prints the exact counts).
 
 ---
 

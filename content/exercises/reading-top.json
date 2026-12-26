@@ -1,0 +1,2260 @@
+{
+  "pack": {
+    "id": "reading_top_v1",
+    "description": "Hardest Reading bank in the test's format: Complete the Words whose gaps fall on rare content words, dense academic passages and rule-based daily-life documents.",
+    "copyright_policy": "Original synthetic content. No operational ETS item copied."
+  },
+  "exercises": [
+    {
+      "id": "r_top_ctw_001",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "Surging glaciers",
+      "passage": "Most glaciers creep downhill so slowly that their movement escapes the naked eye. A handful, however, lurch forward abruptly after lying dormant throughout several decades, their swollen fronts bulldozing whatever stubborn debris obstructed the valley. The cause appears to be water trapped under the ice, which lifts the glacier slightly and robs it of the friction that normally holds it back, until the water drains away and the ice settles down again."
+    },
+    {
+      "id": "r_top_ctw_002",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "Medieval guilds",
+      "passage": "Medieval guilds are often remembered as charitable brotherhoods of skilled craftsmen. Their wealthier members nevertheless used stringent statutes deliberately to thwart newcomers, levying exorbitant fees and withholding the coveted title bestowed upon established masters. An apprentice without family ties could therefore toil for years, acquire every skill of the trade, and still never be allowed to open a workshop of his own, unless he happened to marry a master's widow."
+    },
+    {
+      "id": "r_top_ctw_003",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "Sleep and memory",
+      "passage": "Sleep was long regarded as a passive state in which the brain simply switched off. Recordings gathered overnight reveal that dormant minds rehearse recent experiences while discarding the trivial details cluttering them. Deprived of slumber, volunteers forget much of what they studied the day before, however hard they try to make up for it with a longer night at the end of the week. Lost sleep, it seems, cannot simply be repaid."
+    },
+    {
+      "id": "r_top_ctw_004",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "Debased coinage",
+      "passage": "Rulers short of silver have always faced the temptation to tamper with their coinage. By diluting precious metal with worthless alloys, monarchs could mint additional currency and settle their mounting debts. Shrewd merchants swiftly noticed the fraud, hoarded the older pieces, and raised their prices accordingly, so that the relief enjoyed by the treasury seldom outlasted the year in which the first of the new coins were issued and first spent abroad."
+    },
+    {
+      "id": "r_top_ctw_005",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "Homing pigeons",
+      "passage": "Homing pigeons can find their loft from places they have never visited. Landmarks undoubtedly help seasoned birds, whereas fledglings released beneath overcast skies occasionally wander astray before regaining their bearings, which hints at an inner compass that must be calibrated by the sun. Magnets attached to their heads disturb some birds but not others, and no single sense has yet been shown to account for the whole journey on its own."
+    },
+    {
+      "id": "r_top_ctw_006",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "Quarantine",
+      "passage": "Long before anyone understood germs, port cities devised ways of keeping disease at bay. Ships suspected of harboring plague anchored well offshore for weeks, their crews forbidden ashore and bales of cloth laboriously aired on deck. The measures rested on a mistaken theory of poisoned air, yet they worked often enough to be copied from one harbor to the next, and the merchants who resented them rarely dared to complain in public."
+    },
+    {
+      "id": "r_top_ctw_007",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "Desert beetles",
+      "passage": "In the Namib Desert, rain may fail to arrive for years at a time. Certain beetles nonetheless quench their thirst by tilting their wings into drifting fog, whose droplets cling to lumpy ridges scattered across their backs and eventually trickle down toward their mouths. Engineers have imitated this surface in nets that harvest drinking water from the morning mist, although the yield still falls short of what a village requires."
+    },
+    {
+      "id": "r_top_ctw_008",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "Borrowed words",
+      "passage": "Languages borrow words from their neighbors far more readily than they borrow grammar. Traders haggling over outlandish goods swiftly swap labels, whereas everyday pronouns stubbornly withstand outside pressure unless whole households grow bilingual. English is a famous exception, for it took the word \"they\" from Scandinavian settlers, a loan that would hardly have been possible had the two peoples not farmed, traded, and married side by side for generations on end."
+    },
+    {
+      "id": "r_top_ctw_009",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "Roman concrete",
+      "passage": "Roman harbor walls have survived two thousand years of pounding waves. Modern counterparts, by contrast, crumble whenever seawater seeps inside hairline cracks, corroding the steel embedded beneath. Volcanic ash apparently rendered the ancient mixture stronger with age, because minerals grew in its pores as the sea washed through it. The recipe is no secret, but it hardens far too slowly for builders who are paid to finish their work on time."
+    },
+    {
+      "id": "r_top_ctw_010",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "Crowds in disasters",
+      "passage": "Crowds are frequently portrayed as irrational mobs ready to erupt at any moment. Eyewitnesses interviewed after disasters recount strikingly different scenes: strangers shielding one another, queues forming at jammed exits, injured people soothed by others who might have fled. What kills in such cases is usually a narrow door or a late warning, and planners who fear panic more than delay may end up withholding the very information that people need."
+    },
+    {
+      "id": "r_top_ctw_011",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "Painting after photography",
+      "passage": "When photography appeared, many critics predicted the swift death of painting. Portraitists admittedly lost affluent patrons. Bolder contemporaries, unburdened by likeness, embraced blurred outlines, vivid brushstrokes, fleeting shadows, effects no lens could yet capture. Far from ending the older art, the machine relieved it of its dullest duty, and some of the painters who mocked the camera in public were quietly using it in their studios to save the cost of a model."
+    },
+    {
+      "id": "r_top_ctw_012",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "Otters and kelp",
+      "passage": "Sea otters were hunted almost to extinction for their dense fur. With otters gone, urchins multiplied unchecked and devoured the towering kelp sheltering countless fish. Barren seabeds replaced lush underwater forests until hunting was banned and the otters returned. The recovery has been uneven, however, and in some bays the urchins have proved so numerous that a few returning predators can do little more than hold the line for now."
+    },
+    {
+      "id": "r_top_ctw_013",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "Speculative bubbles",
+      "passage": "Speculative bubbles rarely look foolish to the people caught up in them. Each soaring price seemingly vindicates earlier buyers, enticing cautious onlookers to wager their savings on dubious ventures. Eventually confidence falters, and those who hoped to sell at the top discover that everyone else had the same plan. Economists can describe the pattern in detail, yet they have a poor record of saying in advance when any particular bubble will burst."
+    },
+    {
+      "id": "r_top_ctw_014",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "Inca knots",
+      "passage": "The Inca governed a vast empire without any script resembling an alphabet. Officials instead tied knots along dangling cords, whose hues, spacing and twist apparently encoded harvests, tribute and births. Spanish conquerors destroyed most of them, and the thousand or so that remain can be read only in part. Whether they recorded stories as well as numbers is still disputed, since nobody trained to interpret them left an explanation that survives."
+    },
+    {
+      "id": "r_top_ctw_015",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "Traces of ancient waves",
+      "passage": "Written records of earthquakes cover only a sliver of geological time. Coastal marshes, fortunately, preserve older clues. Thin layers of coarse sand, sandwiched between peat, betray enormous waves unleashed by ruptures offshore. By dating the plants buried just below each layer, geologists can estimate how often such disasters recur, although a storm surge may leave a deposit that looks much the same to anyone but a specialist with a microscope."
+    },
+    {
+      "id": "r_top_ctw_016",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "What infants expect",
+      "passage": "Newborns were once assumed to perceive the world as a meaningless blur. Ingenious experiments have upended this belief by timing how steadily infants gaze at puzzling sights. Toys that vanish or hover unsupported hold their attention far longer than ordinary scenes do. Skeptics reply that a long look may reflect mere novelty rather than broken expectations, and that adults are too quick to read their own reasoning into the face of a baby."
+    },
+    {
+      "id": "r_top_ctw_017",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "Vanishing soil",
+      "passage": "Farmland can lose its fertility long before the damage becomes visible. Repeated plowing loosens topsoil, leaving bare fields vulnerable to gusts and downpours. Hedgerows formerly slowed runoff; once uprooted, they seldom return. Yields may hold up for decades thanks to fertilizer, which hides the loss from the very people best placed to prevent it, and by the time the harvest falls there may be little left on the land worth saving."
+    },
+    {
+      "id": "r_top_ctw_018",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "Elizabethan audiences",
+      "passage": "Elizabethan playhouses drew spectators from nearly every rank of society. Apprentices jostled beside lawyers in cramped yards, heckling any actor whose delivery faltered. Playwrights accordingly interwove lofty speeches with coarse jokes, so that no part of the house would be bored for long. Later editors, embarrassed by the mixture, blamed the jokes on the actors, as though a great poet could not have enjoyed making a large and noisy crowd laugh."
+    },
+    {
+      "id": "r_top_ctw_019",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "Pain and expectation",
+      "passage": "Pain is not a simple signal that travels unchanged from injury to brain. Soldiers wounded in battle sometimes overlook ghastly gashes, whereas mild burns torment fretful patients. Dread, weariness and boredom evidently sharpen what the nerves report. None of this means that suffering is imaginary; it means that the same wound can hurt more or less depending on what the person believes is about to happen to him or her."
+    },
+    {
+      "id": "r_top_ctw_020",
+      "section": "reading",
+      "task_type": "complete_the_words",
+      "difficulty": "C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "topic": "The end of darkness",
+      "passage": "Artificial light has transformed the night within barely a century. Hatchling turtles, for instance, crawl inland toward glaring hotels, bewildered by lamps that outshine the moonlit surf. Exhausted, many perish before dawn. Dimming a few streets during the nesting season costs very little and helps at once, which makes the problem unusual among environmental threats: it could be ended by the flick of a switch, provided that someone agreed to flick it."
+    },
+    {
+      "id": "r_top_academic_001",
+      "section": "reading",
+      "task_type": "read_academic_passage",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "title": "What Rots and What Remains",
+      "discipline": "Archaeology",
+      "passage": "Prehistory is conventionally divided into ages of stone, bronze and iron, as though our ancestors had handled little else. The scheme records less what people made than what the soil has spared. Among recent foragers whose belongings were catalogued while still in use, objects of wood, hide, bark and sinew outnumber those of stone many times over, and there is scant reason to suppose that earlier peoples were any less inclined to work materials that yield so readily to a sharp edge.\n\nIt would be tempting to treat this merely as a gap, to be filled in as waterlogged sites come to light. The trouble runs deeper, for the gap is not random. Peat preserves timber and dissolves bone; dry caves shelter basketry, but only of those who had cause to enter caves. Each lucky find therefore enlarges the inventory while tilting it afresh, and a dozen such finds, laid side by side, amount to a dozen different distortions rather than to one balanced picture.\n\nSome have concluded that nothing firm can be said about perishable technology. That is to mistake a skewed sample for an empty one. Wear on the edge of a flint may betray the reed it once cut, and a bead implies a cord. Such inferences are modest, and they will not restore a single lost garment; but they are drawn from the very stones whose survival misled us in the first place.",
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "Which statement best expresses the author's overall position?",
+          "options": [
+            "The three-age scheme should be replaced by one based on wood and hide.",
+            "Waterlogged sites will in time supply what the ordinary soils have lost.",
+            "The record is biased in ways new finds cannot cure, yet it is not mute.",
+            "So much has decayed that claims about perishable tools are guesswork."
+          ],
+          "answer_index": 2,
+          "skill": "main_idea",
+          "explanation": "The author grants a systematic bias, denies that further finds remove it, and still defends modest inferences.",
+          "traps": [
+            {
+              "trap": "partial_scope",
+              "why": "The scheme is criticized only as a starting point; no replacement is offered."
+            },
+            {
+              "trap": "reversal",
+              "why": "The second paragraph rejects exactly this hope."
+            },
+            null,
+            {
+              "trap": "too_extreme",
+              "why": "The author calls this mistaking \"a skewed sample for an empty one\"."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Each lucky find therefore enlarges the inventory while tilting it afresh",
+              "step": "New finds do not cure the bias."
+            },
+            {
+              "quote": "That is to mistake a skewed sample for an empty one",
+              "step": "Yet something can still be learned."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "Why does the author mention that dry caves shelter basketry \"only of those who had cause to enter caves\"?",
+          "options": [
+            "To show that favorable conditions bring a bias of their own",
+            "To explain why baskets were stored in caves instead of in the open",
+            "To contrast the preservation of basketry with that of timber in peat",
+            "To suggest that cave dwellers were more skilled than other groups"
+          ],
+          "answer_index": 0,
+          "skill": "rhetorical_function",
+          "explanation": "The cave preserves, but it preserves the goods of a particular group.",
+          "traps": [
+            null,
+            {
+              "trap": "word_echo",
+              "why": "The point is whose baskets survive, not where baskets were kept."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "Peat and caves are parallel examples of one point, not opposites."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "Nothing in the passage compares skill."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "the gap is not random",
+              "step": "This is the claim being illustrated."
+            },
+            {
+              "quote": "a dozen different distortions rather than to one balanced picture",
+              "step": "Each good site is slanted in its own way."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "The word \"scant\" in the passage is closest in meaning to",
+          "options": [
+            "fairly strong",
+            "rather recent",
+            "long accepted",
+            "hardly any"
+          ],
+          "answer_index": 3,
+          "skill": "vocabulary",
+          "explanation": "\"Scant reason\" means almost no reason.",
+          "highlight": "scant",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "It would turn the claim around: the author sees almost no reason to suppose it."
+            },
+            {
+              "trap": "word_echo",
+              "why": "\"Recent\" describes the foragers, not the reason."
+            },
+            {
+              "trap": "true_but_irrelevant",
+              "why": "The sentence concerns how much reason exists, not how old it is."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "there is scant reason to suppose that earlier peoples were any less inclined",
+              "step": "The author believes that earlier peoples worked these materials just as much."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "What does the author imply about the catalogued belongings of recent foragers?",
+          "options": [
+            "They prove that stone was of no importance before the Bronze Age.",
+            "They are used as a guide to what earlier peoples owned.",
+            "They have since decayed, which makes the catalogues irreplaceable.",
+            "They reveal which materials survive best in waterlogged soil."
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "The author reasons from them to earlier peoples, who are assumed to have been no less inclined to use such materials.",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "They show that stone was outnumbered, not unimportant."
+            },
+            null,
+            {
+              "trap": "time_shift",
+              "why": "The passage says only that they were catalogued while in use."
+            },
+            {
+              "trap": "wrong_referent",
+              "why": "Survival in the soil is discussed elsewhere; these objects had not been buried."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Among recent foragers whose belongings were catalogued while still in use",
+              "step": "The evidence comes from living groups."
+            },
+            {
+              "quote": "there is scant reason to suppose that earlier peoples were any less inclined",
+              "step": "It is then extended to the past."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "stem": "Which discovery would best illustrate the kind of inference defended in the last paragraph?",
+          "options": [
+            "A complete garment recovered from a peat bog",
+            "Scratches on a bone needle that match those left by sewing hide",
+            "A flint blade whose edge shows no sign of ever having been used",
+            "A cave in which stone tools of several periods lie together"
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "A durable object carries the trace of a perishable one, like the flint and the reed or the bead and the cord.",
+          "traps": [
+            {
+              "trap": "word_echo",
+              "why": "That is direct survival, not an inference from a durable object."
+            },
+            null,
+            {
+              "trap": "reversal",
+              "why": "Without wear, the stone says nothing about a perishable material."
+            },
+            {
+              "trap": "true_but_irrelevant",
+              "why": "It concerns stone alone and leads to no perishable object."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Wear on the edge of a flint may betray the reed it once cut",
+              "step": "The lasting object records contact with the lost one."
+            },
+            {
+              "quote": "a bead implies a cord",
+              "step": "The second example has the same form."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_top_academic_002",
+      "section": "reading",
+      "task_type": "read_academic_passage",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "title": "The Sincere Witness",
+      "discipline": "Psychology",
+      "passage": "Few things sway a jury like a witness who points across the courtroom without a flicker of doubt. For decades psychologists warned that such assurance is worthless, since laboratory volunteers who picked the wrong face were often as confident as those who picked the right one. The warning has lately been revised, though not in a way that need comfort prosecutors.\n\nWhen confidence is recorded at the first lineup, before anyone has nodded, hinted or thanked the witness for being so helpful, it turns out to track accuracy tolerably well. The early experiments had blurred the picture by pooling witnesses who had been tested under fair conditions with others who had been steered. What misleads is not confidence as such but confidence that has ripened. A hesitant choice, once confirmed by an officer's casual remark, hardens within weeks into certainty, and the witness, far from lying, sincerely recalls having been sure all along.\n\nIt follows that the figure a jury sees on the stand is the least informative one in the case: by then the honest and the mistaken have had the same months in which to grow equally firm. Several jurisdictions now film the initial identification. The reform is sound, provided it is not oversold. A recording can show how sure a witness was before the coaching began; it cannot show how long the culprit was in view, or whether the streetlamp was lit.",
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "What does the passage mainly argue about a witness's confidence?",
+          "options": [
+            "Its value grows as the witness has more time to reflect.",
+            "It tells a court nothing, as the early experiments established.",
+            "It is easily inflated by the casual remarks of police officers.",
+            "Its value depends on when and how it was recorded."
+          ],
+          "answer_index": 3,
+          "skill": "main_idea",
+          "explanation": "Confidence tracks accuracy at the first lineup and stops doing so once it has \"ripened\".",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "Time and confirmation inflate confidence without improving accuracy."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "The passage revises this older conclusion."
+            },
+            {
+              "trap": "partial_scope",
+              "why": "True, but this is only the mechanism, not the whole argument."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "When confidence is recorded at the first lineup",
+              "step": "Early confidence is informative."
+            },
+            {
+              "quote": "confidence that has ripened",
+              "step": "Later confidence misleads."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "According to the passage, why did the early experiments reach a misleading conclusion?",
+          "options": [
+            "They lumped together witnesses who had been treated differently.",
+            "They were designed to discredit the testimony used by prosecutors.",
+            "They recorded confidence weeks after the volunteers had made their choice.",
+            "They relied on volunteers who were hesitant when they picked a face."
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "Fairly tested and steered witnesses were pooled, which hid the relation that holds for the first group.",
+          "traps": [
+            null,
+            {
+              "trap": "wrong_attribution",
+              "why": "The passage gives no such motive."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "The delay concerns real witnesses; the experiments' flaw was pooling."
+            },
+            {
+              "trap": "word_echo",
+              "why": "The volunteers who erred were often confident."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "pooling witnesses who had been tested under fair conditions with others who had been steered",
+              "step": "This mixture blurred the picture."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "The word \"tolerably\" in the passage is closest in meaning to",
+          "options": [
+            "patiently",
+            "flawlessly",
+            "reasonably",
+            "barely"
+          ],
+          "answer_index": 2,
+          "skill": "vocabulary",
+          "explanation": "\"Tolerably well\" means well enough, though not perfectly.",
+          "highlight": "tolerably",
+          "traps": [
+            {
+              "trap": "word_echo",
+              "why": "This plays on \"tolerate\" and does not fit with \"track accuracy\"."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "\"Tolerably well\" is moderate praise."
+            },
+            null,
+            {
+              "trap": "reversal",
+              "why": "The sentence reports that confidence is informative after all."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "it turns out to track accuracy tolerably well",
+              "step": "A moderate, positive result that revises the older warning."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "What is the author's attitude toward filming the first identification?",
+          "options": [
+            "It is the one reform that would make testimony reliable.",
+            "It mainly serves the interests of those who prosecute.",
+            "It is worthwhile but leaves other causes of error untouched.",
+            "It is of little use, since witnesses are sincere in any case."
+          ],
+          "answer_index": 2,
+          "skill": "attitude",
+          "explanation": "\"Sound, provided it is not oversold\": the viewing conditions remain unknown.",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "The author warns against overselling it."
+            },
+            {
+              "trap": "wrong_attribution",
+              "why": "Prosecutors are mentioned only as finding no comfort in the revision."
+            },
+            null,
+            {
+              "trap": "reversal",
+              "why": "Sincerity is precisely why an early record is needed."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "The reform is sound, provided it is not oversold",
+              "step": "Approval with a limit."
+            },
+            {
+              "quote": "it cannot show how long the culprit was in view",
+              "step": "What the film leaves out."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "stem": "Which case would the author consider the strongest for the prosecution?",
+          "options": [
+            "A witness who was sure at once and is now somewhat less certain",
+            "A witness who was unsure at once and is now entirely certain",
+            "A witness who hesitated at first but whose memory has since cleared",
+            "A witness whose sincerity has never been questioned by either side"
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "Only the confidence expressed before any influence is informative, whatever happened to it later.",
+          "traps": [
+            null,
+            {
+              "trap": "reversal",
+              "why": "Certainty that has grown since the lineup is exactly what misleads."
+            },
+            {
+              "trap": "word_echo",
+              "why": "This is ripened confidence: the hesitation is the informative part."
+            },
+            {
+              "trap": "true_but_irrelevant",
+              "why": "Mistaken witnesses are sincere too."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "the figure a jury sees on the stand is the least informative one in the case",
+              "step": "Present certainty counts for little."
+            },
+            {
+              "quote": "When confidence is recorded at the first lineup",
+              "step": "Initial certainty counts."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_top_academic_003",
+      "section": "reading",
+      "task_type": "read_academic_passage",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "title": "The Forgotten Abundance",
+      "discipline": "Ecology",
+      "passage": "Asked what a healthy bay looks like, a fishing captain of sixty will describe the bay of his youth. So, less forgivably, will many a biologist. Each generation takes the stocks it first encountered as the natural state and measures decline from there, with the result that a loss spread over two centuries is noticed only in thin slices, none of them alarming. The name given to this lapse, the shifting baseline, has itself become so familiar that it is apt to be invoked rather than examined.\n\nThe obvious cure is to push the starting point back, and scholars have combed tavern menus, customs ledgers and monastery accounts in order to do so. What they retrieve is startling. It is also awkward to use. A ledger counts the fish that were landed, not those that swam, so a bumper year may testify to abundant cod or merely to cheap salt and idle boats. Nor is it plain which past deserves the title of natural, given that coastal peoples had been thinning shellfish beds for millennia before anybody kept accounts.\n\nNone of this justifies falling back on the captain's memory. An uncertain estimate of a rich sea still does what no precise survey of a poor one can: it keeps open the question of what has gone. But those who set recovery targets would do well to admit that they are choosing a past, and not simply finding one.",
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "Why does the author add \"less forgivably\" when mentioning biologists?",
+          "options": [
+            "Because their advice led to the overfishing that emptied the bay",
+            "Because they distrust the captain's account of the bay",
+            "Because they coined a name for the lapse and then ignored it",
+            "Because their profession ought to have taught them better"
+          ],
+          "answer_index": 3,
+          "skill": "rhetorical_function",
+          "explanation": "The same error is worse in people whose profession is to measure change.",
+          "traps": [
+            {
+              "trap": "outside_knowledge",
+              "why": "The passage never blames them for the decline."
+            },
+            {
+              "trap": "reversal",
+              "why": "They make the same mistake as he does."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Who coined the name is not stated."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "Each generation takes the stocks it first encountered as the natural state",
+              "step": "Both make this error."
+            },
+            {
+              "quote": "So, less forgivably, will many a biologist",
+              "step": "It is harder to excuse in a scientist."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "What problem with customs ledgers does the author point out?",
+          "options": [
+            "The amounts of salt they record cannot be converted into fish.",
+            "A large catch can have causes other than plentiful fish.",
+            "They were kept only after shellfish beds had begun to be thinned.",
+            "They exaggerate past catches so much that they are best ignored."
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "Ledgers count landings, which depend on salt prices and available boats as well as on the fish.",
+          "traps": [
+            {
+              "trap": "distorted_detail",
+              "why": "Cheap salt is a reason for fishing more, not a unit in the ledger."
+            },
+            null,
+            {
+              "trap": "true_but_irrelevant",
+              "why": "True, but this concerns which past is natural, not what a ledger measures."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "The author still prefers uncertain estimates to memory."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "A ledger counts the fish that were landed, not those that swam",
+              "step": "Landings are not stocks."
+            },
+            {
+              "quote": "merely to cheap salt and idle boats",
+              "step": "Economic causes can raise the figure."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "The word \"apt\" in the passage is closest in meaning to",
+          "options": [
+            "suitable",
+            "inclined",
+            "reluctant",
+            "sufficient"
+          ],
+          "answer_index": 1,
+          "skill": "vocabulary",
+          "explanation": "\"Apt to be invoked\" means tending to be invoked.",
+          "highlight": "apt",
+          "traps": [
+            {
+              "trap": "word_echo",
+              "why": "Another meaning of \"apt\", which does not fit before \"to be invoked\" here."
+            },
+            null,
+            {
+              "trap": "reversal",
+              "why": "The familiar term is invoked too readily."
+            },
+            {
+              "trap": "true_but_irrelevant",
+              "why": "Whether the term is enough is not the point of this sentence."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "so familiar that it is apt to be invoked rather than examined",
+              "step": "Familiarity makes people use the term without thinking."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "With which statement would the author most likely agree?",
+          "options": [
+            "A precise modern survey is a safer guide than a doubtful old estimate.",
+            "The natural state of a coast is the one that existed before any people.",
+            "A target should be based on the period for which the ledgers are fullest.",
+            "A recovery target rests on a judgment as well as on records."
+          ],
+          "answer_index": 3,
+          "skill": "inference",
+          "explanation": "Setting a target means choosing a past, which the records alone cannot do.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "The uncertain estimate does \"what no precise survey of a poor one can\"."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "The author says that it is not plain which past deserves the title."
+            },
+            {
+              "trap": "partial_scope",
+              "why": "Full records do not make a period the right one."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "they are choosing a past, and not simply finding one",
+              "step": "The choice cannot be read off the evidence."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "stem": "How is the passage organized?",
+          "options": [
+            "An error, a flawed remedy, and a qualified defense of it",
+            "A remedy, the error that it causes, and a return to the older practice",
+            "A dispute between captains and biologists, settled by historians",
+            "A term, the history of its use, and a proposal to abandon it"
+          ],
+          "answer_index": 0,
+          "skill": "organization",
+          "explanation": "Shifting baselines, then historical sources and their problems, then \"none of this justifies falling back\".",
+          "traps": [
+            null,
+            {
+              "trap": "reversal",
+              "why": "The author rejects falling back on memory."
+            },
+            {
+              "trap": "wrong_attribution",
+              "why": "Captains and biologists share the same mistake."
+            },
+            {
+              "trap": "partial_scope",
+              "why": "The term is mentioned in passing and never rejected."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "The obvious cure is to push the starting point back",
+              "step": "The remedy."
+            },
+            {
+              "quote": "None of this justifies falling back on the captain's memory",
+              "step": "The remedy survives its limits."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_top_academic_004",
+      "section": "reading",
+      "task_type": "read_academic_passage",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "title": "Thickets",
+      "discipline": "Economics",
+      "passage": "A patent is a bargain: the inventor discloses, and in return the public waits. So long as one gadget corresponds to one patent, the terms are easy to defend. They fray when a single telephone embodies thousands of claims scattered among hundreds of owners, any of whom may emerge, once the factory is running, to demand a toll.\n\nThe standard remedy is for rival manufacturers to amass portfolios of their own and to grant one another licenses wholesale. Observers have likened these stockpiles to arsenals, and the comparison is more exact than it is meant to be. Weapons deter only those who have something to lose. A firm that makes nothing, and lives by suing those who do, cannot be threatened with retaliation, because it has no product to be hauled off the shelves. Portfolios thus keep the peace among the giants while leaving them exposed to the very party least interested in peace; and the newcomer with a promising device and a bare cupboard is exposed to everyone.\n\nIt would be rash to infer that patents hinder invention on balance. In pharmaceuticals, where one molecule still answers to roughly one patent and imitation is cheap, few laboratories would shoulder a decade of trials without them. The sensible conclusion is narrower and, for legislators fond of uniform rules, less welcome: a right that works as a fence in one trade may work as an ambush in another.",
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "Why does the author say that the comparison with arsenals \"is more exact than it is meant to be\"?",
+          "options": [
+            "It overstates the danger, since portfolios are never used.",
+            "It proves that licensing agreements always end in open conflict.",
+            "It captures a weakness of portfolios as well as their use.",
+            "It was first proposed by the firms that live by suing others."
+          ],
+          "answer_index": 2,
+          "skill": "rhetorical_function",
+          "explanation": "Like weapons, portfolios deter only those who have something to lose.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "The author finds the comparison exact, not exaggerated."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "Portfolios \"keep the peace among the giants\"."
+            },
+            null,
+            {
+              "trap": "wrong_attribution",
+              "why": "It comes from unnamed observers."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Weapons deter only those who have something to lose",
+              "step": "The comparison extends to the limit of deterrence."
+            },
+            {
+              "quote": "cannot be threatened with retaliation, because it has no product",
+              "step": "This is the weakness."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "Why is a firm that makes nothing hard to deter?",
+          "options": [
+            "It owns far more patents than the manufacturers do.",
+            "It has already licensed its patents to the largest rivals.",
+            "No countersuit could stop it from selling anything.",
+            "It is usually based in a country with weaker courts."
+          ],
+          "answer_index": 2,
+          "skill": "inference",
+          "explanation": "Retaliation works by blocking products, and this firm has none.",
+          "traps": [
+            {
+              "trap": "distorted_detail",
+              "why": "The passage does not compare the numbers owned."
+            },
+            {
+              "trap": "reversal",
+              "why": "Wholesale licensing is what the manufacturers do among themselves."
+            },
+            null,
+            {
+              "trap": "outside_knowledge",
+              "why": "Nothing is said about location."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "because it has no product to be hauled off the shelves",
+              "step": "There is nothing to block."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "The word \"fray\" in the passage is closest in meaning to",
+          "options": [
+            "begin to break down",
+            "lead to a fight",
+            "become more binding",
+            "take longer to negotiate"
+          ],
+          "answer_index": 0,
+          "skill": "vocabulary",
+          "explanation": "Like worn cloth, the terms of the bargain start to come apart.",
+          "highlight": "fray",
+          "traps": [
+            null,
+            {
+              "trap": "word_echo",
+              "why": "This is the noun \"fray\", a battle; here it is a verb said of the terms."
+            },
+            {
+              "trap": "reversal",
+              "why": "The terms grow harder to defend, not stronger."
+            },
+            {
+              "trap": "true_but_irrelevant",
+              "why": "Negotiation is not mentioned at this point."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "the terms are easy to defend. They fray when a single telephone embodies thousands of claims",
+              "step": "\"Fray\" is contrasted with \"easy to defend\"."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "What does the author suggest about a newcomer with \"a bare cupboard\"?",
+          "options": [
+            "It has no stock left to put on the shelves.",
+            "It lacks the funds to carry its device through years of trials.",
+            "It is ignored by the giants, as it poses no threat to them.",
+            "It has no patents with which to answer a claim."
+          ],
+          "answer_index": 3,
+          "skill": "inference",
+          "explanation": "Portfolios are the only shield described, and the newcomer has none.",
+          "traps": [
+            {
+              "trap": "word_echo",
+              "why": "The cupboard stands for a portfolio, not for goods."
+            },
+            {
+              "trap": "true_but_irrelevant",
+              "why": "The decade of trials concerns pharmaceuticals."
+            },
+            {
+              "trap": "reversal",
+              "why": "The newcomer is \"exposed to everyone\"."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "amass portfolios of their own",
+              "step": "The usual protection is a stock of patents."
+            },
+            {
+              "quote": "a bare cupboard is exposed to everyone",
+              "step": "Without it, anyone may sue."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "stem": "Which policy would best fit the author's conclusion?",
+          "options": [
+            "The abolition of patents outside pharmaceuticals",
+            "Rules on patents that differ from one industry to another",
+            "A single, stricter standard for patents in every trade",
+            "A tax on firms that sue without making anything"
+          ],
+          "answer_index": 1,
+          "skill": "main_idea",
+          "explanation": "A right that is a fence in one trade and an ambush in another cannot be governed uniformly.",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "The author calls it rash to conclude that patents hinder invention on balance."
+            },
+            null,
+            {
+              "trap": "reversal",
+              "why": "Uniform rules are what the conclusion makes unwelcome."
+            },
+            {
+              "trap": "partial_scope",
+              "why": "This would address only one of the parties described."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "for legislators fond of uniform rules, less welcome",
+              "step": "The conclusion goes against uniformity."
+            },
+            {
+              "quote": "a right that works as a fence in one trade may work as an ambush in another",
+              "step": "Effects depend on the industry."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_top_academic_005",
+      "section": "reading",
+      "task_type": "read_academic_passage",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "title": "Who Decides What Is a Word?",
+      "discipline": "Linguistics",
+      "passage": "Dictionaries are consulted as judges and compiled as diaries. The lexicographer, by long professional creed, records what people write and leaves approval to others; the reader who thumbs through the finished volume in the middle of a quarrel wants a verdict and takes the entry for one. Editors have protested against this misreading for well over a century, to remarkably little effect.\n\nTheir protest, however, is not quite candid. To record usage is to sample it, and somebody must settle whose usage counts. When quotations were gathered chiefly from printed books, a term current for generations among dockworkers or cooks could be missing, while a poet's one-off coinage was solemnly defined. No editor had condemned the dockworkers. Their word was simply never put before the court, which is a quieter way of losing a case.\n\nVast electronic collections of text have eased the difficulty without abolishing it. Messages and transcripts now sit beside novels, yet the proportions in which they are mixed are still set by hand, and a word may flare up in a month and be ash by the time its entry is approved. The reader's mistake, then, contains a grain of truth. A dictionary does not lay down the law. But so long as it is believed to, its silences will be heard as rulings, and those who choose what it listens to had better choose as though they were.",
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "What does the author mean by saying that the editors' protest \"is not quite candid\"?",
+          "options": [
+            "It hides a deliberate attempt to exclude the speech of the poor.",
+            "It passes over the choices that shape the record.",
+            "It denies that readers treat the dictionary as an authority.",
+            "It has been repeated for more than a century without effect."
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "Editors claim only to record, but recording means deciding whose usage counts.",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "\"No editor had condemned the dockworkers.\""
+            },
+            null,
+            {
+              "trap": "reversal",
+              "why": "The protest is directed precisely at that habit."
+            },
+            {
+              "trap": "true_but_irrelevant",
+              "why": "True, but this is not why it lacks candor."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "To record usage is to sample it, and somebody must settle whose usage counts",
+              "step": "The claim to neutrality leaves out a decision."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "What does the image of a word \"never put before the court\" convey?",
+          "options": [
+            "The editors had judged the word unworthy of an entry.",
+            "Disputes over words were once settled by a judge.",
+            "Poets were asked to defend the words they had invented.",
+            "A word can be shut out without being rejected."
+          ],
+          "answer_index": 3,
+          "skill": "rhetorical_function",
+          "explanation": "The word was not rejected; it was never considered, with the same result.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "\"No editor had condemned the dockworkers.\""
+            },
+            {
+              "trap": "word_echo",
+              "why": "The court is a figure of speech."
+            },
+            {
+              "trap": "wrong_referent",
+              "why": "The word at issue is the dockworkers', and the poet's was accepted."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "No editor had condemned the dockworkers",
+              "step": "There was no decision against them."
+            },
+            {
+              "quote": "which is a quieter way of losing a case",
+              "step": "The outcome was the same."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "The word \"current\" in the passage is closest in meaning to",
+          "options": [
+            "in general use",
+            "up to date",
+            "rarely heard",
+            "properly defined"
+          ],
+          "answer_index": 0,
+          "skill": "vocabulary",
+          "explanation": "A term \"current for generations\" among a group is one that they commonly used.",
+          "highlight": "current",
+          "traps": [
+            null,
+            {
+              "trap": "word_echo",
+              "why": "The word had been used for generations, so novelty is not meant."
+            },
+            {
+              "trap": "reversal",
+              "why": "The point is that a common word was missing."
+            },
+            {
+              "trap": "true_but_irrelevant",
+              "why": "Whether it had been defined is what the sentence goes on to deny."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "a term current for generations among dockworkers or cooks could be missing",
+              "step": "Long in use, yet absent."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "What does the author imply about large electronic collections?",
+          "options": [
+            "They have made the lexicographer's judgment unnecessary.",
+            "They favor novels at the expense of everyday messages.",
+            "They widen the evidence but still rest on choices.",
+            "They allow short-lived words to be recorded in time."
+          ],
+          "answer_index": 2,
+          "skill": "inference",
+          "explanation": "The difficulty is eased, not abolished, since somebody sets the mixture.",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "The proportions \"are still set by hand\"."
+            },
+            {
+              "trap": "reversal",
+              "why": "Messages and transcripts have been added beside novels."
+            },
+            null,
+            {
+              "trap": "partial_scope",
+              "why": "A word may be \"ash\" before its entry is approved."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "have eased the difficulty without abolishing it",
+              "step": "Progress, with a limit."
+            },
+            {
+              "quote": "the proportions in which they are mixed are still set by hand",
+              "step": "The choice remains."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "stem": "What advice does the author give to dictionary editors at the end?",
+          "options": [
+            "Explain more clearly to readers that an entry is not a verdict.",
+            "Accept the role of judge and state which words are correct.",
+            "Select sources with the care owed to a decision that others will obey.",
+            "Listen to the rulings of the people who consult the dictionary."
+          ],
+          "answer_index": 2,
+          "skill": "attitude",
+          "explanation": "They should choose what the dictionary listens to \"as though they were\" making rulings.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "A century of protest has had little effect; the advice concerns selection."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "\"A dictionary does not lay down the law.\""
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "The rulings are what readers hear in the dictionary's silences."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "its silences will be heard as rulings",
+              "step": "Readers obey what is left out."
+            },
+            {
+              "quote": "those who choose what it listens to had better choose as though they were",
+              "step": "So the choice should be made with that weight."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_top_academic_006",
+      "section": "reading",
+      "task_type": "read_academic_passage",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "title": "Steam and Its Rivals",
+      "discipline": "History of Technology",
+      "passage": "That steam drove out the waterwheel is one of those facts too obvious to be checked. Checked, it wobbles. Half a century after Watt's engine went on sale, streams still turned a large share of Britain's cotton mills, and turned them more cheaply. Water, unlike coal, did not have to be hauled to the site or paid for by the ton. Engineers of the day knew this perfectly well, and several drew up schemes of reservoirs that would have kept the wheels spinning through the driest summer.\n\nWhy, then, did the mill owners switch? One historian finds the answer less in the engine than in the workforce. Falling water stays where it is, so a mill in a remote valley had to house its hands, school their children and put up with their demands, there being nobody within reach to replace them. Steam could be set down in a town already teeming with people in search of a wage.\n\nThe argument is bracing, though it asks one motive to do a great deal of work. Reservoirs required neighbors who loathed one another to share costs and obey a common timetable; an engine required only a purchaser. That alone might have tipped the balance, even for an owner on the best of terms with his spinners. What neither account leaves standing is the comfortable belief that the better machine won because it was better.",
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "Why does the author mention the schemes of reservoirs in the first paragraph?",
+          "options": [
+            "To show that the main drawback of water had an answer",
+            "To show how far engineers would go to avoid admitting defeat",
+            "To give an example of a technology that later replaced steam",
+            "To explain how mills managed to run through the driest summers"
+          ],
+          "answer_index": 0,
+          "skill": "rhetorical_function",
+          "explanation": "An answer to dry summers was known, so the switch needs another explanation.",
+          "traps": [
+            null,
+            {
+              "trap": "reversal",
+              "why": "Water was the cheaper source, and the schemes were workable."
+            },
+            {
+              "trap": "time_shift",
+              "why": "The schemes belong to the period and were not carried out."
+            },
+            {
+              "trap": "word_echo",
+              "why": "The schemes \"would have\" done so: they remained plans."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "would have kept the wheels spinning through the driest summer",
+              "step": "The main drawback of water could be overcome."
+            },
+            {
+              "quote": "Why, then, did the mill owners switch?",
+              "step": "Hence the puzzle."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "According to the historian, what advantage did steam offer mill owners?",
+          "options": [
+            "It let them attract workers by offering housing and schools.",
+            "It let them run their mills with hardly any workers at all.",
+            "It let them do without coal hauled over long distances.",
+            "It let them settle where workers were easy to replace."
+          ],
+          "answer_index": 3,
+          "skill": "inference",
+          "explanation": "In a town teeming with job seekers, owners were less dependent on their hands.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "Those were burdens of the remote water mills."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "Steam mills were placed where labor was plentiful."
+            },
+            {
+              "trap": "true_but_irrelevant",
+              "why": "Steam needs coal; water did not."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "there being nobody within reach to replace them",
+              "step": "The weakness of the valley mill."
+            },
+            {
+              "quote": "a town already teeming with people in search of a wage",
+              "step": "The advantage of the town."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "The word \"bracing\" in the passage is closest in meaning to",
+          "options": [
+            "supporting",
+            "refreshing",
+            "tiresome",
+            "conclusive"
+          ],
+          "answer_index": 1,
+          "skill": "vocabulary",
+          "explanation": "Like cold air, the argument is stimulating.",
+          "highlight": "bracing",
+          "traps": [
+            {
+              "trap": "word_echo",
+              "why": "This comes from \"brace\", to hold up, and does not suit an argument that is then doubted."
+            },
+            null,
+            {
+              "trap": "reversal",
+              "why": "\"Though\" introduces a reservation after praise."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "The author goes on to question the argument."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "The argument is bracing, though it asks one motive to do a great deal of work",
+              "step": "Praise followed by a reservation."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "What is the author's main reservation about the historian's argument?",
+          "options": [
+            "It overstates how cheap waterpower was in the period.",
+            "A different cause would be enough to explain the switch.",
+            "It assumes that mill owners were ignorant of the reservoir schemes.",
+            "It is contradicted by the records of the mill owners themselves."
+          ],
+          "answer_index": 1,
+          "skill": "attitude",
+          "explanation": "The difficulty of cooperating over reservoirs \"alone might have tipped the balance\".",
+          "traps": [
+            {
+              "trap": "distorted_detail",
+              "why": "The author gives this fact without questioning it."
+            },
+            null,
+            {
+              "trap": "wrong_attribution",
+              "why": "The historian is not said to assume this."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "No such records are cited."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "it asks one motive to do a great deal of work",
+              "step": "The argument leans on a single cause."
+            },
+            {
+              "quote": "That alone might have tipped the balance, even for an owner on the best of terms with his spinners",
+              "step": "A second cause could suffice."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "stem": "On what point do the historian's account and the author's alternative agree?",
+          "options": [
+            "Owners were unwilling to share the cost of reservoirs.",
+            "Relations between owners and spinners decided the outcome.",
+            "Waterpower would have failed in the driest summers in any case.",
+            "Steam did not win because it was the superior source of power."
+          ],
+          "answer_index": 3,
+          "skill": "inference",
+          "explanation": "Neither account leaves the \"comfortable belief\" standing.",
+          "traps": [
+            {
+              "trap": "partial_scope",
+              "why": "Only the author's alternative relies on this."
+            },
+            {
+              "trap": "wrong_attribution",
+              "why": "The author's alternative would hold even where relations were good."
+            },
+            {
+              "trap": "reversal",
+              "why": "The reservoirs would have prevented this."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "What neither account leaves standing is the comfortable belief that the better machine won because it was better",
+              "step": "The shared conclusion."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_top_daily_001",
+      "section": "reading",
+      "task_type": "read_in_daily_life",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "stimulus": {
+        "format": "notice",
+        "title": "Tenants: Boiler Overhaul, Block C",
+        "body": "Hot water will be shut off in Block C from 8 a.m. on Tuesday until 6 p.m. on Thursday. Tenants on the top two floors should bleed their radiators on Friday, not before, as doing so while the system is drained will only let in more air. Anyone who would rather not wait may ask the caretaker to do it, free of charge, from Monday onward.\n\nRent rebates of $15 a day apply to full days without hot water only. They are credited automatically, save for tenants in arrears, whose rebate is set against what they owe. Showers in the gym are open to Block C residents throughout; bring your key fob, since the front desk will not be staffed after 9 p.m."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "How much rebate is a tenant entitled to for the interruption?",
+          "options": [
+            "$15",
+            "$45",
+            "$30",
+            "Nothing"
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "The water is off from 8 a.m. on Tuesday to 6 p.m. on Thursday: only Wednesday is a full day.",
+          "traps": [
+            null,
+            {
+              "trap": "distorted_detail",
+              "why": "This counts Tuesday, Wednesday and Thursday, but only full days qualify."
+            },
+            {
+              "trap": "word_echo",
+              "why": "This counts either partial day as full."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "Wednesday is a full day without hot water."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "from 8 a.m. on Tuesday until 6 p.m. on Thursday",
+              "step": "Tuesday and Thursday are partial."
+            },
+            {
+              "quote": "full days without hot water only",
+              "step": "Only Wednesday counts."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "What happens to the rebate of a tenant who is behind with the rent?",
+          "options": [
+            "It is withheld until the debt is paid.",
+            "It is lost altogether.",
+            "It reduces the tenant's debt.",
+            "It is credited automatically to the account."
+          ],
+          "answer_index": 2,
+          "skill": "inference",
+          "explanation": "\"Save for tenants in arrears\" means except for those who owe rent.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "It is applied to the debt at once, not held back."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "\"Set against what they owe\" means deducted from the debt."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "This is the general rule, from which such tenants are excepted."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "save for tenants in arrears, whose rebate is set against what they owe",
+              "step": "The rebate is subtracted from the debt."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "A top-floor tenant wants cold radiators dealt with as soon as they properly can be. What should the tenant do?",
+          "options": [
+            "Bleed them on Wednesday while the system is off",
+            "Ask the caretaker, who will come on Friday",
+            "Bleed them on Friday without waiting for anyone",
+            "Wait until Monday, when the work has settled"
+          ],
+          "answer_index": 2,
+          "skill": "next_action",
+          "explanation": "Tenants may do it themselves on Friday, before the caretaker is available.",
+          "traps": [
+            {
+              "trap": "time_shift",
+              "why": "The system is then drained, which would let in more air."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "The caretaker does this only from Monday onward."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "Friday is allowed; Monday is when the caretaker starts."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "should bleed their radiators on Friday, not before",
+              "step": "The earliest proper day."
+            },
+            {
+              "quote": "free of charge, from Monday onward",
+              "step": "The caretaker comes later."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_top_daily_002",
+      "section": "reading",
+      "task_type": "read_in_daily_life",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "stimulus": {
+        "format": "email",
+        "title": "Re: Your ticket refund",
+        "meta": [
+          {
+            "label": "From",
+            "value": "Box Office, Alder Street Theatre"
+          },
+          {
+            "label": "Subject",
+            "value": "Re: Your ticket refund"
+          }
+        ],
+        "body": "Dear Ms. Okafor,\n\nThank you for returning your two tickets for Saturday's matinee. As they reached us less than 48 hours before curtain, we could not refund them outright; we did, however, put them back on sale, and I am glad to say that one was snapped up.\n\nYou will therefore receive the face value of that ticket, less our $4 handling charge, on the card you paid with. For the other, I can offer a voucher worth half its price, valid until the end of the season, provided you let me know by Friday. Failing that, the ticket simply lapses.\n\nThe booking fee, I am afraid, is not ours to give back; the ticketing agency pockets it whatever happens.\n\nWarm regards,\nLionel Marsh"
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "The tickets cost $40 each. If Ms. Okafor does nothing, what will she get back in all?",
+          "options": [
+            "$36",
+            "Nothing",
+            "$36 and a $20 voucher",
+            "$76"
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "One ticket at face value less $4; without a reply, the other lapses.",
+          "traps": [
+            null,
+            {
+              "trap": "too_extreme",
+              "why": "The ticket that was resold is refunded without any action from her."
+            },
+            {
+              "trap": "word_echo",
+              "why": "The voucher has to be requested by Friday."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "Only one of the two tickets was resold."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "the face value of that ticket, less our $4 handling charge",
+              "step": "$40 minus $4."
+            },
+            {
+              "quote": "Failing that, the ticket simply lapses",
+              "step": "No reply, no voucher."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "Why does Mr. Marsh mention the ticketing agency?",
+          "options": [
+            "To tell her where to ask for the booking fee",
+            "To apologize for a charge that the theatre added",
+            "To advise her to buy directly from the theatre in future",
+            "To explain why one part of the payment cannot be returned"
+          ],
+          "answer_index": 3,
+          "skill": "rhetorical_function",
+          "explanation": "The agency keeps the booking fee, so the theatre cannot refund it.",
+          "traps": [
+            {
+              "trap": "wrong_referent",
+              "why": "He says that the agency keeps it whatever happens."
+            },
+            {
+              "trap": "reversal",
+              "why": "The fee is not the theatre's; the handling charge is."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "No such advice is given."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "is not ours to give back; the ticketing agency pockets it whatever happens",
+              "step": "The money is out of the theatre's hands."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "Which change would have entitled Ms. Okafor to a full refund of both tickets?",
+          "options": [
+            "Accepting the voucher before Friday",
+            "Returning them a few days earlier",
+            "Paying with a card issued by the theatre",
+            "Having both of them bought by someone else"
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "Only the 48-hour limit prevented an outright refund.",
+          "traps": [
+            {
+              "trap": "true_but_irrelevant",
+              "why": "The voucher is worth half of one ticket."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "The card matters only as the place where the refund goes."
+            },
+            {
+              "trap": "partial_scope",
+              "why": "Resold tickets are refunded less a $4 charge, not in full."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "As they reached us less than 48 hours before curtain, we could not refund them outright",
+              "step": "The delay is the only reason given."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_top_daily_003",
+      "section": "reading",
+      "task_type": "read_in_daily_life",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "stimulus": {
+        "format": "webpage",
+        "title": "Seed Library: How It Works",
+        "body": "Borrow up to six packets a season; there is nothing to pay and nothing to sign. In return, we ask that you let a few of your healthiest plants run to seed and bring us back at least as many packets as you took, dried, labeled and free of chaff.\n\nBeginners should stick to beans, peas and lettuce, which seldom cross with their neighbors. Squash is another matter: unless you grow a single variety, well away from other gardens, its seed will not come true, and we have to turn it down however handsome the parent. Packets marked with a red dot are scarce. They are lent only to members who have already returned seed, and count double toward the limit.\n\nHad a crop fail? It happens. Tell us, and nothing further is owed."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "A member who has already returned seed takes two red-dot packets. How many ordinary packets may the member still borrow this season?",
+          "options": [
+            "Four",
+            "Two",
+            "None",
+            "Six"
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "Two red-dot packets count as four, which leaves two of the six.",
+          "traps": [
+            {
+              "trap": "word_echo",
+              "why": "This forgets that red-dot packets count double."
+            },
+            null,
+            {
+              "trap": "too_extreme",
+              "why": "Two red-dot packets use up four of the six."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "The limit covers all packets, scarce ones included."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Borrow up to six packets a season",
+              "step": "The limit."
+            },
+            {
+              "quote": "count double toward the limit",
+              "step": "Two scarce packets use four places."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "Why might the library refuse seed from an excellent squash plant?",
+          "options": [
+            "Its seed is too scarce to be handled by beginners.",
+            "It has been grown beside beans or lettuce.",
+            "It takes too long to dry for storage.",
+            "Its offspring are apt to differ from it."
+          ],
+          "answer_index": 3,
+          "skill": "inference",
+          "explanation": "Squash crosses easily, so its seed does not \"come true\" to the parent.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "Scarcity concerns the red dots, not squash."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Beans and lettuce seldom cross; the trouble is other squash."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "Nothing is said about how long squash seed takes to dry."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "its seed will not come true, and we have to turn it down however handsome the parent",
+              "step": "The quality of the parent does not guarantee that of the seed."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "What is expected of a borrower whose plants all die?",
+          "options": [
+            "To inform the library, and nothing more",
+            "To return as many packets as were taken",
+            "To replace the packets with seed bought in a shop",
+            "To wait until the following season to borrow again"
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "\"Tell us, and nothing further is owed.\"",
+          "traps": [
+            null,
+            {
+              "trap": "word_echo",
+              "why": "This is the general request, which a failed crop cancels."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "The page never suggests this."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "No penalty is mentioned."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Tell us, and nothing further is owed",
+              "step": "Telling the library ends the obligation."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_top_daily_004",
+      "section": "reading",
+      "task_type": "read_in_daily_life",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "stimulus": {
+        "format": "text_messages",
+        "title": "Shared Kitchen — Flat 9",
+        "messages": [
+          {
+            "sender": "Priya",
+            "time": "18:02",
+            "text": "Whoever finished my oat milk, no hard feelings, but I'm running on black coffee and spite."
+          },
+          {
+            "sender": "Tom",
+            "time": "18:05",
+            "text": "Guilty. I'd have owned up sooner if Jonas hadn't sworn it was his."
+          },
+          {
+            "sender": "Jonas",
+            "time": "18:06",
+            "text": "I swore the *carton* was mine. Mine's the one with my name on it. In the freezer, for reasons I won't go into."
+          },
+          {
+            "sender": "Priya",
+            "time": "18:09",
+            "text": "Tom, a new one by breakfast and we're even. The corner shop shuts at seven, mind."
+          },
+          {
+            "sender": "Tom",
+            "time": "18:11",
+            "text": "Stuck at rehearsal till half past. Jonas, could I scrounge yours and pay you back tomorrow?"
+          },
+          {
+            "sender": "Jonas",
+            "time": "18:14",
+            "text": "If she doesn't mind waiting for it to thaw, be my guest."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "Why did Tom not confess earlier?",
+          "options": [
+            "He believed that Jonas had drunk the milk.",
+            "He was afraid that Priya would be furious with him.",
+            "He believed that the milk belonged to Jonas.",
+            "He was at a rehearsal and had not seen her message."
+          ],
+          "answer_index": 2,
+          "skill": "inference",
+          "explanation": "Jonas had \"sworn it was his\", so Tom did not know that he owed Priya anything.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "Tom drank it himself; the confusion is about whose it was."
+            },
+            {
+              "trap": "wrong_attribution",
+              "why": "Priya's spite is a joke, and Tom gives another reason."
+            },
+            null,
+            {
+              "trap": "true_but_irrelevant",
+              "why": "The rehearsal is why he cannot reach the shop."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "I'd have owned up sooner if Jonas hadn't sworn it was his",
+              "step": "Tom relied on what Jonas had said."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "Why can Tom not simply buy a new carton?",
+          "options": [
+            "The shop does not open until after breakfast.",
+            "He has already borrowed money from Jonas.",
+            "The shop will have closed before he is free.",
+            "The shop closes at half past six."
+          ],
+          "answer_index": 2,
+          "skill": "inference",
+          "explanation": "The shop shuts at seven and his rehearsal lasts until half past.",
+          "traps": [
+            {
+              "trap": "time_shift",
+              "why": "The closing time, not the opening time, is the obstacle."
+            },
+            {
+              "trap": "word_echo",
+              "why": "He asks to borrow milk, to be paid back tomorrow."
+            },
+            null,
+            {
+              "trap": "distorted_detail",
+              "why": "It shuts at seven; his rehearsal ends at half past."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "The corner shop shuts at seven, mind",
+              "step": "The deadline."
+            },
+            {
+              "quote": "Stuck at rehearsal till half past",
+              "step": "He will be free too late."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "What does Jonas mean by his last message?",
+          "options": [
+            "Tom may take the frozen milk, if Priya accepts the delay.",
+            "Tom may come round as a guest once the milk has thawed.",
+            "Tom should ask Priya to lend him some of hers.",
+            "Tom may have the milk only if he replaces it tonight."
+          ],
+          "answer_index": 0,
+          "skill": "speaker_intent",
+          "explanation": "\"Be my guest\" grants permission; the condition is that Priya waits for it to thaw.",
+          "traps": [
+            null,
+            {
+              "trap": "wrong_referent",
+              "why": "\"Be my guest\" is a way of saying yes, and it refers to taking the milk."
+            },
+            {
+              "trap": "reversal",
+              "why": "Priya has none left; it is Jonas's carton that is offered."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "Tom proposed tomorrow, and Jonas does not object."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "If she doesn't mind waiting for it to thaw, be my guest",
+              "step": "Consent, with a condition that concerns Priya."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_top_daily_005",
+      "section": "reading",
+      "task_type": "read_in_daily_life",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "stimulus": {
+        "format": "memo",
+        "title": "Loan of Field Equipment",
+        "body": "From this term, tripods, waders and handheld GPS units may be kept for ten days rather than seven. Drones are excepted: they remain on a three-day loan and are released only against a valid pilot's certificate, a photocopy of which will no longer do.\n\nRenewals. Any item may be renewed once, for the length of the original loan, unless somebody else has put in a request for it. Requests take precedence even when they arrive after the renewal has been granted, in which case you have 48 hours to hand the item in.\n\nLate returns forfeit the right to renew for the rest of the term. Damage should be owned up to at the counter; nobody has yet been billed for an honest mishap, whereas concealed faults are charged in full."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "What is the longest a student could keep a pair of waders without being late?",
+          "options": [
+            "Fourteen days",
+            "Ten days",
+            "Until the end of the term",
+            "Twenty days"
+          ],
+          "answer_index": 3,
+          "skill": "inference",
+          "explanation": "Ten days, renewed once for the length of the original loan.",
+          "traps": [
+            {
+              "trap": "time_shift",
+              "why": "This uses the old seven-day loan."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "This ignores the possible renewal."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "Only one renewal is allowed."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "may be kept for ten days rather than seven",
+              "step": "The new loan period."
+            },
+            {
+              "quote": "Any item may be renewed once, for the length of the original loan",
+              "step": "Ten more days."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "A student has just renewed a GPS unit when another student requests it. What follows?",
+          "options": [
+            "The second student must wait until the renewal ends.",
+            "The first student must return it within two days.",
+            "The first student forfeits the right to renew this term.",
+            "The renewal stands, but cannot be repeated."
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "A later request overrides the renewal, with 48 hours to return the item.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "Requests prevail even after a renewal has been granted."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "That is the penalty for late returns."
+            },
+            {
+              "trap": "partial_scope",
+              "why": "No item can be renewed twice, but here the renewal itself is cut short."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Requests take precedence even when they arrive after the renewal has been granted",
+              "step": "The renewal does not protect the borrower."
+            },
+            {
+              "quote": "you have 48 hours to hand the item in",
+              "step": "The time allowed."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "What does the memo imply about a student who reports a cracked tripod?",
+          "options": [
+            "The student is guaranteed never to be charged.",
+            "The student is unlikely to have to pay.",
+            "The student will be charged the full price.",
+            "The student will lose the right to renew."
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "Honest mishaps have not been billed so far; only hidden faults are charged.",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "It says that nobody has \"yet\" been billed, not that nobody ever will be."
+            },
+            null,
+            {
+              "trap": "reversal",
+              "why": "Full charges are for concealed faults."
+            },
+            {
+              "trap": "word_echo",
+              "why": "That is the penalty for lateness."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "nobody has yet been billed for an honest mishap",
+              "step": "Past practice favors those who report."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_top_daily_006",
+      "section": "reading",
+      "task_type": "read_in_daily_life",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "stimulus": {
+        "format": "advertisement",
+        "title": "Lodger Wanted — Quiet House by the Canal",
+        "body": "Sunny attic room, sloping ceiling (anyone over six feet will rue it), in the home of a retired couple and an elderly spaniel. $480 a month all in, bar the telephone. We would knock off $80 for someone willing to walk the dog on weekday mornings and to hold the fort during our three weeks away each August.\n\nSmokers need not apply; musicians may, so long as they practise before supper. We ask for a month's notice and would give you two. The last lodger stayed eleven years and left only to be married, which we try not to take personally.\n\nViewings by appointment. Kindly ring rather than write: we are hopeless with the computer."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "What does a lodger who walks the dog and minds the house pay each month?",
+          "options": [
+            "$400, with everything included",
+            "$480, with the telephone thrown in",
+            "$80, except during August",
+            "$400, plus any telephone charges"
+          ],
+          "answer_index": 3,
+          "skill": "inference",
+          "explanation": "$480 less $80; \"all in, bar the telephone\" means that only the telephone is extra.",
+          "traps": [
+            {
+              "trap": "word_echo",
+              "why": "\"Bar the telephone\" excludes the telephone."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "This misses the discount and reverses the exception."
+            },
+            {
+              "trap": "partial_scope",
+              "why": "$80 is the reduction, not the rent."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "$480 a month all in, bar the telephone",
+              "step": "Everything but the telephone is included."
+            },
+            {
+              "quote": "We would knock off $80",
+              "step": "The reduction."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "Which applicant would the couple turn away?",
+          "options": [
+            "A nurse who smokes only outdoors",
+            "A violinist who plays in the late afternoon",
+            "A very tall student who dislikes dogs",
+            "A teacher who expects to marry within a year"
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "\"Smokers need not apply\" makes no exception.",
+          "traps": [
+            null,
+            {
+              "trap": "reversal",
+              "why": "Musicians are welcome if they practise before supper."
+            },
+            {
+              "trap": "word_echo",
+              "why": "The ceiling is a warning and dog-walking is optional."
+            },
+            {
+              "trap": "true_but_irrelevant",
+              "why": "The marriage of the last lodger is told as a joke."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Smokers need not apply; musicians may",
+              "step": "Smokers are excluded without qualification."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "What does the notice arrangement show?",
+          "options": [
+            "The lodger must give the couple two months to find a successor.",
+            "The couple expect the lodger to remain for many years.",
+            "The couple would allow the lodger more time than they ask for.",
+            "The couple have had trouble with lodgers who left suddenly."
+          ],
+          "answer_index": 2,
+          "skill": "inference",
+          "explanation": "They ask for one month and offer two.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "The two months are what the couple would give."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "Eleven years is only what happened with the last lodger."
+            },
+            null,
+            {
+              "trap": "outside_knowledge",
+              "why": "Nothing suggests this."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "We ask for a month's notice and would give you two",
+              "step": "The longer period favors the lodger."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

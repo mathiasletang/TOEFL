@@ -6,7 +6,7 @@
   },
   "exercises": [
     {
-      "id": "l_conversation_001", "section": "listening", "task_type": "conversation", "difficulty": "B2-C1", "source_type": "ets_format_synthetic",
+      "id": "l_conversation_001", "section": "listening", "task_type": "conversation", "difficulty": "B1", "source_type": "ets_format_synthetic",
       "source_reference": "PRD_TOEFL_2026.md seed l_conversation_001", "tags": ["prd_seed"],
       "context": "Listen to a conversation between a student and an equipment desk assistant.",
       "audio": [
@@ -27,7 +27,7 @@
       "id": "l_conversation_002",
       "section": "listening",
       "task_type": "conversation",
-      "difficulty": "C1",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "context": "Listen to a conversation between a student and her academic advisor.",
       "audio": [
@@ -137,11 +137,11 @@
         }
       ],
       "tags": [
-        "hard"
+        "annotated"
       ]
     },
     {
-      "id": "l_conversation_003", "section": "listening", "task_type": "conversation", "difficulty": "B2", "source_type": "ets_format_synthetic",
+      "id": "l_conversation_003", "section": "listening", "task_type": "conversation", "difficulty": "B1", "source_type": "ets_format_synthetic",
       "context": "Listen to a conversation between two students in a dormitory.",
       "audio": [
         { "speaker": "Jake", "voice": "male", "text": "Hey, are you using the kitchen tonight? I was going to cook for my study group." },
@@ -159,7 +159,7 @@
       "id": "l_conversation_004",
       "section": "listening",
       "task_type": "conversation",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "context": "Listen to a conversation between a student and a professor during office hours.",
       "audio": [
@@ -273,11 +273,11 @@
         }
       ],
       "tags": [
-        "hard"
+        "annotated"
       ]
     },
     {
-      "id": "l_conversation_005", "section": "listening", "task_type": "conversation", "difficulty": "B2-C1", "source_type": "ets_format_synthetic",
+      "id": "l_conversation_005", "section": "listening", "task_type": "conversation", "difficulty": "B1", "source_type": "ets_format_synthetic",
       "context": "Listen to a conversation between a student and a librarian.",
       "audio": [
         { "speaker": "Student", "voice": "female", "text": "Hi, the catalog says the book I need is available, but it isn't on the shelf." },
@@ -292,7 +292,7 @@
       ]
     },
     {
-      "id": "l_conversation_006", "section": "listening", "task_type": "conversation", "difficulty": "C1", "source_type": "ets_format_synthetic",
+      "id": "l_conversation_006", "section": "listening", "task_type": "conversation", "difficulty": "B2", "source_type": "ets_format_synthetic",
       "context": "Listen to a conversation between two students working on a group project.",
       "audio": [
         { "speaker": "Ana", "voice": "female", "text": "I've been going through the survey responses, and something's off. Almost a third of people answered 'strongly agree' to every single question." },
@@ -307,7 +307,7 @@
       ]
     },
     {
-      "id": "l_conversation_007", "section": "listening", "task_type": "conversation", "difficulty": "B2", "source_type": "ets_format_synthetic",
+      "id": "l_conversation_007", "section": "listening", "task_type": "conversation", "difficulty": "B1", "source_type": "ets_format_synthetic",
       "context": "Listen to a conversation at the campus health center.",
       "audio": [
         { "speaker": "Receptionist", "voice": "female", "text": "Good morning. Do you have an appointment?" },
@@ -325,7 +325,7 @@
       "id": "l_conversation_008",
       "section": "listening",
       "task_type": "conversation",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "context": "Listen to a conversation between a graduate student and a lab manager.",
       "audio": [
@@ -434,11 +434,11 @@
         }
       ],
       "tags": [
-        "hard"
+        "annotated"
       ]
     },
     {
-      "id": "l_conversation_009", "section": "listening", "task_type": "conversation", "difficulty": "B2-C1", "source_type": "ets_format_synthetic",
+      "id": "l_conversation_009", "section": "listening", "task_type": "conversation", "difficulty": "B1", "source_type": "ets_format_synthetic",
       "context": "Listen to a conversation between a student and a bookstore employee.",
       "audio": [
         { "speaker": "Student", "voice": "male", "text": "Hi, I bought this textbook last week, but my professor just told us we're using the new edition." },
@@ -453,7 +453,7 @@
       ]
     },
     {
-      "id": "l_conversation_010", "section": "listening", "task_type": "conversation", "difficulty": "C1", "source_type": "ets_format_synthetic",
+      "id": "l_conversation_010", "section": "listening", "task_type": "conversation", "difficulty": "B2", "source_type": "ets_format_synthetic",
       "context": "Listen to a conversation between two students after a lecture.",
       "audio": [
         { "speaker": "Maya", "voice": "female", "text": "Did you follow the part about opportunity cost? I got lost when he brought up the farmer example." },
@@ -468,7 +468,7 @@
       ]
     },
     {
-      "id": "l_conversation_011", "section": "listening", "task_type": "conversation", "difficulty": "B2", "source_type": "ets_format_synthetic",
+      "id": "l_conversation_011", "section": "listening", "task_type": "conversation", "difficulty": "B1", "source_type": "ets_format_synthetic",
       "context": "Listen to a conversation between a student and a staff member at the recreation center.",
       "audio": [
         { "speaker": "Student", "voice": "female", "text": "I'd like to sign up for the beginner swimming class." },
@@ -485,7 +485,7 @@
       "id": "l_conversation_012",
       "section": "listening",
       "task_type": "conversation",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "context": "Listen to a conversation between a student and a professor about a research assistant position.",
       "audio": [
@@ -594,11 +594,11 @@
         }
       ],
       "tags": [
-        "hard"
+        "annotated"
       ]
     },
     {
-      "id": "l_conversation_013", "section": "listening", "task_type": "conversation", "difficulty": "C1", "source_type": "ets_format_synthetic",
+      "id": "l_conversation_013", "section": "listening", "task_type": "conversation", "difficulty": "B2", "source_type": "ets_format_synthetic",
       "context": "Listen to a conversation between two students planning a presentation.",
       "audio": [
         { "speaker": "Omar", "voice": "male", "text": "We have twelve minutes, and right now our slides would take at least twenty." },

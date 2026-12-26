@@ -9,11 +9,11 @@
       "id": "l_hard_response_001",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -57,11 +57,11 @@
       "id": "l_hard_response_002",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -105,11 +105,11 @@
       "id": "l_hard_response_003",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -153,11 +153,11 @@
       "id": "l_hard_response_004",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C1-C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -201,11 +201,11 @@
       "id": "l_hard_response_005",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -249,11 +249,11 @@
       "id": "l_hard_response_006",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C1-C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -297,11 +297,11 @@
       "id": "l_hard_response_007",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -345,11 +345,11 @@
       "id": "l_hard_response_008",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -393,11 +393,11 @@
       "id": "l_hard_response_009",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -441,11 +441,11 @@
       "id": "l_hard_response_010",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -489,11 +489,11 @@
       "id": "l_hard_response_011",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -537,11 +537,11 @@
       "id": "l_hard_response_012",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C1-C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -585,11 +585,11 @@
       "id": "l_hard_response_013",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -633,11 +633,11 @@
       "id": "l_hard_response_014",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -681,11 +681,11 @@
       "id": "l_hard_response_015",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -729,11 +729,11 @@
       "id": "l_hard_response_016",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -777,11 +777,11 @@
       "id": "l_hard_response_017",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -825,11 +825,11 @@
       "id": "l_hard_response_018",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C1-C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -873,11 +873,11 @@
       "id": "l_hard_response_019",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -921,11 +921,11 @@
       "id": "l_hard_response_020",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -969,11 +969,11 @@
       "id": "l_hard_response_021",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -1017,11 +1017,11 @@
       "id": "l_hard_response_022",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -1065,11 +1065,11 @@
       "id": "l_hard_response_023",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -1113,11 +1113,11 @@
       "id": "l_hard_response_024",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C1-C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -1161,11 +1161,11 @@
       "id": "l_hard_response_025",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -1209,11 +1209,11 @@
       "id": "l_hard_response_026",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -1257,11 +1257,11 @@
       "id": "l_hard_response_027",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -1305,11 +1305,11 @@
       "id": "l_hard_response_028",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -1353,11 +1353,11 @@
       "id": "l_hard_response_029",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -1401,11 +1401,11 @@
       "id": "l_hard_response_030",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C1-C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -1449,7 +1449,7 @@
       "id": "l_hard_response_031",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C2",
+      "difficulty": "C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
@@ -1497,11 +1497,11 @@
       "id": "l_hard_response_032",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -1545,11 +1545,11 @@
       "id": "l_hard_response_033",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -1593,11 +1593,11 @@
       "id": "l_hard_response_034",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -1641,11 +1641,11 @@
       "id": "l_hard_response_035",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -1689,11 +1689,11 @@
       "id": "l_hard_response_036",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -1737,11 +1737,11 @@
       "id": "l_hard_response_037",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -1785,11 +1785,11 @@
       "id": "l_hard_response_038",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C1-C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -1833,11 +1833,11 @@
       "id": "l_hard_response_039",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -1881,11 +1881,11 @@
       "id": "l_hard_response_040",
       "section": "listening",
       "task_type": "listen_choose_response",
-      "difficulty": "C1-C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "audio": [
         {
@@ -1929,11 +1929,11 @@
       "id": "l_hard_conversation_001",
       "section": "listening",
       "task_type": "conversation",
-      "difficulty": "C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Listen to a conversation between a student and a librarian.",
       "audio": [
@@ -2047,11 +2047,11 @@
       "id": "l_hard_conversation_002",
       "section": "listening",
       "task_type": "conversation",
-      "difficulty": "C1-C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Listen to a conversation between two students about a field trip.",
       "audio": [
@@ -2156,11 +2156,11 @@
       "id": "l_hard_conversation_003",
       "section": "listening",
       "task_type": "conversation",
-      "difficulty": "C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Listen to a conversation between a student and a professor.",
       "audio": [
@@ -2265,11 +2265,11 @@
       "id": "l_hard_conversation_004",
       "section": "listening",
       "task_type": "conversation",
-      "difficulty": "C1-C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Listen to a conversation between two teaching assistants.",
       "audio": [
@@ -2374,11 +2374,11 @@
       "id": "l_hard_conversation_005",
       "section": "listening",
       "task_type": "conversation",
-      "difficulty": "C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Listen to a conversation between a student and a housing officer.",
       "audio": [
@@ -2492,11 +2492,11 @@
       "id": "l_hard_conversation_006",
       "section": "listening",
       "task_type": "conversation",
-      "difficulty": "C1-C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Listen to a conversation between two students planning a presentation.",
       "audio": [
@@ -2606,11 +2606,11 @@
       "id": "l_hard_conversation_007",
       "section": "listening",
       "task_type": "conversation",
-      "difficulty": "C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Listen to a conversation between a student and a lab technician.",
       "audio": [
@@ -2719,11 +2719,11 @@
       "id": "l_hard_conversation_008",
       "section": "listening",
       "task_type": "conversation",
-      "difficulty": "C1-C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Listen to a conversation between two students about a club event.",
       "audio": [
@@ -2832,11 +2832,11 @@
       "id": "l_hard_conversation_009",
       "section": "listening",
       "task_type": "conversation",
-      "difficulty": "C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Listen to a conversation between a student and an academic advisor.",
       "audio": [
@@ -2950,11 +2950,11 @@
       "id": "l_hard_conversation_010",
       "section": "listening",
       "task_type": "conversation",
-      "difficulty": "C1-C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Listen to a conversation between two students about a shared apartment.",
       "audio": [
@@ -3064,11 +3064,11 @@
       "id": "l_hard_conversation_011",
       "section": "listening",
       "task_type": "conversation",
-      "difficulty": "C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Listen to a conversation between a student and a professor after class.",
       "audio": [
@@ -3173,11 +3173,11 @@
       "id": "l_hard_conversation_012",
       "section": "listening",
       "task_type": "conversation",
-      "difficulty": "C1-C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Listen to a conversation between a graduate student and a conference organizer.",
       "audio": [
@@ -3286,11 +3286,11 @@
       "id": "l_hard_conversation_013",
       "section": "listening",
       "task_type": "conversation",
-      "difficulty": "C2",
+      "difficulty": "B2",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Listen to a conversation between two students about a group assignment.",
       "audio": [
@@ -3395,11 +3395,11 @@
       "id": "l_hard_conversation_014",
       "section": "listening",
       "task_type": "conversation",
-      "difficulty": "C1-C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Listen to a conversation between a student and a career center adviser.",
       "audio": [
@@ -3504,11 +3504,11 @@
       "id": "l_hard_conversation_015",
       "section": "listening",
       "task_type": "conversation",
-      "difficulty": "C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Listen to a conversation between two research assistants.",
       "audio": [
@@ -3613,11 +3613,11 @@
       "id": "l_hard_conversation_016",
       "section": "listening",
       "task_type": "conversation",
-      "difficulty": "C1-C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Listen to a conversation between a student and a gym receptionist.",
       "audio": [
@@ -3726,11 +3726,11 @@
       "id": "l_hard_announcement_001",
       "section": "listening",
       "task_type": "announcement",
-      "difficulty": "C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Listen to an announcement at the start of a chemistry lab.",
       "audio": [
@@ -3815,11 +3815,11 @@
       "id": "l_hard_announcement_002",
       "section": "listening",
       "task_type": "announcement",
-      "difficulty": "C1-C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Listen to an announcement made by a librarian.",
       "audio": [
@@ -3904,11 +3904,11 @@
       "id": "l_hard_announcement_003",
       "section": "listening",
       "task_type": "announcement",
-      "difficulty": "C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Listen to an announcement in a history class.",
       "audio": [
@@ -3993,11 +3993,11 @@
       "id": "l_hard_announcement_004",
       "section": "listening",
       "task_type": "announcement",
-      "difficulty": "C1-C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Listen to an announcement made by a residence assistant.",
       "audio": [
@@ -4082,11 +4082,11 @@
       "id": "l_hard_announcement_005",
       "section": "listening",
       "task_type": "announcement",
-      "difficulty": "C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Listen to an announcement at the beginning of a seminar.",
       "audio": [
@@ -4171,11 +4171,11 @@
       "id": "l_hard_announcement_006",
       "section": "listening",
       "task_type": "announcement",
-      "difficulty": "C1-C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Listen to an announcement at a campus museum.",
       "audio": [
@@ -4260,11 +4260,11 @@
       "id": "l_hard_announcement_007",
       "section": "listening",
       "task_type": "announcement",
-      "difficulty": "C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Listen to an announcement made by a course coordinator.",
       "audio": [
@@ -4349,11 +4349,11 @@
       "id": "l_hard_announcement_008",
       "section": "listening",
       "task_type": "announcement",
-      "difficulty": "C1-C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Listen to an announcement at a student orientation.",
       "audio": [
@@ -4438,11 +4438,11 @@
       "id": "l_hard_announcement_009",
       "section": "listening",
       "task_type": "announcement",
-      "difficulty": "C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Listen to an announcement in a writing class.",
       "audio": [
@@ -4527,11 +4527,11 @@
       "id": "l_hard_announcement_010",
       "section": "listening",
       "task_type": "announcement",
-      "difficulty": "C1-C2",
+      "difficulty": "B1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "context": "Listen to an announcement at a student union meeting.",
       "audio": [
@@ -4616,11 +4616,11 @@
       "id": "l_hard_talk_001",
       "section": "listening",
       "task_type": "academic_talk",
-      "difficulty": "C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "title": "The Broken Windows Idea",
       "context": "Listen to part of a talk in a sociology class.",
@@ -4782,11 +4782,11 @@
       "id": "l_hard_talk_002",
       "section": "listening",
       "task_type": "academic_talk",
-      "difficulty": "C1-C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "title": "Why We Forget",
       "context": "Listen to part of a talk in a psychology class.",
@@ -4948,11 +4948,11 @@
       "id": "l_hard_talk_003",
       "section": "listening",
       "task_type": "academic_talk",
-      "difficulty": "C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "title": "The Origins of Agriculture",
       "context": "Listen to part of a talk in an anthropology class.",
@@ -5110,11 +5110,11 @@
       "id": "l_hard_talk_004",
       "section": "listening",
       "task_type": "academic_talk",
-      "difficulty": "C1-C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "title": "Drifting Continents",
       "context": "Listen to part of a talk in a geology class.",
@@ -5268,11 +5268,11 @@
       "id": "l_hard_talk_005",
       "section": "listening",
       "task_type": "academic_talk",
-      "difficulty": "C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "title": "A Critical Period for Language?",
       "context": "Listen to part of a talk in a linguistics class.",
@@ -5426,11 +5426,11 @@
       "id": "l_hard_talk_006",
       "section": "listening",
       "task_type": "academic_talk",
-      "difficulty": "C1-C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "title": "Missing Mass",
       "context": "Listen to part of a talk in an astronomy class.",
@@ -5592,11 +5592,11 @@
       "id": "l_hard_talk_007",
       "section": "listening",
       "task_type": "academic_talk",
-      "difficulty": "C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "title": "Anchoring",
       "context": "Listen to part of a talk in an economics class.",
@@ -5758,11 +5758,11 @@
       "id": "l_hard_talk_008",
       "section": "listening",
       "task_type": "academic_talk",
-      "difficulty": "C1-C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "title": "Did Photography Make Impressionism?",
       "context": "Listen to part of a talk in an art history class.",
@@ -5920,11 +5920,11 @@
       "id": "l_hard_talk_009",
       "section": "listening",
       "task_type": "academic_talk",
-      "difficulty": "C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "title": "Genes That Jump Between Species",
       "context": "Listen to part of a talk in a biology class.",
@@ -6086,11 +6086,11 @@
       "id": "l_hard_talk_010",
       "section": "listening",
       "task_type": "academic_talk",
-      "difficulty": "C1-C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "title": "Politeness Across Languages",
       "context": "Listen to part of a talk in a linguistics class.",
@@ -6252,11 +6252,11 @@
       "id": "l_hard_talk_011",
       "section": "listening",
       "task_type": "academic_talk",
-      "difficulty": "C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "title": "Bringing Back the Wild",
       "context": "Listen to part of a talk in an environmental science class.",
@@ -6414,11 +6414,11 @@
       "id": "l_hard_talk_012",
       "section": "listening",
       "task_type": "academic_talk",
-      "difficulty": "C1-C2",
+      "difficulty": "B2-C1",
       "source_type": "ets_format_synthetic",
       "source_reference": null,
       "tags": [
-        "hard"
+        "annotated"
       ],
       "title": "The Little Ice Age",
       "context": "Listen to part of a talk in a history class.",

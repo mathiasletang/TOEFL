@@ -1,0 +1,2505 @@
+{
+  "pack": {
+    "id": "listening_top_v1",
+    "description": "Hardest Listening bank in the test's format: idiomatic, indirect speech with every distractor annotated.",
+    "copyright_policy": "Original synthetic content. No operational ETS item copied."
+  },
+  "exercises": [
+    {
+      "id": "l_top_response_001",
+      "section": "listening",
+      "task_type": "listen_choose_response",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "audio": [
+        {
+          "speaker": "Woman",
+          "voice": "female",
+          "text": "I wouldn't say no to a hand with these boxes, if you're not rushing off."
+        }
+      ],
+      "options": [
+        "Fair enough, I'll leave you to it.",
+        "Yes, people always say I've got big hands.",
+        "Give me two minutes to lock up my bike.",
+        "They look like the ones from the storeroom."
+      ],
+      "answer_index": 2,
+      "skill": "speaker_intent",
+      "explanation": "\"I wouldn't say no to a hand\" is a request for help; the reply accepts it.",
+      "traps": [
+        {
+          "trap": "literal_not_intent",
+          "why": "It takes \"no\" literally, as if she refused help."
+        },
+        {
+          "trap": "word_echo",
+          "why": "\"A hand\" means help; this is about a body part."
+        },
+        null,
+        {
+          "trap": "true_but_irrelevant",
+          "why": "Where the boxes come from does not answer the request."
+        }
+      ],
+      "reasoning": [
+        {
+          "quote": "I wouldn't say no to a hand with these boxes",
+          "step": "She is asking for help."
+        },
+        {
+          "quote": "if you're not rushing off",
+          "step": "She asks whether the listener has time."
+        }
+      ]
+    },
+    {
+      "id": "l_top_response_002",
+      "section": "listening",
+      "task_type": "listen_choose_response",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "audio": [
+        {
+          "speaker": "Man",
+          "voice": "male",
+          "text": "You wouldn't happen to know whether Dr. Reyes is in the habit of granting extensions?"
+        }
+      ],
+      "options": [
+        "Put it this way: I handed mine in at midnight.",
+        "Yes, I would. I know nearly everyone here.",
+        "Her extension is 4417, if you want to ring her.",
+        "She's teaching two sections this term."
+      ],
+      "answer_index": 0,
+      "skill": "speaker_intent",
+      "explanation": "The indirect reply implies that no extension was given.",
+      "traps": [
+        null,
+        {
+          "trap": "literal_not_intent",
+          "why": "It answers the wording, not the question about extensions."
+        },
+        {
+          "trap": "word_echo",
+          "why": "A phone extension, not extra time."
+        },
+        {
+          "trap": "true_but_irrelevant",
+          "why": "True perhaps, but it says nothing about deadlines."
+        }
+      ],
+      "reasoning": [
+        {
+          "quote": "in the habit of granting extensions",
+          "step": "He wants to know whether late work is tolerated."
+        }
+      ]
+    },
+    {
+      "id": "l_top_response_003",
+      "section": "listening",
+      "task_type": "listen_choose_response",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "audio": [
+        {
+          "speaker": "Woman",
+          "voice": "female",
+          "text": "So much for our picnic. They've just taped off the whole riverside."
+        }
+      ],
+      "options": [
+        "I'm glad you're looking forward to it so much.",
+        "I didn't know they had recorded it.",
+        "The river's lovely at this time of year.",
+        "Let's eat on my balcony instead."
+      ],
+      "answer_index": 3,
+      "skill": "speaker_intent",
+      "explanation": "She means that the picnic is ruined; the reply offers another place.",
+      "traps": [
+        {
+          "trap": "literal_not_intent",
+          "why": "\"So much for\" announces that the plan has failed."
+        },
+        {
+          "trap": "word_echo",
+          "why": "\"Taped off\" means closed with tape, not recorded."
+        },
+        {
+          "trap": "true_but_irrelevant",
+          "why": "It ignores the fact that the place is closed."
+        },
+        null
+      ],
+      "reasoning": [
+        {
+          "quote": "So much for our picnic",
+          "step": "The plan has fallen through."
+        },
+        {
+          "quote": "taped off the whole riverside",
+          "step": "The site is closed."
+        }
+      ]
+    },
+    {
+      "id": "l_top_response_004",
+      "section": "listening",
+      "task_type": "listen_choose_response",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "audio": [
+        {
+          "speaker": "Man",
+          "voice": "male",
+          "text": "I'd have thought someone in your position would jump at the internship."
+        }
+      ],
+      "options": [
+        "I've never been much of an athlete.",
+        "I might have, if it came with a salary.",
+        "My position hasn't changed since we spoke: I'm for it.",
+        "Internships usually run from June to August."
+      ],
+      "answer_index": 1,
+      "skill": "speaker_intent",
+      "explanation": "He is surprised that the listener did not accept; the reply gives the reason.",
+      "traps": [
+        {
+          "trap": "literal_not_intent",
+          "why": "It takes \"jump at\" physically."
+        },
+        null,
+        {
+          "trap": "word_echo",
+          "why": "\"Position\" here is a situation, not an opinion."
+        },
+        {
+          "trap": "true_but_irrelevant",
+          "why": "It does not explain the refusal."
+        }
+      ],
+      "reasoning": [
+        {
+          "quote": "I'd have thought someone in your position would jump at",
+          "step": "He expected an eager yes, which did not come."
+        }
+      ]
+    },
+    {
+      "id": "l_top_response_005",
+      "section": "listening",
+      "task_type": "listen_choose_response",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "audio": [
+        {
+          "speaker": "Woman",
+          "voice": "female",
+          "text": "Remind me never to let Paulo near the slides again."
+        }
+      ],
+      "options": [
+        "Sure. I'll put it in my calendar.",
+        "Oh no. What did he do to them this time?",
+        "Was anyone hurt when they came down it?",
+        "He's presenting right after lunch, isn't he?"
+      ],
+      "answer_index": 1,
+      "skill": "speaker_intent",
+      "explanation": "She is complaining that Paulo ruined the slides; the reply asks what happened.",
+      "traps": [
+        {
+          "trap": "literal_not_intent",
+          "why": "It treats a complaint as a real request for a reminder."
+        },
+        null,
+        {
+          "trap": "word_echo",
+          "why": "It plays on a playground slide."
+        },
+        {
+          "trap": "true_but_irrelevant",
+          "why": "The schedule does not respond to her annoyance."
+        }
+      ],
+      "reasoning": [
+        {
+          "quote": "never to let Paulo near the slides again",
+          "step": "He has done something to them."
+        }
+      ]
+    },
+    {
+      "id": "l_top_response_006",
+      "section": "listening",
+      "task_type": "listen_choose_response",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "audio": [
+        {
+          "speaker": "Man",
+          "voice": "male",
+          "text": "The committee's all but signed off on your proposal."
+        }
+      ],
+      "options": [
+        "Who was it that refused to sign?",
+        "I'd better switch it back on, then.",
+        "I wrote it over the winter break.",
+        "What's still holding them up?"
+      ],
+      "answer_index": 3,
+      "skill": "pragmatic_response",
+      "explanation": "\"All but signed off\" means that approval is nearly complete, so something remains.",
+      "traps": [
+        {
+          "trap": "literal_not_intent",
+          "why": "\"All but\" means almost, not everyone except one."
+        },
+        {
+          "trap": "word_echo",
+          "why": "\"Signed off\" is approval, not turning something off."
+        },
+        {
+          "trap": "true_but_irrelevant",
+          "why": "When it was written does not respond to the news."
+        },
+        null
+      ],
+      "reasoning": [
+        {
+          "quote": "all but signed off on your proposal",
+          "step": "Almost approved, but not yet."
+        }
+      ]
+    },
+    {
+      "id": "l_top_response_007",
+      "section": "listening",
+      "task_type": "listen_choose_response",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "audio": [
+        {
+          "speaker": "Woman",
+          "voice": "female",
+          "text": "Far be it from me to criticize, but is that really what you're wearing to the interview?"
+        }
+      ],
+      "options": [
+        "Why, is the tie too much?",
+        "Thanks. It's good to know you have no objections.",
+        "It isn't far. I can walk there in ten minutes.",
+        "It's with the head of the design department."
+      ],
+      "answer_index": 0,
+      "skill": "speaker_intent",
+      "explanation": "She disapproves of the outfit politely; the reply takes the hint.",
+      "traps": [
+        null,
+        {
+          "trap": "literal_not_intent",
+          "why": "The opening phrase announces a criticism; it does not deny one."
+        },
+        {
+          "trap": "word_echo",
+          "why": "\"Far be it from me\" has nothing to do with distance."
+        },
+        {
+          "trap": "true_but_irrelevant",
+          "why": "Who holds the interview is beside the point."
+        }
+      ],
+      "reasoning": [
+        {
+          "quote": "is that really what you're wearing",
+          "step": "The question expresses doubt about the clothes."
+        }
+      ]
+    },
+    {
+      "id": "l_top_response_008",
+      "section": "listening",
+      "task_type": "listen_choose_response",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "audio": [
+        {
+          "speaker": "Man",
+          "voice": "male",
+          "text": "If I'd known the lecture was being recorded, I'd have stayed in bed."
+        }
+      ],
+      "options": [
+        "Are you feeling any better now?",
+        "I've never broken a record in my life.",
+        "At least you got to ask your question.",
+        "The hall seats about three hundred."
+      ],
+      "answer_index": 2,
+      "skill": "speaker_intent",
+      "explanation": "He went and regrets it; the reply points to one benefit of having been there.",
+      "traps": [
+        {
+          "trap": "literal_not_intent",
+          "why": "He was not ill; he regrets having got up."
+        },
+        {
+          "trap": "word_echo",
+          "why": "It confuses recording with a record."
+        },
+        null,
+        {
+          "trap": "true_but_irrelevant",
+          "why": "The size of the hall does not respond to his regret."
+        }
+      ],
+      "reasoning": [
+        {
+          "quote": "If I'd known",
+          "step": "He did not know, so he attended."
+        },
+        {
+          "quote": "I'd have stayed in bed",
+          "step": "He feels that he got up for nothing."
+        }
+      ]
+    },
+    {
+      "id": "l_top_response_009",
+      "section": "listening",
+      "task_type": "listen_choose_response",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "audio": [
+        {
+          "speaker": "Woman",
+          "voice": "female",
+          "text": "I take it you've had second thoughts about sharing the apartment."
+        }
+      ],
+      "options": [
+        "You can take it; I've got another one.",
+        "I think there are three of us, not two.",
+        "It's the rent, honestly, not you.",
+        "The apartment's on the fourth floor."
+      ],
+      "answer_index": 2,
+      "skill": "speaker_intent",
+      "explanation": "She has guessed that the listener is hesitating; the reply confirms it and explains why.",
+      "traps": [
+        {
+          "trap": "literal_not_intent",
+          "why": "It takes \"I take it\" as an offer to remove something."
+        },
+        {
+          "trap": "word_echo",
+          "why": "It hears \"second\" as a number."
+        },
+        null,
+        {
+          "trap": "true_but_irrelevant",
+          "why": "The floor does not explain the hesitation."
+        }
+      ],
+      "reasoning": [
+        {
+          "quote": "I take it",
+          "step": "I assume."
+        },
+        {
+          "quote": "second thoughts about sharing",
+          "step": "Doubts about the plan."
+        }
+      ]
+    },
+    {
+      "id": "l_top_response_010",
+      "section": "listening",
+      "task_type": "listen_choose_response",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "audio": [
+        {
+          "speaker": "Man",
+          "voice": "male",
+          "text": "Don't tell me the printer's out of toner again."
+        }
+      ],
+      "options": [
+        "Okay, but you'll have to go to the library.",
+        "All right, I'll keep it to myself.",
+        "No, the painter's coming back tomorrow.",
+        "It prints on both sides by default."
+      ],
+      "answer_index": 0,
+      "skill": "pragmatic_response",
+      "explanation": "He fears bad news; the reply jokingly spares him and confirms it.",
+      "traps": [
+        null,
+        {
+          "trap": "literal_not_intent",
+          "why": "It obeys the words; he is not asking for secrecy."
+        },
+        {
+          "trap": "word_echo",
+          "why": "\"Painter\" merely sounds like \"printer\"."
+        },
+        {
+          "trap": "true_but_irrelevant",
+          "why": "A feature of the printer, not its present state."
+        }
+      ],
+      "reasoning": [
+        {
+          "quote": "Don't tell me the printer's out of toner again",
+          "step": "He dreads that it is empty once more."
+        }
+      ]
+    },
+    {
+      "id": "l_top_response_011",
+      "section": "listening",
+      "task_type": "listen_choose_response",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "audio": [
+        {
+          "speaker": "Woman",
+          "voice": "female",
+          "text": "You could do worse than ask Professor Lindqvist for a reference."
+        }
+      ],
+      "options": [
+        "Worse? I thought she liked my work.",
+        "I've already listed every reference at the end.",
+        "She came here from Uppsala, I believe.",
+        "You think she'd remember me?"
+      ],
+      "answer_index": 3,
+      "skill": "speaker_intent",
+      "explanation": "\"You could do worse than\" is a recommendation; the reply weighs it.",
+      "traps": [
+        {
+          "trap": "literal_not_intent",
+          "why": "\"You could do worse\" recommends her; it is not a criticism."
+        },
+        {
+          "trap": "word_echo",
+          "why": "These are sources in a paper, not a letter of support."
+        },
+        {
+          "trap": "true_but_irrelevant",
+          "why": "Her origin does not respond to the advice."
+        },
+        null
+      ],
+      "reasoning": [
+        {
+          "quote": "You could do worse than ask Professor Lindqvist",
+          "step": "She is a good choice."
+        }
+      ]
+    },
+    {
+      "id": "l_top_response_012",
+      "section": "listening",
+      "task_type": "listen_choose_response",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "audio": [
+        {
+          "speaker": "Man",
+          "voice": "male",
+          "text": "I'd hold off on booking the flights if I were you."
+        }
+      ],
+      "options": [
+        "Great, I'll go ahead and book yours too.",
+        "Has the conference been moved, then?",
+        "I can't hold them; my hands are full.",
+        "I always ask for an aisle seat."
+      ],
+      "answer_index": 1,
+      "skill": "speaker_intent",
+      "explanation": "He advises waiting; the reply asks for the reason.",
+      "traps": [
+        {
+          "trap": "literal_not_intent",
+          "why": "He advises waiting, not booking."
+        },
+        null,
+        {
+          "trap": "word_echo",
+          "why": "\"Hold off\" means delay, not carry."
+        },
+        {
+          "trap": "true_but_irrelevant",
+          "why": "A seating preference does not respond to the warning."
+        }
+      ],
+      "reasoning": [
+        {
+          "quote": "I'd hold off on booking the flights",
+          "step": "Advice to wait."
+        }
+      ]
+    },
+    {
+      "id": "l_top_conversation_001",
+      "section": "listening",
+      "task_type": "conversation",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Listen to a conversation between two students.",
+      "audio": [
+        {
+          "speaker": "Woman",
+          "voice": "female",
+          "text": "You're not still sore about the group grade?"
+        },
+        {
+          "speaker": "Man",
+          "voice": "male",
+          "text": "Sore, no. Baffled. We did everything on the sheet."
+        },
+        {
+          "speaker": "Woman",
+          "voice": "female",
+          "text": "On the old sheet. She swapped it after week three, remember? The bibliography went from optional to a quarter of the mark."
+        },
+        {
+          "speaker": "Man",
+          "voice": "male",
+          "text": "I must have been out that week. So we got off lightly."
+        },
+        {
+          "speaker": "Woman",
+          "voice": "female",
+          "text": "I'd say so. I was going to contest it, but, well, let sleeping dogs lie."
+        },
+        {
+          "speaker": "Man",
+          "voice": "male",
+          "text": "Mm. If she reread it, she might knock off a few more."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "Why did the group lose marks?",
+          "options": [
+            "They failed to do several things listed on the sheet.",
+            "They worked from instructions that had been replaced.",
+            "They handed in the bibliography three weeks late.",
+            "The man did not do his share while he was away."
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "The sheet changed after week three and they followed the earlier one.",
+          "traps": [
+            {
+              "trap": "literal_not_intent",
+              "why": "They did everything, but on the old sheet."
+            },
+            null,
+            {
+              "trap": "distorted_detail",
+              "why": "Week three is when the sheet changed."
+            },
+            {
+              "trap": "wrong_attribution",
+              "why": "He missed the change; nobody accuses him of not working."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "On the old sheet. She swapped it after week three",
+              "step": "The instructions had changed."
+            },
+            {
+              "quote": "The bibliography went from optional to a quarter of the mark",
+              "step": "What they missed was costly."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "What does the woman mean when she says \"let sleeping dogs lie\"?",
+          "options": [
+            "The teacher has not been telling the truth.",
+            "They ought to contest the grade right away.",
+            "The man should get some rest before deciding.",
+            "A complaint could make matters worse."
+          ],
+          "answer_index": 3,
+          "skill": "speaker_intent",
+          "explanation": "She prefers not to provoke a second look at the work; the man agrees.",
+          "traps": [
+            {
+              "trap": "literal_not_intent",
+              "why": "\"Lie\" here is what a sleeping dog does; honesty is not in question."
+            },
+            {
+              "trap": "superseded_info",
+              "why": "She was going to, but has dropped the idea."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Sleep belongs to the idiom only."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "I was going to contest it, but, well",
+              "step": "She has given up the plan."
+            },
+            {
+              "quote": "If she reread it, she might knock off a few more",
+              "step": "The risk of complaining."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l_top_conversation_002",
+      "section": "listening",
+      "task_type": "conversation",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Listen to a conversation at a repair shop.",
+      "audio": [
+        {
+          "speaker": "Man",
+          "voice": "male",
+          "text": "I'm here for the laptop. The name's Hale."
+        },
+        {
+          "speaker": "Woman",
+          "voice": "female",
+          "text": "Right. So, the screen's fine now, but the hinge is on its last legs. I could have done it while I was in there, only you'd said nothing over a hundred."
+        },
+        {
+          "speaker": "Man",
+          "voice": "male",
+          "text": "How far over are we talking?"
+        },
+        {
+          "speaker": "Woman",
+          "voice": "female",
+          "text": "Ninety for the screen, and the hinge would've been another thirty-five."
+        },
+        {
+          "speaker": "Man",
+          "voice": "male",
+          "text": "And if I bring it back when it goes?"
+        },
+        {
+          "speaker": "Woman",
+          "voice": "female",
+          "text": "Then you're paying me to open it up all over again. Sixty, easily."
+        },
+        {
+          "speaker": "Man",
+          "voice": "male",
+          "text": "Ah. You'd better hang on to it, then."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "What will most likely happen next?",
+          "options": [
+            "The woman will replace the hinge.",
+            "The man will bring the laptop back when the hinge breaks.",
+            "The man will have to hold the laptop carefully.",
+            "The woman will open the screen again for free."
+          ],
+          "answer_index": 0,
+          "skill": "next_action",
+          "explanation": "Leaving the laptop means agreeing to the repair now.",
+          "traps": [
+            null,
+            {
+              "trap": "superseded_info",
+              "why": "He considers this, then learns that it would cost more."
+            },
+            {
+              "trap": "literal_not_intent",
+              "why": "\"Hang on to it\" means keep it at the shop."
+            },
+            {
+              "trap": "word_echo",
+              "why": "She would charge for opening it a second time."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Then you're paying me to open it up all over again",
+              "step": "Waiting costs more."
+            },
+            {
+              "quote": "You'd better hang on to it, then",
+              "step": "He leaves it with her."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "How much will the man probably pay in all?",
+          "options": [
+            "Ninety dollars",
+            "A hundred and fifty dollars",
+            "A hundred and twenty-five dollars",
+            "No more than a hundred dollars"
+          ],
+          "answer_index": 2,
+          "skill": "inference",
+          "explanation": "Ninety for the screen plus thirty-five for the hinge.",
+          "traps": [
+            {
+              "trap": "superseded_info",
+              "why": "This was the price of the screen alone, before he agreed to the hinge."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "This adds the sixty dollars that a later visit would cost."
+            },
+            null,
+            {
+              "trap": "literal_not_intent",
+              "why": "His original limit; he has just gone beyond it."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Ninety for the screen, and the hinge would've been another thirty-five",
+              "step": "The two amounts to be added."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l_top_conversation_003",
+      "section": "listening",
+      "task_type": "conversation",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Listen to a conversation between two colleagues at a university press.",
+      "audio": [
+        {
+          "speaker": "Woman",
+          "voice": "female",
+          "text": "Have you got round to the Whitlock manuscript?"
+        },
+        {
+          "speaker": "Man",
+          "voice": "male",
+          "text": "I've got round to being annoyed by it. Two hundred pages before he says anything."
+        },
+        {
+          "speaker": "Woman",
+          "voice": "female",
+          "text": "But when he does?"
+        },
+        {
+          "speaker": "Man",
+          "voice": "male",
+          "text": "When he does, I'll grant you, nobody else is saying it."
+        },
+        {
+          "speaker": "Woman",
+          "voice": "female",
+          "text": "So that's a yes."
+        },
+        {
+          "speaker": "Man",
+          "voice": "male",
+          "text": "It's a yes to the last three chapters. The rest wants burying."
+        },
+        {
+          "speaker": "Woman",
+          "voice": "female",
+          "text": "He'll never wear that. He turned down Hartley over a comma."
+        },
+        {
+          "speaker": "Man",
+          "voice": "male",
+          "text": "Then you tell him. You're the one he sends the chocolates to."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "What is the man's opinion of the manuscript?",
+          "options": [
+            "He has been too annoyed to read it through.",
+            "It says nothing that is worth publishing.",
+            "Its ending is original, but most of it should go.",
+            "Its first three chapters are the strongest."
+          ],
+          "answer_index": 2,
+          "skill": "attitude",
+          "explanation": "He wants the last three chapters and would bury the rest.",
+          "traps": [
+            {
+              "trap": "literal_not_intent",
+              "why": "He has read enough to judge the last three chapters."
+            },
+            {
+              "trap": "partial_scope",
+              "why": "That is only his view of the first two hundred pages."
+            },
+            null,
+            {
+              "trap": "distorted_detail",
+              "why": "He praises the last three."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "nobody else is saying it",
+              "step": "Praise for the originality."
+            },
+            {
+              "quote": "It's a yes to the last three chapters. The rest wants burying",
+              "step": "The rest should be cut."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "Why does the woman mention Hartley?",
+          "options": [
+            "To suggest that the author will refuse large cuts",
+            "To criticize an editor who made punctuation mistakes",
+            "To recommend another publisher that might wear the cost",
+            "To recall that the author once wrote for a rival"
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "An author who refused over a comma will not accept losing most of a book.",
+          "traps": [
+            null,
+            {
+              "trap": "literal_not_intent",
+              "why": "The comma shows how touchy the author is."
+            },
+            {
+              "trap": "word_echo",
+              "why": "\"Wear that\" means accept that; no cost is discussed."
+            },
+            {
+              "trap": "true_but_irrelevant",
+              "why": "That may be so, but her point is how he reacts to changes."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "He'll never wear that",
+              "step": "He will not accept it."
+            },
+            {
+              "quote": "He turned down Hartley over a comma",
+              "step": "A small change was already too much."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l_top_conversation_004",
+      "section": "listening",
+      "task_type": "conversation",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Listen to a conversation between a student and a landlady.",
+      "audio": [
+        {
+          "speaker": "Man",
+          "voice": "male",
+          "text": "Mrs. Doyle, about the damp in the back bedroom..."
+        },
+        {
+          "speaker": "Landlady",
+          "voice": "female",
+          "text": "I had a man look at it in March."
+        },
+        {
+          "speaker": "Man",
+          "voice": "male",
+          "text": "You did, and he painted over it. It's come through again."
+        },
+        {
+          "speaker": "Landlady",
+          "voice": "female",
+          "text": "He told me that was the end of it."
+        },
+        {
+          "speaker": "Man",
+          "voice": "male",
+          "text": "It was, for about a fortnight. Look, I'm not after money off. I'd just like it seen to before the baby comes."
+        },
+        {
+          "speaker": "Landlady",
+          "voice": "female",
+          "text": "The baby! You might have led with that. I'll have somebody round on Monday, and not him, either."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "What happened after the work in March?",
+          "options": [
+            "The damp was cured for good.",
+            "The workman returned a fortnight later.",
+            "The room could no longer be used at all.",
+            "The problem came back within weeks."
+          ],
+          "answer_index": 3,
+          "skill": "inference",
+          "explanation": "The paint hid the damp \"for about a fortnight\".",
+          "traps": [
+            {
+              "trap": "superseded_info",
+              "why": "This is what the workman claimed, and it proved wrong."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "A fortnight is how long the paint held."
+            },
+            {
+              "trap": "literal_not_intent",
+              "why": "\"The end of it\" refers to the damp, not to the room."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "he painted over it. It's come through again",
+              "step": "The damp was only covered."
+            },
+            {
+              "quote": "It was, for about a fortnight",
+              "step": "The repair did not last."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "What does the landlady mean when she says \"You might have led with that\"?",
+          "options": [
+            "The student might have shown the workman the way.",
+            "The student should have mentioned the baby first.",
+            "The student should have started with the price.",
+            "The baby makes no difference to her decision."
+          ],
+          "answer_index": 1,
+          "skill": "speaker_intent",
+          "explanation": "The news changes her attitude, so she wishes that it had come first.",
+          "traps": [
+            {
+              "trap": "literal_not_intent",
+              "why": "\"Led with\" means begun with; nobody is being guided."
+            },
+            null,
+            {
+              "trap": "wrong_referent",
+              "why": "\"That\" refers to the baby, and the student does not want a reduction."
+            },
+            {
+              "trap": "reversal",
+              "why": "It is what makes her act at once."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "I'd just like it seen to before the baby comes",
+              "step": "The new information."
+            },
+            {
+              "quote": "I'll have somebody round on Monday",
+              "step": "It moves her to act."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l_top_conversation_005",
+      "section": "listening",
+      "task_type": "conversation",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Listen to a conversation between two members of a student orchestra.",
+      "audio": [
+        {
+          "speaker": "Woman",
+          "voice": "female",
+          "text": "You've heard we've lost the chapel?"
+        },
+        {
+          "speaker": "Man",
+          "voice": "male",
+          "text": "For the concert? I thought the dean had given her word."
+        },
+        {
+          "speaker": "Woman",
+          "voice": "female",
+          "text": "Her word, yes. Nobody thought to get it on paper, and there's a wedding."
+        },
+        {
+          "speaker": "Man",
+          "voice": "male",
+          "text": "So, what, the gym?"
+        },
+        {
+          "speaker": "Woman",
+          "voice": "female",
+          "text": "God, no. The echo. Ines has sweet-talked the museum into lending us the atrium, only we'd need to be out by nine."
+        },
+        {
+          "speaker": "Man",
+          "voice": "male",
+          "text": "Then the Brahms has got to go."
+        },
+        {
+          "speaker": "Woman",
+          "voice": "female",
+          "text": "Or we start at six and skip the interval."
+        },
+        {
+          "speaker": "Man",
+          "voice": "male",
+          "text": "Try telling the brass section they can't have an interval."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "Why did the orchestra lose the chapel?",
+          "options": [
+            "The dean had a personal dislike of the orchestra.",
+            "The agreement had never been put in writing.",
+            "The program had been printed with the wrong date.",
+            "The concert would have gone on past nine."
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "The dean's word was not recorded, so a wedding took the place.",
+          "traps": [
+            {
+              "trap": "wrong_attribution",
+              "why": "She had agreed; nothing suggests dislike."
+            },
+            null,
+            {
+              "trap": "literal_not_intent",
+              "why": "\"On paper\" means as a written agreement."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "That limit applies to the museum."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Nobody thought to get it on paper, and there's a wedding",
+              "step": "Only a spoken promise existed."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "What does the man imply in his last remark?",
+          "options": [
+            "The woman should speak to the brass section herself.",
+            "Removing the Brahms is no longer possible.",
+            "The brass section has not been told of the new place.",
+            "Dropping the interval would meet with resistance."
+          ],
+          "answer_index": 3,
+          "skill": "speaker_intent",
+          "explanation": "\"Try telling...\" suggests that the players would object.",
+          "traps": [
+            {
+              "trap": "literal_not_intent",
+              "why": "\"Try telling\" expresses doubt; it is not an instruction."
+            },
+            {
+              "trap": "superseded_info",
+              "why": "He proposed it, and nobody has ruled it out."
+            },
+            {
+              "trap": "word_echo",
+              "why": "He is thinking of their reaction to losing the break."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "Or we start at six and skip the interval",
+              "step": "The proposal he reacts to."
+            },
+            {
+              "quote": "Try telling the brass section they can't have an interval",
+              "step": "He expects a refusal."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l_top_conversation_006",
+      "section": "listening",
+      "task_type": "conversation",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Listen to a conversation between a student and an advisor.",
+      "audio": [
+        {
+          "speaker": "Woman",
+          "voice": "female",
+          "text": "I'm thinking of dropping statistics."
+        },
+        {
+          "speaker": "Advisor",
+          "voice": "male",
+          "text": "Because of the midterm? One sixty-two isn't a disaster."
+        },
+        {
+          "speaker": "Woman",
+          "voice": "female",
+          "text": "It isn't the mark. It's that I spend so long on it that my lab reports are slipping, and they're what the graduate programs look at."
+        },
+        {
+          "speaker": "Advisor",
+          "voice": "male",
+          "text": "They look at whether you can handle data, too. Dropping it now leaves a W on your transcript."
+        },
+        {
+          "speaker": "Woman",
+          "voice": "female",
+          "text": "Better a W than a C."
+        },
+        {
+          "speaker": "Advisor",
+          "voice": "male",
+          "text": "In most courses, I'd agree with you. In that one, they'd ask. Have you thought of taking it pass-fail?"
+        },
+        {
+          "speaker": "Woman",
+          "voice": "female",
+          "text": "I didn't know that was still on the table."
+        },
+        {
+          "speaker": "Advisor",
+          "voice": "male",
+          "text": "Until Friday."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "Why does the woman want to drop the course?",
+          "options": [
+            "It takes time away from work she considers more important.",
+            "She was discouraged by her midterm result.",
+            "Graduate programs pay no attention to statistics.",
+            "She has been missing her laboratory sessions."
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "Her lab reports suffer, and they matter for graduate school.",
+          "traps": [
+            null,
+            {
+              "trap": "superseded_info",
+              "why": "The advisor assumes this, and she corrects him."
+            },
+            {
+              "trap": "reversal",
+              "why": "The advisor says that they do care about it."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "Her reports are slipping; she has not missed sessions."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "It isn't the mark",
+              "step": "She rejects the advisor's guess."
+            },
+            {
+              "quote": "I spend so long on it that my lab reports are slipping",
+              "step": "The real reason."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "What does the advisor mean when he says \"In that one, they'd ask\"?",
+          "options": [
+            "The graduate programs will interview her about her options.",
+            "A poor mark in most courses is worse than a withdrawal.",
+            "Withdrawing from statistics would raise doubts.",
+            "The statistics department must be consulted by Friday."
+          ],
+          "answer_index": 2,
+          "skill": "speaker_intent",
+          "explanation": "A W in the course that proves she can handle data would need explaining.",
+          "traps": [
+            {
+              "trap": "literal_not_intent",
+              "why": "\"They'd ask\" means that they would wonder why."
+            },
+            {
+              "trap": "true_but_irrelevant",
+              "why": "He agrees with this in general, but not for statistics."
+            },
+            null,
+            {
+              "trap": "wrong_referent",
+              "why": "\"They\" are the graduate programs."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "They look at whether you can handle data, too",
+              "step": "Statistics matters to them."
+            },
+            {
+              "quote": "In most courses, I'd agree with you",
+              "step": "Statistics is the exception."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l_top_announcement_001",
+      "section": "listening",
+      "task_type": "announcement",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Listen to an announcement in a university library.",
+      "audio": [
+        {
+          "speaker": "Librarian",
+          "voice": "female",
+          "text": "Good evening. The third-floor stacks are closed as of now, on account of a leak, and anything you've left up there will be brought down to the front desk, so please don't go up for it. We had hoped to reopen tomorrow, but the ceiling has yet to dry out, and it looks more like Thursday. Loans from that floor that fall due this week have been renewed. All the others stand, I'm afraid."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "What should someone do who has left a coat on the third floor?",
+          "options": [
+            "Go up and bring it down at once",
+            "Come back for it when the floor reopens tomorrow",
+            "Collect it from the front desk",
+            "Report the leak to a member of staff"
+          ],
+          "answer_index": 2,
+          "skill": "inference",
+          "explanation": "Belongings are brought down to the desk.",
+          "traps": [
+            {
+              "trap": "literal_not_intent",
+              "why": "People are asked not to go up."
+            },
+            {
+              "trap": "superseded_info",
+              "why": "The floor will not reopen tomorrow, and belongings are being brought down."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "The leak is already known."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "anything you've left up there will be brought down to the front desk",
+              "step": "Where to find it."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "Who still has to return a book on time this week?",
+          "options": [
+            "A reader whose book came from another floor",
+            "A reader whose book came from the third floor",
+            "No one, as every loan has been extended",
+            "A reader whose book is due next month"
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "Only third-floor loans are renewed; for the others the date is unchanged.",
+          "traps": [
+            null,
+            {
+              "trap": "reversal",
+              "why": "Those loans have been renewed."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "\"All the others stand\"."
+            },
+            {
+              "trap": "true_but_irrelevant",
+              "why": "It is not due this week in any case."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "Loans from that floor that fall due this week have been renewed",
+              "step": "The exception."
+            },
+            {
+              "quote": "All the others stand, I'm afraid",
+              "step": "The rule for other loans."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l_top_announcement_002",
+      "section": "listening",
+      "task_type": "announcement",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Listen to an announcement on a campus shuttle.",
+      "audio": [
+        {
+          "speaker": "Driver",
+          "voice": "male",
+          "text": "Folks, bear with me. The bridge is down to one lane, so I'll be skipping the science park and going straight through to the hospital. If you wanted the science park, stay on. I'll be stopping there on the way back, and that'll be quicker than getting off here and walking. Anyone hoping to make the six-ten train, though, you're better off on foot."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "What should a passenger going to the science park do?",
+          "options": [
+            "Go straight through the hospital",
+            "Get off at the usual stop in a moment",
+            "Get off here and cross the bridge on foot",
+            "Stay on until the return trip"
+          ],
+          "answer_index": 3,
+          "skill": "next_action",
+          "explanation": "The driver will stop there on the way back.",
+          "traps": [
+            {
+              "trap": "literal_not_intent",
+              "why": "The bus goes straight through to the hospital; passengers need not enter it."
+            },
+            {
+              "trap": "superseded_info",
+              "why": "That stop is skipped on the way out."
+            },
+            {
+              "trap": "word_echo",
+              "why": "He says that walking would take longer."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "If you wanted the science park, stay on",
+              "step": "The instruction."
+            },
+            {
+              "quote": "I'll be stopping there on the way back",
+              "step": "When they will arrive."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "What does the driver suggest about the six-ten train?",
+          "options": [
+            "It will be held for the passengers on the bus.",
+            "The bus would get there too late.",
+            "It leaves from a station near the hospital.",
+            "It has been delayed by the work on the bridge."
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "He advises walking, so the bus would probably miss it.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "Nothing suggests that the train will wait."
+            },
+            null,
+            {
+              "trap": "distorted_detail",
+              "why": "The place of the station is not given."
+            },
+            {
+              "trap": "true_but_irrelevant",
+              "why": "The bridge delays the bus, not the train."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "you're better off on foot",
+              "step": "Walking beats staying on the bus."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l_top_announcement_003",
+      "section": "listening",
+      "task_type": "announcement",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Listen to an announcement at the start of a class.",
+      "audio": [
+        {
+          "speaker": "Professor",
+          "voice": "female",
+          "text": "Before I forget. I said the essays would be back today, and most are. If yours isn't in the pile, don't panic; it means that I want a word, and in at least two cases it's because I'd like to put you up for the Marlow Prize. The rest of you, read my comments before you read the grade. And no, I won't discuss either until you've slept on it."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "What does the professor imply about students whose essays are missing from the pile?",
+          "options": [
+            "They should see her for only a moment.",
+            "The news is not necessarily bad.",
+            "They have all been proposed for a prize.",
+            "They have reason to be anxious about their grade."
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "She wants to talk to them, at least two of them about a prize.",
+          "traps": [
+            {
+              "trap": "literal_not_intent",
+              "why": "\"A word\" means a conversation; its length is not the point."
+            },
+            null,
+            {
+              "trap": "too_extreme",
+              "why": "She says this of \"at least two cases\"."
+            },
+            {
+              "trap": "reversal",
+              "why": "She tells them not to panic."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "don't panic; it means that I want a word",
+              "step": "There is no cause for alarm."
+            },
+            {
+              "quote": "I'd like to put you up for the Marlow Prize",
+              "step": "In some cases the reason is flattering."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "What does the professor want the other students to do about their grades?",
+          "options": [
+            "Sleep more before they write their next essay",
+            "Come to collect them at the next class",
+            "Ask her about the comments, but not about the grade",
+            "Wait at least a day before raising them with her"
+          ],
+          "answer_index": 3,
+          "skill": "speaker_intent",
+          "explanation": "She will not discuss comments or grades until they have thought about them.",
+          "traps": [
+            {
+              "trap": "literal_not_intent",
+              "why": "\"Slept on it\" means thought it over."
+            },
+            {
+              "trap": "superseded_info",
+              "why": "That is what those left out might expect; most essays are back today."
+            },
+            {
+              "trap": "wrong_referent",
+              "why": "\"Either\" covers both the comments and the grade."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "I won't discuss either until you've slept on it",
+              "step": "No discussion on the same day."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l_top_announcement_004",
+      "section": "listening",
+      "task_type": "announcement",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Listen to an announcement in a student residence.",
+      "audio": [
+        {
+          "speaker": "Residence manager",
+          "voice": "male",
+          "text": "Just a word about Saturday's fire drill, which some of you treated as optional. It took us eleven minutes to clear the building. The brigade allows four. So we'll be doing it again, and no, I'm not going to tell you when. What I will tell you is that whoever propped open the east stairwell with a fire extinguisher has until noon to come and see me, before I go through the camera footage."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "Why will there be another fire drill?",
+          "options": [
+            "People took too long to get out.",
+            "The fire brigade arrived eleven minutes late.",
+            "Someone misused a fire extinguisher.",
+            "Saturday's drill was only an optional one."
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "Eleven minutes instead of the four allowed.",
+          "traps": [
+            null,
+            {
+              "trap": "distorted_detail",
+              "why": "Eleven minutes is how long the building took to empty."
+            },
+            {
+              "trap": "true_but_irrelevant",
+              "why": "It happened, but it is a separate matter."
+            },
+            {
+              "trap": "literal_not_intent",
+              "why": "\"Treated as optional\" is a reproach; it was not optional."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "It took us eleven minutes to clear the building. The brigade allows four",
+              "step": "The result was far too slow."
+            },
+            {
+              "quote": "So we'll be doing it again",
+              "step": "Hence a second drill."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "What is the manager offering to the person who propped open the stairwell?",
+          "options": [
+            "An opportunity to watch the camera footage",
+            "A warning about when the next drill will be",
+            "A chance to own up before being identified",
+            "A promise that the matter will be forgotten"
+          ],
+          "answer_index": 2,
+          "skill": "speaker_intent",
+          "explanation": "The person has until noon; after that, the manager will check the cameras.",
+          "traps": [
+            {
+              "trap": "literal_not_intent",
+              "why": "The footage is a threat, not an invitation."
+            },
+            {
+              "trap": "wrong_referent",
+              "why": "He refuses to announce the drill."
+            },
+            null,
+            {
+              "trap": "reversal",
+              "why": "He intends to find out who it was."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "has until noon to come and see me, before I go through the camera footage",
+              "step": "Confessing comes first, the search later."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l_top_announcement_005",
+      "section": "listening",
+      "task_type": "announcement",
+      "difficulty": "C1",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "context": "Listen to an announcement at a career fair.",
+      "audio": [
+        {
+          "speaker": "Organizer",
+          "voice": "female",
+          "text": "If I could have your attention. Two of the firms on your map, Calder and Brightwell, have pulled out, and their tables have gone to a pair of start-ups you may not have heard of. Don't write them off. The talk on visas has been brought forward, not back, to half past one, so if you were counting on finishing lunch first, you might want to take your sandwich with you."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "What does the speaker advise people to do about the start-ups?",
+          "options": [
+            "Leave them off their maps",
+            "Wait for the two firms to return",
+            "Give them a chance",
+            "Find out who founded them"
+          ],
+          "answer_index": 2,
+          "skill": "speaker_intent",
+          "explanation": "\"Don't write them off\" recommends giving them a chance.",
+          "traps": [
+            {
+              "trap": "literal_not_intent",
+              "why": "\"Write them off\" means dismiss them."
+            },
+            {
+              "trap": "reversal",
+              "why": "The firms have pulled out, and she recommends their replacements."
+            },
+            null,
+            {
+              "trap": "true_but_irrelevant",
+              "why": "They are little known, but she does not ask anyone to do research."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "a pair of start-ups you may not have heard of. Don't write them off",
+              "step": "They are unknown but worth attention."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "What does the speaker imply about the talk on visas?",
+          "options": [
+            "It now starts earlier than the program says.",
+            "It has been put off until after lunch.",
+            "It will include a free lunch for those who come.",
+            "It will last for half an hour."
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "The talk was moved to an earlier time, so some will still be eating.",
+          "traps": [
+            null,
+            {
+              "trap": "reversal",
+              "why": "\"Brought forward, not back\" rules this out."
+            },
+            {
+              "trap": "literal_not_intent",
+              "why": "People may bring their own sandwich."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "Half past one is the starting time."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "has been brought forward, not back, to half past one",
+              "step": "An earlier time."
+            },
+            {
+              "quote": "you might want to take your sandwich with you",
+              "step": "It may overlap with lunch."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l_top_talk_001",
+      "section": "listening",
+      "task_type": "academic_talk",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "title": "The Yawn That Spreads",
+      "context": "Listen to part of a talk in a psychology class.",
+      "audio": [
+        {
+          "speaker": "Professor",
+          "voice": "female",
+          "text": "Some of you will yawn before I've finished this sentence, and I promise not to take it personally. Contagious yawning has been, well, a darling of empathy researchers. The story goes that we catch yawns because we feel our way into other people, and there was a much-quoted finding that we catch them more readily from family than from strangers. Lovely. Except, hmm, think about whom you actually look at. You watch your sister's face. You don't stare at a stranger on the tram, or not if you were brought up properly. So a gap in catching might be nothing more than a gap in looking. When one group had people watch yawns on a screen, so that attention was, let's say, leveled out, scores on empathy tests explained next to nothing. Age did rather better, with the old catching fewer. Now, dogs. Dogs reportedly catch yawns from their owners, and the newspapers were beside themselves. But dogs also yawn when they're tense, and a stranger gaping at you in a laboratory is hardly soothing. I'm not telling you that the empathy account is dead. I'm telling you that it was fed before anybody checked whether it was hungry. If you want to revive it, show me the effect with the looking held constant."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "What is the main point of the talk?",
+          "options": [
+            "Contagious yawning has been shown to have no link with empathy.",
+            "Older people are less likely than the young to catch a yawn.",
+            "People catch yawns from relatives because they feel close to them.",
+            "A popular explanation was accepted before a simpler one was excluded."
+          ],
+          "answer_index": 3,
+          "skill": "main_idea",
+          "explanation": "Differences in attention might explain what was credited to empathy.",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "She says expressly that the account is not dead."
+            },
+            {
+              "trap": "partial_scope",
+              "why": "A detail reported in passing."
+            },
+            {
+              "trap": "reversal",
+              "why": "This is the story that she questions."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "a gap in catching might be nothing more than a gap in looking",
+              "step": "The simpler explanation."
+            },
+            {
+              "quote": "I'm not telling you that the empathy account is dead",
+              "step": "She suspends judgment."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "Why does the professor mention a stranger on the tram?",
+          "options": [
+            "To remind students to behave politely in public",
+            "To show that we do not look at everybody equally",
+            "To describe where the family study was carried out",
+            "To report an example used by empathy researchers"
+          ],
+          "answer_index": 1,
+          "skill": "rhetorical_function",
+          "explanation": "We look at relatives and avoid staring at strangers, which alone could produce the difference.",
+          "traps": [
+            {
+              "trap": "literal_not_intent",
+              "why": "The remark on upbringing is a joke that supports the point about looking."
+            },
+            null,
+            {
+              "trap": "word_echo",
+              "why": "No place is given for that study."
+            },
+            {
+              "trap": "wrong_attribution",
+              "why": "It is her own objection to their finding."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "You don't stare at a stranger on the tram",
+              "step": "Attention differs."
+            },
+            {
+              "quote": "a gap in looking",
+              "step": "This is the alternative she draws from it."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "What does the professor imply about the dogs in the laboratory?",
+          "options": [
+            "Their yawns were calmer in the presence of a stranger.",
+            "Their yawns could have been a sign of stress.",
+            "Their yawns showed that they had been trained to imitate.",
+            "Their yawns came more often from strangers than from owners."
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "Dogs yawn when tense, and the experiment was unsettling.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "She calls the situation hardly soothing."
+            },
+            null,
+            {
+              "trap": "outside_knowledge",
+              "why": "Training is not mentioned."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "The report concerned yawns caught from owners."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "dogs also yawn when they're tense",
+              "step": "Another cause of yawning."
+            },
+            {
+              "quote": "a stranger gaping at you in a laboratory is hardly soothing",
+              "step": "The setting may cause tension."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "What does the professor mean when she says that the empathy account \"was fed before anybody checked whether it was hungry\"?",
+          "options": [
+            "It was tested on animals that had not eaten.",
+            "It was abandoned before it had been properly tested.",
+            "It used to be well founded but no longer is.",
+            "It received support that it had not yet earned."
+          ],
+          "answer_index": 3,
+          "skill": "speaker_intent",
+          "explanation": "Enthusiasm came before the necessary control.",
+          "traps": [
+            {
+              "trap": "literal_not_intent",
+              "why": "The image is not about the dogs' meals."
+            },
+            {
+              "trap": "reversal",
+              "why": "It was embraced too soon, not dropped."
+            },
+            {
+              "trap": "time_shift",
+              "why": "She says that the check was missing from the start."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "a darling of empathy researchers",
+              "step": "The idea was welcomed."
+            },
+            {
+              "quote": "show me the effect with the looking held constant",
+              "step": "The check that was missing."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l_top_talk_002",
+      "section": "listening",
+      "task_type": "academic_talk",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "title": "The Map That Lied on Purpose",
+      "context": "Listen to part of a talk in a geography class.",
+      "audio": [
+        {
+          "speaker": "Professor",
+          "voice": "male",
+          "text": "Mapmakers have a dirty little secret: some of them put in towns that don't exist. A trap street, a paper town, call it what you like. If the hamlet you invented turns up on a rival's sheet, well, you've caught him with his hand in the drawer. The best-loved case is a place in upstate New York that a firm made up in the nineteen-thirties, out of the initials of its own employees. Years on, it surfaced on a competitor's map, and out came the lawyers. And here's the twist. The competitor said, hang on, we got it from the county, because there's a shop there with that very name. And there was. Somebody had seen the name on the first map, supposed that the place must be called that, and hung up a sign. So the fake had, um, hatched. Now, students usually take this as a story about copying, and as it happens the courts in that country have not been kind to such traps; a false fact dressed up as a fact doesn't get you much protection. What interests me is the other thing. We say that a good map follows the territory. Mostly it does. But a map that enough people trust starts giving orders, and the territory, every so often, falls into line. I wouldn't build a whole theory on one general store. I'd keep it in mind, though, next time someone tells you that a border is merely a line that somebody noticed."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "Why did the first firm invent a town?",
+          "options": [
+            "To be able to detect copying by its rivals",
+            "To find out who had been stealing from its drawers",
+            "To honor the employees who had drawn the map",
+            "To attract customers to a shop that it owned"
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "An invented place on another map would reveal the source.",
+          "traps": [
+            null,
+            {
+              "trap": "literal_not_intent",
+              "why": "\"His hand in the drawer\" is a figure of speech."
+            },
+            {
+              "trap": "word_echo",
+              "why": "Their initials supplied the name, not the motive."
+            },
+            {
+              "trap": "wrong_attribution",
+              "why": "The shop was opened later, by somebody else."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "If the hamlet you invented turns up on a rival's sheet",
+              "step": "The trap is meant for competitors."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "How did the competitor justify showing the town?",
+          "options": [
+            "It had copied the name by mistake from the first map.",
+            "The county had founded a town there in the thirties.",
+            "A shop by that name really stood there.",
+            "The town had existed before the first map was drawn."
+          ],
+          "answer_index": 2,
+          "skill": "detail",
+          "explanation": "The county listed the place because a shop bore the name.",
+          "traps": [
+            {
+              "trap": "reversal",
+              "why": "It denied copying and named another source."
+            },
+            {
+              "trap": "distorted_detail",
+              "why": "The thirties are when the firm made up the name."
+            },
+            null,
+            {
+              "trap": "time_shift",
+              "why": "The shop took its name from the map."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "we got it from the county, because there's a shop there with that very name",
+              "step": "The defense."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "What does the professor find most interesting in the story?",
+          "options": [
+            "The courts have given little protection to such traps.",
+            "Rival firms copied each other's work for years.",
+            "A trusted map can alter the place that it shows.",
+            "Maps have never truly followed the territory."
+          ],
+          "answer_index": 2,
+          "skill": "attitude",
+          "explanation": "\"The territory, every so often, falls into line.\"",
+          "traps": [
+            {
+              "trap": "true_but_irrelevant",
+              "why": "He mentions it only to put it aside."
+            },
+            {
+              "trap": "partial_scope",
+              "why": "This is how students usually take the story."
+            },
+            null,
+            {
+              "trap": "too_extreme",
+              "why": "He says that mostly they do."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "What interests me is the other thing",
+              "step": "He turns away from copying."
+            },
+            {
+              "quote": "a map that enough people trust starts giving orders",
+              "step": "The influence runs from map to place."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "What does the professor suggest in his closing remark about borders?",
+          "options": [
+            "Drawing them can help to bring them about.",
+            "Few people notice them when they travel.",
+            "They record divisions that were already there.",
+            "They are as fictitious as the invented town."
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "Like the town, a border on a map may shape reality and not merely record it.",
+          "traps": [
+            null,
+            {
+              "trap": "literal_not_intent",
+              "why": "\"Noticed\" refers to the idea that borders are simply found."
+            },
+            {
+              "trap": "reversal",
+              "why": "This is the view that he invites students to doubt."
+            },
+            {
+              "trap": "too_extreme",
+              "why": "He warns against building \"a whole theory\" on one case."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "the territory, every so often, falls into line",
+              "step": "The lesson of the town."
+            },
+            {
+              "quote": "next time someone tells you that a border is merely a line that somebody noticed",
+              "step": "He applies it, cautiously, to borders."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l_top_talk_003",
+      "section": "listening",
+      "task_type": "academic_talk",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "title": "Why Leaves Turn Red",
+      "context": "Listen to part of a talk in a botany class.",
+      "audio": [
+        {
+          "speaker": "Professor",
+          "voice": "female",
+          "text": "Yellow is easy. The green drains away in autumn, and the yellow that was there all along shows through. Red is the awkward one, because red isn't left over. The leaf makes it, from scratch, a week or two before throwing itself on the ground. Which is a bit like repainting a house on the eve of its demolition. So why bother? One camp says sunscreen. As the leaf shuts down it's hauling nutrients back into the branch, and bright cold light can wreck that machinery, so the red pigment shades it. The other camp says, no, it's a warning, addressed to aphids looking for somewhere to lay their eggs: I'm well defended, try next door. That second idea is Hamilton's, or was published after his death, at any rate, and it has a certain swagger. The trouble is that aphids, as far as we can tell, don't see red as we do. To them it may simply look dark, not so much a threat as an absence of anything tempting. Its defenders say that this will do nicely, thank you: a leaf that isn't noticed isn't eaten. But then it's camouflage, and you've quietly swapped one theory for another while keeping the name on the door. For what it's worth, my money's on the sunscreen, chiefly because trees starved of nitrogen, with most to lose, tend to go reddest. I'd be the first to admit that a hungry tree might also have the most to fear from an aphid."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "Why does the professor compare the red leaf to a house about to be demolished?",
+          "options": [
+            "To suggest that the tree destroys the leaf by coloring it",
+            "To show that the red was hidden there from the start",
+            "To support the idea that the color works as a warning",
+            "To bring out why making the pigment calls for an explanation"
+          ],
+          "answer_index": 3,
+          "skill": "rhetorical_function",
+          "explanation": "Spending resources on something about to be discarded seems pointless.",
+          "traps": [
+            {
+              "trap": "literal_not_intent",
+              "why": "The comparison concerns wasted effort, not a cause of falling."
+            },
+            {
+              "trap": "reversal",
+              "why": "That is true of yellow; red is newly made."
+            },
+            {
+              "trap": "partial_scope",
+              "why": "The puzzle comes before both theories."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "The leaf makes it, from scratch, a week or two before throwing itself on the ground",
+              "step": "A late and costly effort."
+            },
+            {
+              "quote": "So why bother?",
+              "step": "The question the comparison raises."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "What difficulty does the professor see in the warning theory?",
+          "options": [
+            "The insects lay their eggs before the leaves turn red.",
+            "The insects do not necessarily see a threat in it.",
+            "The author of the theory withdrew it before his death.",
+            "The insects are drawn to the darkest leaves."
+          ],
+          "answer_index": 1,
+          "skill": "inference",
+          "explanation": "Aphids do not see red as we do, so it may look merely dark.",
+          "traps": [
+            {
+              "trap": "distorted_detail",
+              "why": "The timing of the eggs is not discussed."
+            },
+            null,
+            {
+              "trap": "wrong_attribution",
+              "why": "It was published after his death; no withdrawal is mentioned."
+            },
+            {
+              "trap": "reversal",
+              "why": "Dark leaves seem to offer nothing tempting."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "aphids, as far as we can tell, don't see red as we do",
+              "step": "The signal may not be read."
+            },
+            {
+              "quote": "not so much a threat as an absence of anything tempting",
+              "step": "So it would not be a warning."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "What does the professor mean when she speaks of \"keeping the name on the door\"?",
+          "options": [
+            "The theory still bears the name of the man who proposed it.",
+            "The theory has changed while its label has not.",
+            "The defenders have openly admitted their mistake.",
+            "The theory deserves to be remembered for its style."
+          ],
+          "answer_index": 1,
+          "skill": "speaker_intent",
+          "explanation": "Avoiding notice is camouflage, yet it is still presented as the warning theory.",
+          "traps": [
+            {
+              "trap": "literal_not_intent",
+              "why": "The name is that of the theory, \"warning\", not Hamilton's."
+            },
+            null,
+            {
+              "trap": "reversal",
+              "why": "The swap was made \"quietly\"."
+            },
+            {
+              "trap": "true_but_irrelevant",
+              "why": "She grants its \"swagger\" elsewhere, not here."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "then it's camouflage, and you've quietly swapped one theory for another",
+              "step": "The content is no longer the same."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "How sure is the professor of the sunscreen theory?",
+          "options": [
+            "She regards the nitrogen evidence as settling the matter.",
+            "She has given it up because of the hungry trees.",
+            "She accepts it for yellow leaves but not for red ones.",
+            "She favors it but sees that her evidence fits its rival."
+          ],
+          "answer_index": 3,
+          "skill": "attitude",
+          "explanation": "Her \"money's on\" it, with an honest reservation.",
+          "traps": [
+            {
+              "trap": "too_extreme",
+              "why": "She points out herself that it could fit the other theory."
+            },
+            {
+              "trap": "reversal",
+              "why": "Those trees are her chief reason for preferring it."
+            },
+            {
+              "trap": "wrong_referent",
+              "why": "Both theories concern red only."
+            },
+            null
+          ],
+          "reasoning": [
+            {
+              "quote": "my money's on the sunscreen",
+              "step": "A preference."
+            },
+            {
+              "quote": "I'd be the first to admit that a hungry tree might also have the most to fear from an aphid",
+              "step": "The same evidence could support the rival."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l_top_talk_004",
+      "section": "listening",
+      "task_type": "academic_talk",
+      "difficulty": "C1-C2",
+      "source_type": "ets_format_synthetic",
+      "source_reference": null,
+      "tags": [
+        "hard"
+      ],
+      "title": "The Price of a Free Gift",
+      "context": "Listen to part of a talk in an anthropology class.",
+      "audio": [
+        {
+          "speaker": "Professor",
+          "voice": "male",
+          "text": "Nobody likes to hear this in December, but there may be no such thing as a free gift. That's Marcel Mauss, more or less, writing in the nineteen-twenties. He'd been reading about ceremonies on the northwest coast of America, where a chief might give away blankets by the hundred, and he noticed that the generosity had teeth. To accept was to owe. To give back less than you'd got was to shrink. So a present, for Mauss, isn't the opposite of a bargain; it's a bargain with the price tag tucked out of sight. Now, one can push that too far, and people have. If every kindness is a loan, then the grandmother slipping you a twenty is running a bank, and I've met my grandmother. An economist friend of mine says exactly that, by the way, and he gets very few invitations. What Mauss's better readers point out is that he wasn't calling people selfish. He was saying that the obligation is the point. The debt keeps us in each other's lives. Pay it off to the penny, on the spot, and see what happens: hand your host the exact cost of the dinner, and you've not been fair, you've been insulting. You've told him that you'd like to be quits. So when a charity says it wants nothing in return, some people bristle, and I don't think that's ingratitude. They've been handed something and told, very politely, that nobody expects to see them again."
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "stem": "According to the professor, what did Mauss notice about the ceremonies?",
+          "options": [
+            "Generous giving placed the receivers under pressure.",
+            "The chiefs were ready to use violence against guests.",
+            "The receivers grew in rank by giving back less.",
+            "The blankets were used as money in trade with settlers."
+          ],
+          "answer_index": 0,
+          "skill": "inference",
+          "explanation": "Whoever accepted owed something and lost standing by returning less.",
+          "traps": [
+            null,
+            {
+              "trap": "literal_not_intent",
+              "why": "\"Had teeth\" means had force; no violence is meant."
+            },
+            {
+              "trap": "reversal",
+              "why": "To give back less was \"to shrink\"."
+            },
+            {
+              "trap": "outside_knowledge",
+              "why": "Nothing is said about such trade."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "the generosity had teeth. To accept was to owe",
+              "step": "The gift created an obligation."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": "Why does the professor mention his grandmother?",
+          "options": [
+            "To explain how he learned about saving money",
+            "To give an example that Mauss himself had used",
+            "To show that one reading of Mauss leads to absurdity",
+            "To prove that every present hides a selfish aim"
+          ],
+          "answer_index": 2,
+          "skill": "rhetorical_function",
+          "explanation": "If every kindness were a loan, she would be a banker, which he finds ridiculous.",
+          "traps": [
+            {
+              "trap": "literal_not_intent",
+              "why": "The bank is a joke about treating kindness as a loan."
+            },
+            {
+              "trap": "wrong_attribution",
+              "why": "The example is the professor's own."
+            },
+            null,
+            {
+              "trap": "reversal",
+              "why": "He uses her to reject this conclusion."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "one can push that too far, and people have",
+              "step": "He introduces an exaggeration."
+            },
+            {
+              "quote": "the grandmother slipping you a twenty is running a bank",
+              "step": "Its absurd consequence."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "stem": "Why would paying a host for dinner be insulting?",
+          "options": [
+            "It would be hard to work out what the dinner had cost.",
+            "It would leave the guest still in the host's debt.",
+            "It would signal a wish to end the relationship.",
+            "It would show that the host was poor."
+          ],
+          "answer_index": 2,
+          "skill": "inference",
+          "explanation": "The debt binds people together; settling it at once means wanting to be \"quits\".",
+          "traps": [
+            {
+              "trap": "true_but_irrelevant",
+              "why": "The example supposes that the exact cost is known."
+            },
+            {
+              "trap": "reversal",
+              "why": "The trouble is that it cancels the debt."
+            },
+            null,
+            {
+              "trap": "too_extreme",
+              "why": "Nothing is said about the host's means."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "The debt keeps us in each other's lives",
+              "step": "What the obligation does."
+            },
+            {
+              "quote": "You've told him that you'd like to be quits",
+              "step": "What paying says."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "stem": "How does the professor regard people who resent charity that asks for nothing?",
+          "options": [
+            "He thinks that they have understood something real.",
+            "He finds them ungrateful for the help they receive.",
+            "He suspects them of wanting to be paid for their help.",
+            "He sees them as typical of Mauss's careless readers."
+          ],
+          "answer_index": 0,
+          "skill": "attitude",
+          "explanation": "They sense that a gift without obligation also refuses a bond.",
+          "traps": [
+            null,
+            {
+              "trap": "reversal",
+              "why": "He says that he does not think it is ingratitude."
+            },
+            {
+              "trap": "wrong_referent",
+              "why": "They are the receivers, not the givers."
+            },
+            {
+              "trap": "partial_scope",
+              "why": "The careless readers are those who see loans everywhere."
+            }
+          ],
+          "reasoning": [
+            {
+              "quote": "I don't think that's ingratitude",
+              "step": "He defends their reaction."
+            },
+            {
+              "quote": "told, very politely, that nobody expects to see them again",
+              "step": "What they hear in the offer."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

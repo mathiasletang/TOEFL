@@ -11,22 +11,21 @@ import { validateExercises } from "../shared/validate";
 import { scoreExercise } from "../shared/scoring";
 import { toPublic } from "../shared/publicView";
 import { CONFIG } from "../shared/config";
-import { GRAMMAR_TRAP_TYPES, TRAP_LABELS, basDistractor, isHard, trapsOf, type Exercise } from "../shared/schema";
+import { GRAMMAR_TRAP_TYPES, TRAP_LABELS, basDistractor, isAnnotated, isExpert, isHard, trapsOf, type Exercise } from "../shared/schema";
 
 type Build = Extract<Exercise, { task_type: "build_a_sentence" }>;
 const OPTS = { repeatProxy: CONFIG.internal.listen_repeat_proxy };
 const bank = readContent().exercises;
 const builds = bank.filter((e): e is Build => e.task_type === "build_a_sentence");
-const hard = builds.filter(isHard);
-const plain = builds.filter((e) => !isHard(e));
+const hard = builds.filter((e) => e.id.startsWith("w_build_hard_"));
+const plain = builds.filter((e) => !isAnnotated(e));
 const clone = (e: Build) => structuredClone(e);
 const messages = (ex: unknown) => validateExercises([{ data: ex }]).errors.map((e) => e.message).join("\n");
 
 describe("hard Build a Sentence bank", () => {
-  it("has 80 hard items, C1-C2 or C2, at least 25 of them C2, spread over every pattern", () => {
+  it("has 80 annotated items spread over every pattern", () => {
     expect(hard).toHaveLength(80);
-    for (const e of hard) expect(["C1-C2", "C2"]).toContain(e.difficulty);
-    expect(hard.filter((e) => e.difficulty === "C2").length).toBeGreaterThanOrEqual(25);
+    for (const e of hard) expect(isAnnotated(e), e.id).toBe(true);
     const perPattern = new Map<string, number>();
     for (const e of hard) perPattern.set(e.pattern!, (perPattern.get(e.pattern!) ?? 0) + 1);
     expect(perPattern.size).toBe(9);
@@ -154,7 +153,7 @@ afterAll(async () => {
 describe("grammar traps in the API", () => {
   it("serves hard Build a Sentence items with hard=1 and lists their traps", async () => {
     const list = (await get("/api/exercises?taskType=build_a_sentence")).json() as Array<{ id: string; hard: boolean; traps: string[] }>;
-    expect(list.filter((e) => e.hard)).toHaveLength(80);
+    expect(list.filter((e) => e.hard).length).toBe(builds.filter((e) => isHard(e) && !isExpert(e)).length);
     expect(list.find((e) => e.hard)!.traps).toHaveLength(2);
     const n = (await get("/api/users/Mathias/next?taskType=build_a_sentence&hard=1")).json();
     expect(isHard(bank.find((e) => e.id === n.exercise_id)!)).toBe(true);

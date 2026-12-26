@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { validateExercises } from "../shared/validate";
-import { isHard, mcqQuestionsOf, type Exercise, type TrapType } from "../shared/schema";
+import { isAnnotated, mcqQuestionsOf, type Exercise, type TrapType } from "../shared/schema";
 
 /** The hard Listening bank, read from its file (author order, before the load-time shuffle). */
 const file = JSON.parse(fs.readFileSync(path.join(__dirname, "../content/exercises/listening-hard.json"), "utf8")) as { exercises: Exercise[] };
@@ -13,15 +13,14 @@ const trapsIn = (q: { traps?: Array<{ trap: TrapType } | null> }) => q.traps!.fi
 const HEDGE = /\b(may|might|could|probably|likely|perhaps|possibly|some|often|usually|partly|largely|mostly|tends?|seems?|suggests?)\b/i;
 
 describe("hard Listening bank", () => {
-  it("has 40 responses, 16 conversations, 10 announcements and 12 academic talks, all valid, hard and C1-C2 or C2", () => {
+  it("has 40 responses, 16 conversations, 10 announcements and 12 academic talks, all valid and annotated", () => {
     expect(of("listen_choose_response")).toHaveLength(40);
     expect(of("conversation")).toHaveLength(16);
     expect(of("announcement")).toHaveLength(10);
     expect(of("academic_talk")).toHaveLength(12);
     expect(validateExercises(bank.map((data) => ({ data }))).errors).toEqual([]);
     for (const e of bank) {
-      expect(isHard(e), e.id).toBe(true);
-      expect(["C1-C2", "C2"], e.id).toContain(e.difficulty);
+      expect(isAnnotated(e), e.id).toBe(true);
     }
   });
 

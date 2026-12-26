@@ -1,7 +1,7 @@
 import { deriveCtw, countWords } from "./ctw";
 import { countSyllables } from "./syllables";
 import { sentenceFromOrder } from "./scoring";
-import { ExerciseSchema, EXPERT_TAG, HARD_TAG, LISTENING_ONLY_TRAPS, TRAP_TASKS, TASK_SECTION, basDistractor, isExpert, isHard, mcqQuestionsOf, type Exercise, type McqQuestion } from "./schema";
+import { ANNOTATED_TAG, DIFFICULTIES, ExerciseSchema, EXPERT_TAG, HARD_TAG, LISTENING_ONLY_TRAPS, TRAP_TASKS, TASK_SECTION, basDistractor, isAnnotated, isExpert, isHard, mcqQuestionsOf, type Exercise, type McqQuestion } from "./schema";
 
 export interface Issue {
   id: string;
@@ -81,8 +81,9 @@ function normText(s: string): string {
 function checkTraps(ex: Exercise, source: string, err: (m: string) => void) {
   const qs = mcqQuestionsOf(ex);
   const hard = isHard(ex);
-  const annotated = hard || isExpert(ex);
-  const tag = hard ? HARD_TAG : EXPERT_TAG;
+  const annotated = isAnnotated(ex);
+  const tag = hard ? HARD_TAG : isExpert(ex) ? EXPERT_TAG : ANNOTATED_TAG;
+  if (hard && DIFFICULTIES.indexOf(ex.difficulty) < DIFFICULTIES.indexOf("C1")) err(`a "${HARD_TAG}" exercise must be C1 or above; use "${ANNOTATED_TAG}" below`);
   if (hard && !(TRAP_TASKS as readonly string[]).includes(ex.task_type) && ex.task_type !== "complete_the_words")
     err(`only Complete the Words, multiple-choice Reading and Listening exercises and Build a Sentence can be tagged "${HARD_TAG}"`);
   const src = normText(source);
@@ -153,7 +154,6 @@ function checkExpertFormat(ex: Exercise, err: (m: string) => void) {
   };
   const questions = (n: number, want: number) => n !== want && err(`has ${n} questions (Expert: ${want})`);
   if (isHard(ex)) err(`use either "${EXPERT_TAG}" or "${HARD_TAG}", not both`);
-  if (ex.difficulty !== "C2") err(`an "${EXPERT_TAG}" exercise must be C2`);
   switch (ex.task_type) {
     case "complete_the_words":
       if (ex.gap_count !== 20) err("an Expert paragraph needs gap_count 20");
@@ -288,8 +288,8 @@ function checkExercise(ex: Exercise, err: (m: string) => void, warn: (m: string)
       if (slots !== ex.answer.length) err(`frame has ${slots} slots but answer has ${ex.answer.length} chunks`);
       const maxChunks = expert ? EXPERT_LIMITS.build_a_sentence.chunks : 9;
       if (ex.answer.length + ex.distractors.length > maxChunks) err(`too many chunks (max ${maxChunks} including distractors)`);
-      const annotated = isHard(ex) || expert;
-      const tag = expert ? EXPERT_TAG : HARD_TAG;
+      const annotated = isAnnotated(ex);
+      const tag = expert ? EXPERT_TAG : isHard(ex) ? HARD_TAG : ANNOTATED_TAG;
       const key = (a: string[]) => [...a].sort().join("\u0000");
       for (const alt of ex.alternatives) {
         if (key(alt) !== key(ex.answer)) err(`alternative [${alt.join(" | ")}] is not a permutation of the answer chunks`);
