@@ -127,7 +127,7 @@ export function registerVocabRoutes(app: FastifyInstance, ctx: VocabRouteContext
     const src = card.source_exercise_id ? getExercise(db, card.source_exercise_id) : null;
     return {
       entry: null,
-      personal: { headword: card.headword, source_sentence: card.source_sentence },
+      personal: { headword: card.headword, source_sentence: card.source_sentence, translation_fr: card.translation_fr, sense: card.sense },
       card: cardView(card),
       hard: hardWords(db, req.params.id).has(card.id),
       exercises: src ? [{ id: src.id, task_type: src.task_type, task_label: TASK_LABEL[src.task_type], title: ctx.exerciseTitle(src.id) ?? src.id }] : [],

@@ -9,7 +9,7 @@ import { Link, useRouter } from "../lib/router";
 import { useTheme } from "../lib/theme";
 import { useApi } from "../lib/useApi";
 import { Finder } from "./Finder";
-import { IconChart, IconCheck, IconChevronDown, IconChevronRight, IconChevrons, IconGrid, IconLayers, IconLibrary, IconMenu, IconMoon, IconScan, IconSearch, IconSettings, IconSun, IconTimer, IconX, type IconComponent } from "./icons";
+import { IconBook, IconChart, IconCheck, IconChevronDown, IconChevronRight, IconChevrons, IconGrid, IconLayers, IconLibrary, IconMenu, IconMoon, IconScan, IconSearch, IconSettings, IconSun, IconTimer, IconX, type IconComponent } from "./icons";
 import { IconBtn, Logo, Modal } from "./studio";
 import { Notice } from "./ui";
 
@@ -17,6 +17,7 @@ const MENU: Array<[label: string, path: string, icon: IconComponent, also?: stri
   ["Today", "", IconGrid],
   ["Practice", "/practice", IconLayers],
   ["Focus", "/focus", IconScan],
+  ["Reading", "/library", IconBook],
   ["Vocabulary", "/vocab", IconLibrary],
   ["Simulation", "/simulate", IconTimer, "/sim/"],
   ["Progress", "/progress", IconChart],
