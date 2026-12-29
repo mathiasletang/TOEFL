@@ -10,7 +10,8 @@ import { listExercises } from "./content";
 import { CONFIG, type PlanBlockConfig, type PlanCategory } from "../shared/config";
 import { TASK_LABEL } from "../shared/schema";
 import {
-  BASE_BLOCKS,
+  baseBlocks,
+  dailySpeaking,
   CATEGORY_LABEL,
   PLAN_CATEGORIES,
   addDays,
@@ -123,7 +124,7 @@ function reviewTarget(db: DB, userId: string, task: string, date: string): strin
   return r ? `review/${r.id}` : null;
 }
 
-function block(db: DB, userId: string, id: "main" | "optional", b: PlanBlockConfig, date: string, done: Set<string>) {
+function block<Id extends PlanBlockId>(db: DB, userId: string, id: Id, b: PlanBlockConfig, date: string, done: Set<string>) {
   const m = blockMinutes(b, planEstimates(db));
   const category = categoryOf(b.task);
   const c = id === "main" && category && b.correction_minutes ? PLAN.correction[category] : null;
@@ -147,8 +148,7 @@ function doneOn(db: DB, userId: string, date: string): Set<string> {
 }
 
 export function planStreak(db: DB, userId: string, today: string): number {
-  const rows = db.prepare("SELECT date, COUNT(*) n FROM plan_checks WHERE user_id = ? AND block IN (?, ?, ?) GROUP BY date").all(userId, ...BASE_BLOCKS) as Array<{ date: string; n: number }>;
-  return streak(new Set(rows.filter((r) => r.n === BASE_BLOCKS.length).map((r) => r.date)), today);
+  return streak(new Set(baseDoneDates(db, userId, "0000-00-00", today)), today);
 }
 
 export function hasFullSimulation(db: DB, userId: string): boolean {
@@ -213,6 +213,12 @@ export function dailyPlan(db: DB, userId: string, date = localDate()) {
         diagnostic: { note: PLAN.diagnostic.note, replaces: planned.label },
       }
     : { ...planned, diagnostic: null };
+  const speaking = dailySpeaking(PLAN, userId).map((s) => block(db, userId, s.id, s, date, done));
+  // The first sets of the day fill the daily speaking steps: a longer block on the same task counts what comes after.
+  const after = <T extends { task: string; progress: number | null }>(b: T): T => {
+    const daily = speaking.find((s) => s.task === b.task);
+    return daily && b.progress != null ? { ...b, progress: Math.max(0, b.progress - daily.items) } : b;
+  };
   const blocks = [
     { id: "vocab" as const, label: "Vocabulary reviews", detail: `${v.due} due · ${v.new_left} new`, launch: { kind: "vocab" } as Launch, done: done.has("vocab") },
     {
@@ -222,7 +228,8 @@ export function dailyPlan(db: DB, userId: string, date = localDate()) {
       launch: { kind: "shadowing" } as Launch,
       done: done.has("shadowing"),
     },
-    main,
+    ...speaking,
+    after(main),
   ];
   return {
     ...base,
@@ -230,18 +237,19 @@ export function dailyPlan(db: DB, userId: string, date = localDate()) {
     days_left: daysLeft,
     phase: { id: phase.id, label: phase.label, goal: phase.goal, from_days: phase.from_days, to_days: phase.to_days },
     blocks,
-    optional: rot.optional ? block(db, userId, "optional", rot.optional, date, done) : null,
+    optional: rot.optional ? after(block(db, userId, "optional", rot.optional, date, done)) : null,
     checkpoint: nextCheckpoint(daysLeft, u.exam_date, PLAN.checkpoints),
-    base_done: BASE_BLOCKS.every((b) => done.has(b)),
+    base_done: baseBlocks(PLAN, userId).every((b) => done.has(b)),
     road: planRoad(db, userId, date, u.exam_date),
   };
 }
 
 /** Days on which every base block was done, between two dates (inclusive). */
 export function baseDoneDates(db: DB, userId: string, from: string, to: string): string[] {
+  const base = baseBlocks(PLAN, userId);
   const rows = db
-    .prepare("SELECT date FROM plan_checks WHERE user_id = ? AND block IN (?, ?, ?) AND date >= ? AND date <= ? GROUP BY date HAVING COUNT(*) = ? ORDER BY date")
-    .all(userId, ...BASE_BLOCKS, from, to, BASE_BLOCKS.length) as Array<{ date: string }>;
+    .prepare(`SELECT date FROM plan_checks WHERE user_id = ? AND block IN (${base.map(() => "?").join(", ")}) AND date >= ? AND date <= ? GROUP BY date HAVING COUNT(*) = ? ORDER BY date`)
+    .all(userId, ...base, from, to, base.length) as Array<{ date: string }>;
   return rows.map((r) => r.date);
 }
 

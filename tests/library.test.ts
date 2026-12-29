@@ -65,7 +65,7 @@ describe("library API", () => {
   it("keeps what is read per profile and proposes the next unread text", async () => {
     const list = (await call("GET", `/api/users/${A}/library`)).json() as Array<{ id: string; read_at: string | null }>;
     expect(list).toHaveLength(100);
-    const [first, second, third] = list as [{ id: string }, { id: string }, { id: string }];
+    const [first, second, third] = [list[0]!, list[1]!, list[2]!];
     await call("PUT", `/api/users/${A}/library/${second.id}/read`);
     expect((await call("GET", `/api/users/${A}/library/${first.id}`)).json().next.id).toBe(third.id);
     expect((await call("GET", `/api/users/${B}/library/${first.id}`)).json().next.id).toBe(second.id);

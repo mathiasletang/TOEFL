@@ -152,7 +152,7 @@ function Centered({ children }: { children: React.ReactNode }) {
   return <div className="mx-auto flex min-h-[60vh] max-w-xl flex-col items-center justify-center text-center fade">{children}</div>;
 }
 
-const stepNumber = (plan: Plan, step: PlanBlock) => (step.id === "optional" ? "Bonus round" : `Step ${["vocab", "shadowing", "main"].indexOf(step.id) + 1} of 3`);
+const stepNumber = (plan: Plan, step: PlanBlock) => (step.id === "optional" ? "Bonus round" : `Step ${plan.blocks.findIndex((b) => b.id === step.id) + 1} of ${plan.blocks.length}`);
 function stepMeta(step: PlanBlock) {
   const parts: string[] = [];
   if (step.detail) parts.push(step.detail);

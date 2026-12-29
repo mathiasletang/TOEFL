@@ -87,6 +87,14 @@
           "goal": "Full strict simulations, short reviews, no new material."
         }
       ],
+      "daily_speaking": {
+        "$comment": "Short speaking steps added to the base every day, per profile (\"default\" for the others). One set or one interview each; they count toward the streak.",
+        "default": [],
+        "Mathias": [
+          { "id": "repeat", "task": "listen_and_repeat", "items": 1, "mode": "strict" },
+          { "id": "interview", "task": "take_an_interview", "items": 1, "mode": "strict" }
+        ]
+      },
       "main_block": {
         "min_minutes": 30,
         "max_minutes": 40

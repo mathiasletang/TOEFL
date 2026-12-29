@@ -1,11 +1,11 @@
 /**
- * Session mode: today's plan chained step by step (vocabulary → shadowing → main block, then the
+ * Session mode: today's plan chained step by step (vocabulary → shadowing → daily speaking steps → main block, then the
  * bonus round if accepted). Pure functions shared by the web runner and the tests.
  *
  * Progress lives on the server (plan checks, drill and simulation sessions, attempts of the day);
  * the browser only remembers which screen was open, so leaving and coming back resumes in place.
  */
-export type SessionStepId = "vocab" | "shadowing" | "main" | "optional";
+export type SessionStepId = "vocab" | "shadowing" | "repeat" | "interview" | "main" | "optional";
 
 export interface SessionBlock {
   id: SessionStepId;
@@ -35,7 +35,7 @@ export type SessionScreen =
   | { screen: "end"; bonusAvailable: boolean }
   | { screen: "unavailable" };
 
-const ORDER: SessionStepId[] = ["vocab", "shadowing", "main"];
+const ORDER: SessionStepId[] = ["vocab", "shadowing", "repeat", "interview", "main"];
 
 /** Base steps in session order, then the bonus round when the plan has one. */
 export function orderedSteps(plan: SessionPlan): SessionBlock[] {
