@@ -85,6 +85,17 @@ npm install
 | | Write an Email | 7:00 hard timer, requirements list, spell-check off |
 | | Academic Discussion | 10:00 hard timer, live word count with the 100-word ETS reference |
 
+### Reading
+
+The **Reading** tab holds 100 original texts, about 42,600 words in all, to meet as many words as possible: 34 at C1+ (about 340 words each), 33 at C2 (about 410) and 33 Expert (about 540). They have no questions and no timer.
+
+- **Click any word** to see its French translation, a button to hear it, and **Add to my vocabulary**. About 3,270 hard words and expressions have the sense they take in that text; an expression is shown whole. The other words show their usual meanings.
+- A saved word keeps its sentence, translation and sense. If the vocabulary bank already has the word, the bank entry is used.
+- **Show hard words** underlines the explained words; the full list is at the end of each text. Read once without clicking first.
+- **I have read it** marks the text for your profile, and **Next text** opens the next unread one of the level.
+
+The levels are the author's estimate, not an official or independent rating. Expert texts are longer and harder in syntax, irony and allusion; they do not contain a higher share of rare words than C2 texts. The facts in the texts were not checked one by one against sources: use them for language, not as a reference.
+
 ### Vocabulary
 
 The **Vocabulary** tab has four views.
@@ -169,7 +180,7 @@ The Today page shows a plan built backwards from your exam date (set it in Setti
 
 - **Phase**, counted in days before the exam: Diagnostic (J-55 and earlier), Foundations (J-54 to J-34), Intensification (J-33 to J-13), Exam mode (J-12 to J-1).
 - **Diagnostic first.** Until you have completed one full simulation, the day's main block is the diagnostic test (short full test). The planned block resumes afterwards.
-- **Daily base:** due vocabulary reviews, 10 minutes of shadowing, and the main block. Each block has a button that opens the right drill directly, in the right mode, or starts the planned simulation.
+- **Daily base:** due vocabulary reviews, 10 minutes of shadowing, the daily speaking steps of the profile (one Listen and Repeat set and one interview for Mathias, none for Virgile), and the main block. Each block has a button that opens the right drill directly, in the right mode, or starts the planned simulation.
 - **Main block: 30 to 40 minutes.** Each main block has two steps: the exercises, then an explicit correction step. Writing days end with a rewrite, Speaking days with a re-recording, and Reading, Listening and Focus days with a review of every missed question. The correction step links to the day's latest review.
 - **How the duration is estimated:** drill time limit (`drill_seconds`), plus the audio for listening tasks (the clock starts after it), and the prompts and response windows for speaking tasks. Simulations use the official module minutes.
 - **Weekly balance of the main block:** Writing 35 %, Speaking 30 %, Reading + Listening 20 %, Focus weaknesses 15 %, with Writing on at least 3 days and Speaking on at least 2. With seven blocks of 30–40 minutes and those day minimums, Reading + Listening cannot exceed about 17 %. The plan therefore stays within ±5 points of each target, and `validatePlan()` checks this.
@@ -177,7 +188,7 @@ The Today page shows a plan built backwards from your exam date (set it in Setti
 - **Last 7 days vs plan:** the plan endpoint still returns the real share of exercise time per category next to the target (drills opened from Focus weaknesses count as focus); it is not shown on the Today page.
 - **Bonus round** (the optional block, unlocked once the base is done), **checkpoints** (a full test at J-55, J-34, J-13 and J-5), and the number of consecutive days with the whole daily base done.
 
-Everything is configured in `config/toefl-2026.json` → `internal.plan`: phases, the 30–40 minute bounds, the targets and their tolerance, the correction steps, the diagnostic, shadowing, `rotations.default`, an optional rotation per profile (`rotations.Mathias`, `rotations.Virgile`), and checkpoints. A main block is `{ task, items, mode, correction_minutes }`, where `task` is a task type, `focus`, or `simulation:<scope>[:short]`. The schedule is an internal training plan, not an ETS recommendation.
+Everything is configured in `config/toefl-2026.json` → `internal.plan`: phases, the 30–40 minute bounds, the targets and their tolerance, the correction steps, the diagnostic, shadowing, the speaking steps of every day (`daily_speaking`, per profile), `rotations.default`, an optional rotation per profile (`rotations.Mathias`, `rotations.Virgile`), and checkpoints. A main block is `{ task, items, mode, correction_minutes }`, where `task` is a task type, `focus`, or `simulation:<scope>[:short]`. The schedule is an internal training plan, not an ETS recommendation.
 
 ### Traps in multiple-choice questions
 
@@ -219,7 +230,7 @@ The Today page (`/u/:user`) shows, from top to bottom:
 
 **Session mode** (`/u/:user/session`) chains the day's plan full screen, with no navigation: only a thin bar with the progress of each step and a discreet **Exit**.
 
-- Order: vocabulary reviews, shadowing, the main block; the bonus round is offered at the end. Each step uses the existing screens (vocabulary session, shadowing, drills with their correction, simulations).
+- Order: vocabulary reviews, shadowing, the daily speaking steps, the main block; the bonus round is offered at the end. Each step uses the existing screens (vocabulary session, shadowing, drills with their correction, simulations).
 - Between two steps, **Up next** presents the next one and starts it by itself after 5 seconds; **Start now** and **Pause** are there too.
 - Clock: hidden in practice-mode blocks; visible in strict blocks and simulations, as in the test.
 - Each finished step ticks its block in the plan. A drill block is finished when its number of exercises is done today; "Mark step done" in the bar ticks a step earlier (not a simulation).
@@ -311,6 +322,7 @@ Confidence labels are `not enough data`, `low` and `medium`. The app never shows
 config/toefl-2026.json      official blueprint values + every internal parameter
 content/exercises/*.json    exercise bank (validated on load)
 content/vocab/*.json        vocabulary bank, one pack per category (validated on load)
+content/library/*.json      texts of the Reading tab, one file per level, and their lexicon
 shared/                     isomorphic engine: schemas, CTW rule, scoring, alignment, IRT, router, bands, validator,
                             vocabSrs.ts (vocabulary scheduler, format rotation, question builder)
 server/                     Fastify API, SQLite + migrations, sessions/timing, simulation, analytics, AI, speech,

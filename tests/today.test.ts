@@ -46,7 +46,7 @@ describe("Today page data for both profiles", () => {
   it("with an exam date (Mathias): active plan, week, road, projections and official scores", async () => {
     const { plan, dash, official, triage } = await todayData("Mathias");
     expect(plan).toMatchObject({ status: "active", exam_date: "2027-01-09", streak: 0, week_days: { start: "2026-11-16", today: DATE, done: [] } });
-    expect(plan.blocks.map((b: { id: string }) => b.id)).toEqual(["vocab", "shadowing", "main"]);
+    expect(plan.blocks.map((b: { id: string }) => b.id)).toEqual(["vocab", "shadowing", "repeat", "interview", "main"]);
     expect(plan.road).toMatchObject({ exam_date: "2027-01-09", done: [] });
     expect(plan.road.phases.length).toBeGreaterThan(0);
     expect(Object.keys(dash.projection.sections).sort()).toEqual(["listening", "reading", "speaking", "writing"]);

@@ -137,7 +137,7 @@ describe("session flow (API)", () => {
     const resumed = resumeScreen(await getPlan("Mathias"), first.state);
     expect(resumed).toMatchObject({ screen: "run", step: { id: "shadowing" } });
     const second = await run("Mathias", first.state);
-    expect(second.order).toEqual(["shadowing", "main"]);
+    expect(second.order).toEqual(["shadowing", "repeat", "interview", "main"]);
     const p = second.plan as ApiPlan;
     expect(p.blocks.every((b) => b.done)).toBe(true);
     expect(p.base_done).toBe(true);

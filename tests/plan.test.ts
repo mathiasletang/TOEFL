@@ -12,6 +12,7 @@ import { CONFIG } from "../shared/config";
 import {
   PLAN_CATEGORIES,
   addDays,
+  baseBlocks,
   blockMinutes,
   buildEstimates,
   categoryOf,
@@ -193,8 +194,8 @@ describe("daily plan routes", () => {
   it("proposes the diagnostic first while no full simulation exists", async () => {
     const p = (await get("/api/users/Mathias/plan?date=2026-11-12")).json();
     expect(p).toMatchObject({ status: "active", days_left: 58, phase: { id: "diagnostic" } });
-    expect(p.blocks.map((b: { id: string }) => b.id)).toEqual(["vocab", "shadowing", "main"]);
-    const main = p.blocks[2];
+    expect(p.blocks.map((b: { id: string }) => b.id)).toEqual(["vocab", "shadowing", "repeat", "interview", "main"]);
+    const main = p.blocks[4];
     expect(main).toMatchObject({ task: PLAN.diagnostic.task, label: PLAN.diagnostic.label, launch: { kind: "simulation", scope: "full", length: "short" } });
     expect(main.diagnostic.replaces).toBe(taskLabelOf(PLAN.rotations.default!.diagnostic!.thu!.main.task));
     expect(p.blocks[1].launch).toEqual({ kind: "shadowing" });
@@ -204,7 +205,7 @@ describe("daily plan routes", () => {
     completeFullSimulation("Mathias");
     const p = (await get("/api/users/Mathias/plan?date=2026-11-12")).json();
     const thursday = PLAN.rotations.default!.diagnostic!.thu!;
-    const main = p.blocks[2];
+    const main = p.blocks[4];
     const category = categoryOf(thursday.main.task)!;
     expect(main).toMatchObject({ task: thursday.main.task, items: thursday.main.items, mode: thursday.main.mode, category, diagnostic: null, progress: 0 });
     expect(main.minutes.total).toBeGreaterThanOrEqual(30);
@@ -215,7 +216,7 @@ describe("daily plan routes", () => {
     // Writing days ask for a rewrite, speaking days for a re-recording.
     const byKind = new Map<string, string>();
     for (let d = 0; d < 7; d++) {
-      const b = (await get(`/api/users/Mathias/plan?date=${addDays("2026-11-16", d)}`)).json().blocks[2];
+      const b = (await get(`/api/users/Mathias/plan?date=${addDays("2026-11-16", d)}`)).json().blocks[4];
       byKind.set(b.category, b.correction.kind);
     }
     expect(Object.fromEntries(byKind)).toEqual({ writing: "rewrite", speaking: "rerecord", reading_listening: "review", focus: "review" });
@@ -223,13 +224,15 @@ describe("daily plan routes", () => {
 
   it("links the correction step to today's latest attempt", async () => {
     const p = (await get("/api/users/Mathias/plan")).json();
-    const main = p.blocks[2];
+    const main = p.blocks[4];
     if (main.launch?.kind !== "drill" || main.task === "focus") return;
     const s = (await app.inject({ method: "POST", url: "/api/sessions", payload: { userId: "Mathias", exerciseId: main.launch.exercise_id, mode: "practice" } })).json();
     const a = (await app.inject({ method: "POST", url: `/api/sessions/${s.session.id}/submit`, payload: { response: {}, elapsedMs: 60000 } })).json();
     const after = (await get("/api/users/Mathias/plan")).json();
-    expect(after.blocks[2].progress).toBe(main.progress + 1);
-    expect(after.blocks[2].correction.review_path).toBe(`review/${a.attempt?.id ?? a.id}`);
+    // On a speaking day the first attempt fills the daily step of the same task instead.
+    const total = (x: { blocks: Array<{ task?: string; progress?: number }> }) => x.blocks.filter((b) => b.task === main.task).reduce((n, b) => n + b.progress!, 0);
+    expect(total(after)).toBe(total(p) + 1);
+    expect(after.blocks[4].correction.review_path).toBe(`review/${a.attempt?.id ?? a.id}`);
   });
 
   it("compares the real mix of the last 7 days with the targets, focus drills included", async () => {
@@ -274,6 +277,47 @@ describe("daily plan routes", () => {
     expect((await get(`/api/users/${other}/shadowing?date=2026-11-20`)).json().repeats).toBe(0);
   });
 
+  it("adds one Listen and Repeat set and one interview to every day of Mathias's plan, and nothing to the other profile", async () => {
+    const other = ((await get("/api/users")).json() as Array<{ id: string }>).find((u) => u.id !== "Mathias")!.id;
+    expect(baseBlocks(PLAN, other)).toEqual(["vocab", "shadowing", "main"]);
+    for (let d = 0; d < 7; d++) {
+      const p = (await get(`/api/users/Mathias/plan?date=${addDays("2026-12-28", d)}`)).json();
+      expect(p.blocks.slice(2, 4)).toMatchObject([
+        { id: "repeat", task: "listen_and_repeat", items: 1, launch: { kind: "drill" } },
+        { id: "interview", task: "take_an_interview", items: 1, launch: { kind: "drill" } },
+      ]);
+    }
+  });
+
+  it("does not count the daily set twice when the main block is the same task", async () => {
+    // Friday of the exam phase: the main block is Listen and Repeat.
+    const friday = "2027-01-01";
+    const id = bank.find((e) => e.task_type === "listen_and_repeat")!.id;
+    const progress = async () => {
+      const p = (await get(`/api/users/Mathias/plan?date=${friday}`)).json();
+      expect(p.blocks[4].task).toBe("listen_and_repeat");
+      return [p.blocks[2].progress, p.blocks[4].progress];
+    };
+    for (const expected of [[1, 0], [2, 1]]) {
+      const s = (await app.inject({ method: "POST", url: "/api/sessions", payload: { userId: "Mathias", exerciseId: id, mode: "practice" } })).json();
+      const a = (await app.inject({ method: "POST", url: `/api/sessions/${s.session.id}/submit`, payload: { response: {}, elapsedMs: 1000 } })).json();
+      db.prepare("UPDATE attempts SET submitted_at = ? WHERE id = ?").run(new Date(2027, 0, 1, 12).toISOString(), a.attempt?.id ?? a.id);
+      expect(await progress()).toEqual(expected);
+    }
+  });
+
+  it("keeps the days completed before the speaking steps existed", async () => {
+    const other = ((await get("/api/users")).json() as Array<{ id: string }>).find((u) => u.id !== "Mathias")!.id;
+    const ins = db.prepare("INSERT INTO plan_checks (user_id, date, block, done_at) VALUES (?, ?, ?, '')");
+    for (const b of ["vocab", "shadowing", "main"]) ins.run(other, "2026-10-01", b);
+    ins.run(other, "2026-10-02", "vocab");
+    db.exec(fs.readFileSync("server/migrations/014_daily_speaking.sql", "utf8"));
+    const blocks = (d: string) => (db.prepare("SELECT block FROM plan_checks WHERE user_id = ? AND date = ? ORDER BY block").all(other, d) as Array<{ block: string }>).map((r) => r.block);
+    expect(blocks("2026-10-01")).toEqual(["interview", "main", "repeat", "shadowing", "vocab"]);
+    expect(blocks("2026-10-02")).toEqual(["vocab"]);
+    db.prepare("DELETE FROM plan_checks WHERE user_id = ?").run(other);
+  });
+
   it("reports exam day and a past exam", async () => {
     expect((await get("/api/users/Mathias/plan?date=2027-01-09")).json().status).toBe("exam_day");
     expect((await get("/api/users/Mathias/plan?date=2027-02-01")).json().status).toBe("past");
@@ -282,12 +326,16 @@ describe("daily plan routes", () => {
 
   it("stores done flags per block and counts the streak on complete base days", async () => {
     const tick = (date: string, block: string, done = true) => put("/api/users/Mathias/plan/checks", { date, block, done });
-    for (const d of ["2026-11-10", "2026-11-11"]) for (const b of ["vocab", "shadowing", "main"]) await tick(d, b);
+    for (const d of ["2026-11-10", "2026-11-11"]) for (const b of ["vocab", "shadowing", "repeat", "interview", "main"]) await tick(d, b);
     await tick("2026-11-12", "vocab");
     let p = (await tick("2026-11-12", "optional")).json();
     expect(p.optional.done).toBe(true);
     expect(p).toMatchObject({ base_done: false, streak: 2 });
     await tick("2026-11-12", "shadowing");
+    await tick("2026-11-12", "repeat");
+    // One speaking step is missing: the day is not complete yet.
+    expect((await tick("2026-11-12", "main")).json()).toMatchObject({ base_done: false, streak: 2 });
+    await tick("2026-11-12", "interview");
     p = (await tick("2026-11-12", "main")).json();
     expect(p).toMatchObject({ base_done: true, streak: 3 });
     p = (await tick("2026-11-12", "main", false)).json();

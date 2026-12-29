@@ -27,6 +27,8 @@ export interface AppConfig {
     profile_exam_dates: Record<string, string>;
     plan: {
       phases: Array<{ id: string; label: string; from_days: number | null; to_days: number; goal: string }>;
+      /** Speaking steps of every day, per profile (falls back to "default"). */
+      daily_speaking: { default: DailySpeakingStep[] } & Record<string, DailySpeakingStep[]>;
       main_block: { min_minutes: number; max_minutes: number };
       targets: { shares: Record<PlanCategory, number>; tolerance: number; min_days: Partial<Record<PlanCategory, number>> };
       correction: Record<PlanCategory, { kind: "rewrite" | "rerecord" | "review"; label: string; instruction: string }>;
@@ -106,6 +108,12 @@ export function proportionToBand(p: number): number {
   return 1.0;
 }
 
+export interface DailySpeakingStep {
+  id: "repeat" | "interview";
+  task: string;
+  items: number;
+  mode: "strict" | "practice";
+}
 export interface PlanBlockConfig {
   /** A task type, "focus", or "simulation:<scope>[:short]". */
   task: string;

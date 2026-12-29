@@ -51,12 +51,14 @@ interface CardView {
   lapses: number;
   review_count: number;
   source_sentence: string | null;
+  translation_fr: string | null;
+  sense: string | null;
   source_exercise_id: string | null;
 }
 
 const TIER_LABEL = (meta: Meta | null, tier: string) => (tier === "personal" ? "Personal" : (meta?.tiers[tier]?.label ?? tier));
 const STATUS_CLS: Record<string, string> = { new: "text-dim", known: "border-ring bg-pill text-text", learning: "border-ring bg-pill text-text", mature: "border-accent bg-accent text-on-accent" };
-const ORIGIN_LABEL: Record<string, string> = { scheduled: "Daily introduction", manual: "Added by you", harvest_ctw: "Missed in Complete the Words", harvest_question: "Missed vocabulary question" };
+const ORIGIN_LABEL: Record<string, string> = { scheduled: "Daily introduction", manual: "Added by you", harvest_ctw: "Missed in Complete the Words", harvest_question: "Missed vocabulary question", library: "Saved from a text" };
 
 function useMeta() {
   return useApi<Meta>("/api/vocab/meta").data;
@@ -363,11 +365,22 @@ export function VocabBank({ user }: { user: string }) {
 
 interface EntryDetail {
   entry: VocabEntry | null;
-  personal: { headword: string; source_sentence: string | null } | null;
+  personal: { headword: string; source_sentence: string | null; translation_fr: string | null; sense: string | null } | null;
   card: CardView | null;
   hard: boolean;
   exercises: Array<{ id: string; task_type: string; task_label: string; title: string }>;
   audio: string;
+}
+
+/** Translation and sense kept with a word saved from a text of the Reading page. */
+function PersonalMeaning({ of }: { of: { translation_fr: string | null; sense: string | null } }) {
+  if (!of.translation_fr) return null;
+  return (
+    <p className="mt-2 text-lg">
+      <b lang="fr">{of.translation_fr}</b>
+      {of.sense && <span className="block text-dim">{of.sense}</span>}
+    </p>
+  );
 }
 
 export function VocabEntryPage({ user, entryId }: { user: string; entryId: string }) {
@@ -405,6 +418,7 @@ export function VocabEntryPage({ user, entryId }: { user: string; entryId: strin
                 <SpeakButton text={data.personal!.headword} />
               </div>
               <span className="chip">Personal card, not in the bank</span>
+              <PersonalMeaning of={data.personal!} />
               {data.personal!.source_sentence ? <p className="reading text-lg">{data.personal!.source_sentence}</p> : <p className="text-dim">No source sentence was saved with this word.</p>}
             </div>
           )}
@@ -724,6 +738,7 @@ export function VocabSession({ user, onFinished }: { user: string; onFinished?: 
               ) : (
                 <div className="text-sm">
                   <span className="text-lg font-semibold">{result.headword}</span> <span className="chip ml-2">personal card</span>
+                  <PersonalMeaning of={result.card} />
                   {result.card.source_sentence && <p className="reading mt-2 text-lg">{result.card.source_sentence}</p>}
                 </div>
               )}

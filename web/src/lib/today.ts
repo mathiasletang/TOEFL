@@ -26,7 +26,7 @@ export type Launch =
   | null;
 
 export interface PlanBlock {
-  id: "vocab" | "shadowing" | "main" | "optional";
+  id: "vocab" | "shadowing" | "repeat" | "interview" | "main" | "optional";
   label: string;
   detail?: string;
   task?: string;

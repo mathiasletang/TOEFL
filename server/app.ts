@@ -10,6 +10,7 @@ import { syncContent, readContent, getExercise, listExercises, type LoadedConten
 import { syncVocab, readVocab, type LoadedVocab } from "./vocab";
 import { countVocab, VOCAB_SELECTION_IDS } from "../shared/vocab";
 import { isValidBand, overallBand } from "../shared/bands";
+import { readLibrary, registerLibraryRoutes, type LoadedLibrary } from "./library";
 import { API_VERSION } from "../shared/apiVersion";
 import { registerVocabRoutes } from "./vocabRoutes";
 import { dailyPlan, setPlanCheck, shadowingSession, shadowPool } from "./plan";
@@ -112,11 +113,12 @@ function exerciseTitle(e: ReturnType<typeof listExercises>[number]): string {
   }
 }
 
-export async function buildApp(opts: AppOptions = {}): Promise<{ app: FastifyInstance; db: DB; env: Env; content: LoadedContent; vocab: LoadedVocab }> {
+export async function buildApp(opts: AppOptions = {}): Promise<{ app: FastifyInstance; db: DB; env: Env; content: LoadedContent; vocab: LoadedVocab; library: LoadedLibrary }> {
   const env = opts.env ?? loadEnv();
   const db = openDb(opts.dbFile ?? path.join(env.dataDir, "toefl.db"));
   const content = syncContent(db, readContent());
   const vocab = syncVocab(db, readVocab());
+  const library = readLibrary();
   const app = Fastify({ logger: opts.logger ?? false, bodyLimit: 25 * 1024 * 1024 });
 
   app.addContentTypeParser(/^audio\/.*/, { parseAs: "buffer" }, (_req, body, done) => done(null, body));
@@ -135,6 +137,8 @@ export async function buildApp(opts: AppOptions = {}): Promise<{ app: FastifyIns
     errors: content.errors.length + content.fileErrors.length,
     vocab_entries: vocab.entries.length,
     vocab_errors: vocab.errors.length + vocab.fileErrors.length,
+    library_texts: library.texts.length,
+    library_errors: library.errors.length,
   }));
 
   app.get("/api/config", async () => ({
@@ -579,6 +583,7 @@ export async function buildApp(opts: AppOptions = {}): Promise<{ app: FastifyIns
   });
 
   // ------------------------------------------------------------- vocabulary
+  registerLibraryRoutes(app, db, library, (id) => void user(db, env, id));
   registerVocabRoutes(app, {
     db,
     env,
@@ -601,7 +606,7 @@ export async function buildApp(opts: AppOptions = {}): Promise<{ app: FastifyIns
     });
   }
 
-  return { app, db, env, content, vocab };
+  return { app, db, env, content, vocab, library };
 }
 
 function sendFile(reply: FastifyReply, file: string, mime: string) {

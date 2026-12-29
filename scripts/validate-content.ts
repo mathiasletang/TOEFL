@@ -12,6 +12,8 @@ import { sufficiency } from "../server/simulation";
 import { ROOT } from "../server/env";
 import { TASK_TYPES, TASK_LABEL } from "../shared/schema";
 import { readVocab, syncVocab } from "../server/vocab";
+import { readLibrary } from "../server/library";
+import { LIBRARY_LEVEL_LABEL, LIBRARY_LEVELS, wordCount } from "../shared/library";
 import { countVocab, VOCAB_CATEGORIES, VOCAB_CATEGORY_LABEL } from "../shared/vocab";
 import { CONFIG } from "../shared/config";
 
@@ -86,6 +88,19 @@ for (const [level, share] of Object.entries(T.targets.cefr_share)) {
   const actual = vc.total ? (vc.by_cefr[level] ?? 0) / vc.total : 0;
   if (Math.abs(actual - share) > T.targets.share_tolerance) console.warn(`! [vocab] ${level} share is ${(actual * 100).toFixed(0)}% (internal target ${(share * 100).toFixed(0)}% ± ${(T.targets.share_tolerance * 100).toFixed(0)})`);
 }
+
+// ---------------------------------------------------------------- texts of the Reading page
+const lib = readLibrary();
+for (const e of lib.errors) {
+  console.error(`✗ [library] ${e}`);
+  failed = true;
+}
+console.log("\nReading page (levels are the author's estimate):");
+for (const l of LIBRARY_LEVELS) {
+  const ts = lib.texts.filter((t) => t.level === l);
+  console.log(`  ${LIBRARY_LEVEL_LABEL[l].padEnd(8)} ${String(ts.length).padStart(3)} texts, ${ts.reduce((s, t) => s + wordCount(t), 0)} words, ${ts.reduce((s, t) => s + t.glosses.length, 0)} words explained in context`);
+}
+console.log(`  lexicon  ${lib.lexicon.words.size} other word forms`);
 
 if (failed) {
   console.error("\nContent validation FAILED.");

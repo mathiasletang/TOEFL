@@ -10,10 +10,12 @@ import { countWords } from "./ctw";
 export type PlanConfig = AppConfig["internal"]["plan"];
 export const WEEKDAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"] as const;
 export type Weekday = (typeof WEEKDAYS)[number];
-export const PLAN_BLOCKS = ["vocab", "shadowing", "main", "optional"] as const;
+export const PLAN_BLOCKS = ["vocab", "shadowing", "repeat", "interview", "main", "optional"] as const;
 export type PlanBlockId = (typeof PLAN_BLOCKS)[number];
+/** The profile's speaking steps of every day. */
+export const dailySpeaking = (cfg: PlanConfig, userId: string) => cfg.daily_speaking[userId] ?? cfg.daily_speaking.default;
 /** Blocks that make up the daily base; a day counts toward the streak when all of them are done. */
-export const BASE_BLOCKS: PlanBlockId[] = ["vocab", "shadowing", "main"];
+export const baseBlocks = (cfg: PlanConfig, userId: string): PlanBlockId[] => ["vocab", "shadowing", ...dailySpeaking(cfg, userId).map((s) => s.id), "main"];
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 export const isIsoDate = (s: string) => DATE_RE.test(s) && !Number.isNaN(Date.parse(`${s}T00:00:00Z`));
@@ -224,6 +226,11 @@ export function validatePlan(cfg: PlanConfig, est?: PlanEstimates): string[] {
         if (minDays != null && got.days < minDays) out.push(`${who}/${p.id}: ${c} on ${got.days} day(s) (at least ${minDays})`);
       }
     }
+  for (const [who, steps] of Object.entries(cfg.daily_speaking)) {
+    if (!Array.isArray(steps)) continue; // "$comment"
+    if (new Set(steps.map((s) => s.id)).size !== steps.length) out.push(`daily_speaking/${who}: a step appears twice`);
+    for (const s of steps) if (categoryOf(s.task) !== "speaking" || parseTask(s.task)?.kind !== "task" || !(s.items >= 1)) out.push(`daily_speaking/${who}: "${s.id}" must be a speaking task with items ≥ 1`);
+  }
   for (const c of cfg.checkpoints) if (!parseTask(c.task)) out.push(`checkpoint "${c.label}": unknown task "${c.task}"`);
   if (!parseTask(cfg.diagnostic.task)) out.push(`diagnostic: unknown task "${cfg.diagnostic.task}"`);
   return out;

@@ -12,6 +12,7 @@ import { Progress } from "./pages/Progress";
 import { Settings } from "./pages/Settings";
 import { Shadowing } from "./pages/Shadowing";
 import { VocabBank, VocabEntryPage, VocabSession, VocabStats, VocabTriage } from "./pages/Vocabulary";
+import { Library, LibraryReader } from "./pages/Library";
 import { applyTheme, readTheme } from "./lib/theme";
 import { applyStill, readStill, useMagnify } from "./lib/motion";
 import { ProfilesProvider } from "./lib/profiles";
@@ -70,6 +71,8 @@ function Page({ user, path }: { user: string; path: string }) {
   if (match("/u/:user/vocab/stats", path)) return <VocabStats user={user} />;
   if ((m = match("/u/:user/vocab/entry/:entry", path))) return <VocabEntryPage key={m.entry} user={user} entryId={m.entry!} />;
   if (match("/u/:user/shadowing", path)) return <Shadowing user={user} />;
+  if (match("/u/:user/library", path)) return <Library user={user} />;
+  if ((m = match("/u/:user/library/:text", path))) return <LibraryReader key={m.text} user={user} textId={m.text!} />;
   if (match("/u/:user/simulate", path)) return <SimulationLauncher user={user} />;
   if ((m = match("/u/:user/sim/:sim/results", path))) return <SimulationResults key={m.sim} user={user} simId={m.sim!} />;
   if (match("/u/:user/progress", path)) return <Progress user={user} />;

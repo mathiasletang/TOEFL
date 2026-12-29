@@ -114,7 +114,7 @@ export function introductionKey(
 
 // ---------------------------------------------------------------- questions
 
-/** What the engine needs from a card's content. Personal cards only have a headword and a sentence. */
+/** What the engine needs from a card's content. Personal cards have a headword and a sentence, plus a translation when they come from the Reading page. */
 export type Studyable = Pick<VocabEntry, "id" | "headword" | "kind"> &
   Partial<Pick<VocabEntry, "pos" | "category" | "definition" | "translation_fr" | "example_academic" | "example_spoken" | "collocations" | "word_family" | "synonyms" | "false_friend_fr" | "inflections">> & { personal?: boolean };
 
@@ -198,6 +198,7 @@ export function availableFormats(e: Studyable, opts: { audio: boolean }): Format
   const located = !!locateForm(e.example_academic, e) || !!locateForm(e.example_spoken, e);
   if (e.personal) {
     out.push("study");
+    if (e.definition || e.translation_fr) out.push("recall_typed");
     if (located) out.push("cloze_typed");
     if (opts.audio) out.push("dictation");
     return out;
@@ -238,11 +239,11 @@ export function buildQuestion(e: Studyable, format: Format, seed: string, pool: 
 
   switch (format) {
     case "study":
-      return { format, input: "none", instruction: "A word you added. Read it in its sentence, then continue.", prompt: e.headword, detail: e.example_academic };
+      return { format, input: "none", instruction: "A word you added. Read it in its sentence, then continue.", prompt: e.headword, detail: [e.translation_fr && `French: ${e.translation_fr}`, e.example_academic].filter(Boolean).join(" · ") || undefined };
     case "meaning_choice":
       return withOptions({ format, input: "choice", instruction: "Choose the correct meaning.", prompt: e.headword, detail: e.pos }, e.definition!, samePos.map((o) => o.definition), r);
     case "recall_typed":
-      return { format, input: "typed", instruction: e.personal ? "Type the word you saved from this sentence." : "Type the English word or expression.", prompt: e.definition ?? (pick ? blank(pick.sentence, pick.loc) : e.example_academic ?? ""), detail: e.translation_fr ? `French: ${e.translation_fr}` : undefined, expected: e.headword };
+      return { format, input: "typed", instruction: e.personal && !e.definition ? "Type the word you saved from this sentence." : "Type the English word or expression.", prompt: e.definition ?? (pick ? blank(pick.sentence, pick.loc) : e.example_academic ?? ""), detail: e.translation_fr ? `French: ${e.translation_fr}` : undefined, expected: e.headword };
     case "cloze_typed": {
       if (!pick) return buildQuestion(e, "recall_typed", seed, pool);
       const first = pick.loc.surface[0]!;

@@ -163,17 +163,20 @@ export interface CardRow {
   triage: "known" | "learn" | null;
   verify_due_at: string | null;
   verified_at: string | null;
+  /** Translation and sense kept with a personal card saved from a text of the Reading page. */
+  translation_fr: string | null;
+  sense: string | null;
 }
 
-export type CardOrigin = "scheduled" | "manual" | "triage" | "harvest_ctw" | "harvest_question" | "harvest_text";
+export type CardOrigin = "scheduled" | "manual" | "triage" | "library" | "harvest_ctw" | "harvest_question" | "harvest_text";
 
 export function getCard(db: DB, id: string): CardRow | null {
   return (db.prepare("SELECT * FROM vocab_cards WHERE id = ?").get(id) as CardRow | undefined) ?? null;
 }
 
-function insertCard(db: DB, userId: string, f: { entryId: string | null; headword: string; sentence?: string | null; exerciseId?: string | null; origin: CardOrigin }): CardRow {
+function insertCard(db: DB, userId: string, f: { entryId: string | null; headword: string; sentence?: string | null; exerciseId?: string | null; translation?: string | null; sense?: string | null; origin: CardOrigin }): CardRow {
   const id = crypto.randomUUID();
-  db.prepare("INSERT INTO vocab_cards (id, user_id, entry_id, headword, source_sentence, source_exercise_id, origin, ease, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)").run(
+  db.prepare("INSERT INTO vocab_cards (id, user_id, entry_id, headword, source_sentence, source_exercise_id, origin, ease, created_at, translation_fr, sense) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)").run(
     id,
     userId,
     f.entryId,
@@ -183,6 +186,8 @@ function insertCard(db: DB, userId: string, f: { entryId: string | null; headwor
     f.origin,
     P.initial_ease,
     nowIso(),
+    f.translation ?? null,
+    f.sense ?? null,
   );
   return getCard(db, id)!;
 }
@@ -194,7 +199,7 @@ export interface AddedWord {
 }
 
 /** Add a word to the user's deck: the matching bank entry when there is one, otherwise a personal card. */
-export function addWord(db: DB, userId: string, w: { entryId?: string; word?: string; sentence?: string | null; exerciseId?: string | null; origin: CardOrigin }): AddedWord | null {
+export function addWord(db: DB, userId: string, w: { entryId?: string; word?: string; sentence?: string | null; exerciseId?: string | null; translation?: string | null; sense?: string | null; origin: CardOrigin }): AddedWord | null {
   const bank = bankFor(db);
   const entry = w.entryId ? (bank.byId.get(w.entryId) ?? null) : w.word ? resolveWord(bank, w.word) : null;
   if (w.entryId && !entry) throw new VocabError(404, "Unknown vocabulary entry");
@@ -207,14 +212,16 @@ export function addWord(db: DB, userId: string, w: { entryId?: string; word?: st
   ) as CardRow | undefined;
   if (existing) {
     // A word marked as known but missed in an exercise (or added on purpose) goes back to learning.
-    if (existing.triage === "known" && (w.origin.startsWith("harvest") || w.origin === "manual"))
+    if (existing.triage === "known" && (w.origin.startsWith("harvest") || w.origin === "manual" || w.origin === "library"))
       db.prepare("UPDATE vocab_cards SET triage = 'learn', verify_due_at = NULL WHERE id = ?").run(existing.id);
+    // A card saved earlier without a translation gets the one of the text.
+    if (!entry && w.translation && !existing.translation_fr) db.prepare("UPDATE vocab_cards SET translation_fr = ?, sense = ? WHERE id = ?").run(w.translation, w.sense ?? null, existing.id);
     // A word missed again in an exercise comes back at the front of the queue.
     if (w.origin.startsWith("harvest") && existing.review_count > 0 && (existing.due_at ?? "") > nowIso()) db.prepare("UPDATE vocab_cards SET due_at = ? WHERE id = ?").run(nowIso(), existing.id);
     return { card: getCard(db, existing.id)!, created: false, matched: entry ? "bank" : "personal" };
   }
   const sentence = w.sentence ? w.sentence.replace(/\s+/g, " ").trim().slice(0, 400) : null;
-  return { card: insertCard(db, userId, { entryId: entry?.id ?? null, headword, sentence, exerciseId: w.exerciseId, origin: w.origin }), created: true, matched: entry ? "bank" : "personal" };
+  return { card: insertCard(db, userId, { entryId: entry?.id ?? null, headword, sentence, exerciseId: w.exerciseId, ...(entry ? {} : { translation: w.translation, sense: w.sense }), origin: w.origin }), created: true, matched: entry ? "bank" : "personal" };
 }
 
 function sentenceWith(texts: string[], word: string): string | null {
@@ -391,7 +398,7 @@ export function deckSummary(db: DB, userId: string, now = new Date()): DeckSumma
 function studyable(bank: Bank, card: CardRow): Studyable {
   const entry = card.entry_id ? bank.byId.get(card.entry_id) : null;
   if (entry) return entry;
-  return { id: card.id, headword: card.headword, kind: /\s/.test(card.headword) ? "collocation" : "word", example_academic: card.source_sentence ?? undefined, personal: true };
+  return { id: card.id, headword: card.headword, kind: /\s/.test(card.headword) ? "collocation" : "word", example_academic: card.source_sentence ?? undefined, definition: card.sense ?? undefined, translation_fr: card.translation_fr ?? undefined, personal: true };
 }
 
 function cardState(card: CardRow) {
@@ -415,6 +422,8 @@ export function cardView(card: CardRow, now = new Date()) {
     lapses: card.lapses,
     review_count: card.review_count,
     source_sentence: card.source_sentence,
+    translation_fr: card.translation_fr,
+    sense: card.sense,
     source_exercise_id: card.source_exercise_id,
   };
 }
@@ -587,7 +596,7 @@ export function listBank(db: DB, userId: string, f: { tier?: string; cefr?: stri
     };
   });
   for (const c of cards.filter((c) => !c.entry_id))
-    rows.push({ id: c.id, card_id: c.id, headword: c.headword, kind: "personal", pos: null, cefr: null, tier: "personal", category: null, definition: c.source_sentence, translation_fr: null, status: statusOf(c), in_deck: true, due: c.review_count > 0 && (c.due_at ?? "") <= iso, transparent_fr: null, transparent: false, selections: [], hard: hard.has(c.id) });
+    rows.push({ id: c.id, card_id: c.id, headword: c.headword, kind: "personal", pos: null, cefr: null, tier: "personal", category: null, definition: c.sense ?? c.source_sentence, translation_fr: c.translation_fr, status: statusOf(c), in_deck: true, due: c.review_count > 0 && (c.due_at ?? "") <= iso, transparent_fr: null, transparent: false, selections: [], hard: hard.has(c.id) });
   const q = f.q?.trim().toLowerCase();
   return rows
     .filter((r) => (!f.tier || r.tier === f.tier) && (!f.cefr || r.cefr === f.cefr) && (!f.category || r.category === f.category))
