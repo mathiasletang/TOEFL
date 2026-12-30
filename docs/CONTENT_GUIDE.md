@@ -294,6 +294,8 @@ Functions (`functional_language` only): `cause_consequence`, `concession`, `hedg
 One file per level in `content/library/`: `c1plus.json`, `c2.json`, `expert.json`. A text has an `id` (`lib_…`), its `level`, a `topic`, a `title`, `paragraphs`, and `glosses`: `{ form, fr, sense }`.
 
 - `form` is copied from the text as it appears there (a word or a whole expression; case does not matter). `fr` translates it in that sentence, and `sense` explains it in simple English.
+- `senses.json` lists the different meanings of the hard words that have more than one: `{ base, forms, senses: [{ fr, example }] }`. A form must be an explained word of at least one text and appear once in the file.
+- Length: about 1,000 to 1,200 words at C1+, 1,200 to 1,400 at C2, 1,450 to 1,800 for Expert. One thread per text: every paragraph brings something new, without padding.
 - Every other word must be in `lexicon.json`, with its base form and usual French meanings: `{ base, fr, forms }`. Proper names go in `names`.
 - `npm run validate:content` rejects a gloss that is not in its text and a word without a translation, so a click always has an answer.
 - Texts are original. Never copy or lightly edit a published text.

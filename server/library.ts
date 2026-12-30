@@ -6,13 +6,15 @@ import { z } from "zod";
 import { ROOT } from "./env";
 import { nowIso, type DB } from "./db";
 import { addWord, cardView, VocabError } from "./vocabDeck";
-import { checkText, LexiconSchema, lexiconKeys, LibraryFileSchema, LIBRARY_LEVELS, lookUp, segment, sentenceAt, wordCount, type Lexicon, type LexiconWord, type LibraryText } from "../shared/library";
+import { checkText, LexiconSchema, lexiconKeys, LibraryFileSchema, LIBRARY_LEVELS, lookUp, segment, sentenceAt, wordCount, type Lexicon, SensesSchema, type LexiconWord, type LibraryText, type Meanings } from "../shared/library";
 
 export const LIBRARY_DIR = path.join(ROOT, "content", "library");
 
 export interface LoadedLibrary {
   texts: LibraryText[];
   lexicon: Lexicon;
+  /** Meanings of the hard words, by form. */
+  meanings: Map<string, Meanings>;
   errors: string[];
 }
 
@@ -49,7 +51,15 @@ export function readLibrary(dir = LIBRARY_DIR): LoadedLibrary {
       ids.add(t.id);
       texts.push(t);
     }
-  return { texts, lexicon, errors };
+  const meanings = new Map<string, Meanings>();
+  const explained = new Set(texts.flatMap((t) => t.glosses.map((g) => g.form.toLowerCase())));
+  for (const w of load("senses.json", SensesSchema)?.words ?? [])
+    for (const f of w.forms) {
+      if (meanings.has(f)) errors.push(`senses.json: "${f}" appears twice`);
+      if (!explained.has(f)) errors.push(`senses.json: "${f}" is not explained in any text`);
+      meanings.set(f, { base: w.base, senses: w.senses });
+    }
+  return { texts, lexicon, meanings, errors };
 }
 
 /** What the reader needs to answer a click on any word of the text. */
@@ -61,6 +71,16 @@ function wordsOf(t: LibraryText, lexicon: Lexicon) {
       if (w) words[lexiconKeys(s.text)[0]!] = w;
     }
   return words;
+}
+
+/** Meanings of the explained words of the text, by form. */
+function meaningsOf(t: LibraryText, all: Map<string, Meanings>) {
+  const out: Record<string, Meanings> = {};
+  for (const g of t.glosses) {
+    const m = all.get(g.form.toLowerCase());
+    if (m) out[g.form.toLowerCase()] = m;
+  }
+  return out;
 }
 
 export function registerLibraryRoutes(app: FastifyInstance, db: DB, library: LoadedLibrary, requireUser: (id: string) => void): void {
@@ -87,7 +107,7 @@ export function registerLibraryRoutes(app: FastifyInstance, db: DB, library: Loa
     const at = same.indexOf(t);
     // Next text of the same level that is still unread, looking forward first, then from the start.
     const next = [...same.slice(at + 1), ...same.slice(0, at)].find((x) => !read.has(x.id));
-    return { ...t, word_count: wordCount(t), words: wordsOf(t, library.lexicon), read_at: read.get(t.id) ?? null, next: next ? { id: next.id, title: next.title } : null };
+    return { ...t, word_count: wordCount(t), words: wordsOf(t, library.lexicon), meanings: meaningsOf(t, library.meanings), read_at: read.get(t.id) ?? null, next: next ? { id: next.id, title: next.title } : null };
   });
 
   for (const [method, done] of [["PUT", true], ["DELETE", false]] as const)

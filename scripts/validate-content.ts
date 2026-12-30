@@ -101,6 +101,7 @@ for (const l of LIBRARY_LEVELS) {
   console.log(`  ${LIBRARY_LEVEL_LABEL[l].padEnd(8)} ${String(ts.length).padStart(3)} texts, ${ts.reduce((s, t) => s + wordCount(t), 0)} words, ${ts.reduce((s, t) => s + t.glosses.length, 0)} words explained in context`);
 }
 console.log(`  lexicon  ${lib.lexicon.words.size} other word forms`);
+console.log(`  meanings ${lib.meanings.size} hard word forms with several meanings`);
 
 if (failed) {
   console.error("\nContent validation FAILED.");
