@@ -1,6 +1,6 @@
 /** Reading page: long texts at three levels, where a click on any word shows its translation. */
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from "react";
-import { lexiconKeys, LIBRARY_LEVEL_LABEL, LIBRARY_LEVELS, segment, type Gloss, type LexiconWord, type LibraryLevel, type Segment } from "../../../shared/library";
+import { lexiconKeys, LIBRARY_LEVEL_LABEL, LIBRARY_LEVELS, segment, type Gloss, type LexiconWord, type LibraryLevel, type Meanings, type Segment } from "../../../shared/library";
 import { api } from "../lib/api";
 import { fold } from "../lib/finder";
 import { Link } from "../lib/router";
@@ -20,9 +20,9 @@ interface Row {
 }
 
 const LEVEL_NOTE: Record<LibraryLevel, string> = {
-  c1plus: "Dense texts of about 340 words, on concrete subjects.",
-  c2: "Around 410 words, with longer arguments and more idiomatic language.",
-  expert: "Around 540 words: irony, allusion and complex sentences, as in essays written for native readers.",
+  c1plus: "Dense texts of about 1,150 words, on concrete subjects.",
+  c2: "Around 1,300 words, with longer arguments and more idiomatic language.",
+  expert: "Around 1,500 words: irony, allusion and complex sentences, as in essays written for native readers.",
 };
 
 export function Library({ user }: { user: string }) {
@@ -99,6 +99,7 @@ interface TextDetail {
   paragraphs: string[];
   glosses: Gloss[];
   words: Record<string, LexiconWord>;
+  meanings: Record<string, Meanings>;
   word_count: number;
   read_at: string | null;
   next: { id: string; title: string } | null;
@@ -110,6 +111,7 @@ interface Picked {
   text: string;
   gloss: Gloss | null;
   word: LexiconWord | null;
+  meanings: Meanings | null;
   x: number;
   y: number;
 }
@@ -125,6 +127,13 @@ export function LibraryReader({ user, textId }: { user: string; textId: string }
 
   useEffect(() => {
     if (!picked) return;
+    const card = article.current?.querySelector(".wordcard")?.getBoundingClientRect();
+    const word = article.current?.querySelector(".picked")?.getBoundingClientRect();
+    if (card && word) {
+      // On a phone the card stays at the bottom of the screen: keep the word above it. Elsewhere, bring the whole card into view.
+      const by = window.innerWidth <= 570 ? word.bottom + 14 - card.top : Math.min(card.bottom + 14 - window.innerHeight, word.top - 90);
+      if (by > 0) window.scrollBy({ top: by, behavior: "smooth" });
+    }
     const key = (e: KeyboardEvent) => e.key === "Escape" && setPicked(null);
     const away = (e: Event) => !(e.target as HTMLElement).closest?.("[data-word], .wordcard") && setPicked(null);
     window.addEventListener("keydown", key);
@@ -151,11 +160,10 @@ export function LibraryReader({ user, textId }: { user: string; textId: string }
       text: s.text,
       gloss: s.gloss != null ? data.glosses[s.gloss]! : null,
       word: s.word ? (data.words[lexiconKeys(s.text)[0]!] ?? null) : null,
+      meanings: s.gloss != null ? (data.meanings[data.glosses[s.gloss]!.form.toLowerCase()] ?? null) : null,
       x: at.left - box.left,
       y: at.bottom - box.top,
     });
-    // On a phone the card covers the bottom of the screen: keep the word above it.
-    if (window.innerWidth <= 570 && at.bottom > window.innerHeight - 260) window.scrollBy({ top: at.bottom - window.innerHeight / 2, behavior: "smooth" });
   };
   const render = (list: Segment[], paragraph: number) =>
     list.map((s, i) =>
@@ -274,6 +282,21 @@ function WordCard({ url, at, width, close }: { url: string; at: Picked; width: n
         </p>
       ) : (
         known && <p className="note">Usual meanings</p>
+      )}
+      {at.meanings && (
+        <div className="meanings">
+          <p className="note">
+            {at.meanings.senses.length} meanings of “{at.meanings.base}”
+          </p>
+          <ol>
+            {at.meanings.senses.map((m) => (
+              <li key={m.fr}>
+                <b lang="fr">{m.fr}</b>
+                <span>{m.example}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
       )}
       <div aria-live="polite">{state && <p className="note">{state.message}</p>}</div>
       {known && !state?.done && (

@@ -1416,6 +1416,10 @@ a:is(.btn, .start, .primary, .secondary, .textlink, .iconbtn, .skill, .row) {
   .wordcard strong { font-size: 20px; line-height: 1.2; overflow-wrap: anywhere; }
   .wordcard .fr { font-size: 19px; font-weight: 600; margin: 4px 0 6px; }
   .wordcard .primary { margin-top: 13px; }
+  .wordcard .meanings { margin-top: 11px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .wordcard .meanings ol { list-style: decimal; margin: 6px 0 0; padding-left: 22px; max-height: 232px; overflow-y: auto; overscroll-behavior: contain; }
+  .wordcard .meanings li { padding: 3px 0; }
+  .wordcard .meanings li span { display: block; color: var(--dim); }
   .readerend { margin: 34px 0 26px; flex-wrap: wrap; }
   .wordlist { border-top: 1px solid var(--line); padding-top: 18px; }
   .wordlist summary { cursor: pointer; font-size: 18px; font-weight: 600; min-height: 34px; }
@@ -1426,6 +1430,7 @@ a:is(.btn, .start, .primary, .secondary, .textlink, .iconbtn, .skill, .row) {
   @media (max-width: 570px) {
     .reader .reading { font-size: 18px; }
     /* On a phone the card stays at the bottom of the screen, within reach of the thumb. */
+    .wordcard .meanings ol { max-height: 176px; }
     .wordcard { position: fixed; left: 10px; right: 10px; top: auto; bottom: max(10px, env(safe-area-inset-bottom)); width: auto; }
   }
 }

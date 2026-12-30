@@ -24,6 +24,16 @@ describe("library content", () => {
     expect(mean("c1plus")).toBeLessThan(mean("c2"));
     expect(mean("c2")).toBeLessThan(mean("expert"));
   });
+  it("has long texts, each paragraph bringing something new", () => {
+    for (const t of lib.texts) {
+      expect(wordCount(t), t.id).toBeGreaterThanOrEqual(1000);
+      expect(new Set(t.paragraphs).size, t.id).toBe(t.paragraphs.length);
+    }
+  });
+  it("lists the different meanings of hard words", () => {
+    expect(lib.meanings.get("framed")!.senses.length).toBeGreaterThanOrEqual(3);
+    for (const [form, m] of lib.meanings) expect(new Set(m.senses.map((s) => s.fr)).size, form).toBe(m.senses.length);
+  });
   it("covers varied subjects", () => expect(new Set(lib.texts.map((t) => t.topic)).size).toBeGreaterThanOrEqual(15));
   it("reports a gloss that is not in the text and a word without a translation", () => {
     const t = { id: "lib_x", level: "c2", topic: "T", title: "The house", paragraphs: ["The zzyx house.", "The house."], glosses: [{ form: "absent", fr: "x", sense: "y" }] } as LibraryText;
@@ -77,6 +87,12 @@ describe("library API", () => {
     const t = (await call("GET", `/api/users/${A}/library/${lib.texts[0]!.id}`)).json();
     for (const p of t.paragraphs as string[])
       for (const s of segment(p, t.glosses)) if (s.word) expect(lookUp({ words: new Map(Object.entries(t.words)) }, s.text) ?? lib.lexicon.names.has(s.text.toLowerCase().replace(/['’]s$/, "")), s.text).toBeTruthy();
+  });
+
+  it("sends the meanings of the explained words of a text", async () => {
+    const t = (await call("GET", `/api/users/${A}/library/lib_irony`)).json();
+    expect(t.glosses.map((g: { form: string }) => g.form.toLowerCase())).toEqual(expect.arrayContaining(Object.keys(t.meanings)));
+    expect(t.meanings.framed).toMatchObject({ base: "frame" });
   });
 
   it("saves a word with its sentence, translation and sense, and asks for it in the reviews", async () => {

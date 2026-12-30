@@ -26,6 +26,19 @@ export const LibraryFileSchema = z.object({ texts: z.array(LibraryTextSchema) })
 export const LexiconSchema = z
   .object({ note: z.string(), names: z.array(z.string()), words: z.array(z.object({ base: z.string().min(1), fr: z.string().min(1), forms: z.array(z.string().min(1)).min(1) }).strict()) })
   .strict();
+/** The different meanings of the hard words, whatever the text: French, with a short example. Words with a single meaning are left out. */
+export const SensesSchema = z
+  .object({
+    note: z.string(),
+    words: z.array(
+      z.object({ base: z.string().min(1), forms: z.array(z.string().min(1)).min(1), senses: z.array(z.object({ fr: z.string().min(1), example: z.string().min(1) }).strict()).min(2) }).strict(),
+    ),
+  })
+  .strict();
+export interface Meanings {
+  base: string;
+  senses: Array<{ fr: string; example: string }>;
+}
 export interface LexiconWord {
   base: string;
   fr: string;
