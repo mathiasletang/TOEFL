@@ -87,10 +87,10 @@ npm install
 
 ### Reading
 
-The **Reading** tab holds 100 original texts, about 132,600 words in all, to meet as many words as possible: 34 at C1+ (about 1,150 words each), 33 at C2 (about 1,300) and 33 Expert (about 1,500). They have no questions and no timer.
+The **Reading** tab holds 100 original texts, about 133,700 words in all, to meet as many words as possible: 34 at C1+ (about 1,150 words each), 33 at C2 (about 1,300) and 33 Expert (about 1,500). They have no questions and no timer.
 
 - **Click any word** to see its French translation, a button to hear it, and **Add to my vocabulary**. About 6,700 hard words and expressions have the sense they take in that text; an expression is shown whole. The other words show their usual meanings.
-- **All the meanings.** When a hard word has several (about 2,000 words: *framed*, *stock*, *settle*…), the card lists them under the sense used in the text, each with its French translation and a short example. The list was written for this app, not taken from a dictionary, and keeps the common meanings only.
+- **All the meanings.** When a hard word has several (almost 2,000 words: *framed*, *stock*, *settle*…), the card lists them under the sense used in the text, each with its French translation and a short example. The list was written for this app, not taken from a dictionary, and keeps the common meanings only.
 - A saved word keeps its sentence, translation and sense. If the vocabulary bank already has the word, the bank entry is used.
 - **Show hard words** underlines the explained words; the full list is at the end of each text. Read once without clicking first.
 - **I have read it** marks the text for your profile, and **Next text** opens the next unread one of the level.
